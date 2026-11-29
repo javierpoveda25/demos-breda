@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Puur Kapsalon – Thuiskapster in Breda en omgeving (demo)</title>
+<meta name="description" content="Demo-ontwerp voor Puur Kapsalon, kapster aan huis in Breda, Oosterhout, Teteringen en omgeving: afspraakaanvraag via WhatsApp met richtprijs.">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;700&display=swap');
+/* DESIGN: kapster aan huis, "de kapper komt naar jou".
+   Kleur: eucalyptus (#2F5D50), abrikoos (#F2B38B), room (#FBF6EF), lei (#23302C), lavendelgrijs (#CFC8DC), mos (#8FA37A).
+   Type: Bricolage Grotesque (eigenwijs, warm) + Figtree.
+   STRUCTUUR: hero met route die over de rand doorloopt naar de werkgebied-sectie (bleed), aanvraagpaneel naast een overlappende prijskaart, asymmetrisch.
+   MOTION: (1) route-lijn die zich tekent langs de 11 plaatsen, met plaatsnamen die oplichten, (2) scroll-reveal met stagger. Reduced motion gerespecteerd. */
+:root{--euc:#2F5D50;--abri:#F2B38B;--room:#FBF6EF;--lei:#23302C;--lav:#CFC8DC;--mos:#8FA37A}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{font-family:'Figtree',system-ui,sans-serif;background:var(--room);color:var(--lei);font-size:17px;line-height:1.65;overflow-x:hidden}
+h1,h2,h3{font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:800;line-height:1;letter-spacing:-.02em}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--abri);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.demo{background:var(--lei);color:#d3dbd7;font-size:.84rem;text-align:center;padding:8px 16px}
+.btn{display:inline-block;padding:14px 26px;border-radius:14px;font:700 1rem 'Figtree',sans-serif;text-decoration:none;border:2px solid transparent;cursor:pointer;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn-abri{background:var(--abri);color:var(--lei)}
+.btn-euc{background:var(--euc);color:#fff}
+.btn-lijn{border-color:currentColor;color:inherit;background:transparent}
+header.top{position:sticky;top:0;z-index:40;background:rgba(251,246,239,.94);backdrop-filter:blur(8px);border-bottom:1px solid #e8e0d4}
+.top .wrap{display:flex;justify-content:space-between;align-items:center;height:64px;gap:14px}
+.logo{font:800 1.3rem 'Bricolage Grotesque';text-decoration:none;color:var(--euc)}
+.top nav{display:flex;gap:22px;align-items:center}.top nav a{text-decoration:none;font-weight:500}
+.top nav .btn{padding:9px 16px;font-size:.92rem}
+@media(max-width:760px){.top nav a:not(.btn){display:none}}
+
+.hero{background:var(--euc);color:var(--room);padding:76px 0 0;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center}
+.hero h1{font-size:clamp(2.7rem,6.6vw,5.6rem)}
+.hero h1 em{font-style:normal;color:var(--abri)}
+.hero .lead{font-size:1.15rem;max-width:36ch;margin:22px 0 28px;color:#dfe9e4}
+.hero .acts{display:flex;gap:12px;flex-wrap:wrap}
+.usp{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+.usp span{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);padding:6px 12px;border-radius:999px;font-size:.9rem}
+.route{width:100%;height:auto;display:block;margin-bottom:-6px}
+.route path.lijn{fill:none;stroke:var(--abri);stroke-width:4;stroke-linecap:round;stroke-dasharray:8 10}
+.route .mask{fill:none;stroke:var(--euc);stroke-width:8;stroke-dasharray:1600;stroke-dashoffset:0;animation:onthul 3.6s ease forwards}
+@keyframes onthul{to{stroke-dashoffset:-1600}}
+.route circle{fill:var(--room);stroke:var(--abri);stroke-width:3}
+.route text{font:600 13px 'Figtree';fill:#eaf1ed;opacity:0;animation:op .5s forwards}
+@keyframes op{to{opacity:1}}
+.route .home{fill:var(--abri);stroke:none}
+.schema{font-size:.8rem;color:#b9cdc4;text-align:right;padding:6px 0 14px}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}}
+
+.gebied{background:var(--lav);padding:70px 0}
+.gebied .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:30px;align-items:center}
+.gebied h2{font-size:clamp(2rem,4.4vw,3.2rem);color:var(--euc)}
+.plaatsen{display:flex;flex-wrap:wrap;gap:10px}
+.plaatsen span{background:var(--room);border-radius:12px;padding:10px 16px;font-weight:700}
+@media(max-width:760px){.gebied .wrap{grid-template-columns:1fr}}
+
+section.aan{padding:90px 0}
+.agrid{display:grid;grid-template-columns:1.15fr .85fr;gap:0;align-items:start}
+.form{background:#fff;border-radius:28px;padding:36px;box-shadow:0 24px 60px -36px rgba(35,48,44,.5);position:relative;z-index:2}
+.form h2{font-size:clamp(1.9rem,4vw,2.8rem);color:var(--euc);margin-bottom:8px}
+fieldset{border:0;margin:20px 0}
+legend{font-weight:700;margin-bottom:8px}
+select,input[type=text],input[type=number]{width:100%;padding:12px 14px;border-radius:12px;border:1.5px solid #d9d1c5;font:inherit;background:var(--room)}
+.keuze{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.keuze label{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:10px 12px;border:1.5px solid #e4dccf;border-radius:12px;cursor:pointer;font-size:.95rem}
+.keuze label:has(input:checked){border-color:var(--euc);background:#eef4f1}
+.keuze input{accent-color:var(--euc)}
+.keuze b{white-space:nowrap}
+.totaal{display:flex;justify-content:space-between;align-items:center;margin-top:18px;padding:16px 18px;border-radius:14px;background:var(--euc);color:#fff}
+.totaal strong{font:800 1.8rem 'Bricolage Grotesque'}
+.form .note{font-size:.85rem;color:#5c6a65;margin-top:10px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.kaart{background:var(--abri);border-radius:28px;padding:36px 36px 36px 70px;margin:60px 0 0 -40px}
+.kaart h3{font-size:1.6rem;margin-bottom:14px}
+.rij{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid rgba(35,48,44,.15);font-size:.95rem}
+.rij span:last-child{font-weight:700;white-space:nowrap}
+.kaart h4{font:800 1.05rem 'Bricolage Grotesque';margin:18px 0 4px}
+@media(max-width:900px){.agrid{grid-template-columns:1fr}.kaart{margin:-20px 0 0;padding:50px 26px 30px}.keuze,.two{grid-template-columns:1fr}}
+
+.waarom{padding:0 0 90px}
+.wgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.w{border-radius:22px;padding:28px;background:#fff}
+.w:nth-child(2){background:var(--mos);color:var(--lei);transform:translateY(30px)}
+.w h3{font-size:1.3rem;margin-bottom:8px;color:var(--euc)}
+.w:nth-child(2) h3{color:var(--lei)}
+@media(max-width:760px){.wgrid{grid-template-columns:1fr}.w:nth-child(2){transform:none}}
+
+.contact{background:var(--lei);color:var(--room);padding:70px 0}
+.contact .wrap{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;align-items:center}
+.contact h2{font-size:clamp(2rem,4.4vw,3rem)}
+.contact a.groot{font:800 1.8rem 'Bricolage Grotesque';text-decoration:none;color:var(--abri)}
+footer{background:#18211f;color:#a9b6b1;padding:28px 0;font-size:.88rem}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.reveal.is-visible{opacity:1;transform:none}
+.w.reveal.is-visible:nth-child(2){transform:translateY(30px)}
+@media(max-width:760px){.w.reveal.is-visible:nth-child(2){transform:none}}
+.stagger>.reveal:nth-child(2){transition-delay:.12s}.stagger>.reveal:nth-child(3){transition-delay:.24s}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.route .mask{display:none}.route text{opacity:1}.reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="demo">Demo-ontwerp van Javier Poveda voor Puur Kapsalon · gegevens van puurkapsalon.com, november 2026</div>
+<header class="top"><div class="wrap">
+  <a class="logo" href="#top">Puur Kapsalon</a>
+  <nav><a href="#gebied">Werkgebied</a><a href="#aanvraag">Prijzen</a><a href="#contact">Contact</a><a class="btn btn-euc" href="#aanvraag">Afspraak aanvragen</a></nav>
+</div></header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <h1>De kapper komt <em>gewoon bij jou</em> thuis.</h1>
+      <p class="lead">Kapster aan huis in Breda, Oosterhout, Teteringen en omgeving. Voor het hele gezin, zonder reistijd, parkeren of wachtkamer.</p>
+      <div class="acts"><a class="btn btn-abri" href="#aanvraag">Afspraak aanvragen</a><a class="btn btn-lijn" href="https://wa.me/31620983293" rel="noopener">WhatsApp</a></div>
+      <div class="usp"><span>Geen reis- en parkeerkosten</span><span>Geen wachttijden</span><span>Scherp geprijsd</span></div>
+    </div>
+    <div>
+      <svg class="route" viewBox="0 0 520 380" role="img" aria-label="Schematische route langs de plaatsen in het werkgebied">
+        <path id="rp" class="lijn" d="M60 300 C110 250 120 200 170 190 S260 230 290 170 S360 90 420 110 S480 200 440 250 S330 300 300 330 S180 350 150 300 S120 150 200 80 S330 30 380 50"/>
+        <use href="#rp" class="mask"/>
+        <g id="punten"></g>
+      </svg>
+      <p class="schema">Schematisch, niet op schaal</p>
+    </div>
+  </div>
+</section>
+
+<section class="gebied" id="gebied">
+  <div class="wrap">
+    <h2 class="reveal">Hier kom ik langs.</h2>
+    <div class="plaatsen stagger reveal" id="plaatslijst"></div>
+  </div>
+</section>
+
+<section class="aan" id="aanvraag">
+  <div class="wrap agrid">
+    <form class="form reveal" id="form" aria-labelledby="fh">
+      <h2 id="fh">Afspraak aanvragen</h2>
+      <p>Kies je plaats en wat je wilt laten doen. Je ziet meteen een richtprijs en je bericht staat klaar in WhatsApp.</p>
+      <fieldset><legend><label for="plaats">Waar woon je?</label></legend><select id="plaats" required></select></fieldset>
+      <fieldset><legend>Wat wil je laten doen?</legend><div class="keuze" id="keuze"></div></fieldset>
+      <div class="two">
+        <div><label for="naam"><strong>Naam</strong></label><input type="text" id="naam" autocomplete="name"></div>
+        <div><label for="dagdeel"><strong>Voorkeur</strong></label><select id="dagdeel"><option>Geen voorkeur</option><option>Ochtend</option><option>Middag</option><option>Avond</option></select></div>
+      </div>
+      <div class="totaal" aria-live="polite"><span>Richtprijs</span><strong id="tot">€ 0,00</strong></div>
+      <p style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap"><button class="btn btn-euc" type="submit">Verstuur via WhatsApp</button><button class="btn btn-lijn" type="button" id="permail">Liever per e-mail</button></p>
+      <p class="note">Bij "vanaf"-prijzen kan het bedrag hoger uitvallen. Werktijden: nog in te vullen.</p>
+    </form>
+    <aside class="kaart reveal">
+      <h3>Prijzen</h3>
+      <div id="prijslijst"></div>
+      <p class="note" style="margin-top:12px">(*) bij een permanent is het knippen van de puntjes inbegrepen. Haarmasker € 2,50 extra.</p>
+    </aside>
+  </div>
+</section>
+
+<section class="waarom">
+  <div class="wrap wgrid stagger">
+    <div class="w reveal"><h3>Ideaal als je minder mobiel bent</h3><p>Je blijft in je vertrouwde omgeving en hoeft nergens heen.</p></div>
+    <div class="w reveal"><h3>Makkelijk voor het hele gezin</h3><p>Iedereen na elkaar, aan je eigen keukentafel.</p></div>
+    <div class="w reveal"><h3>Geen wachttijden</h3><p>Geen reis- en parkeerkosten, gewoon op het afgesproken tijdstip.</p></div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <h2>Liever even bellen of appen?</h2>
+    <div>
+      <a class="groot" href="tel:+31620983293">06 209 832 93</a>
+      <p><a href="https://wa.me/31620983293" rel="noopener">WhatsApp</a> · <a href="mailto:info@puurkapsalon.com">info@puurkapsalon.com</a> · <a href="https://www.facebook.com/thuiskappersinbreda/" rel="noopener">Facebook</a></p>
+    </div>
+  </div>
+</section>
+</main>
+<footer><div class="wrap"><span>Puur Kapsalon · thuiskapster</span><span>Demo-ontwerp, niet de officiële website</span></div></footer>
+
+<script>
+const plaatsen=['Breda','Oosterhout','Terheijden','Teteringen','Rijen','Made','Dorst','Oosteind','Geertruidenberg','Raamsdonksveer','Raamsdonk'];
+const prijzen=[
+ ['Dames',[['Knippen & drogen',22.5],['Wassen, knippen & drogen',27.5],['Wassen, knippen & föhnen',40],['Wassen & föhnen',25]]],
+ ['Heren',[['Knippen & modelleren',22.5],['Wassen, knippen & modelleren',25]]],
+ ['Kinderen t/m 12 jaar',[['Knippen & drogen',19.5],['Pony',12.5]]],
+ ['En verder',[['Kleuren kort haar',35,1],['Kleuren lang haar',47.5,1],['Highlights t/m 5 folies',22.5],['Highlights t/m 15 folies',37.5],['Highlights met kam',30],['Watergolf',27.5],['Permanent (*)',72.5]]]];
+const eur=n=>'€ '+n.toFixed(2).replace('.',',');
+// route punten
+const svgP=document.getElementById('rp'),g=document.getElementById('punten'),L=svgP.getTotalLength(),ns='http://www.w3.org/2000/svg';
+plaatsen.forEach((p,i)=>{const pt=svgP.getPointAtLength(L*i/(plaatsen.length-1));
+  const c=document.createElementNS(ns,'circle');c.setAttribute('cx',pt.x);c.setAttribute('cy',pt.y);c.setAttribute('r',i===0?9:6);if(i===0)c.setAttribute('class','home');g.appendChild(c);
+  const t=document.createElementNS(ns,'text');t.setAttribute('x',pt.x+10);t.setAttribute('y',pt.y-10);t.textContent=p;t.style.animationDelay=(0.3+3.2*i/(plaatsen.length-1))+'s';g.appendChild(t)});
+// lijst + select
+const pl=document.getElementById('plaatslijst'),sel=document.getElementById('plaats');
+sel.innerHTML='<option value="">Kies je woonplaats</option>';
+plaatsen.forEach(p=>{const s=document.createElement('span');s.textContent=p;pl.appendChild(s);sel.insertAdjacentHTML('beforeend','<option>'+p+'</option>')});
+// keuzes + prijslijst
+const kz=document.getElementById('keuze'),lijst=document.getElementById('prijslijst');let id=0;
+prijzen.forEach(([groep,items])=>{lijst.insertAdjacentHTML('beforeend','<h4>'+groep+'</h4>');
+  items.forEach(([n,p,vanaf])=>{lijst.insertAdjacentHTML('beforeend','<div class="rij"><span>'+n+'</span><span>'+(vanaf?'vanaf ':'')+eur(p)+'</span></div>');
+    kz.insertAdjacentHTML('beforeend','<label for="k'+id+'"><span><input type="checkbox" id="k'+id+'" data-p="'+p+'" data-n="'+groep+': '+n+(vanaf?' (vanaf)':'')+'"> '+n+(groep.startsWith('Kind')?' (kind)':groep==='Heren'?' (heer)':'')+'</span><b>'+eur(p)+'</b></label>');id++})});
+const tot=()=>[...kz.querySelectorAll('input:checked')].reduce((s,x)=>s+ +x.dataset.p,0);
+kz.addEventListener('change',()=>document.getElementById('tot').textContent=eur(tot()));
+function tekst(){const f=document.getElementById('form');const k=[...kz.querySelectorAll('input:checked')].map(x=>'- '+x.dataset.n).join('\n')||'- nog niet gekozen';
+  return 'Hoi, ik wil graag een afspraak aan huis.\n\nNaam: '+(f.naam.value||'-')+'\nWoonplaats: '+(sel.value||'-')+'\nVoorkeur: '+f.dagdeel.value+'\n\nBehandelingen:\n'+k+'\n\nRichtprijs: '+eur(tot())}
+document.getElementById('form').addEventListener('submit',e=>{e.preventDefault();window.open('https://wa.me/31620983293?text='+encodeURIComponent(tekst()),'_blank','noopener')});
+document.getElementById('permail').onclick=()=>location.href='mailto:info@puurkapsalon.com?subject='+encodeURIComponent('Afspraak aan huis')+'&body='+encodeURIComponent(tekst());
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('is-visible');io.unobserve(x.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
