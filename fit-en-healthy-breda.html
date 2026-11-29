@@ -1,0 +1,133 @@
+<!DOCTYPE html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Fit &amp; Healthy – Personal training Breda (demo)</title>
+<meta name="description" content="Demo-ontwerp voor Fit & Healthy, personal en small group training aan de Grenssteen in Breda: intake in één minuut, direct via WhatsApp.">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=DM+Sans:wght@400;500;700&display=swap');
+/* DESIGN: sportschool met krijt en ijzer. Kleuren: grafiet #1B1E22, krijtwit #EFEDE6, baksteenrood #E0563B, staalblauw #3D5A73, zand #CBBE9E.
+   Type: Bricolage Grotesque (gespierd, smal) + DM Sans. STRUCTUUR: hartslaglijn die door de kop trekt (memorabel moment), bleed-foto-vlak in staalblauw, twee trainingsvormen naast elkaar met overlap, intakeplanner. */
+:root{--ink:#1B1E22;--chalk:#EFEDE6;--brick:#E0563B;--steel:#3D5A73;--sand:#CBBE9E}
+html{overflow-x:hidden;scroll-behavior:smooth}*{box-sizing:border-box;margin:0;padding:0}
+body{overflow-x:hidden;-webkit-font-smoothing:antialiased;font:17px/1.6 'DM Sans',system-ui,sans-serif;background:var(--chalk);color:var(--ink)}
+a{color:inherit}:focus-visible{outline:3px solid var(--brick);outline-offset:3px;border-radius:3px}
+.wrap{max-width:1140px;margin:0 auto;padding:0 24px}.pg{position:fixed;top:0;left:0;height:3px;width:0;background:var(--brick);z-index:90}
+.demo-bar{font-size:.82rem;text-align:center;padding:8px 16px;background:var(--brick);color:#fff}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i,0)*70ms)}.reveal.is-visible{opacity:1;transform:none}
+.tbc{display:inline-block;background:rgba(224,86,59,.16);border-radius:5px;padding:1px 8px;font-size:.82em}
+h1,h2,h3{font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:800;line-height:.98;letter-spacing:-.02em}
+.btn{display:inline-block;padding:13px 22px;font:inherit;font-weight:700;text-decoration:none;border:2px solid currentColor;border-radius:10px;cursor:pointer;background:transparent;color:inherit}
+.btn.p{background:var(--brick);border-color:var(--brick);color:#fff}.btn.p:hover{background:var(--ink);border-color:var(--ink)}
+.hd{background:var(--ink);color:var(--chalk)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;height:72px}
+.logo{text-decoration:none;font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:800;font-size:1.5rem}.logo span{color:var(--brick)}
+.top nav{display:flex;gap:24px;align-items:center}.top nav a:not(.btn){text-decoration:none;font-weight:500;font-size:.93rem}.top .btn{padding:9px 16px}
+.hero{padding:40px 0 0;position:relative;overflow:hidden}
+.hero h1{font-size:clamp(3rem,9vw,8rem);max-width:10ch}.hero p{max-width:30em;margin:22px 0 28px;font-size:1.12rem;opacity:.9}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+.pulse{display:block;width:100%;height:150px;margin-top:30px}
+.pulse path{fill:none;stroke:var(--brick);stroke-width:4;stroke-linejoin:round;stroke-linecap:round;stroke-dasharray:2600;stroke-dashoffset:2600;animation:draw 2.8s cubic-bezier(.6,0,.2,1) .3s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.facts{background:var(--steel);color:#fff;margin-top:-6px}
+.facts .wrap{display:grid;grid-template-columns:repeat(3,1fr)}
+.facts div{padding:28px 22px;border-left:1px solid rgba(255,255,255,.25)}.facts div:first-child{border-left:0;padding-left:0}
+.facts b{font-family:'Bricolage Grotesque',system-ui,sans-serif;font-size:2.1rem;display:block;line-height:1}
+section.s{padding:90px 0}.s h2{font-size:clamp(2.3rem,5.4vw,4rem);margin-bottom:14px}.lead{max-width:38em;margin-bottom:34px}
+.forms{display:grid;grid-template-columns:1fr 1fr;align-items:start}
+.f1{background:#fff;border:2px solid var(--ink);padding:40px 80px 40px 40px}
+.f2{background:var(--sand);padding:40px;margin:70px 0 0 -50px;position:relative;box-shadow:12px 12px 0 var(--brick)}
+.forms h3{font-size:2.2rem;margin-bottom:10px}.price{font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:800;font-size:1.3rem;margin-top:14px}
+.forms ul{margin:12px 0 0 18px}
+.team{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
+.t1{grid-column:span 7;background:var(--ink);color:var(--chalk);padding:34px}.t2{grid-column:span 5;background:#fff;border:2px solid var(--ink);padding:34px}
+.team h3{font-size:2rem}.team .r{color:var(--brick);font-weight:700;margin-bottom:10px}
+.intake{display:grid;grid-template-columns:1.05fr .95fr;background:#fff;border:2px solid var(--ink)}
+.ip{padding:32px}.io{padding:32px;background:var(--ink);color:var(--chalk)}
+fieldset{border:0;margin-bottom:16px}legend{font-weight:700;margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:inherit;font-size:.92rem;padding:8px 14px;border:2px solid var(--ink);border-radius:10px;background:var(--chalk);color:var(--ink);cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--brick);border-color:var(--brick);color:#fff}
+label{font-weight:700;display:block;margin-top:12px;font-size:.93rem}input,textarea{width:100%;font:inherit;padding:10px;border:2px solid var(--ink);border-radius:8px;background:#fff;color:var(--ink);margin-top:5px}
+.out{border:2px dashed var(--sand);padding:14px;white-space:pre-wrap;font-size:.9rem;margin:12px 0;min-height:170px}
+.note{font-size:.84rem;opacity:.85;margin-top:10px}
+.visit{display:grid;grid-template-columns:1fr 1fr;gap:30px}.visit .c{background:var(--steel);color:#fff;padding:30px}.visit dl{display:grid;grid-template-columns:auto 1fr;gap:8px 18px}.visit dt{font-weight:700}
+footer.ft{padding:30px 0;font-size:.85rem;border-top:2px solid var(--ink)}
+@media(max-width:880px){.forms,.intake,.visit{grid-template-columns:1fr}.f1{padding:30px}.f2{margin:-20px 0 0 18px}.team>div{grid-column:span 12!important}.ip,.io{padding:22px}.top nav a:not(.btn){display:none}.facts .wrap{grid-template-columns:1fr}.facts div{border-left:0;border-top:1px solid rgba(255,255,255,.25);padding-left:0}.facts div:first-child{border-top:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}.pulse path{stroke-dashoffset:0}}
+</style></head><body>
+<div class="pg" id="pg"></div>
+<div class="demo-bar">Demo-ontwerp, gemaakt als voorstel voor Fit &amp; Healthy. Geen officiële website.</div>
+<div class="hd">
+<header class="top"><div class="wrap"><a class="logo" href="#">Fit <span>&amp;</span> Healthy</a>
+<nav><a href="#training">Training</a><a href="#team">Trainers</a><a href="#intake">Intake</a><a href="#bezoek">Studio</a><a class="btn p" href="#intake">Plan je intake</a></nav></div></header>
+<section class="hero"><div class="wrap">
+<h1 class="reveal">Trainen met iemand die je kent.</h1>
+<p class="reveal">Personal training en small group training aan de Grenssteen in Breda. Geen anonieme sportschool, wel een trainer die je doel, je schema en je blessures onthoudt.</p>
+<div class="row reveal"><a class="btn p" href="#intake">Plan je intake</a><a class="btn" href="https://wa.me/31628677230">WhatsApp 06 286 772 30</a></div>
+</div>
+<svg class="pulse" viewBox="0 0 1400 150" preserveAspectRatio="none" aria-hidden="true"><path d="M0 95 H300 L330 95 L350 40 L372 135 L392 20 L414 110 L432 95 H760 L784 95 L804 50 L826 130 L846 15 L868 112 L886 95 H1400"/></svg>
+</section></div>
+
+<div class="facts"><div class="wrap">
+<div class="reveal"><b>1-op-1</b><span>personal training op maat</span></div>
+<div class="reveal"><b>Small group</b><span>samen trainen, persoonlijke aandacht</span></div>
+<div class="reveal"><b>Grenssteen 27a</b><span>eigen studio in Breda</span></div>
+</div></div>
+
+<section class="s" id="training"><div class="wrap">
+<h2 class="reveal">Kies hoe je traint</h2>
+<p class="lead reveal">Twee vormen, één aanpak: een plan dat past bij je doel en je agenda.</p>
+<div class="forms">
+<div class="f1 reveal"><h3>Personal training</h3><p>Jij en je trainer, elke sessie gericht op jouw doel: afvallen, sterker worden, fitter na een blessure of gewoon volhouden.</p>
+<ul><li>Programma op maat</li><li>Persoonlijk voedingsadvies mogelijk</li><li>Voortgang per sessie bijgehouden</li></ul>
+<p class="price">Losse training € 60 <span class="tbc">pakketprijzen nog in te vullen</span></p></div>
+<div class="f2 reveal"><h3>Small group training</h3><p>Trainen in een kleine groep: de energie van samen sporten, met een trainer die iedereen bijstuurt.</p>
+<p class="price">Prijs <span class="tbc">nog in te vullen</span></p>
+<p class="note" style="opacity:1">Partner voor herstel: cryotherapie bij Floathouse Breda.</p></div>
+</div></div></section>
+
+<section class="s" id="team" style="padding-top:20px"><div class="wrap">
+<h2 class="reveal">Je trainers</h2>
+<div class="team">
+<div class="t1 reveal"><h3>Matthijs Schreurs</h3><p class="r">Oprichter</p><p>Begon Fit &amp; Healthy en stelt met je het plan op. Achtergrond en certificeringen: <span class="tbc">nog in te vullen</span></p></div>
+<div class="t2 reveal"><h3>Faisal</h3><p class="r">Personal trainer</p><p>Specialisatie: <span class="tbc">nog in te vullen</span></p></div>
+</div></div></section>
+
+<section class="s" id="intake" style="background:#fff"><div class="wrap">
+<h2 class="reveal">Intake in één minuut</h2>
+<p class="lead reveal">Vertel kort wat je zoekt. Matthijs krijgt je bericht met doel, vorm en beschikbaarheid al ingevuld, en belt of appt je terug.</p>
+<div class="intake reveal">
+<div class="ip">
+<fieldset><legend>Je doel</legend><div class="chips" data-g="doel" data-multi="1"><button class="chip" aria-pressed="true">Afvallen</button><button class="chip" aria-pressed="false">Sterker worden</button><button class="chip" aria-pressed="false">Conditie</button><button class="chip" aria-pressed="false">Terug na blessure</button><button class="chip" aria-pressed="false">Volhouden</button></div></fieldset>
+<fieldset><legend>Vorm</legend><div class="chips" data-g="vorm"><button class="chip" aria-pressed="true">Personal training</button><button class="chip" aria-pressed="false">Small group</button><button class="chip" aria-pressed="false">Weet ik nog niet</button></div></fieldset>
+<fieldset><legend>Hoe vaak per week?</legend><div class="chips" data-g="freq"><button class="chip" aria-pressed="false">1x</button><button class="chip" aria-pressed="true">2x</button><button class="chip" aria-pressed="false">3x of meer</button></div></fieldset>
+<fieldset><legend>Wanneer kun je?</legend><div class="chips" data-g="tijd" data-multi="1"><button class="chip" aria-pressed="false">Ochtend</button><button class="chip" aria-pressed="false">Middag</button><button class="chip" aria-pressed="true">Avond</button><button class="chip" aria-pressed="false">Weekend</button></div></fieldset>
+<label for="naam">Naam</label><input id="naam" autocomplete="name">
+<label for="bl">Blessures of aandachtspunten</label><textarea id="bl" rows="2" placeholder="bijv. knie, rugklachten"></textarea>
+</div>
+<div class="io"><h3 style="font-size:1.6rem">Je bericht</h3><div class="out" id="out" aria-live="polite"></div>
+<div class="row"><a class="btn p" id="wa" href="#">Stuur via WhatsApp</a><a class="btn" id="mail" href="#">Of per e-mail</a></div>
+<p class="note">Openingstijden van de studio: <span class="tbc" style="background:rgba(255,255,255,.15)">nog in te vullen</span></p></div>
+</div></div></section>
+
+<section class="s" id="bezoek"><div class="wrap visit">
+<div class="reveal"><h2>De studio</h2><p class="lead">Aan de Grenssteen, met ruimte voor personal training en kleine groepen.</p><a class="btn p" href="https://www.google.com/maps/search/?api=1&query=Grenssteen+27a+4815+PP+Breda">Route naar Grenssteen 27a</a></div>
+<div class="c reveal"><dl>
+<dt>Adres</dt><dd>Grenssteen 27a, 4815 PP Breda</dd>
+<dt>Telefoon</dt><dd><a href="tel:+31628677230">06 286 772 30</a> (ook WhatsApp)</dd>
+<dt>E-mail</dt><dd><a href="mailto:info@fitenhealthy.nl">info@fitenhealthy.nl</a></dd>
+<dt>Volgen</dt><dd><a href="https://www.instagram.com/fitenhealthy">Instagram</a> · <a href="https://www.facebook.com/fitenhealthy/">Facebook</a></dd>
+<dt>Reviews</dt><dd><span class="tbc">nog in te vullen</span></dd>
+</dl></div>
+</div></section>
+
+<footer class="ft"><div class="wrap">Fit &amp; Healthy · Grenssteen 27a, Breda · KvK <span class="tbc">nog in te vullen</span> · Demo-ontwerp</div></footer>
+<script>
+var $=function(i){return document.getElementById(i)};
+var pg=$('pg');addEventListener('scroll',function(){var h=document.documentElement;pg.style.width=(h.scrollTop/Math.max(1,h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('is-visible');io.unobserve(e.target)}})},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(function(el,k){el.style.setProperty('--i',k%4);io.observe(el)});
+document.querySelectorAll('.chips').forEach(function(g){g.addEventListener('click',function(e){var b=e.target.closest('.chip');if(!b)return;
+if(g.dataset.multi){b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')==='true'?'false':'true')}else{g.querySelectorAll('.chip').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')})}upd()})});
+function sel(n){return Array.prototype.map.call(document.querySelectorAll('[data-g="'+n+'"] [aria-pressed="true"]'),function(b){return b.textContent.trim()}).join(', ')||'-'}
+function upd(){var t='Hoi Matthijs, ik wil graag een intake.\n\nDoel: '+sel('doel')+'\nVorm: '+sel('vorm')+'\nPer week: '+sel('freq')+'\nBeschikbaar: '+sel('tijd')+'\nBlessures: '+($('bl').value||'geen')+'\n\nNaam: '+($('naam').value||'-');
+$('out').textContent=t;$('wa').href='https://wa.me/31628677230?text='+encodeURIComponent(t);$('mail').href='mailto:info@fitenhealthy.nl?subject='+encodeURIComponent('Intake '+sel('vorm'))+'&body='+encodeURIComponent(t)}
+['naam','bl'].forEach(function(i){$(i).addEventListener('input',upd)});upd();
+</script></body></html>

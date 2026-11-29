@@ -1,0 +1,145 @@
+<!DOCTYPE html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Slagerij Pieter Kling – Breda (demo)</title>
+<meta name="description" content="Demo-ontwerp voor Slagerij Pieter Kling in winkelcentrum De Burcht, Breda: zie of de winkel nu open is en geef je kerstbestelling gestructureerd door.">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Karla:wght@400;600;800&display=swap');
+/* DESIGN: ambachtelijke toonbank. Kleuren: ossenbloed #7A1F1F, leisteen #2E3A3F, tegelwit #F6F3EE, slagerspapier #CDB592, mosterd #D9A441.
+   Type: Alfa Slab One (uithangbord) + Karla. STRUCTUUR: live open-bord in de kop, route 1984-2000 die zich tekent (memorabel moment), asymmetrische vitrine-bento, kerstbestelling. */
+:root{--blood:#7A1F1F;--slate:#2E3A3F;--tile:#F6F3EE;--kraft:#CDB592;--must:#D9A441}
+html{overflow-x:hidden;scroll-behavior:smooth}*{box-sizing:border-box;margin:0;padding:0}
+body{overflow-x:hidden;-webkit-font-smoothing:antialiased;font:17px/1.6 'Karla',system-ui,sans-serif;background:var(--tile);color:var(--slate)}
+a{color:inherit}:focus-visible{outline:3px solid var(--must);outline-offset:3px;border-radius:3px}
+.wrap{max-width:1140px;margin:0 auto;padding:0 24px}.pg{position:fixed;top:0;left:0;height:3px;width:0;background:var(--must);z-index:90}
+.demo-bar{font-size:.82rem;text-align:center;padding:8px 16px;background:var(--slate);color:var(--tile)}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i,0)*70ms)}.reveal.is-visible{opacity:1;transform:none}
+.tbc{display:inline-block;background:rgba(122,31,31,.12);border-radius:5px;padding:1px 8px;font-size:.82em}
+h1,h2,h3{font-family:'Alfa Slab One',Georgia,serif;font-weight:400;line-height:1.02}
+.btn{display:inline-block;padding:13px 22px;font:inherit;font-weight:800;text-decoration:none;border:2px solid var(--slate);border-radius:3px;cursor:pointer;background:transparent;color:var(--slate)}
+.btn.p{background:var(--blood);border-color:var(--blood);color:var(--tile)}.btn.p:hover{background:var(--slate);border-color:var(--slate)}
+header.top{background:var(--blood);color:var(--tile)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;height:72px;gap:16px}
+.logo{text-decoration:none;font-family:'Alfa Slab One';font-size:1.35rem}.logo small{display:block;font:600 .72rem 'Karla';opacity:.85}
+.open{display:flex;align-items:center;gap:9px;font-weight:800;font-size:.9rem;background:rgba(246,243,238,.12);padding:8px 14px;border-radius:99px}
+.dot{width:10px;height:10px;border-radius:50%;background:#9aa}.dot.on{background:#7BD389;box-shadow:0 0 0 0 rgba(123,211,137,.7);animation:pulse 1.8s infinite}
+@keyframes pulse{to{box-shadow:0 0 0 10px rgba(123,211,137,0)}}
+.hero{background:var(--blood);color:var(--tile);padding:40px 0 120px;position:relative}
+.hero:after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:70px;background:var(--tile);clip-path:polygon(0 100%,100% 0,100% 100%)}
+.hero .wrap{display:grid;grid-template-columns:1.25fr .75fr;gap:40px;align-items:end}
+.hero h1{font-size:clamp(2.8rem,7.2vw,6.2rem)}.hero p{max-width:31em;margin:22px 0 28px;font-size:1.12rem}
+.hero .btn{border-color:var(--tile);color:var(--tile)}.hero .btn.p{background:var(--must);border-color:var(--must);color:var(--slate)}
+.ticket{background:var(--kraft);color:var(--slate);padding:26px;transform:rotate(2deg);box-shadow:8px 8px 0 rgba(0,0,0,.25)}
+.ticket h3{font-size:1.3rem;margin-bottom:10px}.ticket dl{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;font-weight:600}.ticket dd{text-align:right}
+.ticket .today{background:var(--slate);color:var(--tile);margin:0 -6px;padding:0 6px}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+section.s{padding:84px 0}.s h2{font-size:clamp(2.2rem,5vw,3.6rem);margin-bottom:14px;color:var(--blood)}.lead{max-width:38em;margin-bottom:30px}
+.route{background:#fff;border:2px solid var(--slate);padding:20px}.route svg{width:100%;display:block}
+.route .ln{fill:none;stroke:var(--blood);stroke-width:4;stroke-linecap:round;stroke-dasharray:1400;stroke-dashoffset:1400;transition:stroke-dashoffset 3s cubic-bezier(.5,0,.2,1)}
+.route.is-visible .ln{stroke-dashoffset:0}
+.route circle{fill:var(--must);stroke:var(--slate);stroke-width:3;opacity:0;transition:opacity .4s}
+.route.is-visible circle{opacity:1}.route.is-visible circle:nth-of-type(2){transition-delay:.7s}.route.is-visible circle:nth-of-type(3){transition-delay:1.4s}.route.is-visible circle:nth-of-type(4){transition-delay:2.1s}.route.is-visible circle:nth-of-type(5){transition-delay:2.8s}
+.route text{font:800 14px 'Karla';fill:var(--slate)}.route text.y{font:400 20px 'Alfa Slab One';fill:var(--blood)}
+.vit{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}
+.vit>div{padding:26px;border-radius:3px}.v1{grid-column:span 7;grid-row:span 2;background:var(--slate);color:var(--tile)}.v2{grid-column:span 5;background:var(--kraft)}.v3{grid-column:span 5;background:#fff;border:2px solid var(--slate)}.v4{grid-column:span 4;background:var(--must)}.v5{grid-column:span 8;background:#fff;border:2px solid var(--slate)}
+.vit h3{font-size:1.6rem;margin-bottom:8px}.v1 h3{font-size:2.3rem;color:var(--must)}
+.kerst{display:grid;grid-template-columns:1.1fr .9fr;background:#fff;border:2px solid var(--slate)}
+.kf{padding:32px}.ko{padding:32px;background:var(--kraft)}
+.item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid rgba(46,58,63,.2)}
+.qty{display:flex;align-items:center;gap:6px}.qty button{width:34px;height:34px;font:800 1.1rem 'Karla';border:2px solid var(--slate);background:var(--tile);border-radius:3px;cursor:pointer;color:var(--slate)}.qty output{min-width:2ch;text-align:center;font-weight:800}
+label{font-weight:800;display:block;margin-top:12px;font-size:.92rem}input,select,textarea{width:100%;font:inherit;padding:10px;border:2px solid var(--slate);border-radius:3px;background:#fff;color:var(--slate);margin-top:5px}
+.out{border:2px dashed var(--slate);padding:14px;white-space:pre-wrap;font-size:.9rem;margin:12px 0;background:var(--tile);min-height:160px}
+.note{font-size:.84rem;opacity:.85;margin-top:10px}
+.visit{display:grid;grid-template-columns:1fr 1fr;gap:30px}.visit .c{background:var(--slate);color:var(--tile);padding:30px}.visit dl{display:grid;grid-template-columns:auto 1fr;gap:8px 18px}.visit dt{font-weight:800}
+footer.ft{padding:30px 0;font-size:.85rem;border-top:2px solid var(--slate)}
+@media(max-width:880px){.route{overflow-x:auto}.route svg{min-width:720px}.hero .wrap,.kerst,.visit{grid-template-columns:1fr}.vit>div{grid-column:span 12!important;grid-row:auto!important}.ticket{transform:none}.kf,.ko{padding:22px}.open span.l{display:none}}
+@media(max-width:420px){.logo small{display:none}.logo{font-size:1.1rem}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}.route .ln{stroke-dashoffset:0}.route circle{opacity:1}}
+</style></head><body>
+<div class="pg" id="pg"></div>
+<div class="demo-bar">Demo-ontwerp, gemaakt als voorstel voor Slagerij Pieter Kling. Geen officiële website.</div>
+<header class="top"><div class="wrap"><a class="logo" href="#">Slagerij Pieter Kling<small>Winkelcentrum De Burcht · Breda</small></a>
+<div class="open" aria-live="polite"><span class="dot" id="dot"></span><span id="st">Openingstijden</span></div></div></header>
+
+<section class="hero"><div class="wrap">
+<div class="reveal"><h1>Vakwerk uit de toonbank, sinds 1984.</h1>
+<p>Piemontese rund, Brabants varkensvlees van familieboerderijen, 100% Iberico Bellota en zelf gerijpt dry-aged. Pieter en Pieter jr. snijden het voor je op maat.</p>
+<div class="row"><a class="btn p" href="#kerst">Kerstbestelling doorgeven</a><a class="btn" href="tel:+31765210569">Bel 076 521 05 69</a></div></div>
+<div class="ticket reveal"><h3>Openingstijden</h3><dl id="hrs">
+<dt data-d="1">Maandag</dt><dd data-d="1">11:00 – 18:00</dd><dt data-d="2">Dinsdag</dt><dd data-d="2">09:00 – 18:00</dd><dt data-d="3">Woensdag</dt><dd data-d="3">09:00 – 18:00</dd><dt data-d="4">Donderdag</dt><dd data-d="4">09:00 – 18:00</dd><dt data-d="5">Vrijdag</dt><dd data-d="5">09:00 – 18:00</dd><dt data-d="6">Zaterdag</dt><dd data-d="6">08:00 – 17:00</dd><dt data-d="0">Zondag</dt><dd data-d="0">gesloten</dd></dl>
+<p class="note">Feestdagen wijken af: <span class="tbc">nog in te vullen</span></p></div>
+</div></section>
+
+<section class="s" id="vitrine"><div class="wrap">
+<h2 class="reveal">Wat er in de vitrine ligt</h2>
+<p class="lead reveal">Geen eindeloze productlijst, wel wat je bij Kling haalt en waarom.</p>
+<div class="vit">
+<div class="v1 reveal"><h3>Dry-aged rund</h3><p>Zelf gerijpt, van 3 tot 9 weken. Vraag aan de toonbank welke stukken nu klaarliggen.</p><p style="margin-top:14px">Piemontese rundvlees, op maat gesneden voor de pan, de oven of de barbecue.</p></div>
+<div class="v2 reveal"><h3>Iberico Bellota</h3><p>100% Bellota, ook wel pata negra. Vleeswaren vers voor je gesneden.</p></div>
+<div class="v3 reveal"><h3>Varken &amp; lam</h3><p>Brabants varken van familieboerderijen, Zweeds boerderijvarken en lam uit Nieuw-Zeeland.</p></div>
+<div class="v4 reveal"><h3>Wild</h3><p>In het seizoen, op aanvraag. Bel even wat er is.</p></div>
+<div class="v5 reveal"><h3>Zelf gerookt en gezouten</h3><p>Kip-currysalade, buikspek met zwoerd, gourmetschotels en barbecuepakketten: allemaal uit eigen werkplaats. Prijzen <span class="tbc">nog in te vullen</span></p></div>
+</div></div></section>
+
+<section class="s" style="padding-top:0"><div class="wrap">
+<h2 class="reveal">Van Waalwijk naar De Burcht</h2>
+<div class="route reveal"><svg viewBox="0 0 1000 250" role="img" aria-label="Route van de slagerij: 1984 Waalwijk, 1987 Veemarktstraat, 1994 Heksenwaag, 2000 De Burcht, 2015 verbouwing en Pieter jr.">
+<path class="ln" d="M60 170 C180 60 260 60 330 150 S480 230 560 120 S720 30 800 120 S900 190 940 120"/>
+<circle cx="60" cy="170" r="13"/><circle cx="330" cy="150" r="13"/><circle cx="560" cy="120" r="13"/><circle cx="800" cy="120" r="13"/><circle cx="940" cy="120" r="13"/>
+<text class="y" x="30" y="215">1984</text><text x="30" y="238">Waalwijk</text>
+<text class="y" x="300" y="200">1987</text><text x="300" y="222">Veemarktstraat</text>
+<text class="y" x="530" y="80">1994</text><text x="530" y="58">Heksenwaag</text>
+<text class="y" x="770" y="170">2000</text><text x="770" y="192">De Burcht</text>
+<text class="y" x="900" y="80">2015</text><text x="855" y="58">Pieter jr. erbij</text></svg></div>
+</div></section>
+
+<section class="s" id="kerst" style="background:#fff"><div class="wrap">
+<h2 class="reveal">Kerstbestelling</h2>
+<p class="lead reveal">Kies wat je wilt en voor hoeveel personen. Je bestelling komt binnen met alles erop, zodat er aan de telefoon niets gespeld hoeft te worden. Uiterste besteldatum 2026: <span class="tbc">nog in te vullen</span></p>
+<div class="kerst reveal">
+<div class="kf" id="items">
+<div class="item"><span>Gourmetschotel (p.p.)</span><span class="qty"><button type="button" aria-label="minder">−</button><output>0</output><button type="button" aria-label="meer">+</button></span></div>
+<div class="item"><span>Piemontese rollade</span><span class="qty"><button type="button" aria-label="minder">−</button><output>0</output><button type="button" aria-label="meer">+</button></span></div>
+<div class="item"><span>Dry-aged côte de boeuf</span><span class="qty"><button type="button" aria-label="minder">−</button><output>0</output><button type="button" aria-label="meer">+</button></span></div>
+<div class="item"><span>Iberico vleeswaren (schaal)</span><span class="qty"><button type="button" aria-label="minder">−</button><output>0</output><button type="button" aria-label="meer">+</button></span></div>
+<div class="item"><span>Lamsrack</span><span class="qty"><button type="button" aria-label="minder">−</button><output>0</output><button type="button" aria-label="meer">+</button></span></div>
+<div class="item"><span>Wild (in overleg)</span><span class="qty"><button type="button" aria-label="minder">−</button><output>0</output><button type="button" aria-label="meer">+</button></span></div>
+<p class="note">Assortiment ter illustratie; de echte kerstlijst komt van de slagerij.</p>
+<label for="dag">Ophaaldag <span class="tbc">voorbeeld, nog in te vullen</span></label><select id="dag"><option>Woensdag 23 december</option><option>Donderdag 24 december</option></select>
+<label for="naam">Naam</label><input id="naam" autocomplete="name">
+<label for="tel">Telefoon</label><input id="tel" type="tel" autocomplete="tel">
+<label for="opm">Opmerkingen</label><textarea id="opm" rows="2" placeholder="bijv. rollade van 1,5 kg, gesneden"></textarea>
+</div>
+<div class="ko"><h3 style="font-size:1.5rem">Jouw bestelbon</h3><div class="out" id="out" aria-live="polite"></div>
+<div class="row"><a class="btn p" id="mail" href="#">Verstuur bestelling</a><button class="btn" id="cp" type="button">Kopieer</button></div>
+<p class="note">Je krijgt een bevestiging van de slagerij. Betalen doe je bij het ophalen.</p></div>
+</div></div></section>
+
+<section class="s"><div class="wrap visit">
+<div class="reveal"><h2>Kom langs in De Burcht</h2><p class="lead">In winkelcentrum De Burcht in de IJpelaar, met parkeren voor de deur.</p><a class="btn p" href="https://www.google.com/maps/search/?api=1&query=De+Burcht+8+4834+HE+Breda">Route naar De Burcht 8</a></div>
+<div class="c reveal"><dl>
+<dt>Adres</dt><dd>De Burcht 8, 4834 HE Breda</dd>
+<dt>Telefoon</dt><dd><a href="tel:+31765210569">076 521 05 69</a></dd>
+<dt>E-mail</dt><dd><a href="mailto:info@slagerijpieterkling.nl">info@slagerijpieterkling.nl</a></dd>
+<dt>Volgen</dt><dd><a href="https://www.instagram.com/slagerijpieterkling/">Instagram</a> · <a href="https://www.facebook.com/slagerijpieterkling">Facebook</a></dd>
+<dt>Reviews</dt><dd><span class="tbc">nog in te vullen</span></dd>
+</dl></div>
+</div></section>
+
+<footer class="ft"><div class="wrap">Slagerij Pieter Kling · De Burcht 8, Breda · © 2026 · KvK <span class="tbc">nog in te vullen</span> · Demo-ontwerp</div></footer>
+<script>
+var $=function(i){return document.getElementById(i)};
+var pg=$('pg');addEventListener('scroll',function(){var h=document.documentElement;pg.style.width=(h.scrollTop/Math.max(1,h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('is-visible');io.unobserve(e.target)}})},{threshold:.15});
+document.querySelectorAll('.reveal').forEach(function(el,k){el.style.setProperty('--i',k%4);io.observe(el)});
+function nlNow(){var p=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Amsterdam',weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date()),o={};p.forEach(function(x){o[x.type]=x.value});var dm={Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6};return{d:dm[o.weekday],m:(+o.hour%24)*60+(+o.minute)}}
+function hm(s){var a=s.split(':');return(+a[0])*60+(+a[1])}
+var H={1:['11:00','18:00'],2:['09:00','18:00'],3:['09:00','18:00'],4:['09:00','18:00'],5:['09:00','18:00'],6:['08:00','17:00']};
+(function(){var n=nlNow(),h=H[n.d],t;document.querySelectorAll('#hrs [data-d="'+n.d+'"]').forEach(function(e){e.classList.add('today')});
+if(h&&n.m>=hm(h[0])&&n.m<hm(h[1])){t='Nu open tot '+h[1];$('dot').classList.add('on')}else{for(var k=0;k<8;k++){var dd=(n.d+k)%7,x=H[dd];if(x&&(k>0||n.m<hm(x[0]))){t='Gesloten, open '+(k===0?'vandaag':k===1?'morgen':['zondag','maandag','dinsdag','woensdag','donderdag','vrijdag','zaterdag'][dd])+' om '+x[0];break}}}
+$('st').textContent=t})();
+document.querySelectorAll('.qty').forEach(function(q){var o=q.querySelector('output'),b=q.querySelectorAll('button');b[0].onclick=function(){o.value=o.textContent=Math.max(0,+o.textContent-1);upd()};b[1].onclick=function(){o.value=o.textContent=+o.textContent+1;upd()}});
+function upd(){var l=[];document.querySelectorAll('#items .item').forEach(function(i){var n=+i.querySelector('output').textContent;if(n)l.push(n+' x '+i.firstElementChild.textContent)});
+var t='Kerstbestelling\n\n'+(l.length?l.join('\n'):'(nog niets gekozen)')+'\n\nOphalen: '+$('dag').value+'\nNaam: '+($('naam').value||'-')+'\nTelefoon: '+($('tel').value||'-')+'\nOpmerkingen: '+($('opm').value||'-');
+$('out').textContent=t;$('mail').href='mailto:info@slagerijpieterkling.nl?subject='+encodeURIComponent('Kerstbestelling '+($('naam').value||''))+'&body='+encodeURIComponent(t)}
+['dag','naam','tel','opm'].forEach(function(i){$(i).addEventListener('input',upd)});
+$('cp').addEventListener('click',function(){var b=this,d=function(){b.textContent='Gekopieerd';setTimeout(function(){b.textContent='Kopieer'},1800)};if(navigator.clipboard){navigator.clipboard.writeText($('out').textContent).then(d,d)}else d()});
+upd();
+</script></body></html>

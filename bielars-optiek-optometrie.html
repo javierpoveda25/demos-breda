@@ -1,0 +1,123 @@
+<!DOCTYPE html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Bielars Optiek &amp; Optometrie – Breda (demo)</title>
+<meta name="description" content="Demo-ontwerp voor Bielars Optiek en Optometrie in Breda: live openingstijden en een afspraakaanvraag die compleet binnenkomt.">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Literata:opsz,wght@7..72,400;7..72,600&display=swap');
+/* DESIGN: familiezaak sinds 1970, optometrie voorop. Kleuren: flessengroen #1F4D3A, mosterd #D9A441, linnen #F2EEE6, bordeaux #6E2335, mist #DDE5E0. Type: Bricolage Grotesque + Literata.
+   STRUCTUUR: oogmeetkaart die regel voor regel scherp wordt (memorabel moment), live open-kaart die over de kop valt, bento asymmetrisch, aanvraagpaneel. */
+:root{--grn:#1F4D3A;--mus:#D9A441;--lin:#F2EEE6;--bor:#6E2335;--mist:#DDE5E0}
+html{overflow-x:hidden;scroll-behavior:smooth}*{box-sizing:border-box;margin:0;padding:0}
+body{overflow-x:hidden;-webkit-font-smoothing:antialiased;line-height:1.65;font-size:17px;font-family:'Literata',Georgia,serif;background:var(--lin);color:#18231E}
+a{color:inherit}:focus-visible{outline:3px solid var(--bor);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1140px;margin:0 auto;padding:0 24px}.pg{position:fixed;top:0;left:0;height:3px;width:0;background:var(--mus);z-index:90}
+.demo-bar{font-size:.82rem;text-align:center;padding:8px 16px;background:var(--bor);color:var(--lin);font-family:'Bricolage Grotesque'}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i,0)*80ms)}.reveal.is-visible{opacity:1;transform:none}
+.tbc{display:inline-block;background:rgba(31,77,58,.12);border-radius:6px;padding:1px 8px;font-size:.82em}
+h1,h2,h3,.btn,.logo,nav,label{font-family:'Bricolage Grotesque',system-ui,sans-serif}
+h1,h2,h3{font-weight:800;line-height:.98;letter-spacing:-.02em}
+.btn{display:inline-block;padding:13px 24px;font-weight:800;text-decoration:none;border:2px solid currentColor;border-radius:8px;cursor:pointer;background:transparent;color:inherit;font-size:.96rem}
+.btn.p{background:var(--mus);border-color:var(--mus);color:#18231E}.btn.p:hover{background:var(--lin);border-color:var(--lin)}
+.hd{background:var(--grn);color:var(--lin)}
+header.top .wrap{display:flex;justify-content:space-between;align-items:center;height:72px}
+.logo{font-size:1.4rem;font-weight:800;text-decoration:none}.logo span{color:var(--mus)}
+.top nav{display:flex;gap:24px;align-items:center}.top nav a:not(.btn){text-decoration:none;font-weight:500;font-size:.93rem}.top .btn{padding:8px 16px}
+.hero{padding:40px 0 120px}.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(3rem,7.4vw,6.4rem)}.hero h1 span{color:var(--mus)}
+.hero p{max-width:31em;margin:22px 0 28px;font-size:1.08rem;opacity:.92}.row{display:flex;gap:10px;flex-wrap:wrap}
+.chart{background:var(--lin);color:#18231E;border-radius:10px;padding:30px 20px;text-align:center;font-family:'Bricolage Grotesque';font-weight:800;box-shadow:0 0 0 10px rgba(242,238,230,.15)}
+.chart div{line-height:1.15;filter:blur(7px);opacity:.35;animation:sharp .7s cubic-bezier(.2,.7,.2,1) forwards;letter-spacing:.18em}
+.chart .r1{font-size:4.2rem;animation-delay:.3s}.chart .r2{font-size:2.8rem;animation-delay:.75s}.chart .r3{font-size:1.9rem;animation-delay:1.2s}.chart .r4{font-size:1.3rem;animation-delay:1.65s}.chart .r5{font-size:.95rem;animation-delay:2.1s;color:var(--bor)}
+@keyframes sharp{to{filter:blur(0);opacity:1}}
+.live{margin-top:-70px;position:relative;z-index:2}.live .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:16px;align-items:start}
+.card{background:#fff;border:2px solid var(--grn);border-radius:14px;padding:24px;box-shadow:8px 8px 0 var(--mus)}
+.st{display:flex;align-items:center;gap:10px;font-family:'Bricolage Grotesque';font-weight:800;font-size:1.35rem}
+.dot{width:14px;height:14px;border-radius:50%;background:var(--bor);flex:none}.dot.on{background:#2E8B57;box-shadow:0 0 0 0 rgba(46,139,87,.5);animation:pulse 1.8s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 12px rgba(46,139,87,0)}100%{box-shadow:0 0 0 0 rgba(46,139,87,0)}}
+table{width:100%;border-collapse:collapse;margin-top:8px}td{padding:6px 0;border-bottom:1px solid rgba(31,77,58,.2)}td:last-child{text-align:right}tr.today td{font-weight:600;color:var(--bor)}
+section.s{padding:86px 0}.s h2{font-size:clamp(2.3rem,5vw,3.8rem);margin-bottom:14px}.lead{max-width:38em;margin-bottom:30px}
+.bento{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}.bento>div{border-radius:14px;padding:28px}
+.b1{grid-column:span 5;grid-row:span 2;background:var(--grn);color:var(--lin)}.b2{grid-column:span 7;background:var(--mist)}.b3{grid-column:span 4;background:#fff;border:2px solid var(--grn)}.b4{grid-column:span 3;background:var(--mus)}
+.bento h3{font-size:1.8rem;margin-bottom:8px}.b1 h3{font-size:2.6rem}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.tags span{border:1.5px solid var(--grn);border-radius:99px;padding:3px 12px;font-size:.85rem;font-family:'Bricolage Grotesque';font-weight:500}
+.req{display:grid;grid-template-columns:1fr 1fr;gap:0;border:2px solid var(--grn);border-radius:16px;overflow:hidden;background:#fff}
+.req .l{padding:32px;background:var(--mist)}.req .r{padding:32px}
+.ch{display:flex;flex-direction:column;gap:10px}
+.ch label{display:flex;gap:12px;align-items:center;padding:14px 16px;background:#fff;border:2px solid var(--grn);border-radius:10px;cursor:pointer;font-weight:500;margin:0}
+.ch input{width:20px;height:20px;accent-color:var(--bor)}.ch label:has(input:checked){background:var(--grn);color:var(--lin)}
+label.f{font-weight:800;display:block;margin-top:12px;font-size:.92rem}input:not([type=radio]),select{width:100%;font:inherit;padding:11px;border:2px solid var(--grn);border-radius:8px;background:#fff;color:#18231E;margin-top:5px}
+.out{border:2px dashed var(--grn);padding:14px;white-space:pre-wrap;font-size:.92rem;margin:14px 0;background:var(--lin);border-radius:8px}
+.req .btn{color:var(--grn)}.req .btn.p{color:#18231E}
+.note{font-size:.84rem;opacity:.8;margin-top:10px}
+.team{display:flex;gap:16px;flex-wrap:wrap}.team div{flex:1;min-width:220px;border-top:4px solid var(--bor);padding-top:14px}.team b{font-family:'Bricolage Grotesque';font-size:1.6rem;display:block}
+footer.ft{background:var(--grn);color:var(--lin);padding:40px 0;font-size:.88rem}
+@media(max-width:860px){.hero .wrap,.live .wrap,.req{grid-template-columns:1fr}.bento>div{grid-column:span 12!important;grid-row:auto!important}.top nav a:not(.btn){display:none}.req .l,.req .r{padding:22px}.chart .r1{font-size:3rem}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}.chart div{filter:none;opacity:1}}
+</style></head><body>
+<div class="pg" id="pg"></div>
+<div class="demo-bar">Demo-ontwerp, gemaakt als voorstel voor Bielars Optiek en Optometrie. Geen officiële website.</div>
+<div class="hd">
+<header class="top"><div class="wrap"><a class="logo" href="#">Bielars<span>.</span></a>
+<nav><a href="#zorg">Oogzorg</a><a href="#aanvraag">Afspraak</a><a href="#team">Team</a><a class="btn p" href="#aanvraag">Afspraak aanvragen</a></nav></div></header>
+<section class="hero"><div class="wrap">
+<div class="reveal"><h1>Scherp zien, sinds 1970.</h1>
+<p>Optiek en optometrie aan de Mathenessestraat. Gediplomeerde optometristen, geen verwijzing nodig en geen lange wachttijden. Gratis parkeren voor de deur.</p>
+<div class="row"><a class="btn p" href="#aanvraag">Plan een oogmeting</a><a class="btn" href="tel:+31765870283">Bel 076 587 02 83</a></div></div>
+<div class="chart" aria-label="Oogmeetkaart: Bielars sinds 1970 Breda"><div class="r1">B I E</div><div class="r2">L A R S</div><div class="r3">S I N D S</div><div class="r4">1 9 7 0</div><div class="r5">B R E D A</div></div>
+</div></section></div>
+
+<div class="live"><div class="wrap">
+<div class="card reveal"><div class="st"><span class="dot" id="dot"></span><span id="stt">…</span></div><p class="note">Mathenessestraat 63A, 4834 EA Breda</p>
+<div class="row" style="margin-top:14px"><a class="btn" style="color:var(--grn)" href="https://www.google.com/maps/search/?api=1&query=Mathenessestraat+63A+4834+EA+Breda">Route</a><a class="btn" style="color:var(--grn)" href="tel:+31765870283">Bellen</a></div></div>
+<div class="card reveal"><b style="font-family:'Bricolage Grotesque'">Openingstijden</b><table><tbody id="hrs"></tbody></table></div>
+</div></div>
+
+<section class="s" id="zorg"><div class="wrap">
+<h2 class="reveal">Oogzorg en oogmode</h2>
+<div class="bento">
+<div class="b1 reveal"><h3>Oogmeting door een optometrist</h3><p>Gediplomeerde optometristen meten je ogen uitgebreid, zonder verwijzing van de huisarts en zonder lange wachttijd.</p><p class="note" style="opacity:.85">Tarief: <span class="tbc" style="background:rgba(255,255,255,.15)">nog in te vullen</span></p></div>
+<div class="b2 reveal"><h3>Brillen</h3><p>Een uitgebreide collectie, met persoonlijk advies over vorm en kleur.</p>
+<div class="tags"><span>Lindberg</span><span>Mykita</span><span>Ørgreen</span><span>Lafont</span><span>theo</span><span>Henry Jullien</span><span>Lunor</span><span>Hoet Couture</span><span>Vinyl Factory</span><span>FUNK</span><span>HELDEN</span><span>Donkervoort</span><span>Traction</span><span>BBig</span><span>Gloryfy</span><span>Serengeti</span><span>Red</span></div></div>
+<div class="b3 reveal"><h3>Contactlenzen</h3><p>Aanmeten en nacontrole in de eigen praktijkruimte.</p></div>
+<div class="b4 reveal"><h3>Bereikbaar</h3><p>Gratis parkeren voor de deur, invalidenplek en OV in de buurt.</p></div>
+</div></div></section>
+
+<section class="s" id="aanvraag" style="padding-top:10px"><div class="wrap">
+<h2 class="reveal">Afspraak aanvragen</h2>
+<p class="lead reveal">Kies waarvoor je komt. Je aanvraag komt compleet binnen, zodat de winkel niet hoeft terug te bellen voor de basis.</p>
+<div class="req reveal">
+<div class="l"><div class="ch" id="ch">
+<label><input type="radio" name="t" value="Oogmeting bij de optometrist" checked>Oogmeting bij de optometrist</label>
+<label><input type="radio" name="t" value="Nieuwe bril uitzoeken">Nieuwe bril uitzoeken</label>
+<label><input type="radio" name="t" value="Contactlenzen aanmeten">Contactlenzen aanmeten</label>
+<label><input type="radio" name="t" value="Bril afstellen of reparatie">Bril afstellen of reparatie</label></div></div>
+<div class="r">
+<label class="f" for="nm">Naam</label><input id="nm" autocomplete="name">
+<label class="f" for="tl">Telefoon</label><input id="tl" autocomplete="tel" inputmode="tel">
+<label class="f" for="dg">Voorkeur dag</label><select id="dg"><option>dinsdag</option><option>woensdag</option><option>donderdag</option><option>vrijdag</option><option>zaterdag</option></select>
+<label class="f" for="lm">Laatste oogmeting</label><select id="lm"><option>minder dan 2 jaar geleden</option><option>meer dan 2 jaar geleden</option><option>weet ik niet / nooit</option></select>
+<div class="out" id="out"></div>
+<div class="row"><button class="btn p" id="cp" type="button">Kopieer aanvraag</button><a class="btn" href="tel:+31765870283">Bellen</a></div>
+<p class="note">In de echte site gaat dit direct naar de winkel. E-mailadres: <span class="tbc">nog in te vullen</span></p></div>
+</div></div></section>
+
+<section class="s" id="team" style="padding-top:10px"><div class="wrap">
+<h2 class="reveal">Wie je in de winkel treft</h2>
+<div class="team"><div class="reveal"><b>Saskia</b><p>“Je leeft maar één keer, dus maak er een feest van.”</p></div><div class="reveal"><b>Hanneke</b><p>“Oud genoeg om beter te weten…”</p></div><div class="reveal"><b>Optometrist</b><p><span class="tbc">naam en rol: nog in te vullen</span></p></div></div>
+</div></section>
+<footer class="ft"><div class="wrap">Demo-ontwerp voor Bielars Optiek en Optometrie, Mathenessestraat 63A, Breda. Gegevens van bielars.com; gemarkeerde punten nog in te vullen.</div></footer>
+<script>
+var $=function(i){return document.getElementById(i)};
+var pg=$('pg');addEventListener('scroll',function(){var h=document.documentElement;pg.style.width=(h.scrollTop/Math.max(1,h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('is-visible');io.unobserve(e.target)}})},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(function(el,k){el.style.setProperty('--i',k%4);io.observe(el)});
+function copyTxt(btn,txt,label){var d=function(){btn.textContent='Gekopieerd';setTimeout(function(){btn.textContent=label},1800)};if(navigator.clipboard){navigator.clipboard.writeText(txt).then(d,d)}else{d()}}
+function nlNow(){var p=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Amsterdam',weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date()),o={};p.forEach(function(x){o[x.type]=x.value});var dm={Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6};return{d:dm[o.weekday],m:(+o.hour%24)*60+(+o.minute)}}
+function hm(s){var a=s.split(':');return(+a[0])*60+(+a[1])}
+var DN=['zondag','maandag','dinsdag','woensdag','donderdag','vrijdag','zaterdag'];
+var H={2:[['09:00','18:00']],3:[['09:00','18:00']],4:[['09:00','18:00']],5:[['09:00','18:00']],6:[['09:00','17:00']]};
+function openState(H){var n=nlNow(),hs=H[n.d]||[];for(var i=0;i<hs.length;i++){if(n.m>=hm(hs[i][0])&&n.m<hm(hs[i][1]))return{open:true,txt:'Nu open tot '+hs[i][1].replace(':','.')}}for(var k=0;k<8;k++){var dd=(n.d+k)%7,xs=H[dd]||[];for(var j=0;j<xs.length;j++){if(k>0||n.m<hm(xs[j][0]))return{open:false,txt:'Gesloten, open '+(k===0?'vandaag':k===1?'morgen':DN[dd])+' om '+xs[j][0].replace(':','.')}}}return{open:false,txt:'Gesloten'}}
+var s=openState(H);$('stt').textContent=s.txt;if(s.open)$('dot').classList.add('on');
+var td=nlNow().d,N=['Zondag','Maandag','Dinsdag','Woensdag','Donderdag','Vrijdag','Zaterdag'];[1,2,3,4,5,6,0].forEach(function(d){var tr=document.createElement('tr');if(d===td)tr.className='today';var hs=H[d];tr.innerHTML='<td>'+N[d]+'</td><td>'+(hs?hs[0][0].replace(':','.')+' – '+hs[0][1].replace(':','.'):'gesloten')+'</td>';$('hrs').appendChild(tr)});
+function upd(){var t=document.querySelector('#ch input:checked').value;var m='Afspraakaanvraag Bielars\n\nWaarvoor: '+t.toLowerCase()+'\nVoorkeur: '+$('dg').value+'\nLaatste oogmeting: '+$('lm').value+'\nNaam: '+($('nm').value||'(naam)')+'\nTelefoon: '+($('tl').value||'(telefoon)');$('out').textContent=m}
+$('ch').addEventListener('change',upd);['nm','tl','dg','lm'].forEach(function(i){$(i).addEventListener('input',upd)});$('cp').onclick=function(){copyTxt(this,$('out').textContent,'Kopieer aanvraag')};upd();
+</script></body></html>

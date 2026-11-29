@@ -1,0 +1,147 @@
+<!DOCTYPE html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Goudsmid Breda · Edelsmederij Turmali (demo)</title>
+<meta name="description" content="Demo-ontwerp voor Edelsmederij Turmali, goudsmid Tim van Schendel in Breda: ontwerpgesprek aanvragen met alle wensen al op een rij.">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&family=Work+Sans:wght@400;500;700&display=swap');
+/* DESIGN: werkplaats van een edelsmid. Kleuren: smidse-antraciet #23201D, geelgoud #C49A3A, platina #D9D7D2, roodgoud #A65A45, perkament #F4F0E8.
+   Type: Bodoni Moda (fijn, juweliersachtig) + Work Sans. STRUCTUUR: ring die zich tekent (memorabel moment), diagonale band, proces op een draad, overlappende atelierkaart, ontwerpplanner. */
+:root{--ink:#23201D;--gold:#C49A3A;--plat:#D9D7D2;--rose:#A65A45;--paper:#F4F0E8}
+html{overflow-x:hidden;scroll-behavior:smooth}*{box-sizing:border-box;margin:0;padding:0}
+body{overflow-x:hidden;-webkit-font-smoothing:antialiased;font:17px/1.6 'Work Sans',system-ui,sans-serif;background:var(--paper);color:var(--ink)}
+a{color:inherit}:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:3px}
+.wrap{max-width:1140px;margin:0 auto;padding:0 24px}.pg{position:fixed;top:0;left:0;height:3px;width:0;background:var(--gold);z-index:90}
+.demo-bar{font-size:.82rem;text-align:center;padding:8px 16px;background:var(--ink);color:var(--plat)}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i,0)*80ms)}.reveal.is-visible{opacity:1;transform:none}
+.tbc{display:inline-block;background:rgba(196,154,58,.2);border-radius:5px;padding:1px 8px;font-size:.82em}
+h1,h2,h3,h4{font-family:'Bodoni Moda',Georgia,serif;font-weight:700;line-height:1.02}
+.btn{display:inline-block;padding:13px 24px;font:inherit;font-weight:700;text-decoration:none;border:1.5px solid currentColor;border-radius:99px;cursor:pointer;background:transparent;color:inherit;font-size:.95rem}
+.btn.p{background:var(--ink);color:var(--paper);border-color:var(--ink)}.btn.p:hover{background:var(--rose);border-color:var(--rose)}
+header.top .wrap{display:flex;justify-content:space-between;align-items:center;height:76px}
+.logo{text-decoration:none;font-family:'Bodoni Moda';font-size:1.5rem;font-weight:700}.logo small{display:block;font:500 .72rem 'Work Sans';opacity:.7;margin-top:-2px}
+.top nav{display:flex;gap:26px;align-items:center}.top nav a:not(.btn){text-decoration:none;font-weight:500;font-size:.93rem}.top .btn{padding:9px 18px}
+.hero{padding:34px 0 70px}.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(2.9rem,6.8vw,6rem);letter-spacing:-.015em}.hero h1 i{font-weight:500}
+.hero p{max-width:30em;margin:22px 0 30px;font-size:1.1rem}.row{display:flex;gap:12px;flex-wrap:wrap}
+.ring{position:relative;aspect-ratio:1;max-width:470px;margin-left:auto;width:100%}
+.ring svg{width:100%;height:100%;display:block}
+.ring .d{fill:none;stroke-linecap:round;stroke-dasharray:1300;stroke-dashoffset:1300;animation:draw 2.8s cubic-bezier(.55,0,.2,1) forwards}
+.ring .o{stroke:var(--ink);stroke-width:2.4}.ring .i{stroke:var(--gold);stroke-width:7;animation-delay:.5s}.ring .g{stroke:var(--rose);stroke-width:1.6;animation-delay:1.1s}
+.ring .t{font:500 12px 'Work Sans';fill:var(--ink);opacity:0;animation:fade .7s 2.3s forwards}
+.ring .stone{fill:var(--plat);stroke:var(--ink);stroke-width:2;opacity:0;transform-origin:235px 60px;animation:pop .7s 2s cubic-bezier(.3,1.6,.5,1) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}@keyframes fade{to{opacity:1}}@keyframes pop{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:none}}
+.band{background:var(--ink);color:var(--paper);clip-path:polygon(0 0,100% 18%,100% 100%,0 82%);padding:70px 0}
+.band .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}.band b{font-family:'Bodoni Moda';font-size:2.2rem;color:var(--gold);display:block;line-height:1}.band span{font-size:.9rem;opacity:.85}
+section.s{padding:90px 0}.s h2{font-size:clamp(2.3rem,5vw,3.8rem);margin-bottom:14px}.lead{max-width:38em;margin-bottom:34px}
+.steps{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:22px;padding-top:34px}
+.steps:before{content:"";position:absolute;top:12px;left:4%;right:4%;height:2px;background:linear-gradient(90deg,var(--gold),var(--rose))}
+.st{position:relative}.st:before{content:"";position:absolute;top:-30px;left:0;width:18px;height:18px;border-radius:50%;background:var(--paper);border:3px solid var(--gold)}
+.st h3{font-size:1.5rem;margin-bottom:6px}
+.atelier{display:grid;grid-template-columns:1.1fr .9fr;align-items:center}
+.a1{background:var(--plat);padding:50px 110px 50px 46px}.a1 ul{list-style:none;columns:2;gap:24px;margin-top:16px}.a1 li{padding:5px 0;border-bottom:1px solid rgba(35,32,29,.2);break-inside:avoid}
+.a2{background:var(--ink);color:var(--paper);padding:40px;margin-left:-80px;position:relative;box-shadow:14px 14px 0 var(--gold)}
+.a2 h3{font-size:2.1rem;margin-bottom:10px;color:var(--gold)}
+.planner{display:grid;grid-template-columns:1fr 1fr;border:1.5px solid var(--ink);background:#fff}
+.pl{padding:34px}.pl+.pl{background:var(--paper);border-left:1.5px solid var(--ink)}
+fieldset{border:0;margin-bottom:18px}legend{font-weight:700;margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:inherit;font-size:.92rem;padding:8px 15px;border:1.5px solid var(--ink);border-radius:99px;background:#fff;color:var(--ink);cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.chip .sw{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;vertical-align:-1px;border:1px solid rgba(0,0,0,.3)}
+label{font-weight:700;display:block;margin-top:12px;font-size:.93rem}input,textarea{width:100%;font:inherit;padding:11px;border:1.5px solid var(--ink);border-radius:6px;background:#fff;color:var(--ink);margin-top:5px}
+.out{border:1.5px dashed var(--ink);padding:14px;white-space:pre-wrap;font-size:.9rem;margin:12px 0;background:#fff;min-height:170px}
+.note{font-size:.84rem;opacity:.8;margin-top:10px}
+.visit{display:grid;grid-template-columns:1fr 1fr;gap:34px}.visit .c{background:var(--plat);padding:32px}
+.visit dl{display:grid;grid-template-columns:auto 1fr;gap:8px 18px}.visit dt{font-weight:700}
+footer.ft{padding:30px 0;font-size:.85rem;border-top:1.5px solid var(--ink)}
+@media(max-width:880px){.hero .wrap,.atelier,.planner,.visit{grid-template-columns:1fr}.ring{margin:0 auto;max-width:360px}.band .wrap{grid-template-columns:1fr 1fr}.band{clip-path:polygon(0 0,100% 6%,100% 100%,0 94%)}
+.steps{grid-template-columns:1fr 1fr;row-gap:50px}.steps:before{display:none}.a1{padding:34px 26px}.a1 ul{columns:1}.a2{margin:-20px 0 0 18px}.pl+.pl{border-left:0;border-top:1.5px solid var(--ink)}.pl{padding:24px}.top nav a:not(.btn){display:none}}
+@media(max-width:420px){.steps{grid-template-columns:1fr}.band .wrap{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}.ring .d{stroke-dashoffset:0}.ring .t,.ring .stone{opacity:1}}
+</style></head><body>
+<div class="pg" id="pg"></div>
+<div class="demo-bar">Demo-ontwerp, gemaakt als voorstel voor Edelsmederij Turmali. Geen officiële website.</div>
+<header class="top"><div class="wrap"><a class="logo" href="#">Edelsmederij Turmali<small>Goudsmid Tim van Schendel · Breda</small></a>
+<nav><a href="#werkwijze">Werkwijze</a><a href="#atelier">Atelier</a><a href="#ontwerp">Ontwerpgesprek</a><a href="#bezoek">Bezoek</a><a class="btn p" href="#ontwerp">Afspraak maken</a></nav></div></header>
+
+<section class="hero"><div class="wrap">
+<div class="reveal"><h1>Trouwringen die <i>nergens anders</i> bestaan.</h1>
+<p>Tim van Schendel ontwerpt en smeedt ringen en sieraden in zijn eigen atelier aan de Jupiterlaan. Je ziet je ontwerp eerst in 3D, je past het voordat het af is, en je ringen krijgen 20 jaar garantie.</p>
+<div class="row"><a class="btn p" href="#ontwerp">Plan een ontwerpgesprek</a><a class="btn" href="tel:+31768896918">Bel 076 889 69 18</a></div></div>
+<div class="ring reveal" aria-hidden="true"><svg viewBox="0 0 470 470">
+<circle class="d o" cx="235" cy="250" r="170"/>
+<circle class="d i" cx="235" cy="250" r="146"/>
+<circle class="d g" cx="235" cy="250" r="120"/>
+<path class="d g" d="M65 250 C120 225 170 275 235 250 S350 225 405 250"/>
+<polygon class="stone" points="235,38 258,60 235,84 212,60"/>
+<text class="t" x="300" y="70">ontwerp</text><text class="t" x="20" y="440">3D-print · passen · smeden</text></svg></div>
+</div></section>
+
+<div class="band"><div class="wrap">
+<div class="reveal"><b>2010</b><span>Vakschool Schoonhoven afgerond</span></div>
+<div class="reveal"><b>2013</b><span>eigen atelier in Breda</span></div>
+<div class="reveal"><b>20 jaar</b><span>garantie op trouwringen</span></div>
+<div class="reveal"><b>Jaarlijks</b><span>gratis controle van je ringen</span></div>
+</div></div>
+
+<section class="s" id="werkwijze"><div class="wrap">
+<h2 class="reveal">Van schets tot ring aan je vinger</h2>
+<p class="lead reveal">Zo gaat het nu al bij Tim. Op deze site staat het eindelijk in één oogopslag.</p>
+<div class="steps">
+<div class="st reveal"><h3>Gratis gesprek</h3><p>Je vertelt wat je mooi vindt. Edelstenen, metaal, vorm: Tim denkt mee.</p></div>
+<div class="st reveal"><h3>3D-ontwerp</h3><p>Je krijgt een 3D-beeld van je sieraad, en waar nodig een geprint prototype.</p></div>
+<div class="st reveal"><h3>Offerte</h3><p>Pas als het ontwerp klopt, krijg je een prijs. Geen verrassingen.</p></div>
+<div class="st reveal"><h3>Passen</h3><p>Voor de afwerking pas je de ring. Eén keer gratis maat aanpassen na levering.</p></div>
+</div></div></section>
+
+<section class="s" id="atelier" style="padding-top:0"><div class="wrap atelier">
+<div class="a1 reveal"><h2>Wat Tim maakt</h2>
+<ul><li>Trouwringen</li><li>Verlovingsringen</li><li>Herinneringssieraden</li><li>Zegelringen</li><li>Hangers en armbanden</li><li>Oorbellen</li><li>Advies over edelstenen</li><li>Reparatie van eigen ringen</li></ul></div>
+<div class="a2 reveal"><h3>Metalen</h3><p>Zilver, geel-, wit-, rosé- en roodgoud, platina, edelstaal en titanium. Bij het ontwerpgesprek leg je ze naast elkaar.</p><p class="note">Prijzen per metaal: <span class="tbc">nog in te vullen</span></p></div>
+</div></section>
+
+<section class="s" id="ontwerp" style="background:#fff"><div class="wrap">
+<h2 class="reveal">Vraag je ontwerpgesprek aan</h2>
+<p class="lead reveal">Kies wat je zoekt. Je bericht komt bij Tim aan met alle wensen al op een rij, zodat het eerste gesprek meteen over het ontwerp gaat.</p>
+<div class="planner reveal">
+<div class="pl">
+<fieldset><legend>Wat wil je laten maken?</legend><div class="chips" data-g="soort">
+<button class="chip" aria-pressed="true">Trouwringen</button><button class="chip" aria-pressed="false">Verlovingsring</button><button class="chip" aria-pressed="false">Herinneringssieraad</button><button class="chip" aria-pressed="false">Zegelring</button><button class="chip" aria-pressed="false">Iets anders</button></div></fieldset>
+<fieldset><legend>Welk metaal spreekt je aan?</legend><div class="chips" data-g="metaal" data-multi="1">
+<button class="chip" aria-pressed="true"><span class="sw" style="background:#D8B15A"></span>Geelgoud</button><button class="chip" aria-pressed="false"><span class="sw" style="background:#E6E3DC"></span>Witgoud</button><button class="chip" aria-pressed="false"><span class="sw" style="background:#D49A85"></span>Roségoud</button><button class="chip" aria-pressed="false"><span class="sw" style="background:#B86A52"></span>Roodgoud</button><button class="chip" aria-pressed="false"><span class="sw" style="background:#CFD2D4"></span>Platina</button><button class="chip" aria-pressed="false"><span class="sw" style="background:#BFC2C5"></span>Zilver</button><button class="chip" aria-pressed="false"><span class="sw" style="background:#8E9093"></span>Titanium</button><button class="chip" aria-pressed="false">Weet ik nog niet</button></div></fieldset>
+<fieldset><legend>Ken je je ringmaat?</legend><div class="chips" data-g="maat">
+<button class="chip" aria-pressed="false">Ja</button><button class="chip" aria-pressed="true">Nee, graag meten</button></div></fieldset>
+<label for="dat">Trouwdatum of gewenste datum</label><input id="dat" type="text" placeholder="bijv. juni 2027">
+<label for="naam">Naam</label><input id="naam" type="text" autocomplete="name">
+<label for="wens">Ideeën of inspiratie</label><textarea id="wens" rows="3" placeholder="bijv. organische vorm, steen van oma verwerken"></textarea>
+</div>
+<div class="pl"><h3 style="font-size:1.7rem">Jouw aanvraag</h3><div class="out" id="out" aria-live="polite"></div>
+<div class="row"><a class="btn p" id="mail" href="#">Verstuur per e-mail</a><button class="btn" id="cp" type="button">Kopieer</button></div>
+<p class="note">Het atelier is op afspraak. Liever bellen? 076 889 69 18 (vaste lijn).</p></div>
+</div></div></section>
+
+<section class="s" id="bezoek"><div class="wrap visit">
+<div class="reveal"><h2>Langskomen in het atelier</h2><p class="lead">Tim werkt op afspraak, zodat er tijd is voor jouw ontwerp en niemand hoeft te wachten.</p><a class="btn p" href="https://www.google.com/maps/search/?api=1&query=Jupiterlaan+13+4823+ED+Breda">Route naar Jupiterlaan 13</a></div>
+<div class="c reveal"><dl>
+<dt>Adres</dt><dd>Jupiterlaan 13, 4823 ED Breda</dd>
+<dt>Telefoon</dt><dd><a href="tel:+31768896918">076 889 69 18</a></dd>
+<dt>E-mail</dt><dd><a href="mailto:info@goudsmidbreda.nl">info@goudsmidbreda.nl</a></dd>
+<dt>Open</dt><dd>Op afspraak · vaste tijden <span class="tbc">nog in te vullen</span></dd>
+<dt>Reviews</dt><dd><span class="tbc">nog in te vullen</span></dd>
+</dl></div>
+</div></section>
+
+<footer class="ft"><div class="wrap">Edelsmederij Turmali · Goudsmid Tim van Schendel · Jupiterlaan 13, Breda · KvK <span class="tbc">nog in te vullen</span> · Demo-ontwerp</div></footer>
+<script>
+var $=function(i){return document.getElementById(i)};
+var pg=$('pg');addEventListener('scroll',function(){var h=document.documentElement;pg.style.width=(h.scrollTop/Math.max(1,h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('is-visible');io.unobserve(e.target)}})},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(function(el,k){el.style.setProperty('--i',k%4);io.observe(el)});
+document.querySelectorAll('.chips').forEach(function(g){g.addEventListener('click',function(e){var b=e.target.closest('.chip');if(!b)return;
+if(g.dataset.multi){b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')==='true'?'false':'true')}else{g.querySelectorAll('.chip').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')})}upd()})});
+function sel(n){return Array.prototype.map.call(document.querySelectorAll('[data-g="'+n+'"] [aria-pressed="true"]'),function(b){return b.textContent.trim()}).join(', ')||'-'}
+function upd(){var t='Aanvraag ontwerpgesprek\n\nSoort: '+sel('soort')+'\nMetaal: '+sel('metaal')+'\nRingmaat bekend: '+sel('maat')+'\nDatum: '+($('dat').value||'-')+'\nIdeeën: '+($('wens').value||'-')+'\n\nNaam: '+($('naam').value||'-');
+$('out').textContent=t;$('mail').href='mailto:info@goudsmidbreda.nl?subject='+encodeURIComponent('Ontwerpgesprek: '+sel('soort'))+'&body='+encodeURIComponent(t)}
+['dat','naam','wens'].forEach(function(i){$(i).addEventListener('input',upd)});
+$('cp').addEventListener('click',function(){var b=this,d=function(){b.textContent='Gekopieerd';setTimeout(function(){b.textContent='Kopieer'},1800)};if(navigator.clipboard){navigator.clipboard.writeText($('out').textContent).then(d,d)}else d()});
+upd();
+</script></body></html>

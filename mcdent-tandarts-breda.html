@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Tandartspraktijk MCDent Breda – Demo-ontwerp</title>
+<meta name="description" content="Demo-ontwerp voor Tandartspraktijk MCDent in Breda: heldere zorg, openingstijden in één oogopslag en een spoedwijzer voor als het pijn doet.">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@500;700;800&family=Nunito+Sans:wght@400;600;700&display=swap');
+/* DESIGN: moderne, persoonlijke praktijk. Kleur (voorstel, geen merkkleuren gevonden): aubergine #3A1F3D, abrikoos #F4A261, vanille #FFF3E3, munt #BFE3D0, inkt #1E1522.
+   Type: Sora (geometrisch, groot) + Nunito Sans (zacht, leesbaar).
+   STRUCTUUR: gesplitst scherm, links vaste tekst en rechts een groot aubergine vlak waar een klokring overheen valt (overlap); spoedwijzer als donker bleed-blok over de volle breedte.
+   MOTION: (1) klokring vult zich live tot het sluitingsmoment van vandaag, (2) scroll-reveal met stagger. Reduced motion gerespecteerd. */
+html{overflow-x:hidden;scroll-behavior:smooth}
+*{box-sizing:border-box;margin:0;padding:0}
+body{overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit}img{max-width:100%}
+:focus-visible{outline:3px solid var(--acc,#06f);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.pg{position:fixed;top:0;left:0;height:3px;width:0;background:var(--acc,#06f);z-index:90}
+.demo-bar{font-size:.82rem;text-align:center;padding:8px 16px}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i,0)*70ms)}
+.reveal.is-visible{opacity:1;transform:none}
+.tbc{display:inline-block;background:rgba(128,128,128,.16);border-radius:6px;padding:1px 8px;font-size:.82em}
+footer.ft{padding:30px 0;font-size:.85rem;opacity:.75}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+
+:root{--aub:#3A1F3D;--abr:#F4A261;--van:#FFF3E3;--munt:#BFE3D0;--inkt:#1E1522;--acc:#F4A261}
+body{font-family:'Nunito Sans',system-ui,sans-serif;background:#fff;color:var(--inkt);font-size:17px;line-height:1.65}
+h1,h2,h3{font-family:'Sora',system-ui,sans-serif;line-height:1.08;letter-spacing:-.02em}
+.demo-bar{background:var(--inkt);color:#e9d9e7}
+.btn{display:inline-block;padding:14px 26px;border-radius:999px;font:700 1rem 'Nunito Sans',sans-serif;text-decoration:none;border:2px solid var(--aub);background:var(--aub);color:#fff;cursor:pointer;transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-2px);background:#55305a}
+.btn.abr{background:var(--abr);border-color:var(--abr);color:var(--inkt)}.btn.abr:hover{background:#ffb877}
+.btn.lijn{background:transparent;color:var(--aub)}.btn.lijn:hover{background:var(--aub);color:#fff}
+header.top{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid #eadbe8}
+.top .wrap{display:flex;justify-content:space-between;align-items:center;height:66px}
+.logo{font:800 1.35rem 'Sora',sans-serif;text-decoration:none;color:var(--aub)}.logo span{color:var(--abr)}
+.top nav{display:flex;gap:24px;align-items:center}.top nav a:not(.btn){text-decoration:none;font-weight:600}.top nav a:not(.btn):hover{text-decoration:underline}
+.top .btn{padding:9px 18px;font-size:.92rem}
+.split{display:grid;grid-template-columns:1.05fr .95fr;min-height:620px}
+.split .l{padding:80px 40px 80px max(24px,calc((100vw - 1120px)/2 + 24px));background:var(--van);display:flex;flex-direction:column;justify-content:center}
+.split h1{font-size:clamp(2.5rem,5.6vw,4.4rem);font-weight:800;color:var(--aub);margin-bottom:22px}
+.split .lead{font-size:1.15rem;max-width:480px;margin-bottom:30px}
+.acts{display:flex;gap:12px;flex-wrap:wrap}
+.split .r{position:relative;background:var(--aub);color:#fff;display:flex;align-items:center;justify-content:center;padding:60px 24px;overflow:hidden}
+.ring{position:relative;width:min(78%,360px);aspect-ratio:1;margin-left:-60px}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:14}
+.ring .bg{stroke:rgba(255,255,255,.12)}
+.ring .fg{stroke:var(--abr);stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;animation:vul 2.4s cubic-bezier(.3,.1,.2,1) forwards}
+@keyframes vul{to{stroke-dashoffset:var(--rest)}}
+.ring .mid{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px}
+.ring .mid b{font:800 clamp(1.5rem,3.2vw,2.2rem) 'Sora',sans-serif;line-height:1.1}
+.ring .mid span{color:#e6cfe2;font-size:.95rem;margin-top:6px}
+.blob{position:absolute;right:-70px;bottom:-70px;width:240px;height:240px;border-radius:50%;background:var(--abr);opacity:.9}
+.sec{padding:80px 0 20px}
+.sec h2{font-size:clamp(1.9rem,4vw,2.9rem);font-weight:800;color:var(--aub);margin-bottom:12px;max-width:620px}
+.sec .sub{max-width:540px;margin-bottom:34px;color:#54445a}
+.rij{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:3px solid var(--aub)}
+.rij div{padding:22px 20px 24px 0;border-bottom:1px solid #eadbe8}
+.rij h3{font-size:1.1rem;font-weight:700;margin-bottom:4px;color:var(--aub)}
+.rij p{font-size:.93rem;color:#5d4c63}
+.spoed{margin-top:70px;background:var(--inkt);color:#fff;padding:70px 0;position:relative}
+.spoed::before{content:"";position:absolute;left:0;top:0;width:34%;height:6px;background:var(--abr)}
+.spoed h2{color:#fff;margin-bottom:12px}.spoed .sub{color:#d9c6d6}
+.sgrid{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:start}
+.q{margin-bottom:22px}
+.q p{font-weight:700;margin-bottom:8px}
+.q .opts{display:flex;gap:8px;flex-wrap:wrap}
+.q input{position:absolute;opacity:0;pointer-events:none}
+.q label{border:2px solid #6b5470;border-radius:999px;padding:7px 16px;cursor:pointer;font-weight:600}
+.q input:checked+label{background:var(--abr);border-color:var(--abr);color:var(--inkt)}
+.q input:focus-visible+label{outline:3px solid #fff;outline-offset:2px}
+.uitkomst{background:#fff;color:var(--inkt);border-radius:20px;padding:26px;border-left:10px solid var(--abr)}
+.uitkomst h3{font-size:1.4rem;font-weight:800;color:var(--aub);margin-bottom:8px}
+.uitkomst .btn{margin-top:14px}
+.uitkomst small{display:block;margin-top:12px;color:#6b5a70}
+.tijden{display:grid;grid-template-columns:1fr 1fr;gap:40px;padding:80px 0}
+.tijden ul{list-style:none;margin-top:16px}
+.tijden li{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid #eadbe8;font-weight:600}
+.tijden li.nu{color:var(--aub);background:linear-gradient(90deg,#fde7cf,transparent);padding-left:10px}
+.tijden .c p{margin-bottom:10px}.tijden .c a{font-weight:700;color:var(--aub)}
+.tbc{background:#fde7cf;color:#6a3a00}
+footer.ft{background:var(--aub);color:#d9c1d6}
+@media (max-width:860px){.split,.sgrid,.tijden{grid-template-columns:1fr}.split .l{padding:56px 24px}.split .r{min-height:360px}.ring{margin-left:0}.rij{grid-template-columns:1fr 1fr}.top nav a:not(.btn){display:none}}
+@media (max-width:480px){.rij{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="pg" id="pg"></div>
+<div class="demo-bar">Dit is een demo-ontwerp, geen officiële website van Tandartspraktijk MCDent.</div>
+<header class="top"><div class="wrap">
+  <a class="logo" href="#top">MC<span>Dent</span></a>
+  <nav><a href="#zorg">Zorg</a><a href="#spoed">Spoed</a><a href="#tijden">Openingstijden</a><a class="btn" href="tel:0768200211">Bel 076 82 00 211</a></nav>
+</div></header>
+
+<main id="top">
+<section class="split">
+  <div class="l">
+    <h1>Een tandarts in Breda die u op uw gemak stelt</h1>
+    <p class="lead">Controle, kronen, bleken of een kies die eruit moet: Tandartspraktijk MCDent in Essendonk helpt u verder. Kijk direct of we open zijn.</p>
+    <div class="acts"><a class="btn abr" href="tel:0768200211">Bel de praktijk</a><a class="btn lijn" href="#spoed">Pijn? Spoedwijzer</a></div>
+  </div>
+  <div class="r">
+    <div class="blob" aria-hidden="true"></div>
+    <div class="ring" role="img" aria-label="Voortgang van de openingstijden van vandaag">
+      <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="bg" cx="60" cy="60" r="50"/><circle class="fg" id="fg" cx="60" cy="60" r="50" pathLength="1"/></svg>
+      <div class="mid"><b id="rtxt">Een ogenblik</b><span id="rsub"></span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec wrap" id="zorg">
+  <h2 class="reveal">Zorg die de praktijk zelf noemt</h2>
+  <p class="sub reveal">Dit staat op de huidige website van MCDent. Per behandeling kan de praktijk een eigen korte uitleg toevoegen.</p>
+  <div class="rij">
+    <div class="reveal"><h3>Tandartscontrole</h3><p>Regelmatig kijken wat er speelt.</p></div>
+    <div class="reveal"><h3>Mondhygiënist</h3><p>Reiniging en advies voor thuis.</p></div>
+    <div class="reveal"><h3>Preventieassistentie</h3><p>Hulp bij het schoonhouden van uw gebit.</p></div>
+    <div class="reveal"><h3>Tanden bleken</h3><p>Een lichtere glimlach, na controle.</p></div>
+    <div class="reveal"><h3>Kronen en bruggen</h3><p>Herstel van beschadigde of ontbrekende tanden.</p></div>
+    <div class="reveal"><h3>Wortelkanaal</h3><p>Een tand behouden die ontstoken is.</p></div>
+    <div class="reveal"><h3>Verstandskiezen</h3><p>Trekken van verstandskiezen. <span class="tbc">kaakchirurgie: nog in te vullen</span></p></div>
+    <div class="reveal"><h3>Protheses</h3><p>Gebitsprothese voor een vol gebit.</p></div>
+  </div>
+</section>
+
+<section class="spoed" id="spoed"><div class="wrap">
+  <h2 class="reveal">Pijn of een ongeluk? Wat nu?</h2>
+  <p class="sub reveal">Drie vragen en u weet wie u moet bellen. Dit is geen diagnose: bij twijfel altijd bellen.</p>
+  <div class="sgrid">
+    <div>
+      <div class="q"><p>Wat is er aan de hand?</p><div class="opts" id="q1"></div></div>
+      <div class="q"><p>Hoe erg?</p><div class="opts" id="q2"></div></div>
+      <div class="q"><p>Wanneer is het?</p><div class="opts" id="q3"></div></div>
+    </div>
+    <div class="uitkomst reveal" id="uit" aria-live="polite"></div>
+  </div>
+</div></section>
+
+<section class="wrap tijden" id="tijden">
+  <div>
+    <h2 style="font-size:clamp(1.7rem,3.4vw,2.4rem);font-weight:800;color:var(--aub)">Openingstijden</h2>
+    <ul id="uurlijst"></ul>
+    <p style="margin-top:14px;font-size:.9rem"><span class="tbc">de praktijk noemt voor vrijdag zowel 17:00 als 17:15: te bevestigen</span></p>
+  </div>
+  <div class="c">
+    <h2 style="font-size:1.4rem;font-weight:800;color:var(--aub);margin-bottom:12px">Contact</h2>
+    <p>Essendonk 7a<br>4824 DA Breda</p>
+    <p><a href="tel:0768200211">076 82 00 211</a> <span style="color:#6b5a70;font-size:.9rem">(telefonisch bereikbaar 08:15–17:00)</span></p>
+    <p><a href="mailto:info@mcdent.nl">info@mcdent.nl</a></p>
+    <p><span class="tbc">nog in te vullen: parkeren, team en inschrijven</span></p>
+    <p style="margin-top:14px"><a class="btn lijn" href="https://www.google.com/maps/search/?api=1&query=Essendonk+7a+Breda" rel="noopener">Route in Google Maps</a></p>
+  </div>
+</section>
+</main>
+<footer class="ft"><div class="wrap">Demo-ontwerp gemaakt voor Tandartspraktijk MCDent. Gegevens uit de huidige website van de praktijk; open punten zijn gemarkeerd.</div></footer>
+
+<script>
+/* MOTION: klokring vult zich live, scroll-reveal met stagger. */
+var $=function(i){return document.getElementById(i)};
+var pg=$('pg');addEventListener('scroll',function(){var h=document.documentElement;pg.style.width=(h.scrollTop/Math.max(1,h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('is-visible');io.unobserve(e.target)}})},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(function(el,k){el.style.setProperty('--i',k%4);io.observe(el)});
+function copyTxt(btn,txt,label){var d=function(){btn.textContent='Gekopieerd';setTimeout(function(){btn.textContent=label||'Kopieer'},1800)};if(navigator.clipboard){navigator.clipboard.writeText(txt).then(d,d)}else{var t=document.createElement('textarea');t.value=txt;document.body.appendChild(t);t.select();try{document.execCommand('copy')}catch(e){}document.body.removeChild(t);d()}}
+function nlNow(){var p=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Amsterdam',weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date()),o={};p.forEach(function(x){o[x.type]=x.value});var dm={Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6};return{d:dm[o.weekday],m:(+o.hour%24)*60+(+o.minute)}}
+function hm(s){var a=s.split(':');return(+a[0])*60+(+a[1])}
+/* H: {dag(0-6): ['09:00','18:00']} */
+function openState(H){var n=nlNow(),h=H[n.d];if(h&&n.m>=hm(h[0])&&n.m<hm(h[1]))return{open:true,txt:'Nu open tot '+h[1]};for(var k=0;k<8;k++){var dd=(n.d+k)%7,x=H[dd];if(x&&(k>0||n.m<hm(x[0]))){var nm=['zondag','maandag','dinsdag','woensdag','donderdag','vrijdag','zaterdag'][dd];return{open:false,txt:'Gesloten, open '+(k===0?'vandaag':k===1?'morgen':nm)+' om '+x[0]}}}return{open:false,txt:'Gesloten'}}
+
+var S={1:[['08:15','12:30'],['13:30','17:15']],2:[['08:15','12:30'],['13:30','17:15']],3:[['08:15','12:30'],['13:30','17:15']],4:[['08:15','12:30'],['13:30','17:15']],5:[['08:15','12:30'],['13:30','17:00']]};
+var DAGEN=['Zondag','Maandag','Dinsdag','Woensdag','Donderdag','Vrijdag','Zaterdag'];
+function status(){var n=nlNow(),d=S[n.d]||[];
+  for(var i=0;i<d.length;i++){if(n.m>=hm(d[i][0])&&n.m<hm(d[i][1]))return{open:true,txt:'Nu open',sub:'tot '+d[i][1]}}
+  for(var k=0;k<8;k++){var dd=(n.d+k)%7,x=S[dd];if(!x)continue;for(var j=0;j<x.length;j++){if(k>0||n.m<hm(x[j][0]))return{open:false,txt:'Nu gesloten',sub:'open '+(k===0?'vandaag':k===1?'morgen':DAGEN[dd].toLowerCase())+' om '+x[j][0]}}}
+  return{open:false,txt:'Gesloten',sub:''}}
+(function(){
+  var st=status(),n=nlNow(),d=S[n.d],frac=0;
+  if(d){var a=hm(d[0][0]),b=hm(d[1][1]);frac=Math.min(1,Math.max(0,(n.m-a)/(b-a)))}
+  $('rtxt').textContent=st.txt;$('rsub').textContent=st.sub;
+  $('fg').style.setProperty('--rest',String(1-Math.max(frac,.04)));
+  var ul=$('uurlijst');
+  [1,2,3,4,5,6,0].forEach(function(x){var li=document.createElement('li');if(x===n.d)li.className='nu';var t=S[x]?S[x].map(function(p){return p[0]+' – '+p[1]}).join(' en '):'Gesloten';li.innerHTML='<span>'+DAGEN[x]+'</span><span>'+t+'</span>';ul.appendChild(li)});
+  function mk(id,list){var b=$(id);list.forEach(function(t,i){var inp=document.createElement('input'),lb=document.createElement('label'),k=id+i;inp.type='radio';inp.name=id;inp.id=k;inp.value=t;inp.checked=i===0;lb.htmlFor=k;lb.textContent=t;inp.addEventListener('change',up);b.appendChild(inp);b.appendChild(lb)})}
+  mk('q1',['Kiespijn of tandpijn','Dikke wang of koorts','Tand afgebroken of losgeraakt','Kroon of vulling kwijt']);
+  mk('q2',['Draaglijk','Heel erg of bloedt veel']);
+  mk('q3',['Binnen openingstijden','Buiten openingstijden of weekend']);
+  function val(id){return document.querySelector('#'+id+' input:checked').value}
+  function up(){var q1=val('q1'),q2=val('q2'),q3=val('q3'),h='',p='',btn='';
+    var erg=q2.indexOf('Heel')===0||q1.indexOf('Dikke')===0;
+    if(q3.indexOf('Binnen')===0){h=erg?'Bel nu de praktijk en zeg dat het spoed is':'Bel de praktijk voor een afspraak';p='Zeg wat er speelt ('+q1.toLowerCase()+'). De assistente plant u zo snel mogelijk in.';btn='<a class="btn" href="tel:0768200211">Bel 076 82 00 211</a>'}
+    else{h='Bel de spoedtandarts';p='Buiten openingstijden verwijst MCDent op de eigen site naar Dental365 Spoed Tandartsen Breda (0900 – 15 15). ';btn='<a class="btn" href="tel:09001515">Bel 0900 – 15 15</a>'}
+    if(q1.indexOf('Dikke')===0)p+=' Een dikke wang met koorts kan een ontsteking zijn: bel altijd, ook bij twijfel. Bij benauwdheid of problemen met slikken: bel 112.';
+    $('uit').innerHTML='<h3>'+h+'</h3><p>'+p+'</p>'+btn+'<small>Nummer spoedpost <span class="tbc">te controleren</span> voor publicatie. Geen medisch advies.</small>'}
+  up();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,119 @@
+<!DOCTYPE html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>YOU &amp; EYE – opticien in Breda (demo)</title>
+<meta name="description" content="Demo-ontwerp voor YOU & EYE, opticien aan de Nieuwstraat in Breda: afspraakkiezer met duur en prijs per afspraak.">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Space+Grotesk:wght@400;500;700&display=swap');
+/* DESIGN: onafhankelijke opticien met houten brillen. Kleuren: walnoot #5B3A29, glasblauw #CFE3EA, ochtendgeel #F3C64B, papier #FAF8F3, inkt #1E2430. Type: DM Serif Display + Space Grotesk.
+   STRUCTUUR: kop met bril die zich tekent en titel die scherp wordt (memorabel moment), merkenband (marquee), schuine sectie met afspraakkiezer, overlappende bezoekkaart. */
+:root{--wal:#5B3A29;--glass:#CFE3EA;--sun:#F3C64B;--paper:#FAF8F3;--ink:#1E2430}
+html{overflow-x:hidden;scroll-behavior:smooth}*{box-sizing:border-box;margin:0;padding:0}
+body{overflow-x:hidden;-webkit-font-smoothing:antialiased;line-height:1.6;font-size:17px;font-family:'Space Grotesk',system-ui,sans-serif;background:var(--paper);color:var(--ink)}
+a{color:inherit}:focus-visible{outline:3px solid var(--wal);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1140px;margin:0 auto;padding:0 24px}.pg{position:fixed;top:0;left:0;height:3px;width:0;background:var(--wal);z-index:90}
+.demo-bar{font-size:.82rem;text-align:center;padding:8px 16px;background:var(--ink);color:var(--glass)}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i,0)*80ms)}.reveal.is-visible{opacity:1;transform:none}
+.tbc{display:inline-block;background:rgba(30,36,48,.1);border-radius:6px;padding:1px 8px;font-size:.82em}
+h1,h2,h3{font-family:'DM Serif Display',Georgia,serif;font-weight:400;line-height:1.02}
+.btn{display:inline-block;padding:13px 24px;font:inherit;font-weight:700;text-decoration:none;border:2px solid var(--ink);border-radius:999px;cursor:pointer;background:transparent;color:var(--ink);font-size:.95rem}
+.btn.p{background:var(--wal);border-color:var(--wal);color:var(--paper)}.btn.p:hover{background:var(--ink);border-color:var(--ink)}
+header.top .wrap{display:flex;justify-content:space-between;align-items:center;height:72px}
+.logo{font-family:'DM Serif Display';font-size:1.7rem;text-decoration:none}
+.top nav{display:flex;gap:24px;align-items:center}.top nav a:not(.btn){text-decoration:none;font-weight:500;font-size:.93rem}.top .btn{padding:9px 18px}
+.hero{padding:30px 0 70px;text-align:center}
+.specs{width:min(560px,92%);margin:0 auto}
+.specs path,.specs circle{fill:none;stroke:var(--wal);stroke-width:7;stroke-linecap:round;stroke-dasharray:700;stroke-dashoffset:700;animation:draw 1.8s cubic-bezier(.5,0,.2,1) forwards}
+.specs circle{fill:var(--glass);fill-opacity:0;animation:draw 1.8s cubic-bezier(.5,0,.2,1) forwards,tint .8s 1.6s forwards}
+.specs .br{animation-delay:.4s}.specs .t{animation-delay:.9s}
+@keyframes draw{to{stroke-dashoffset:0}}@keyframes tint{to{fill-opacity:.7}}
+.hero h1{font-size:clamp(2.8rem,7.6vw,6.6rem);margin-top:-10px;filter:blur(9px);opacity:.5;animation:focus 1s 1.5s cubic-bezier(.2,.7,.2,1) forwards}
+.hero h1 i{color:var(--wal)}
+@keyframes focus{to{filter:blur(0);opacity:1}}
+.hero p{max-width:34em;margin:20px auto 28px;font-size:1.1rem}.row{display:flex;gap:10px;flex-wrap:wrap}.hero .row{justify-content:center}
+.marq{background:var(--sun);border-block:2px solid var(--ink);overflow:hidden;padding:14px 0}
+.marq div{display:flex;gap:46px;width:max-content;animation:mq 34s linear infinite;font-family:'DM Serif Display';font-size:1.6rem;white-space:nowrap}
+@keyframes mq{to{transform:translateX(-50%)}}
+section.s{padding:86px 0}.s h2{font-size:clamp(2.3rem,5vw,3.8rem);margin-bottom:14px}.lead{max-width:38em;margin-bottom:30px}
+.split{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
+.k{padding:28px;border:2px solid var(--ink);border-radius:24px;background:#fff}.k h3{font-size:1.9rem;margin-bottom:6px}
+.k1{grid-column:1/8;background:var(--glass)}.k2{grid-column:8/13;margin-top:46px}.k3{grid-column:2/7}.k4{grid-column:7/13;background:var(--wal);color:var(--paper);border-color:var(--wal);margin-top:-6px}
+.slant h2{font-size:clamp(2.3rem,5vw,3.8rem);margin-bottom:14px}.slant{background:var(--ink);color:var(--paper);clip-path:polygon(0 5%,100% 0,100% 100%,0 100%);padding:120px 0 90px}
+.slant .btn{color:var(--paper);border-color:var(--paper)}.slant .btn.p{background:var(--sun);border-color:var(--sun);color:var(--ink)}
+.book{display:grid;grid-template-columns:1.1fr .9fr;gap:28px}
+.opt{display:grid;grid-template-columns:auto 1fr auto;gap:4px 14px;align-items:center;padding:16px 18px;border:2px solid rgba(250,248,243,.35);border-radius:18px;margin-bottom:10px;cursor:pointer}
+.opt input{width:20px;height:20px;accent-color:var(--sun);grid-row:span 2}.opt b{font-size:1.05rem}.opt .pr{font-family:'DM Serif Display';font-size:1.4rem;color:var(--sun);grid-row:span 2}.opt small{opacity:.78}
+.opt:has(input:checked){border-color:var(--sun);background:rgba(243,198,75,.1)}
+.form{background:var(--paper);color:var(--ink);border-radius:24px;padding:26px;align-self:start}
+label{font-weight:700;display:block;margin-top:12px;font-size:.92rem}input:not([type=radio]),select{width:100%;font:inherit;padding:11px;border:2px solid var(--ink);border-radius:10px;background:#fff;color:var(--ink);margin-top:5px}
+.out{border:2px dashed var(--ink);padding:14px;white-space:pre-wrap;font-size:.92rem;margin:14px 0;background:#fff;border-radius:10px}
+.note{font-size:.84rem;opacity:.8;margin-top:10px}.form .btn.p{background:var(--wal);border-color:var(--wal);color:var(--paper)}
+.visit{position:relative}.visit .map{background:var(--glass);border-radius:30px;padding:46px;min-height:300px}
+.visit .card{background:#fff;border:2px solid var(--ink);border-radius:24px;padding:28px;width:min(440px,100%);position:absolute;right:24px;bottom:-40px;box-shadow:10px 10px 0 var(--sun)}
+.visit dl{display:grid;grid-template-columns:auto 1fr;gap:8px 16px}.visit dt{font-weight:700}
+footer.ft{padding:90px 0 30px;font-size:.85rem}
+@media(max-width:860px){.book{grid-template-columns:1fr}.split>div{grid-column:1/-1!important;margin-top:0!important}.top nav a:not(.btn){display:none}.visit .card{position:relative;right:auto;bottom:auto;margin:-50px 0 0 14px;width:auto}.visit .map{padding:28px 28px 80px}.slant{padding:90px 0 60px}footer.ft{padding-top:40px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}.specs path,.specs circle{stroke-dashoffset:0}.hero h1{filter:none;opacity:1}}
+</style></head><body>
+<div class="pg" id="pg"></div>
+<div class="demo-bar">Demo-ontwerp, gemaakt als voorstel voor YOU &amp; EYE. Geen officiële website.</div>
+<header class="top"><div class="wrap"><a class="logo" href="#">YOU &amp; EYE</a>
+<nav><a href="#collectie">Collectie</a><a href="#afspraak">Afspraak</a><a href="#bezoek">Bezoek</a><a class="btn p" href="#afspraak">Plan een afspraak</a></nav></div></header>
+
+<section class="hero"><div class="wrap">
+<svg class="specs" viewBox="0 0 520 170" aria-hidden="true">
+<circle cx="135" cy="95" r="62"/><circle cx="385" cy="95" r="62"/>
+<path class="br" d="M197 88 C225 62 295 62 323 88"/>
+<path class="t" d="M73 85 L18 60"/><path class="t" d="M447 85 L502 60"/></svg>
+<h1>Een bril die bij jou past.</h1>
+<p>Onafhankelijke opticien aan de Nieuwstraat. Houten brillen, kleine merken en een oogmeting waar we de tijd voor nemen.</p>
+<div class="row"><a class="btn p" href="#afspraak">Kies je afspraak</a><a class="btn" href="tel:+31767504151">Bel 076 750 41 51</a></div>
+</div></section>
+
+<div class="marq" aria-label="Merken"><div>
+<span>Masunaga</span><span>Thierry Lasry</span><span>Götti</span><span>l.a. Eyeworks</span><span>Bevel</span><span>COMMON GROUND</span><span>Preciosa</span><span>Realcycle</span><span>Made in Holland</span><span>Vintage</span>
+<span aria-hidden="true">Masunaga</span><span aria-hidden="true">Thierry Lasry</span><span aria-hidden="true">Götti</span><span aria-hidden="true">l.a. Eyeworks</span><span aria-hidden="true">Bevel</span><span aria-hidden="true">COMMON GROUND</span><span aria-hidden="true">Preciosa</span><span aria-hidden="true">Realcycle</span><span aria-hidden="true">Made in Holland</span><span aria-hidden="true">Vintage</span></div></div>
+
+<section class="s" id="collectie"><div class="wrap">
+<h2 class="reveal">Wat je bij ons vindt</h2>
+<div class="split">
+<div class="k k1 reveal"><h3>Brillen</h3><p>Houten brillen, onafhankelijke ontwerpers en vintage monturen. Geen muur vol dezelfde ketenmerken.</p></div>
+<div class="k k2 reveal"><h3>Glazen</h3><p>Multifocaal, voor kantoor, voor autorijden en voor vermoeide ogen.</p></div>
+<div class="k k3 reveal"><h3>Zonnebrillen</h3><p>Op sterkte of als clip-on op je eigen bril.</p></div>
+<div class="k k4 reveal"><h3>Oogmeting</h3><p>Met fixatie-disparitie screening. Gratis bij een nieuwe bril of nieuwe glazen.</p></div>
+</div></div></section>
+
+<section class="slant" id="afspraak"><div class="wrap">
+<h2 class="reveal">Kies je afspraak</h2>
+<p class="lead reveal">Je ziet vooraf hoe lang het duurt en wat het kost. Je aanvraag komt compleet binnen, met je huidige situatie erbij.</p>
+<div class="book">
+<div class="reveal" id="opts"></div>
+<div class="form reveal">
+<label for="nm">Naam</label><input id="nm" autocomplete="name">
+<label for="dg">Voorkeur dag en tijd</label><input id="dg" placeholder="bijv. zaterdagochtend">
+<label for="hb">Huidige situatie</label><select id="hb"><option>Ik draag een bril</option><option>Ik draag contactlenzen</option><option>Nog geen bril</option><option>Ik heb een recept van elders</option></select>
+<div class="out" id="out"></div>
+<div class="row"><a class="btn p" id="ml" href="#">Mail aanvraag</a><a class="btn" href="tel:+31767504151">Bellen</a></div>
+<p class="note">Prijzen en duur zoals vermeld op you-and-eye.nl. Openingstijden: <span class="tbc">nog in te vullen</span></p>
+</div></div></div></section>
+
+<section class="s" id="bezoek"><div class="wrap visit">
+<div class="map reveal"><h2>Midden in de binnenstad</h2><p class="lead">Parkeren kan in parkeergarage Barones, Nieuweweg 79, op een paar minuten lopen.</p>
+<a class="btn p" href="https://www.google.com/maps/search/?api=1&query=Nieuwstraat+20A+4811+WV+Breda">Route</a></div>
+<div class="card reveal"><dl><dt>Adres</dt><dd>Nieuwstraat 20 A, 4811 WV Breda</dd><dt>Telefoon</dt><dd><a href="tel:+31767504151">076 750 41 51</a></dd><dt>E-mail</dt><dd><a href="mailto:contact@you-and-eye.nl">contact@you-and-eye.nl</a></dd><dt>Open</dt><dd><span class="tbc">nog in te vullen</span></dd></dl></div>
+</div></section>
+<footer class="ft"><div class="wrap">Demo-ontwerp voor YOU &amp; EYE, Breda. Gegevens van you-and-eye.nl; gemarkeerde punten nog in te vullen.</div></footer>
+<script>
+var $=function(i){return document.getElementById(i)};
+var pg=$('pg');addEventListener('scroll',function(){var h=document.documentElement;pg.style.width=(h.scrollTop/Math.max(1,h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('is-visible');io.unobserve(e.target)}})},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(function(el,k){el.style.setProperty('--i',k%4);io.observe(el)});
+var A=[['Oogmeting','45 minuten · incl. fixatie-disparitie screening','€45','gratis bij een nieuwe bril of glazen'],
+['Oogmeting + advies','90 minuten','€60','gratis bij een nieuwe bril'],
+['Oriënterend gesprek bril of glazen','30 minuten','',''],
+['Second opinion','15 minuten','gratis',''],
+['Bril afhalen of check-up','15 minuten','','']];
+var o=$('opts');A.forEach(function(a,i){var l=document.createElement('label');l.className='opt';l.innerHTML='<input type="radio" name="t" value="'+i+'"'+(i===0?' checked':'')+'><b>'+a[0]+'</b><span class="pr">'+a[2]+'</span><small>'+a[1]+(a[3]?' · '+a[3]:'')+'</small>';o.appendChild(l)});
+function upd(){var c=o.querySelector('input:checked'),a=A[+c.value];
+var m='Hallo YOU & EYE,\n\nIk wil graag een afspraak voor: '+a[0].toLowerCase()+' ('+a[1].split(' ·')[0]+').\nVoorkeur: '+($('dg').value||'-')+'\nSituatie: '+$('hb').value.toLowerCase()+'\n\nGroet,\n'+($('nm').value||'(naam)');
+$('out').textContent=m;$('ml').href='mailto:contact@you-and-eye.nl?subject='+encodeURIComponent('Afspraak: '+a[0])+'&body='+encodeURIComponent(m)}
+o.addEventListener('change',upd);['nm','dg','hb'].forEach(function(i){$(i).addEventListener('input',upd)});upd();
+</script></body></html>

@@ -1,0 +1,134 @@
+<!DOCTYPE html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Den Den Groenvoorziening – Rijsbergen (demo)</title>
+<meta name="description" content="Demo-ontwerp voor Den Den Groenvoorziening: tuinaanleg, tuinonderhoud en schuttingen rond Breda.">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Manrope:wght@400;500;700&display=swap');
+/* DESIGN: tuin-en-hout. Kleuren: mos #2F4A2B, schors #6B4A2F, linnen #F1EDE0, klei #D98B4A, lucht #CFE3E0. Type: Fraunces + Manrope.
+   STRUCTUUR: diagonale kop met tak die zichzelf tekent, seizoenskalender (tabs), aanvraagwizard met dezelfde velden als hun huidige formulier. MOTION: tak tekent zich, reveal. */
+:root{--moss:#2F4A2B;--bark:#6B4A2F;--lin:#F1EDE0;--clay:#D98B4A;--sky:#CFE3E0;--acc:#D98B4A}
+html{overflow-x:hidden;scroll-behavior:smooth}
+*{box-sizing:border-box;margin:0;padding:0}
+body{overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit}img{max-width:100%}
+:focus-visible{outline:3px solid var(--acc,#06f);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.pg{position:fixed;top:0;left:0;height:3px;width:0;background:var(--acc,#06f);z-index:90}
+.demo-bar{font-size:.82rem;text-align:center;padding:8px 16px}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i,0)*70ms)}
+.reveal.is-visible{opacity:1;transform:none}
+.tbc{display:inline-block;background:rgba(128,128,128,.16);border-radius:6px;padding:1px 8px;font-size:.82em}
+footer.ft{padding:30px 0;font-size:.85rem;opacity:.75}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+
+body{font-family:'Manrope',system-ui,sans-serif;background:var(--lin);color:#1f2a1c;font-size:17px;line-height:1.6}
+h1,h2,h3{font-family:'Fraunces',Georgia,serif;font-weight:800;line-height:1.04;letter-spacing:-.015em}
+.demo-bar{background:var(--bark);color:#f4e8da}
+header.top .wrap{display:flex;justify-content:space-between;align-items:center;height:68px}
+.logo{font-family:'Fraunces';font-weight:800;font-size:1.25rem;text-decoration:none;color:var(--moss)}
+.top nav{display:flex;gap:20px;align-items:center}.top nav a:not(.btn){text-decoration:none;font-weight:500;font-size:.92rem}
+.btn{display:inline-block;padding:13px 22px;border-radius:999px;font:inherit;font-weight:700;text-decoration:none;border:0;background:var(--clay);color:#2a1606;cursor:pointer;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}.btn.g{background:transparent;border:2px solid var(--moss);color:var(--moss)}
+.top .btn{padding:8px 16px;font-size:.88rem}
+.hero{background:var(--moss);color:#f1f5e9;clip-path:polygon(0 0,100% 0,100% 88%,0 100%);padding:70px 0 130px;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:30px;align-items:center}
+.hero h1{font-size:clamp(2.5rem,6vw,5rem)}
+.hero p{max-width:32em;margin:20px 0 26px;font-size:1.1rem;opacity:.92}
+.branch{width:100%;height:auto;max-height:380px}
+.branch path{fill:none;stroke:#b9d48a;stroke-width:4;stroke-linecap:round;stroke-dasharray:900;stroke-dashoffset:900;animation:draw 3.2s .3s ease forwards}
+.branch .lf{fill:#8fb85a;stroke:none;opacity:0;animation:pop .6s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}@keyframes pop{to{opacity:1}}
+section.s{padding:64px 0}
+.s h2{font-size:clamp(1.8rem,4vw,3rem);margin-bottom:12px;color:var(--moss)}
+.lead{max-width:38em;margin-bottom:26px;opacity:.85}
+.bento{display:grid;grid-template-columns:1.4fr 1fr;grid-template-rows:auto auto;gap:16px}
+.bx{border-radius:22px;padding:28px;background:#fff}
+.bx:nth-child(1){grid-row:span 2;background:var(--sky)}.bx:nth-child(3){background:var(--bark);color:#f7ecdc}
+.bx h3{font-size:1.6rem;margin-bottom:8px}.bx ul{margin:10px 0 0 18px}
+.cal{background:#fff;border-radius:22px;padding:26px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 16px}
+.tab{border:2px solid var(--moss);background:transparent;border-radius:999px;padding:6px 16px;font:inherit;font-weight:700;color:var(--moss);cursor:pointer}
+.tab[aria-pressed=true]{background:var(--moss);color:#fff}
+.calres{min-height:90px;padding:16px;background:var(--lin);border-radius:14px}
+.zone{display:grid;grid-template-columns:.8fr 1.2fr;gap:30px;align-items:start}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pill{background:#fff;border:2px solid var(--moss);border-radius:999px;padding:5px 13px;font:inherit;font-size:.9rem;font-weight:500;cursor:pointer;color:inherit}
+.pill[aria-pressed=true]{background:var(--moss);color:#fff}
+.zres{margin-top:14px;padding:14px 16px;border-radius:12px;background:#fff;border:2px dashed var(--bark);min-height:56px}
+.wiz{background:#fff;border-radius:26px;padding:32px;box-shadow:0 18px 50px rgba(47,74,43,.18)}
+.bar{height:8px;background:#e5e0cf;border-radius:6px;overflow:hidden;margin-bottom:20px}.bar i{display:block;height:100%;width:25%;background:var(--clay);transition:width .4s}
+.step{display:none}.step.on{display:block}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}
+.opt{border:2px solid var(--moss);background:var(--lin);border-radius:14px;padding:13px;font:inherit;font-weight:700;cursor:pointer;text-align:left;color:inherit}
+.opt[aria-pressed=true]{background:var(--moss);color:#fff}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:18px;flex-wrap:wrap}
+input,textarea{width:100%;font:inherit;padding:11px;border:2px solid var(--moss);border-radius:10px;background:#fff;color:#1f2a1c;margin-top:6px}
+label{font-weight:700;display:block;margin-top:12px}
+.out{background:var(--lin);border:2px dashed var(--bark);border-radius:12px;padding:14px;white-space:pre-wrap;font-size:.95rem;margin:12px 0}
+.note{font-size:.85rem;opacity:.7;margin-top:10px}
+@media(max-width:820px){.hero .wrap,.zone,.bento{grid-template-columns:1fr}.bx:nth-child(1){grid-row:auto}.top nav a:not(.btn){display:none}.wiz{padding:20px}.hero{padding:44px 0 110px}}
+</style></head><body>
+<div class="pg" id="pg"></div>
+<div class="demo-bar">Demo-ontwerp, gemaakt als voorstel voor Den Den Groenvoorziening. Geen officiële website.</div>
+<header class="top"><div class="wrap"><a class="logo" href="#">Den Den Groenvoorziening</a><nav><a href="#diensten">Diensten</a><a href="#seizoen">Onderhoud</a><a class="btn" href="#offerte">Offerte aanvragen</a></nav></div></header>
+<section class="hero"><div class="wrap">
+<div><h1>Een tuin waar u het hele jaar plezier van heeft</h1>
+<p>Tuinaanleg, tuinonderhoud en schuttingen in Rijsbergen, Breda en omstreken. Vertel in vier stappen wat u wilt en de aanvraag komt compleet binnen.</p>
+<a class="btn" href="#offerte">Vrijblijvende offerte</a> <a class="btn g" style="color:#f1f5e9;border-color:#f1f5e9" href="tel:+31624354916">Bel 06 24 35 49 16</a></div>
+<svg class="branch" viewBox="0 0 420 340" aria-hidden="true"><path d="M20 320 C120 300 150 200 230 170 S360 90 400 20"/><path d="M130 258 C150 210 190 200 210 140"/><path d="M250 160 C290 170 320 140 330 100"/>
+<ellipse class="lf" style="animation-delay:1.4s" cx="150" cy="220" rx="22" ry="11" transform="rotate(-50 150 220)"/><ellipse class="lf" style="animation-delay:1.9s" cx="215" cy="140" rx="24" ry="12" transform="rotate(-70 215 140)"/><ellipse class="lf" style="animation-delay:2.4s" cx="333" cy="98" rx="22" ry="11" transform="rotate(-40 333 98)"/><ellipse class="lf" style="animation-delay:2.9s" cx="392" cy="28" rx="20" ry="10" transform="rotate(-60 392 28)"/></svg>
+</div></section>
+
+<section class="s" id="diensten" style="margin-top:-60px"><div class="wrap"><h2>Wat Den Den voor uw tuin doet</h2>
+<div class="bento">
+<div class="bx reveal"><h3>Tuinaanleg</h3><p>Van lege tuin naar een plek om te zitten.</p><ul><li>Bestrating en vlonders</li><li>Aanplant en borders</li><li>Pergola's en (kunst)grasmatten</li><li>Infiltratie en bewatering</li></ul></div>
+<div class="bx reveal"><h3>Tuinonderhoud</h3><p>Snoeien, bladruimen, borders bijhouden, bemesten, onkruid en gazon.</p></div>
+<div class="bx reveal"><h3>Schutting plaatsen</h3><p>Betonpalen met houten panelen, volledig hout of composiet, inclusief poorten.</p></div>
+</div></div></section>
+
+<section class="s" id="seizoen" style="padding-top:0"><div class="wrap"><div class="cal">
+<h2>Wat is er nu in de tuin te doen?</h2><p class="lead" style="margin-bottom:0">Kies een seizoen: dit zijn de onderhoudsklussen uit het aanbod van Den Den die dan passen. <span class="tbc">seizoensadvies is voorbeeldtekst, Den Den vult aan</span></p>
+<div class="tabs" id="tabs"></div><div class="calres" id="calres" aria-live="polite"></div>
+</div></div></section>
+
+<section class="s" style="padding-top:0"><div class="wrap"><div class="zone">
+<div><h2>Komt Den Den ook bij u?</h2><p class="lead">Tik uw dorp aan.</p></div>
+<div><div class="pills" id="pills"></div><div class="zres" id="zres" aria-live="polite">Kies uw woonplaats.</div><p class="note">Werkgebied zoals vermeld op dendengroenvoorziening.nl.</p></div></div></div></section>
+
+<section class="s" id="offerte" style="padding-top:0"><div class="wrap"><div class="wiz">
+<h2>Offerte in vier stappen</h2>
+<div class="bar"><i id="bar"></i></div>
+<div class="step on" data-s="0"><b>1. Wat wilt u laten doen?</b><div class="opts" id="o-wat"></div></div>
+<div class="step" data-s="1"><b>2. Hoe groot is de tuin?</b><div class="opts" id="o-maat"></div><b style="display:block;margin-top:10px">Is het materiaal al gekozen?</b><div class="opts" id="o-mat"></div></div>
+<div class="step" data-s="2"><b>3. Hoe wilt u gebeld of gemaild worden?</b><div class="opts" id="o-contact"></div><label for="extra">Opmerkingen (bijv. hoogteverschil, hond, toegang)</label><input id="extra"></div>
+<div class="step" data-s="3"><b>4. Uw bericht</b><label for="naam">Naam</label><input id="naam"><label for="plaats">Woonplaats</label><input id="plaats"><div class="out" id="out"></div>
+<div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" id="wa" href="#" target="_blank" rel="noopener">Via WhatsApp</a><a class="btn g" id="ml" href="#">Via e-mail</a><button class="btn g" id="cp" type="button">Kopieer</button></div>
+<p class="note">WhatsApp: <span class="tbc">nog in te vullen: gebruikt Den Den WhatsApp op 06 24 35 49 16?</span> Foto's voegt de klant zelf toe.</p></div>
+<div class="nav"><button class="btn g" id="prev" type="button">Terug</button><button class="btn" id="next" type="button">Volgende</button></div>
+</div></div></section>
+<footer class="ft"><div class="wrap">Den Den Groenvoorziening · Risten 39, Rijsbergen · 06 24 35 49 16 · info@dendengroenvoorziening.nl · KvK 84070609. Openingstijden <span class="tbc">nog in te vullen</span>. Dit is een demo-ontwerp.</div></footer>
+<script>
+var $=function(i){return document.getElementById(i)};
+var pg=$('pg');addEventListener('scroll',function(){var h=document.documentElement;pg.style.width=(h.scrollTop/Math.max(1,h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('is-visible');io.unobserve(e.target)}})},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(function(el,k){el.style.setProperty('--i',k%4);io.observe(el)});
+function copyTxt(btn,txt,label){var d=function(){btn.textContent='Gekopieerd';setTimeout(function(){btn.textContent=label||'Kopieer'},1800)};if(navigator.clipboard){navigator.clipboard.writeText(txt).then(d,d)}else{var t=document.createElement('textarea');t.value=txt;document.body.appendChild(t);t.select();try{document.execCommand('copy')}catch(e){}document.body.removeChild(t);d()}}
+function nlNow(){var p=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Amsterdam',weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date()),o={};p.forEach(function(x){o[x.type]=x.value});var dm={Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6};return{d:dm[o.weekday],m:(+o.hour%24)*60+(+o.minute)}}
+function hm(s){var a=s.split(':');return(+a[0])*60+(+a[1])}
+/* H: {dag(0-6): ['09:00','18:00']} */
+function openState(H){var n=nlNow(),h=H[n.d];if(h&&n.m>=hm(h[0])&&n.m<hm(h[1]))return{open:true,txt:'Nu open tot '+h[1]};for(var k=0;k<8;k++){var dd=(n.d+k)%7,x=H[dd];if(x&&(k>0||n.m<hm(x[0]))){var nm=['zondag','maandag','dinsdag','woensdag','donderdag','vrijdag','zaterdag'][dd];return{open:false,txt:'Gesloten, open '+(k===0?'vandaag':k===1?'morgen':nm)+' om '+x[0]}}}return{open:false,txt:'Gesloten'}}
+
+var S={'Lente':'Gras en borders wakker maken: onkruid wieden, bemesten en gazon bijwerken. Goed moment om aanplant en een nieuwe border te laten aanleggen.','Zomer':'Onderhoud houdt de tuin op orde: snoeien, onkruid, gras bijhouden. Ook geschikt voor bestrating, vlonders en een nieuwe schutting.','Herfst':'Bladeren ruimen en de tuin winterklaar maken. Plant- en snoeiwerk, en schuttingen die voor de winter klaar moeten zijn.','Winter':'Rustige tijd om aanleg te plannen, hout te vervangen en de tuin voor het voorjaar voor te bereiden.'};
+var tb=$('tabs');Object.keys(S).forEach(function(k,i){var b=document.createElement('button');b.type='button';b.className='tab';b.textContent=k;b.setAttribute('aria-pressed',i===0?'true':'false');b.onclick=function(){tb.querySelectorAll('.tab').forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');$('calres').textContent=S[k]};tb.appendChild(b)});$('calres').textContent=S.Lente;
+var P=['Rijsbergen','Breda','Prinsenbeek','Etten-Leur','Oudenbosch','Teteringen','Ulvenhout','Roosendaal'];
+var pl=$('pills');P.forEach(function(p){var b=document.createElement('button');b.type='button';b.className='pill';b.setAttribute('aria-pressed','false');b.textContent=p;b.onclick=function(){pl.querySelectorAll('.pill').forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');$('zres').textContent=p==='Roosendaal'?'Roosendaal wordt in de intro genoemd maar staat niet in de lijst: even bellen om te bevestigen.':'Ja, '+p+' staat in het werkgebied. Vraag gerust een offerte aan.';$('plaats').value=p;msg()};pl.appendChild(b)});
+var A={wat:'',maat:'',mat:'',contact:''};
+function opts(id,key,list){var c=$(id);list.forEach(function(t){var b=document.createElement('button');b.type='button';b.className='opt';b.setAttribute('aria-pressed','false');b.textContent=t;b.onclick=function(){c.querySelectorAll('.opt').forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');A[key]=t;msg()};c.appendChild(b)})}
+opts('o-wat','wat',['Tuinaanleg','Tuinonderhoud','Schutting plaatsen','Anders']);
+opts('o-maat','maat',['Klein (tot 50 m²)','Middel (50 tot 150 m²)','Groot (meer dan 150 m²)','Weet ik niet']);
+opts('o-mat','mat',['Ja, materiaal is gekozen','Nee, ik wil advies']);
+opts('o-contact','contact',['E-mail','Bellen','WhatsApp']);
+function msg(){var m='Hallo, ik wil graag een vrijblijvende offerte voor '+(A.wat||'mijn tuin').toLowerCase()+'.'+(A.maat?'\nTuingrootte: '+A.maat.toLowerCase()+'.':'')+(A.mat?'\nMateriaal: '+A.mat.toLowerCase()+'.':'')+($('plaats').value?'\nWoonplaats: '+$('plaats').value+'.':'')+(A.contact?'\nGraag contact via: '+A.contact.toLowerCase()+'.':'')+($('extra').value?'\nOpmerkingen: '+$('extra').value+'.':'')+'\n\nGroet,\n'+($('naam').value||'(naam)');$('out').textContent=m;var e=encodeURIComponent(m);$('wa').href='https://wa.me/31624354916?text='+e;$('ml').href='mailto:info@dendengroenvoorziening.nl?subject='+encodeURIComponent('Offerte aanvragen')+'&body='+e}
+['extra','naam','plaats'].forEach(function(i){$(i).addEventListener('input',msg)});
+var st=0,N=4;function go(n){st=Math.max(0,Math.min(N-1,n));document.querySelectorAll('.step').forEach(function(s){s.classList.toggle('on',+s.dataset.s===st)});$('bar').style.width=((st+1)/N*100)+'%';$('prev').style.visibility=st?'visible':'hidden';$('next').style.display=st===N-1?'none':'inline-block'}
+$('next').onclick=function(){go(st+1)};$('prev').onclick=function(){go(st-1)};$('cp').onclick=function(){copyTxt(this,$('out').textContent,'Kopieer')};go(0);msg();
+</script></body></html>

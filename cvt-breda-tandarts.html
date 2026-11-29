@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Centrum voor Tandheelkunde Breda – Demo-ontwerp</title>
+<meta name="description" content="Demo-ontwerp voor Centrum voor Tandheelkunde Breda: duidelijke behandelingen, live openingstijden en een klachtenwijzer die uw aanvraag al voorbereidt.">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;700&display=swap');
+/* DESIGN: tandartspraktijk, helder en vertrouwd. Kleur (voorstel, afgeleid van groen-wit in hun logobestanden, niet geverifieerd): kelp #1F5A4C, muntmist #DDF0E8, krijt #F7FAF8, houtskool #16211D, koraal #E4694F (alleen actie), citroenzest #F1E27A (kleine accenten).
+   Type: Bricolage Grotesque (groot, met karakter) + Figtree (leesbaar).
+   STRUCTUUR: diagonale snede onder de hero, groot SVG-gebit dat rechts uit beeld loopt (bleed), asymmetrisch behandelblok (bento) met een klachtenwijzer die over de rand heen valt (overlap).
+   MOTION: (1) gebit-contour tekent zich bij het laden + live open/gesloten, (2) scroll-reveal met stagger. Reduced motion gerespecteerd. */
+html{overflow-x:hidden;scroll-behavior:smooth}
+*{box-sizing:border-box;margin:0;padding:0}
+body{overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit}img{max-width:100%}
+:focus-visible{outline:3px solid var(--acc,#06f);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.pg{position:fixed;top:0;left:0;height:3px;width:0;background:var(--acc,#06f);z-index:90}
+.demo-bar{font-size:.82rem;text-align:center;padding:8px 16px}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i,0)*70ms)}
+.reveal.is-visible{opacity:1;transform:none}
+.tbc{display:inline-block;background:rgba(128,128,128,.16);border-radius:6px;padding:1px 8px;font-size:.82em}
+footer.ft{padding:30px 0;font-size:.85rem;opacity:.75}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+
+:root{--kelp:#1F5A4C;--mist:#DDF0E8;--krijt:#F7FAF8;--kool:#16211D;--koraal:#E4694F;--zest:#F1E27A;--acc:#E4694F}
+body{font-family:'Figtree',system-ui,sans-serif;background:var(--krijt);color:var(--kool);font-size:17px;line-height:1.65}
+h1,h2,h3{font-family:'Bricolage Grotesque',system-ui,sans-serif;line-height:1.02;letter-spacing:-.02em}
+.demo-bar{background:var(--kool);color:#d7e6df}
+.btn{display:inline-block;padding:14px 26px;border-radius:12px;font:700 1rem 'Figtree',sans-serif;text-decoration:none;border:2px solid var(--koraal);background:var(--koraal);color:#fff;cursor:pointer;transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-2px);background:#cf573e}
+.btn.lijn{background:transparent;color:var(--kelp);border-color:var(--kelp)}
+.btn.lijn:hover{background:var(--kelp);color:#fff}
+header.top{position:sticky;top:0;z-index:50;background:rgba(247,250,248,.95);backdrop-filter:blur(8px);border-bottom:1px solid #cfe2da}
+.top .wrap{display:flex;justify-content:space-between;align-items:center;height:68px;gap:16px}
+.logo{font:800 1.2rem 'Bricolage Grotesque',sans-serif;text-decoration:none;color:var(--kelp);line-height:1.1}
+.logo small{display:block;font:500 .72rem 'Figtree',sans-serif;color:#4b6a60;letter-spacing:0}
+.top nav{display:flex;gap:24px;align-items:center}.top nav a:not(.btn){text-decoration:none;font-weight:500}.top nav a:not(.btn):hover{color:var(--kelp);text-decoration:underline}
+.top .btn{padding:9px 18px;font-size:.92rem}
+.hero{position:relative;background:var(--kelp);color:#fff;padding:78px 0 150px;clip-path:polygon(0 0,100% 0,100% 82%,0 100%);overflow:hidden}
+.hero .in{position:relative;z-index:2;max-width:620px}
+.live{display:inline-flex;align-items:center;gap:10px;background:rgba(255,255,255,.12);border-radius:999px;padding:7px 16px 7px 12px;font-weight:500;font-size:.95rem;margin-bottom:26px}
+.dot{width:11px;height:11px;border-radius:50%;background:#9aa;box-shadow:0 0 0 0 rgba(241,226,122,.7)}
+.live.open .dot{background:var(--zest);animation:puls 2s infinite}
+@keyframes puls{70%{box-shadow:0 0 0 11px rgba(241,226,122,0)}100%{box-shadow:0 0 0 0 rgba(241,226,122,0)}}
+.hero h1{font-size:clamp(2.6rem,6.4vw,4.9rem);font-weight:800;margin-bottom:22px}
+.hero h1 em{font-style:normal;color:var(--zest)}
+.hero p.lead{font-size:1.18rem;max-width:520px;color:#d6eae2;margin-bottom:32px}
+.hero .acts{display:flex;gap:14px;flex-wrap:wrap}
+.hero .btn.lijn{color:#fff;border-color:#fff}.hero .btn.lijn:hover{background:#fff;color:var(--kelp)}
+.tand{position:absolute;right:-90px;top:10px;width:min(52vw,560px);z-index:1;opacity:.95}
+.tand path{fill:none;stroke:var(--mist);stroke-width:5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:teken 3.2s cubic-bezier(.4,.1,.2,1) forwards}
+.tand path.b{stroke:var(--zest);animation-delay:1.2s}
+@keyframes teken{to{stroke-dashoffset:0}}
+.sec{padding:20px 0 70px}
+.sec h2{font-size:clamp(2rem,4.4vw,3.2rem);font-weight:800;color:var(--kelp);margin-bottom:12px;max-width:640px}
+.sec .sub{max-width:560px;color:#44594f;margin-bottom:38px}
+.bento{margin-bottom:64px;display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+.cel{background:#fff;border:1px solid #cfe2da;border-radius:18px;padding:22px 22px 20px}
+.cel h3{font-size:1.25rem;font-weight:700;color:var(--kelp);margin-bottom:6px}
+.cel p{font-size:.95rem;color:#4a5f56}
+.cel.a{grid-column:span 3;background:var(--mist);border-color:var(--mist)}
+.cel.b{grid-column:span 3}.cel.e{grid-column:span 2}
+.cel.c{grid-column:span 2}
+.cel.d{grid-column:span 4;background:var(--kelp);color:#fff;border-color:var(--kelp)}
+.cel.d h3{color:var(--zest)}.cel.d p{color:#cfe5dc}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.tags span{background:rgba(255,255,255,.14);border-radius:999px;padding:4px 12px;font-size:.88rem}
+.wijzer{position:relative;margin-top:-28px;background:#fff;border:2px solid var(--kelp);border-radius:22px;padding:30px;display:grid;grid-template-columns:1fr 1fr;gap:30px;box-shadow:10px 10px 0 var(--mist)}
+.wijzer h2{font-size:clamp(1.7rem,3.4vw,2.4rem);margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:9px;margin:16px 0 8px}
+.chips input{position:absolute;opacity:0;pointer-events:none}
+.chips label{border:2px solid #b9d3c8;border-radius:999px;padding:8px 16px;cursor:pointer;font-weight:500;transition:all .2s}
+.chips input:checked+label{background:var(--kelp);border-color:var(--kelp);color:#fff}
+.chips input:focus-visible+label{outline:3px solid var(--koraal);outline-offset:2px}
+.veld{display:block;margin-top:14px;font-weight:700;font-size:.92rem}
+.veld input,.veld select,.veld textarea{display:block;width:100%;margin-top:5px;padding:11px 13px;border:2px solid #b9d3c8;border-radius:10px;font:inherit;background:#fff}
+.uitleg{background:var(--mist);border-radius:14px;padding:16px 18px;margin-bottom:16px;min-height:96px}
+.uitleg b{display:block;color:var(--kelp);margin-bottom:4px}
+.pv{background:var(--krijt);border:1px dashed #9cc1b3;border-radius:12px;padding:14px 16px;font-size:.9rem;white-space:pre-wrap;margin-bottom:14px}
+.pv b{display:block;font-size:.78rem;color:#4b6a60;margin-bottom:6px}
+.knop-rij{display:flex;gap:10px;flex-wrap:wrap}
+.uren{display:grid;grid-template-columns:1.1fr .9fr;gap:34px;padding:70px 0}
+.uren ul{list-style:none;margin-top:16px}
+.uren li{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid #cfe2da;font-weight:500}
+.uren li.nu{color:var(--kelp);font-weight:700;background:linear-gradient(90deg,var(--mist),transparent);padding-left:10px}
+.contact p{margin-bottom:10px}.contact a{color:var(--kelp);font-weight:700}
+.tbc{background:var(--zest);color:#3b3500}
+footer.ft{background:var(--kool);color:#a9bdb4}
+@media (max-width:820px){.bento{grid-template-columns:1fr}.cel.a,.cel.b,.cel.c,.cel.d,.cel.e{grid-column:auto}.wijzer,.uren{grid-template-columns:1fr}.tand{width:300px;right:-90px;opacity:.5}.top nav a:not(.btn){display:none}.hero{padding-bottom:120px}}
+</style>
+</head>
+<body>
+<div class="pg" id="pg"></div>
+<div class="demo-bar">Dit is een demo-ontwerp, geen officiële website van Centrum voor Tandheelkunde Breda.</div>
+<header class="top"><div class="wrap">
+  <a class="logo" href="#top">Centrum voor Tandheelkunde<small>Breda</small></a>
+  <nav><a href="#behandelingen">Behandelingen</a><a href="#wijzer">Klachtenwijzer</a><a href="#tijden">Openingstijden</a><a class="btn" href="tel:0765225919">Bel 076 5225 919</a></nav>
+</div></header>
+
+<section class="hero" id="top">
+  <svg class="tand" viewBox="0 0 400 420" aria-hidden="true">
+    <path d="M70 90c10-40 60-52 95-34 20 10 45 10 65-2 40-22 95-4 105 40 8 36-12 64-20 98-8 38-8 92-30 128-12 20-30 14-36-8-8-30-12-72-44-72s-36 42-44 72c-6 22-26 28-38 8-22-36-22-90-30-128-8-34-34-60-23-102z"/>
+    <path class="b" d="M150 120c20 14 76 14 100 0M130 170c26 20 114 20 140 0"/>
+  </svg>
+  <div class="wrap"><div class="in">
+    <div class="live" id="live"><span class="dot"></span><span id="livetxt">Openingstijden laden…</span></div>
+    <h1>Tandarts in Breda, <em>zonder wachtlijst</em></h1>
+    <p class="lead">Van periodieke controle tot implantaten: Centrum voor Tandheelkunde Breda helpt u met een klacht, een controle of een verandering van uw gebit.</p>
+    <div class="acts"><a class="btn" href="#wijzer">Klacht doorgeven</a><a class="btn lijn" href="#tijden">Openingstijden</a></div>
+  </div></div>
+</section>
+
+<section class="sec" id="behandelingen"><div class="wrap">
+  <h2 class="reveal">Wat we voor uw gebit doen</h2>
+  <p class="sub reveal">De behandelingen die de praktijk op haar eigen website noemt, overzichtelijk bij elkaar. Uitleg per behandeling vult de praktijk zelf aan.</p>
+  <div class="bento">
+    <div class="cel a reveal"><h3>Controle en preventie</h3><p>Periodieke controle, mondhygiënist en preventie: problemen vroeg zien, voordat ze pijn doen.</p></div>
+    <div class="cel b reveal"><h3>Kindertandheelkunde</h3><p>Een rustig eerste bezoek voor de kleinsten. <span class="tbc">nog in te vullen: vanaf welke leeftijd</span></p></div>
+    <div class="cel c reveal"><h3>Vullingen</h3><p>Een gaatje netjes herstellen.</p></div>
+    <div class="cel c reveal"><h3>Wortelkanaal</h3><p>Wortelkanaalbehandeling om een tand te behouden.</p></div>
+    <div class="cel c reveal"><h3>Parodontitis</h3><p>Behandeling van tandvleesaandoeningen.</p></div>
+    <div class="cel d reveal"><h3>Vervangen en verfraaien</h3><p>Voor als een tand ontbreekt of u tevreden wilt zijn over uw glimlach.</p>
+      <div class="tags"><span>Implantaten</span><span>Facings</span><span>Tanden bleken</span><span>Frameprotheses</span></div></div>
+    <div class="cel e reveal"><h3>Tand of kies trekken</h3><p>Als behouden niet meer kan, regelt de praktijk het trekken. <span class="tbc">nog in te vullen: verdoving en nazorg</span></p></div>
+  </div>
+
+  <div class="wijzer reveal" id="wijzer">
+    <div>
+      <h2>Wat speelt er?</h2>
+      <p>Kies uw klacht. U ziet welke behandeling meestal past en uw bericht aan de praktijk is al ingevuld. Dat scheelt een telefoontje.</p>
+      <div class="chips" id="chips"></div>
+      <div class="uitleg" id="uitleg" aria-live="polite"></div>
+    </div>
+    <div>
+      <label class="veld">Uw naam<input id="nm" autocomplete="name" placeholder="Voor- en achternaam"></label>
+      <label class="veld">Telefoon of e-mail<input id="ph" autocomplete="tel" placeholder="Waar kunnen we u bereiken"></label>
+      <label class="veld">Al patiënt bij de praktijk?<select id="pat"><option>Ja, ik ben al patiënt</option><option>Nee, ik wil me inschrijven</option></select></label>
+      <div class="pv" id="pv" style="margin-top:16px"></div>
+      <div class="knop-rij"><a class="btn" id="mail" href="#">Stuur per e-mail</a><button class="btn lijn" id="copy" type="button">Kopieer bericht</button></div>
+      <p class="mono" id="cp" style="font-size:.85rem;margin-top:8px;min-height:20px" role="status"></p>
+    </div>
+  </div>
+</div></section>
+
+<section class="wrap uren" id="tijden">
+  <div>
+    <h2 style="font-size:clamp(1.8rem,3.6vw,2.6rem);font-weight:800;color:var(--kelp)" class="reveal">Openingstijden</h2>
+    <ul id="uurlijst" class="reveal"></ul>
+    <p style="margin-top:14px;font-size:.9rem"><span class="tbc">te bevestigen met de praktijk: op hun site staat zowel dat ze nieuwe patiënten aannemen als dat ze tijdelijk niemand aannemen</span></p>
+  </div>
+  <div class="contact reveal">
+    <h2 style="font-size:1.5rem;font-weight:800;color:var(--kelp);margin-bottom:12px">Contact</h2>
+    <p>Monseigneur de Vetstraat 112<br>4817 JP Breda</p>
+    <p><a href="tel:0765225919">076 5225 919</a></p>
+    <p><a href="mailto:info@cvt-breda.nl">info@cvt-breda.nl</a></p>
+    <p><span class="tbc">nog in te vullen: parkeren en bereikbaarheid</span></p>
+    <p style="margin-top:14px"><a class="btn lijn" href="https://www.google.com/maps/search/?api=1&query=Monseigneur+de+Vetstraat+112+Breda" rel="noopener">Route in Google Maps</a></p>
+  </div>
+</section>
+<footer class="ft"><div class="wrap">Demo-ontwerp gemaakt voor Centrum voor Tandheelkunde Breda. Gegevens uit de huidige website van de praktijk; open punten zijn gemarkeerd.</div></footer>
+
+<script>
+/* MOTION: SVG-gebit tekent zich, live open/gesloten, scroll-reveal met stagger. */
+var $=function(i){return document.getElementById(i)};
+var pg=$('pg');addEventListener('scroll',function(){var h=document.documentElement;pg.style.width=(h.scrollTop/Math.max(1,h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('is-visible');io.unobserve(e.target)}})},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(function(el,k){el.style.setProperty('--i',k%4);io.observe(el)});
+function copyTxt(btn,txt,label){var d=function(){btn.textContent='Gekopieerd';setTimeout(function(){btn.textContent=label||'Kopieer'},1800)};if(navigator.clipboard){navigator.clipboard.writeText(txt).then(d,d)}else{var t=document.createElement('textarea');t.value=txt;document.body.appendChild(t);t.select();try{document.execCommand('copy')}catch(e){}document.body.removeChild(t);d()}}
+function nlNow(){var p=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Amsterdam',weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date()),o={};p.forEach(function(x){o[x.type]=x.value});var dm={Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6};return{d:dm[o.weekday],m:(+o.hour%24)*60+(+o.minute)}}
+function hm(s){var a=s.split(':');return(+a[0])*60+(+a[1])}
+/* H: {dag(0-6): ['09:00','18:00']} */
+function openState(H){var n=nlNow(),h=H[n.d];if(h&&n.m>=hm(h[0])&&n.m<hm(h[1]))return{open:true,txt:'Nu open tot '+h[1]};for(var k=0;k<8;k++){var dd=(n.d+k)%7,x=H[dd];if(x&&(k>0||n.m<hm(x[0]))){var nm=['zondag','maandag','dinsdag','woensdag','donderdag','vrijdag','zaterdag'][dd];return{open:false,txt:'Gesloten, open '+(k===0?'vandaag':k===1?'morgen':nm)+' om '+x[0]}}}return{open:false,txt:'Gesloten'}}
+
+var H={1:['08:00','20:30'],2:['08:00','17:00'],3:['08:00','17:00'],4:['08:00','17:00'],5:['08:00','17:00']};
+var DAGEN=['Zondag','Maandag','Dinsdag','Woensdag','Donderdag','Vrijdag','Zaterdag'];
+(function(){
+  var s=openState(H),l=$('live');l.className='live'+(s.open?' open':'');$('livetxt').textContent=s.txt;
+  var ul=$('uurlijst'),n=nlNow();
+  [1,2,3,4,5,6,0].forEach(function(d){var li=document.createElement('li');if(d===n.d)li.className='nu';
+    li.innerHTML='<span>'+DAGEN[d]+'</span><span>'+(H[d]?H[d][0]+' – '+H[d][1]:'Gesloten')+'</span>';ul.appendChild(li)});
+  var K={
+   'Pijn of gevoelige tand':['Controle, vulling of wortelkanaal','Een tandarts kijkt eerst wat de oorzaak is. Dat kan een gaatje zijn (vulling) of een ontstoken zenuw (wortelkanaalbehandeling).'],
+   'Tandvlees bloedt':['Mondhygiënist en parodontitis-zorg','Bloedend tandvlees is vaak een teken van ontsteking. De mondhygiënist en eventueel een parodontitis-behandeling kunnen helpen.'],
+   'Controle en gebitsreiniging':['Periodieke controle en mondhygiënist','Eén keer per jaar of vaker, afhankelijk van uw mond. De tandarts bepaalt het interval.'],
+   'Ontbrekende of gebroken tand':['Implantaat, frameprothese of facing','Er zijn meerdere opties. Wat past hangt af van de plek en uw wensen; de tandarts legt uit wat mogelijk is.'],
+   'Wittere tanden':['Tanden bleken','Bleken kan alleen na controle van uw gebit.'],
+   'Mijn kind heeft een afspraak nodig':['Kindertandheelkunde','De praktijk heeft een aanbod voor kinderen. Noem de leeftijd in uw bericht.']
+  };
+  var keys=Object.keys(K),cb=$('chips'),sel=keys[0];
+  keys.forEach(function(k,i){var inp=document.createElement('input'),lb=document.createElement('label');inp.type='radio';inp.name='kl';inp.id='k'+i;inp.checked=i===0;lb.htmlFor='k'+i;lb.textContent=k;
+    inp.addEventListener('change',function(){sel=k;up()});cb.appendChild(inp);cb.appendChild(lb)});
+  function msg(){var nm=$('nm').value.trim()||'(naam)',ph=$('ph').value.trim();
+    return 'Beste Centrum voor Tandheelkunde Breda,\n\nIk wil graag een afspraak maken.\nKlacht of vraag: '+sel.toLowerCase()+'.\n'+$('pat').value+'.'+(ph?'\nBereikbaar op: '+ph+'.':'')+'\n\nMet vriendelijke groet,\n'+nm}
+  function up(){var k=K[sel];$('uitleg').innerHTML='<b>'+k[0]+'</b>'+k[1]+' <span class="tbc">indicatie, geen diagnose</span>';
+    $('pv').innerHTML='<b>Uw bericht</b>'+msg().replace(/&/g,'&amp;').replace(/</g,'&lt;');
+    $('mail').href='mailto:info@cvt-breda.nl?subject='+encodeURIComponent('Afspraak: '+sel)+'&body='+encodeURIComponent(msg())}
+  ['nm','ph','pat'].forEach(function(i){$(i).addEventListener('input',up)});up();
+  $('copy').addEventListener('click',function(){var m=msg();copyTxt($('copy'),m,'Kopieer bericht');$('cp').textContent='Plak het bericht in een e-mail.'});
+})();
+</script>
+</body>
+</html>

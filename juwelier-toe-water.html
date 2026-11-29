@@ -1,0 +1,214 @@
+<!DOCTYPE html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Juwelier toe Water – Breda (demo)</title>
+<meta name="description" content="Demo-ontwerp voor Juwelier toe Water, Veemarktstraat 20 in Breda: zie of de winkel open is, probeer je gravure uit en geef een reparatie gestructureerd door.">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Italiana&family=Red+Hat+Text:wght@400;500;700&display=swap');
+/* DESIGN: binnenstadsjuwelier aan het water. Kleuren: grachtblauw #15324A, parelwit #F2F1EC, zilvergrijs #B7C0C4, oud goud #B4873A, lakrood #8E2A24 (zegelring).
+   Type: Italiana (gegraveerd, hoog contrast) + Red Hat Text. STRUCTUUR: golvende hero-snede, gravure-ring die zich laat graveren (memorabel moment), asymmetrische dienstenbento met overlap, reparatie-aanvraag, merkenmarquee. */
+:root{--canal:#15324A;--pearl:#F2F1EC;--silver:#B7C0C4;--gold:#B4873A;--wax:#8E2A24;--acc:#B4873A}
+html{overflow-x:hidden;scroll-behavior:smooth}
+*{box-sizing:border-box;margin:0;padding:0}
+body{overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit}img{max-width:100%}
+:focus-visible{outline:3px solid var(--acc,#06f);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.pg{position:fixed;top:0;left:0;height:3px;width:0;background:var(--acc,#06f);z-index:90}
+.demo-bar{font-size:.82rem;text-align:center;padding:8px 16px}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i,0)*70ms)}
+.reveal.is-visible{opacity:1;transform:none}
+.tbc{display:inline-block;background:rgba(128,128,128,.16);border-radius:6px;padding:1px 8px;font-size:.82em}
+footer.ft{padding:30px 0;font-size:.85rem;opacity:.75}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+
+body{font:17px/1.6 'Red Hat Text',system-ui,sans-serif;background:var(--pearl);color:var(--canal)}
+.demo-bar{background:var(--canal);color:var(--pearl)}
+h1,h2,h3{font-family:'Italiana',Georgia,serif;font-weight:400;line-height:1.02;letter-spacing:.01em}
+.btn{display:inline-block;padding:13px 22px;font:inherit;font-weight:700;text-decoration:none;border:1.5px solid currentColor;border-radius:999px;cursor:pointer;background:transparent;color:inherit}
+.btn.p{background:var(--gold);border-color:var(--gold);color:#1b1408}.btn.p:hover{background:var(--pearl);border-color:var(--pearl)}
+header.top{position:absolute;top:34px;left:0;right:0;z-index:5;color:var(--pearl)}
+header.top .wrap{display:flex;justify-content:space-between;align-items:center;height:76px;gap:14px}
+.logo{text-decoration:none;font-family:'Italiana';font-size:1.6rem;line-height:1}.logo small{display:block;font:500 .74rem 'Red Hat Text';opacity:.8;margin-top:4px}
+.open{display:flex;align-items:center;gap:9px;font-weight:700;font-size:.88rem;border:1px solid rgba(242,241,236,.35);padding:8px 14px;border-radius:99px}
+.dot{width:9px;height:9px;border-radius:50%;background:#8d979b}.dot.on{background:#8FD3A4;animation:pulse 1.8s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(143,211,164,.7)}100%{box-shadow:0 0 0 10px rgba(143,211,164,0)}}
+.hero{background:var(--canal);color:var(--pearl);padding:150px 0 170px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:90px;background:var(--pearl);clip-path:path('M0,60 C240,10 420,95 720,48 C1000,5 1200,80 1600,30 L1600,90 L0,90 Z')}
+.hero .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(3rem,8vw,7rem)}.hero p{max-width:30em;margin:22px 0 30px;font-size:1.1rem;opacity:.92}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+.since{border:1px solid rgba(183,192,196,.5);padding:28px;border-radius:200px 200px 18px 18px;text-align:center}
+.since b{display:block;font:400 clamp(4rem,9vw,6.5rem)/1 'Italiana';color:var(--gold)}
+.since dl{display:grid;grid-template-columns:auto auto;gap:4px 14px;text-align:left;margin:16px auto 0;width:max-content;font-size:.92rem}
+.since .today{color:var(--gold);font-weight:700}
+section.s{padding:90px 0}.s h2{font-size:clamp(2.4rem,5.4vw,4rem);margin-bottom:14px}.lead{max-width:36em;margin-bottom:34px}
+/* gravure */
+.grav{display:grid;grid-template-columns:1.1fr .9fr;gap:0;background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(21,50,74,.35);margin-top:-150px;position:relative;z-index:2}
+.grav .stage{background:radial-gradient(circle at 50% 40%,#fff 0,#E7E6DF 70%);padding:26px;display:flex;align-items:center;justify-content:center}
+.grav svg{width:100%;max-width:520px;display:block}
+.band{fill:none;stroke-width:46}.band.gold{stroke:url(#gG)}.band.silver{stroke:url(#gS)}
+.etch{font:600 21px 'Red Hat Text';letter-spacing:.12em;fill:#5b4319;opacity:.85}.etch.script{font:400 26px 'Italiana';letter-spacing:.06em}
+.etch.on-silver{fill:#4a5458}
+.laser{fill:#fff;filter:drop-shadow(0 0 6px #ffd27a)}
+.gctl{padding:32px}.gctl h3{font-size:2rem;margin-bottom:6px}
+label{font-weight:700;display:block;margin-top:14px;font-size:.9rem}
+input,select,textarea{width:100%;font:inherit;padding:11px 12px;border:1.5px solid var(--silver);border-radius:10px;background:#fff;color:var(--canal);margin-top:5px}
+input:focus,select:focus,textarea:focus{border-color:var(--canal)}
+.seg{display:flex;gap:8px;margin-top:6px;flex-wrap:wrap}.seg button{flex:1;min-width:90px;padding:10px;border:1.5px solid var(--silver);border-radius:10px;background:#fff;font:inherit;cursor:pointer;color:var(--canal)}
+.seg button[aria-pressed=true]{background:var(--canal);border-color:var(--canal);color:var(--pearl)}
+.cnt{font-size:.8rem;opacity:.7;text-align:right}
+.note{font-size:.84rem;opacity:.8;margin-top:10px}
+/* diensten */
+.bento{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
+.bento>div{padding:28px;border-radius:18px}
+.b1{grid-column:1/8;grid-row:span 2;background:var(--canal);color:var(--pearl)}.b1 h3{font-size:2.6rem;color:var(--gold)}
+.b2{grid-column:8/13;background:var(--wax);color:var(--pearl);transform:translateY(-36px)}
+.b3{grid-column:8/13;background:#fff;border:1.5px solid var(--silver);margin-top:-36px}
+.b4{grid-column:1/6;background:#fff;border:1.5px solid var(--silver)}
+.b5{grid-column:6/13;background:var(--silver)}
+.bento h3{font-size:1.75rem;margin-bottom:8px}
+.bento ul{list-style:none;margin-top:10px}.bento li{padding:6px 0;border-bottom:1px solid rgba(242,241,236,.18)}
+.b4 li,.b5 li{border-color:rgba(21,50,74,.15)}
+/* reparatie */
+.rep{display:grid;grid-template-columns:1fr 1fr;border:1.5px solid var(--canal);border-radius:22px;overflow:hidden}
+.rf{padding:32px;background:#fff}.ro{padding:32px;background:var(--canal);color:var(--pearl)}
+.ro h3{font-size:1.9rem;margin-bottom:6px;color:var(--gold)}
+.out{border:1px dashed rgba(242,241,236,.5);border-radius:12px;padding:14px;white-space:pre-wrap;font-size:.88rem;margin:12px 0;min-height:190px}
+.ro .btn{color:var(--pearl)}
+.chk{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;margin-top:6px}.chk label{font-weight:500;margin:0;display:flex;gap:8px;align-items:center}.chk input{width:auto;margin:0}
+/* merken */
+.mq{overflow:hidden;border-block:1.5px solid var(--canal);padding:22px 0;white-space:nowrap}
+.mq .t{display:inline-flex;gap:56px;animation:mq 32s linear infinite;font:400 2.2rem 'Italiana'}
+.mq .t span:nth-child(odd){color:var(--gold)}
+@keyframes mq{to{transform:translateX(-50%)}}
+/* bezoek */
+.visit{display:grid;grid-template-columns:.9fr 1.1fr;gap:34px;align-items:start}
+.visit .c{background:#fff;border-radius:18px;padding:30px;border:1.5px solid var(--silver)}
+.visit dl{display:grid;grid-template-columns:auto 1fr;gap:8px 18px}.visit dt{font-weight:700}
+.story{font:400 clamp(1.6rem,3.2vw,2.4rem)/1.2 'Italiana'}
+.story em{font-style:normal;color:var(--wax)}
+footer.ft{border-top:1.5px solid var(--canal)}
+@media(max-width:900px){.hero{padding:140px 0 150px}.hero .wrap,.grav,.rep,.visit{grid-template-columns:1fr}.grav{margin-top:-110px}.since{border-radius:18px}
+.bento>div{grid-column:1/-1!important;grid-row:auto!important;transform:none!important;margin:0!important}.open .l{display:none}.chk{grid-template-columns:1fr}}
+@media(max-width:600px){header.top{top:56px}.open{font-size:.8rem;padding:6px 11px}}
+@media(max-width:420px){.logo small{display:none}.logo{font-size:1.3rem}.gctl,.rf,.ro{padding:22px}}
+@media (prefers-reduced-motion:reduce){.mq .t{animation:none}}
+</style></head><body>
+<div class="pg" id="pg"></div>
+<div class="demo-bar">Demo-ontwerp, gemaakt als voorstel voor Juwelier toe Water. Geen officiële website.</div>
+<header class="top"><div class="wrap"><a class="logo" href="#">Juwelier toe Water<small>Veemarktstraat 20 · Breda</small></a>
+<div class="open" aria-live="polite"><span class="dot" id="dot"></span><span id="st">Openingstijden</span></div></div></header>
+
+<section class="hero"><div class="wrap">
+<div class="reveal"><h1>Ringen die een leven lang meegaan.</h1>
+<p>Sinds mei 1989 in de binnenstad van Breda. Hans toe Water is goud- en zilversmid; samen met Monique helpen jullie hier met trouwringen, aanzoeksringen, zegelringen en reparaties.</p>
+<div class="row"><a class="btn p" href="#gravure">Probeer je gravure</a><a class="btn" href="#reparatie">Reparatie aanmelden</a></div></div>
+<div class="since reveal"><span>Sinds</span><b>1989</b><dl id="hrs">
+<dt data-d="2">Dinsdag</dt><dd data-d="2">10:00 – 17:30</dd><dt data-d="3">Woensdag</dt><dd data-d="3">10:00 – 17:30</dd><dt data-d="4">Donderdag</dt><dd data-d="4">10:00 – 17:30</dd><dt data-d="5">Vrijdag</dt><dd data-d="5">10:00 – 17:30</dd><dt data-d="6">Zaterdag</dt><dd data-d="6">10:00 – 17:00</dd><dt data-d="1">Maandag</dt><dd data-d="1">gesloten</dd><dt data-d="0">Zondag</dt><dd data-d="0">gesloten</dd></dl>
+<p class="note">Koopzondagen: <span class="tbc">nog in te vullen</span></p></div>
+</div></section>
+
+<section id="gravure"><div class="wrap">
+<div class="grav reveal" id="gravBox">
+<div class="stage"><svg viewBox="0 0 520 330" role="img" aria-labelledby="rt"><title id="rt">Voorbeeld van een gegraveerde ring</title>
+<defs><linearGradient id="gG" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#E9CB86"/><stop offset=".45" stop-color="#C79A45"/><stop offset=".7" stop-color="#F3DDA4"/><stop offset="1" stop-color="#9C7330"/></linearGradient>
+<linearGradient id="gS" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#F4F6F7"/><stop offset=".45" stop-color="#AEB8BC"/><stop offset=".7" stop-color="#E8ECEE"/><stop offset="1" stop-color="#8B969B"/></linearGradient>
+<path id="arc" d="M70,180 A190,92 0 0 0 450,180"/></defs>
+<ellipse cx="260" cy="160" rx="190" ry="92" class="band gold" id="band" opacity=".55"/>
+<path d="M70,160 A190,92 0 0 0 450,160" class="band gold" id="bandF"/>
+<text class="etch" id="etch"><textPath href="#arc" startOffset="50%" text-anchor="middle" id="tp">Voor altijd · 2027</textPath></text>
+<circle r="5" class="laser" id="laser" cx="-20" cy="-20"/>
+</svg></div>
+<div class="gctl"><h3>Zo staat jouw tekst erin</h3>
+<p>Typ de gravure voor je trouw- of aanzoeksring en kies metaal en letter. De aanvraag gaat met je tekst mee, dan hoeft niemand iets over te typen.</p>
+<label for="gt">Tekst in de ring</label><input id="gt" maxlength="28" value="Voor altijd · 2027" autocomplete="off"><div class="cnt"><span id="gc">18</span>/28 tekens <span class="tbc">max. aantal: nog in te vullen</span></div>
+<label>Metaal</label><div class="seg" id="metal"><button type="button" aria-pressed="true" data-v="gold">Geelgoud</button><button type="button" aria-pressed="false" data-v="silver">Witgoud / zilver</button></div>
+<label>Letter</label><div class="seg" id="font"><button type="button" aria-pressed="true" data-v="block">Strak</button><button type="button" aria-pressed="false" data-v="script">Sierlijk</button></div>
+<p class="note">Graveren en laseren doen ze in de winkel. Prijs en levertijd: <span class="tbc">nog in te vullen</span></p>
+<div class="row" style="margin-top:16px"><a class="btn p" id="gMail" href="#" style="color:#1b1408">Gravure-aanvraag mailen</a></div>
+</div></div>
+</div></section>
+
+<section class="s" id="diensten"><div class="wrap">
+<h2 class="reveal">Alles wat een sieraad nodig heeft</h2>
+<p class="lead reveal">Van de ring die je samen uitzoekt tot het horlogebandje dat stuk is. Dit staat op hun eigen website.</p>
+<div class="bento">
+<div class="b1 reveal"><h3>Trouw- en aanzoeksringen</h3><p>Al meer dan dertig jaar een specialiteit van de zaak, met een uitgebreide briljant-collectie.</p>
+<ul><li>Merken: Aurodesign, Amici, Humphrey en Quinn</li><li>Sieraden met diamant</li><li>Gravure en laser in eigen huis</li></ul>
+<div class="row" style="margin-top:20px"><a class="btn" href="#bezoek">Kom langs om te passen</a></div></div>
+<div class="b2 reveal"><h3>Zegelringen</h3><p>Met of zonder familiewapen, gemaakt door een goudsmid.</p></div>
+<div class="b3 reveal"><h3>Assieraden</h3><p>Een herinnering verwerkt in een ring of hanger, met zorg en rust.</p></div>
+<div class="b4 reveal"><h3>Reparatie</h3><ul><li>Goud en zilver repareren</li><li>Sieraden polijsten en schoonmaken</li></ul></div>
+<div class="b5 reveal"><h3>Horloges</h3><ul><li>Batterij vervangen</li><li>Horlogeband vervangen</li><li>Horlogereparatie</li><li>Rolf Cremer, KYBOE en meer in de winkel</li></ul></div>
+</div></div></section>
+
+<div class="mq" aria-hidden="true"><div class="t"><span>Aurodesign</span><span>Amici</span><span>Humphrey</span><span>Quinn</span><span>Rolf Cremer</span><span>KYBOE</span><span>Sternglas</span><span>TWISS</span><span>Minioro</span><span>Bauer Basics</span><span>Aurodesign</span><span>Amici</span><span>Humphrey</span><span>Quinn</span><span>Rolf Cremer</span><span>KYBOE</span><span>Sternglas</span><span>TWISS</span><span>Minioro</span><span>Bauer Basics</span></div></div>
+
+<section class="s" id="reparatie"><div class="wrap">
+<h2 class="reveal">Reparatie aanmelden</h2>
+<p class="lead reveal">Vertel vooraf wat er mis is. Dan weten Hans en Monique wat ze kunnen verwachten als je het sieraad komt brengen.</p>
+<div class="rep reveal">
+<div class="rf">
+<label for="rw">Wat moet er gebeuren?</label>
+<select id="rw"><option>Goud of zilver repareren</option><option>Horlogebatterij vervangen</option><option>Horlogeband vervangen</option><option>Horloge repareren</option><option>Polijsten en schoonmaken</option><option>Ring vergroten of verkleinen</option><option>Graveren of laseren</option><option>Anders</option></select>
+<label>Om wat voor stuk gaat het?</label>
+<div class="chk"><label><input type="checkbox" value="ring"> Ring</label><label><input type="checkbox" value="ketting"> Ketting / hanger</label><label><input type="checkbox" value="armband"> Armband</label><label><input type="checkbox" value="oorbellen"> Oorbellen</label><label><input type="checkbox" value="horloge"> Horloge</label><label><input type="checkbox" value="erfstuk"> Erfstuk</label></div>
+<label for="rd">Omschrijving</label><textarea id="rd" rows="3" placeholder="Bijv. sluiting van gouden schakelarmband zit los"></textarea>
+<label for="rn">Naam</label><input id="rn" autocomplete="name">
+<label for="rt2">Telefoon</label><input id="rt2" type="tel" autocomplete="tel">
+<label for="rk">Wanneer kom je het brengen?</label><select id="rk"></select>
+</div>
+<div class="ro"><h3>Je bericht</h3><p class="note">Zo komt het binnen bij info@juweliertoewater.nl</p>
+<div class="out" id="out" aria-live="polite"></div>
+<div class="row"><a class="btn p" id="rMail" href="#" style="color:#1b1408">Versturen per e-mail</a><button class="btn" type="button" id="rCopy">Kopieer</button></div>
+<p class="note">Of bel de winkel: <a href="tel:+31765143914">076 514 39 14</a></p></div>
+</div></div></section>
+
+<section class="s" id="bezoek" style="padding-top:20px"><div class="wrap visit">
+<div class="reveal"><p class="story">Een juwelier waar de eigenaar zelf achter de werkbank staat, al bijna veertig jaar aan de Veemarktstraat.</p>
+<p style="margin-top:18px">Liever eerst rondkijken? De verkoopsite van de zaak staat op <a href="https://mijnjuwelier.online/">mijnjuwelier.online</a>.</p></div>
+<div class="c reveal"><dl>
+<dt>Adres</dt><dd>Veemarktstraat 20<br>4811 ZE Breda</dd>
+<dt>Telefoon</dt><dd><a href="tel:+31765143914">076 514 39 14</a></dd>
+<dt>E-mail</dt><dd><a href="mailto:info@juweliertoewater.nl">info@juweliertoewater.nl</a></dd>
+<dt>Volg</dt><dd><a href="https://www.instagram.com/toewaterjuwelier/">Instagram</a> · <a href="https://www.facebook.com/juwelier-toeWater-200907706619655/">Facebook</a></dd>
+<dt>Reviews</dt><dd><span class="tbc">nog in te vullen</span></dd>
+</dl><div class="row" style="margin-top:18px"><a class="btn" href="https://www.google.com/maps/search/?api=1&query=Veemarktstraat+20+4811+ZE+Breda">Route</a></div></div>
+</div></section>
+
+<footer class="ft"><div class="wrap">Juwelier toe Water · Monique en Hans toe Water · KvK 51918994 · Demo-ontwerp, geen officiële website.</div></footer>
+
+<script>
+var $=function(i){return document.getElementById(i)};
+var pg=$('pg');addEventListener('scroll',function(){var h=document.documentElement;pg.style.width=(h.scrollTop/Math.max(1,h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('is-visible');io.unobserve(e.target)}})},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(function(el,k){el.style.setProperty('--i',k%4);io.observe(el)});
+function copyTxt(btn,txt,label){var d=function(){btn.textContent='Gekopieerd';setTimeout(function(){btn.textContent=label||'Kopieer'},1800)};if(navigator.clipboard){navigator.clipboard.writeText(txt).then(d,d)}else{var t=document.createElement('textarea');t.value=txt;document.body.appendChild(t);t.select();try{document.execCommand('copy')}catch(e){}document.body.removeChild(t);d()}}
+function nlNow(){var p=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Amsterdam',weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date()),o={};p.forEach(function(x){o[x.type]=x.value});var dm={Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6};return{d:dm[o.weekday],m:(+o.hour%24)*60+(+o.minute)}}
+function hm(s){var a=s.split(':');return(+a[0])*60+(+a[1])}
+/* H: {dag(0-6): ['09:00','18:00']} */
+function openState(H){var n=nlNow(),h=H[n.d];if(h&&n.m>=hm(h[0])&&n.m<hm(h[1]))return{open:true,txt:'Nu open tot '+h[1]};for(var k=0;k<8;k++){var dd=(n.d+k)%7,x=H[dd];if(x&&(k>0||n.m<hm(x[0]))){var nm=['zondag','maandag','dinsdag','woensdag','donderdag','vrijdag','zaterdag'][dd];return{open:false,txt:'Gesloten, open '+(k===0?'vandaag':k===1?'morgen':nm)+' om '+x[0]}}}return{open:false,txt:'Gesloten'}}
+
+var H={2:['10:00','17:30'],3:['10:00','17:30'],4:['10:00','17:30'],5:['10:00','17:30'],6:['10:00','17:00']};
+var s=openState(H);$('st').textContent=s.txt;if(s.open)$('dot').classList.add('on');
+var td=nlNow().d;document.querySelectorAll('#hrs [data-d="'+td+'"]').forEach(function(e){e.classList.add('today')});
+/* gravure */
+var metal='gold',font='block',RM=matchMedia('(prefers-reduced-motion:reduce)').matches,arc=document.getElementById('arc'),L=arc.getTotalLength(),tmr;
+function seg(id,cb){document.querySelectorAll('#'+id+' button').forEach(function(b){b.addEventListener('click',function(){document.querySelectorAll('#'+id+' button').forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');cb(b.dataset.v)})})}
+function engrave(full){clearInterval(tmr);var tp=$('tp'),lz=$('laser');if(RM){tp.textContent=full;return}var i=0;tp.textContent='';
+tmr=setInterval(function(){i++;tp.textContent=full.slice(0,i);var f=Math.min(1,.5+(i-full.length/2)/Math.max(1,full.length)*.85);var pt=arc.getPointAtLength(L*Math.max(0,Math.min(1,f)));lz.setAttribute('cx',pt.x);lz.setAttribute('cy',pt.y);if(i>=full.length){clearInterval(tmr);setTimeout(function(){lz.setAttribute('cx',-20)},300)}},70)}
+function paint(){['band','bandF'].forEach(function(id){$(id).setAttribute('class','band '+metal)});$('etch').setAttribute('class','etch'+(font==='script'?' script':'')+(metal==='silver'?' on-silver':''));gmail()}
+function gmail(){var t=$('gt').value.trim();$('gc').textContent=$('gt').value.length;
+var body='Hallo Hans en Monique,\n\nIk wil graag een gravure laten maken.\n\nTekst: '+(t||'-')+'\nMetaal: '+(metal==='gold'?'geelgoud':'witgoud / zilver')+'\nLetter: '+(font==='script'?'sierlijk':'strak')+'\n\nKunnen jullie laten weten wat de prijs en levertijd is?\n\nGroet,';
+$('gMail').href='mailto:info@juweliertoewater.nl?subject='+encodeURIComponent('Gravure-aanvraag')+'&body='+encodeURIComponent(body)}
+seg('metal',function(v){metal=v;paint()});seg('font',function(v){font=v;paint()});
+var deb;$('gt').addEventListener('input',function(){gmail();clearTimeout(deb);deb=setTimeout(function(){engrave($('gt').value||' ')},250)});
+var gio=new IntersectionObserver(function(es){if(es[0].isIntersecting){engrave($('gt').value);gio.disconnect()}},{threshold:.4});gio.observe($('gravBox'));paint();
+/* reparatie */
+var days=['zondag','maandag','dinsdag','woensdag','donderdag','vrijdag','zaterdag'],sel=$('rk'),now=new Date();
+sel.innerHTML='<option>Weet ik nog niet</option>';for(var k=1,c=0;c<6&&k<14;k++){var d=new Date(now.getTime()+k*864e5);if(H[d.getDay()]){var o=document.createElement('option');o.textContent=days[d.getDay()]+' '+d.getDate()+'-'+(d.getMonth()+1);sel.appendChild(o);c++}}
+function msg(){var it=[].slice.call(document.querySelectorAll('.chk input:checked')).map(function(x){return x.value});
+return 'Reparatie-aanmelding\n\nWat: '+$('rw').value+'\nStuk: '+(it.join(', ')||'-')+'\nOmschrijving: '+($('rd').value.trim()||'-')+'\nBrengen op: '+sel.value+'\n\nNaam: '+($('rn').value.trim()||'-')+'\nTelefoon: '+($('rt2').value.trim()||'-')}
+function upd(){var m=msg();$('out').textContent=m;$('rMail').href='mailto:info@juweliertoewater.nl?subject='+encodeURIComponent('Reparatie: '+$('rw').value)+'&body='+encodeURIComponent(m)}
+document.querySelectorAll('.rf input,.rf select,.rf textarea').forEach(function(e){e.addEventListener('input',upd);e.addEventListener('change',upd)});upd();
+$('rCopy').addEventListener('click',function(){copyTxt(this,msg())});
+</script></body></html>
