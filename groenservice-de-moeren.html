@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Groenservice de Moeren · hovenier in Breda</title>
+<meta name="description" content="Demo: Groenservice de Moeren, hovenier voor particulieren en bedrijven in Breda. Vraag een kosteninschatting aan met alles wat Richard nodig heeft.">
+<!--
+PLAN (demo, 2 dec 2026)
+Kleuren: turf #2E2A24, varen #5F7F3A, kalk #EEF0E8, beukenrood #A3472A, lucht #C9DCE3, haver #E4D9B8
+Type: Bricolage Grotesque (display) + Source Sans 3 (tekst)
+Structuur: full-bleed tuinplan-SVG in de hero, overlappende schakelaar Particulier/Bedrijf, asymmetrisch bento voor diensten
+Moment: tuinplan (pad, terras, borders, boom) dat zich tekent bij het laden
+Panelen: schakelaar particulier/bedrijf met de diensten van hun site, kosteninschatting in stappen (mail met alle info), plaats-check "geen voorrijkosten in regio Breda"
+-->
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Source+Sans+3:wght@400;600&display=swap');
+:root{--turf:#2E2A24;--varen:#5F7F3A;--kalk:#EEF0E8;--beuk:#A3472A;--lucht:#C9DCE3;--haver:#E4D9B8;--wit:#fff;--lijn:rgba(46,42,36,.15)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+html,body{overflow-x:clip}
+[hidden]{display:none!important}
+.bar .btn{white-space:nowrap}
+body{font-family:'Source Sans 3',system-ui,sans-serif;background:var(--kalk);color:var(--turf);font-size:18px;line-height:1.55}
+h1,h2,h3,.wm{font-family:'Bricolage Grotesque',system-ui,sans-serif;line-height:1.02}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--beuk);outline-offset:3px}
+.wrap{width:min(1180px,100% - 32px);margin-inline:auto}
+header{position:sticky;top:0;z-index:30;background:var(--kalk);border-bottom:1px solid var(--lijn)}
+.bar{display:flex;justify-content:space-between;align-items:center;height:66px;gap:16px}
+.wm{font-weight:800;font-size:1.25rem;text-decoration:none}
+.wm small{display:block;font:400 .8rem 'Source Sans 3',system-ui,sans-serif;opacity:.7}
+nav{display:flex;align-items:center;gap:22px}
+nav a.nl{text-decoration:none;font-weight:600;font-size:.98rem}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:40px;background:var(--beuk);color:var(--wit);font-weight:600;text-decoration:none;border:0;cursor:pointer;font-size:1rem;font-family:inherit;transition:background .2s,transform .2s}
+.btn:hover{background:#8a3a21;transform:translateY(-2px)}
+.btn.licht{background:var(--wit);color:var(--turf)}
+.btn.licht:hover{background:var(--haver)}
+/* hero */
+.hero{position:relative;background:var(--varen);color:var(--kalk);overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1fr 1fr;min-height:560px;align-items:center;gap:30px;position:relative;z-index:2}
+.hero h1{font-size:clamp(2.7rem,6.4vw,5.4rem);font-weight:800}
+.hero p{font-size:1.2rem;max-width:30ch;margin:22px 0 30px}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap}
+.plan{position:absolute;right:-60px;top:0;bottom:0;width:62%;opacity:1}
+.plan svg{width:100%;height:100%}
+.plan .d{fill:none;stroke:var(--kalk);stroke-width:2.2;stroke-linecap:round;stroke-dasharray:1200;stroke-dashoffset:1200;animation:teken 2.6s ease forwards}
+.plan .d.l2{animation-delay:.5s}.plan .d.l3{animation-delay:1s}.plan .d.l4{animation-delay:1.4s}
+.plan .vul{opacity:0;animation:in .8s ease 2.2s forwards}
+@keyframes teken{to{stroke-dashoffset:0}}
+@keyframes in{to{opacity:1}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--varen) 38%,rgba(95,127,58,.2) 75%,transparent);z-index:1}
+/* schakelaar */
+.switch{background:var(--wit);border-radius:20px;padding:28px;margin-top:-56px;position:relative;z-index:5;box-shadow:0 24px 50px -28px rgba(46,42,36,.45)}
+.seg{display:inline-flex;background:var(--kalk);border-radius:40px;padding:5px;margin-bottom:22px}
+.seg button{border:0;background:transparent;padding:10px 22px;border-radius:40px;font:600 1rem 'Source Sans 3',system-ui,sans-serif;cursor:pointer;color:var(--turf)}
+.seg button[aria-selected=true]{background:var(--turf);color:var(--kalk)}
+.bento{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:14px}
+.tegel{border-radius:16px;padding:22px;background:var(--kalk);min-height:150px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .25s}
+.tegel:hover{transform:translateY(-4px)}
+.tegel h3{font-size:1.35rem;margin-bottom:6px}
+.tegel p{font-size:.98rem;color:#4d483f}
+.tegel.groot{grid-row:span 2;background:var(--haver)}
+.tegel.rood{background:var(--beuk);color:var(--wit)}.tegel.rood p{color:#f6e3dc}
+.tegel.blauw{background:var(--lucht)}
+.tegel ul{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.tegel li{background:rgba(255,255,255,.65);border-radius:20px;padding:3px 10px;font-size:.88rem}
+/* inschatting */
+.sec{padding:90px 0}
+.kop h2{font-size:clamp(2.1rem,4.4vw,3.6rem);font-weight:800;max-width:17ch}
+.kop p{max-width:52ch;margin-top:12px;color:#4d483f}
+.wiz>*,.contact>*,.regio>*,.bento>*{min-width:0}
+.kaart dd{overflow-wrap:anywhere}
+.wiz{display:grid;grid-template-columns:.8fr 1.2fr;gap:36px;margin-top:40px;align-items:start}
+.stappen{list-style:none;display:grid;gap:10px;position:sticky;top:90px}
+.stappen li{padding:14px 18px;border-radius:12px;border:1.5px solid var(--lijn);font-weight:600;color:#6c665b;transition:all .2s}
+.stappen li.akt{border-color:var(--turf);background:var(--turf);color:var(--kalk)}
+.stappen li.klaar{color:var(--varen);border-color:var(--varen)}
+.paneel{background:var(--wit);border-radius:20px;padding:30px;min-height:360px}
+.stap{display:none}.stap.akt{display:block;animation:in .35s ease}
+.stap h3{font-size:1.6rem;margin-bottom:16px}
+.keus{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.keus label{border:1.5px solid var(--lijn);border-radius:12px;padding:14px;cursor:pointer;display:flex;gap:10px;align-items:flex-start;font-weight:600;font-size:.98rem}
+.keus input{accent-color:var(--beuk);margin-top:4px}
+.keus label:has(input:checked){border-color:var(--beuk);background:#fbf1ed}
+.veld{display:grid;gap:6px;margin-bottom:14px;font-weight:600}
+input[type=text],input[type=email],input[type=tel],select,textarea{font:inherit;font-weight:400;padding:12px;border-radius:10px;border:1.5px solid rgba(46,42,36,.3);width:100%;background:var(--wit)}
+input[type=range]{width:100%;accent-color:var(--varen)}
+.m2{font-family:'Bricolage Grotesque',system-ui,sans-serif;font-size:2.4rem;font-weight:800}
+.nav2{display:flex;justify-content:space-between;margin-top:22px;gap:10px}
+.btn.terug{background:transparent;color:var(--turf);box-shadow:inset 0 0 0 1.5px var(--turf)}
+.samen{background:var(--kalk);border-radius:12px;padding:16px;white-space:pre-wrap;font-size:.95rem}
+.hint{font-size:.9rem;color:#6c665b;margin-top:8px}
+/* regio */
+.regio{background:var(--turf);color:var(--kalk);border-radius:24px;padding:44px;display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center}
+.regio h2{font-size:clamp(1.9rem,3.6vw,3rem)}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chips button{border:1.5px solid rgba(238,240,232,.5);background:transparent;color:var(--kalk);padding:9px 16px;border-radius:30px;font:600 1rem 'Source Sans 3',system-ui,sans-serif;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--haver);color:var(--turf);border-color:var(--haver)}
+.regiouit{margin-top:16px;min-height:1.6em;font-weight:600;color:var(--haver)}
+/* contact */
+.contact{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;margin-top:40px}
+.kaart{background:var(--wit);border-radius:20px;padding:30px}
+.kaart dl{display:grid;grid-template-columns:auto 1fr;gap:10px 20px}
+.kaart dt{font-weight:600;color:#6c665b}
+.tbd{background:#fff0bf;padding:0 4px;border-radius:3px}
+.quote{background:var(--haver);border-radius:20px;padding:30px;font-size:1.15rem}
+.quote small{display:block;margin-top:12px;font-size:.88rem;color:#5d5548}
+footer{padding:36px 0;font-size:.92rem;color:#5d5548;border-top:1px solid var(--lijn)}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s}
+.reveal.is-visible{opacity:1;transform:none}
+@media(max-width:900px){
+ nav a.nl{display:none}
+ .hero .wrap{grid-template-columns:1fr;min-height:0;padding:56px 0 110px}
+ .plan{width:100%;right:0;opacity:.35}
+ .bento,.wiz,.regio,.contact{grid-template-columns:minmax(0,1fr)}
+ .tegel.groot{grid-row:auto}
+ .stappen{position:static;grid-template-columns:repeat(4,1fr);gap:6px}
+ .stappen li{font-size:.8rem;padding:10px 4px;text-align:center;min-width:0}
+ .stappen li span{display:none}
+ .regio{padding:28px}
+}
+@media(max-width:420px){.paneel,.switch,.kaart{padding:20px}.stappen li span{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.plan .d{stroke-dashoffset:0}.plan .vul{opacity:1}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<!-- Structuur: full-bleed hero met tuinplan dat buiten het raster loopt, overlappend schakelpaneel (negatieve marge), asymmetrisch bento, donker regioblok met afgeronde hoeken als contrast -->
+<header>
+ <div class="wrap bar">
+  <a class="wm" href="#top">Groenservice de Moeren<small>Hovenier in Breda</small></a>
+  <nav>
+   <a class="nl" href="#diensten">Diensten</a>
+   <a class="nl" href="#inschatting">Kosteninschatting</a>
+   <a class="nl" href="#contact">Contact</a>
+   <a class="btn" href="tel:+31610711744">Bel Richard</a>
+  </nav>
+ </div>
+</header>
+<main id="top">
+<section class="hero">
+ <div class="plan" aria-hidden="true">
+  <!-- Vervangen door een foto van een eigen project, of laten staan als tekening -->
+  <svg viewBox="0 0 600 560" preserveAspectRatio="xMidYMid slice">
+   <rect class="d" x="120" y="60" width="420" height="440" rx="6"/>
+   <path class="d l2" d="M120 380 H300 V500"/>
+   <path class="d l2" d="M300 380 C 360 300, 420 300, 540 260"/>
+   <rect class="d l3" x="150" y="410" width="120" height="70"/>
+   <path class="d l3" d="M150 410 l120 70 M270 410 l-120 70"/>
+   <circle class="d l4" cx="440" cy="150" r="58"/>
+   <circle class="d l4" cx="440" cy="150" r="30"/>
+   <path class="d l4" d="M140 90 q20 -20 40 0 t40 0 t40 0 t40 0 t40 0"/>
+   <g class="vul"><circle cx="200" cy="200" r="16" fill="#E4D9B8"/><circle cx="240" cy="230" r="12" fill="#E4D9B8"/><circle cx="180" cy="250" r="10" fill="#A3472A"/><circle cx="380" cy="430" r="14" fill="#E4D9B8"/><circle cx="420" cy="460" r="10" fill="#A3472A"/></g>
+  </svg>
+ </div>
+ <div class="wrap">
+  <div class="reveal">
+   <h1>Uw tuin, vakkundig aangelegd en bijgehouden.</h1>
+   <p>Tuinaanleg, ontwerp en onderhoud in Breda, Effen, Teteringen, Prinsenbeek, Bavel en Ulvenhout. Voor particulieren en bedrijven.</p>
+   <div class="ctas"><a class="btn licht" href="#inschatting">Vraag een kosteninschatting aan</a><a class="btn" href="https://wa.link/5h8jo4">WhatsApp</a></div>
+  </div>
+ </div>
+</section>
+
+<section class="wrap" id="diensten">
+ <div class="switch reveal">
+  <div class="seg" role="tablist" aria-label="Voor wie">
+   <button role="tab" aria-selected="true" data-doel="part">Particulier</button>
+   <button role="tab" aria-selected="false" data-doel="bedr">Bedrijf</button>
+  </div>
+  <div class="bento" id="part">
+   <div class="tegel groot"><div><h3>Tuinaanleg</h3><p>Van een kale of verwilderde tuin naar een plek waar u wilt zitten.</p></div>
+    <ul><li>Tuin bestraten</li><li>Terrastegels</li><li>Schutting plaatsen</li><li>Overkapping</li><li>Tuinverlichting</li><li>Voortuin aanleggen</li><li>Tuin leeghalen</li></ul></div>
+   <div class="tegel blauw"><div><h3>Tuinontwerp</h3><p>Een plan op maat, met ideeën voor uw tuin.</p></div></div>
+   <div class="tegel"><div><h3>Tuinonderhoud</h3><p>Snoeien, maaien en boomverzorging.</p></div></div>
+   <div class="tegel rood"><div><h3>Tuinadvies</h3><p>Twijfelt u wat er kan? Richard komt kijken.</p></div></div>
+   <div class="tegel"><div><h3>Vrijblijvend</h3><p>De kosteninschatting is gratis. Geen voorrijkosten in de regio Breda.</p></div></div>
+  </div>
+  <div class="bento" id="bedr" hidden>
+   <div class="tegel groot"><div><h3>Bedrijfstuinen</h3><p>Een verzorgde entree en buitenruimte voor uw bedrijf.</p></div><ul><li>Aanleg</li><li>Onderhoud</li></ul></div>
+   <div class="tegel blauw"><div><h3>Groenvoorziening</h3><p>Groen rondom uw pand, bijgehouden.</p></div></div>
+   <div class="tegel"><div><h3>Kantoorbeplanting</h3><p>Planten binnen op de werkvloer.</p></div></div>
+   <div class="tegel rood"><div><h3>Bloembakservice</h3><p>Bloembakken die er het hele jaar goed uitzien.</p></div></div>
+   <div class="tegel"><div><h3>Contractvorm</h3><p><span class="tbd">nog in te vullen</span></p></div></div>
+  </div>
+ </div>
+</section>
+
+<section class="sec wrap" id="inschatting">
+ <div class="kop reveal"><h2>Kosteninschatting in vier stappen</h2><p>Hoe meer Richard vooraf weet, hoe gerichter het eerste bezoek. Uw aanvraag staat aan het eind klaar in uw mail.</p></div>
+ <div class="wiz">
+  <ol class="stappen reveal" id="stappen">
+   <li class="akt">1<span> · Wat moet er gebeuren</span></li><li>2<span> · Uw tuin</span></li><li>3<span> · Wanneer</span></li><li>4<span> · Uw gegevens</span></li>
+  </ol>
+  <form class="paneel reveal" id="wiz" onsubmit="return false">
+   <div class="stap akt">
+    <h3>Wat moet er gebeuren?</h3>
+    <div class="keus" id="werk">
+     <label><input type="checkbox" value="Tuinaanleg">Tuinaanleg</label>
+     <label><input type="checkbox" value="Bestrating / terras">Bestrating of terras</label>
+     <label><input type="checkbox" value="Schutting">Schutting</label>
+     <label><input type="checkbox" value="Overkapping">Overkapping</label>
+     <label><input type="checkbox" value="Tuinontwerp">Tuinontwerp</label>
+     <label><input type="checkbox" value="Tuinonderhoud">Tuinonderhoud</label>
+     <label><input type="checkbox" value="Boomverzorging">Boomverzorging</label>
+     <label><input type="checkbox" value="Tuin leeghalen">Tuin leeghalen</label>
+    </div>
+   </div>
+   <div class="stap">
+    <h3>Uw tuin</h3>
+    <div class="veld">Ongeveer hoe groot?<span class="m2" id="m2txt">60 m²</span><input type="range" id="m2" min="10" max="400" step="10" value="60" aria-label="Oppervlakte in m²"></div>
+    <label class="veld">Voor- of achtertuin<select id="kant"><option>Achtertuin</option><option>Voortuin</option><option>Beide</option><option>Bedrijfsterrein</option></select></label>
+    <label class="veld">Huidige staat<select id="staat"><option>Bestaande tuin, aanpassen</option><option>Kaal / nieuwbouw</option><option>Verwilderd</option></select></label>
+    <p class="hint">Tip: stuur na het verzenden een paar foto's mee in de mail.</p>
+   </div>
+   <div class="stap">
+    <h3>Wanneer?</h3>
+    <div class="keus" id="wanneer">
+     <label><input type="radio" name="w" value="Zo snel mogelijk" checked>Zo snel mogelijk</label>
+     <label><input type="radio" name="w" value="Binnen 1-2 maanden">Binnen 1-2 maanden</label>
+     <label><input type="radio" name="w" value="Voor het voorjaar">Voor het voorjaar</label>
+     <label><input type="radio" name="w" value="Flexibel">Flexibel</label>
+    </div>
+    <label class="veld" style="margin-top:16px">Wilt u dat Richard eerst komt kijken?<select id="kijk"><option>Ja, graag een bezoek</option><option>Eerst een indicatie per mail</option></select></label>
+   </div>
+   <div class="stap">
+    <h3>Uw gegevens</h3>
+    <label class="veld">Naam<input type="text" id="naam" autocomplete="name"></label>
+    <label class="veld">Plaats<select id="plaats"><option>Breda</option><option>Effen</option><option>Teteringen</option><option>Prinsenbeek</option><option>Bavel</option><option>Ulvenhout</option><option>Andere plaats</option></select></label>
+    <label class="veld">Telefoon<input type="tel" id="tel" autocomplete="tel"></label>
+    <div class="samen" id="samen" aria-live="polite"></div>
+   </div>
+   <div class="nav2">
+    <button type="button" class="btn terug" id="terug" hidden>Vorige</button>
+    <button type="button" class="btn" id="verder">Volgende</button>
+    <a class="btn" id="mail" href="#" hidden>Verstuur aanvraag</a>
+   </div>
+  </form>
+ </div>
+</section>
+
+<section class="wrap">
+ <div class="regio reveal">
+  <div><h2>Geen voorrijkosten in de regio Breda</h2><p style="margin-top:10px">Kies uw plaats.</p></div>
+  <div>
+   <div class="chips" id="chips"></div>
+   <p class="regiouit" id="regiouit" aria-live="polite"></p>
+  </div>
+ </div>
+</section>
+
+<section class="sec wrap" id="contact">
+ <div class="kop reveal"><h2>Contact</h2></div>
+ <div class="contact">
+  <div class="kaart reveal">
+   <dl>
+    <dt>Eigenaar</dt><dd>Richard Moerenhout</dd>
+    <dt>Mobiel</dt><dd><a href="tel:+31610711744">06-10711744</a></dd>
+    <dt>Vast</dt><dd><a href="tel:+31762042670">076 204 2670</a></dd>
+    <dt>E-mail</dt><dd><a href="mailto:info@groenservicedemoeren.nl">info@groenservicedemoeren.nl</a></dd>
+    <dt>Werkgebied</dt><dd>Breda, Effen, Teteringen, Prinsenbeek, Bavel, Ulvenhout</dd>
+    <dt>Bereikbaar</dt><dd><span class="tbd">nog in te vullen</span></dd>
+    <dt>KvK</dt><dd>58885307</dd>
+   </dl>
+  </div>
+  <div class="quote reveal">
+   <!-- Echte review uit hun Klantenvertellen-widget hier tonen, met link -->
+   Hier komen uw reviews van Klantenvertellen, met link naar de bron.
+   <small>Ruimte voor echte klantbeoordelingen; in deze demo bewust leeg gelaten.</small>
+  </div>
+ </div>
+</section>
+</main>
+<footer><div class="wrap"><span>Groenservice de Moeren · KvK 58885307</span><span>Demo-ontwerp, niet de officiële website · <a href="https://groenservicedemoeren.nl">groenservicedemoeren.nl</a></span></div></footer>
+<script>
+/* Animatie: (1) tuinplan tekent zich bij laden (stroke-dashoffset), (2) scroll-reveal met stagger, (3) stappen-wizard met zachte overgang. */
+document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.seg button').forEach(x=>{x.setAttribute('aria-selected',x===b);document.getElementById(x.dataset.doel).hidden=x!==b})});
+const stappen=[...document.querySelectorAll('.stap')],lis=[...document.querySelectorAll('#stappen li')];let s=0;
+const $=id=>document.getElementById(id);
+function tekst(){const werk=[...document.querySelectorAll('#werk input:checked')].map(i=>i.value).join(', ')||'nog niet gekozen';const w=document.querySelector('#wanneer input:checked').value;
+ return `Beste Richard,\n\nIk wil graag een kosteninschatting.\nWerk: ${werk}\nTuin: ca. ${$('m2').value} m², ${$('kant').value.toLowerCase()}, ${$('staat').value.toLowerCase()}\nWanneer: ${w}\n${$('kijk').value}\n\nNaam: ${$('naam').value||'...'}\nPlaats: ${$('plaats').value}\nTelefoon: ${$('tel').value||'...'}\n\nFoto's stuur ik mee als bijlage.`}
+function toon(){stappen.forEach((st,i)=>st.classList.toggle('akt',i===s));lis.forEach((l,i)=>{l.classList.toggle('akt',i===s);l.classList.toggle('klaar',i<s)});$('terug').hidden=s===0;$('verder').hidden=s===3;$('mail').hidden=s!==3;upd()}
+function upd(){const t=tekst();$('samen').textContent=t;$('mail').href='mailto:info@groenservicedemoeren.nl?subject='+encodeURIComponent('Kosteninschatting tuin')+'&body='+encodeURIComponent(t)}
+$('verder').onclick=()=>{if(s<3){s++;toon()}};$('terug').onclick=()=>{if(s>0){s--;toon()}};
+$('m2').oninput=()=>{$('m2txt').textContent=$('m2').value+' m²'};
+$('wiz').addEventListener('input',upd);$('wiz').addEventListener('change',upd);toon();
+const P=['Breda','Effen','Teteringen','Prinsenbeek','Bavel','Ulvenhout'];const ch=$('chips');
+[...P,'Andere plaats'].forEach(p=>{const b=document.createElement('button');b.type='button';b.textContent=p;b.setAttribute('aria-pressed','false');b.onclick=()=>{ch.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('regiouit').textContent=p==='Andere plaats'?'Buiten de regio? Vraag even na wat de voorrijkosten zijn.':p+' valt binnen het werkgebied. In de regio Breda rekent Groenservice de Moeren geen voorrijkosten.'};ch.appendChild(b)});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('is-visible');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach((el,i)=>{el.style.transitionDelay=(i%3)*90+'ms';io.observe(el)});
+</script>
+</body>
+</html>

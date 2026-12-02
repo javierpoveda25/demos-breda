@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bart van den Oord Hoveniers · tuinontwerp in 3D, aanleg en onderhoud</title>
+<meta name="description" content="Demo: Bart van den Oord Hoveniers uit Breda. Tuinontwerp in 3D, tuinaanleg en onderhoud. Vraag een ontwerpgesprek aan.">
+<!--
+PLAN (demo, 2 dec 2026)
+Kleuren: leisteen #33404A, zandsteen #E6DCC8, taxus #2F5D50, koper #B8733A, krijt #FAFAF7
+Type: DM Serif Display (titels) + Work Sans (tekst)
+Structuur: diagonale snede tussen hero en werkwijze, asymmetrisch bento voor de drie diensten, isometrisch tuinblok dat buiten de kolom steekt
+Moment: isometrische 3D-tuin die kantelt met de muis/scroll (verwijst naar hun 3D-ontwerpen)
+Panelen: werkwijze in stappen, keuze onderhoudsplan of op afroep, aanvraag ontwerpgesprek die alle tuininfo meestuurt
+-->
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Work+Sans:wght@400;500;600&display=swap');
+:root{--lei:#33404A;--zand:#E6DCC8;--taxus:#2F5D50;--koper:#B8733A;--krijt:#FAFAF7;--lijn:rgba(51,64,74,.15)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+html,body{overflow-x:clip}
+[hidden]{display:none!important}
+.bar .btn{white-space:nowrap}
+body{font-family:'Work Sans',system-ui,sans-serif;background:var(--krijt);color:var(--lei);font-size:17px;line-height:1.6}
+h1,h2,h3{font-family:'DM Serif Display',Georgia,serif;font-weight:400;line-height:1.05}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--koper);outline-offset:3px}
+.wrap{width:min(1160px,100% - 32px);margin-inline:auto}
+header{position:sticky;top:0;z-index:30;background:rgba(250,250,247,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--lijn)}
+.bar{height:68px;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.wm{font-family:'DM Serif Display';font-size:1.35rem;text-decoration:none;line-height:1}
+.wm span{display:block;font:500 .72rem 'Work Sans';letter-spacing:.08em;color:var(--taxus);margin-top:3px}
+nav{display:flex;gap:24px;align-items:center}
+nav a.nl{text-decoration:none;font-weight:500}
+.btn{display:inline-flex;padding:13px 22px;border-radius:3px;background:var(--taxus);color:var(--krijt);text-decoration:none;font-weight:600;border:0;cursor:pointer;font-family:inherit;font-size:1rem;transition:background .2s,transform .2s}
+.btn:hover{background:#244a40;transform:translateY(-2px)}
+.btn.koper{background:var(--koper)}.btn.koper:hover{background:#9c6130}
+.btn.lijn{background:transparent;color:var(--lei);box-shadow:inset 0 0 0 1.5px var(--lei)}
+/* hero */
+.hero{padding:70px 0 120px;background:var(--zand);clip-path:polygon(0 0,100% 0,100% 100%,0 88%)}
+.hero .wrap{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(2.8rem,6.2vw,5.3rem)}
+.hero p{font-size:1.15rem;max-width:36ch;margin:22px 0 30px}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.iso{perspective:1200px;display:flex;justify-content:center}
+.blok{width:min(420px,90%);aspect-ratio:1;position:relative;transform-style:preserve-3d;transform:rotateX(58deg) rotateZ(-40deg);transition:transform .4s ease-out}
+.blok .laag{position:absolute;inset:0;border-radius:6px}
+.blok .grond{background:#7a8f5e;box-shadow:0 0 0 10px #5e4b36,30px 30px 60px rgba(0,0,0,.25)}
+.blok .terras{left:8%;top:8%;width:44%;height:40%;inset:auto;background:repeating-linear-gradient(90deg,#d8cdb6 0 18px,#cbbfa5 18px 20px);transform:translateZ(6px)}
+.blok .pad{left:52%;top:8%;width:12%;height:84%;inset:auto;background:#cdbfa4;transform:translateZ(3px)}
+.blok .water{left:10%;top:58%;width:34%;height:30%;inset:auto;border-radius:50%;background:#8fb5c0;transform:translateZ(2px)}
+.blok .haag{left:70%;top:6%;width:22%;height:88%;inset:auto;background:var(--taxus);transform:translateZ(24px);box-shadow:-8px 8px 0 #24473d}
+.blok .boom{width:70px;height:70px;left:22%;top:16%;inset:auto;border-radius:50%;background:radial-gradient(circle at 35% 35%,#6f9b5b,#3f6b45);transform:translateZ(60px)}
+.blok .lamp{width:12px;height:12px;border-radius:50%;background:#f2c46b;box-shadow:0 0 18px 6px rgba(242,196,107,.6);inset:auto;transform:translateZ(14px)}
+.iso small{position:absolute;bottom:-6px;font-size:.82rem;color:#5c6670}
+.isowrap{position:relative;padding-bottom:20px;overflow:hidden;min-width:0}
+/* diensten bento */
+.sec{padding:80px 0}
+.kop{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:34px}
+.kop h2{font-size:clamp(2.1rem,4.2vw,3.5rem);max-width:15ch}
+.kop p{max-width:44ch;color:#55616b}
+.bento{display:grid;grid-template-columns:1.3fr 1fr;grid-template-rows:auto auto;gap:16px}
+.vak{border-radius:4px;padding:30px;background:#fff;border:1px solid var(--lijn);position:relative;overflow:hidden}
+.vak h3{font-size:2rem;margin-bottom:8px}
+.vak ul{margin:14px 0 0 18px}
+.vak.ontwerp{grid-row:span 2;background:var(--lei);color:var(--krijt);border:0}
+.vak.ontwerp .grid3d{position:absolute;right:-40px;bottom:-40px;width:260px;height:260px;background-image:linear-gradient(rgba(250,250,247,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(250,250,247,.12) 1px,transparent 1px);background-size:26px 26px;transform:perspective(500px) rotateX(55deg) rotateZ(30deg)}
+.vak.ontwerp p{max-width:34ch}
+.vak.aanleg{background:var(--zand);border:0}
+/* werkwijze */
+.werk{background:var(--taxus);color:var(--krijt);padding:90px 0;clip-path:polygon(0 6%,100% 0,100% 100%,0 100%)}
+.stappen{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:30px;counter-reset:s}
+.stappen div{padding:22px 22px 22px 0;border-top:1px solid rgba(250,250,247,.35);position:relative}
+.stappen div::before{counter-increment:s;content:counter(s);font-family:'DM Serif Display';font-size:2.6rem;color:var(--zand);display:block}
+.stappen div::after{content:"";position:absolute;top:-4px;left:0;width:8px;height:8px;border-radius:50%;background:var(--koper)}
+.stappen h3{font-size:1.4rem;margin:6px 0}
+.stappen p{opacity:.85}
+/* onderhoud keuze */
+.keuze{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.optie{border:1.5px solid var(--lijn);border-radius:4px;padding:26px;cursor:pointer;background:#fff;transition:border-color .2s,box-shadow .2s;text-align:left;font:inherit;color:inherit}
+.optie[aria-pressed=true]{border-color:var(--koper);box-shadow:0 0 0 3px rgba(184,115,58,.2)}
+.optie h3{font-size:1.6rem}
+.optie p{color:#55616b;margin-top:6px}
+.keuzeuit{margin-top:18px;padding:18px;background:var(--zand);border-radius:4px;min-height:60px}
+/* aanvraag */
+.aanvraag{display:grid;grid-template-columns:.85fr 1.15fr;gap:40px;align-items:start}
+.gegevens dl{display:grid;grid-template-columns:auto 1fr;gap:10px 18px;margin-top:20px}
+.gegevens dt{font-weight:600;color:#6b7680}
+.tbd{background:#fbecc4;padding:0 4px;border-radius:3px}
+form{background:#fff;border:1px solid var(--lijn);border-radius:4px;padding:30px;display:grid;gap:14px}
+form label{display:grid;gap:6px;font-weight:600;font-size:.95rem}
+.twee{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+input,select,textarea{font:inherit;font-weight:400;padding:11px 12px;border:1.5px solid rgba(51,64,74,.3);border-radius:3px;background:#fff;width:100%}
+.chk{display:flex;flex-wrap:wrap;gap:8px}
+.chk label{display:flex;flex-direction:row;align-items:center;gap:6px;border:1px solid var(--lijn);padding:8px 12px;border-radius:30px;font-weight:500;cursor:pointer}
+.chk input{width:auto;accent-color:var(--koper)}
+.voorb{white-space:pre-wrap;background:var(--krijt);border:1px dashed #9aa4ad;padding:14px;border-radius:3px;font-size:.9rem}
+footer{background:var(--lei);color:#d3d8dc;padding:36px 0;font-size:.92rem}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
+.reveal.is-visible{opacity:1;transform:none}
+@media(max-width:880px){
+ nav a.nl{display:none}
+ .hero .wrap,.bento,.aanvraag,.keuze{grid-template-columns:minmax(0,1fr)}
+ .vak.ontwerp{grid-row:auto}
+ .stappen{grid-template-columns:1fr 1fr}
+}
+@media(max-width:440px){.stappen{grid-template-columns:1fr}.twee{grid-template-columns:1fr}form,.vak{padding:20px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<!-- Structuur: twee diagonale snedes (hero en werkwijze), asymmetrisch bento met ontwerp als hoog vak, isometrisch blok dat uit de hero-kolom steekt -->
+<header>
+ <div class="wrap bar">
+  <a class="wm" href="#top">Bart van den Oord<span>Hoveniers · Breda</span></a>
+  <nav>
+   <a class="nl" href="#diensten">Diensten</a>
+   <a class="nl" href="#werkwijze">Werkwijze</a>
+   <a class="nl" href="#onderhoud">Onderhoud</a>
+   <a class="btn" href="#aanvraag">Ontwerpgesprek</a>
+  </nav>
+ </div>
+</header>
+<main id="top">
+<section class="hero">
+ <div class="wrap">
+  <div class="reveal">
+   <h1>Zie uw nieuwe tuin in 3D, voordat er een spade de grond in gaat.</h1>
+   <p>Tuinontwerp, tuinaanleg en tuinonderhoud vanuit de Kluisstraat in Breda. Een bedrijf dat net zijn tienjarig bestaan vierde.</p>
+   <div class="ctas"><a class="btn" href="#aanvraag">Plan een ontwerpgesprek</a><a class="btn lijn" href="tel:+31625560978">06-25560978</a></div>
+  </div>
+  <div class="isowrap reveal">
+   <div class="iso" id="iso" aria-hidden="true">
+    <!-- Hier past een echte 3D-render uit een eigen ontwerp -->
+    <div class="blok" id="blok">
+     <div class="laag grond"></div><div class="laag terras"></div><div class="laag pad"></div><div class="laag water"></div><div class="laag haag"></div><div class="laag boom"></div>
+     <div class="laag lamp" style="left:50%;top:30%"></div><div class="laag lamp" style="left:50%;top:70%"></div>
+    </div>
+   </div>
+   <small style="display:block;text-align:center;color:#5c6670;font-size:.82rem;margin-top:8px">Beweeg over de tuin. Hier komt een render uit een eigen ontwerp.</small>
+  </div>
+ </div>
+</section>
+
+<section class="sec wrap" id="diensten">
+ <div class="kop reveal"><h2>Van tekening tot onderhoud</h2><p>Eén vast bedrijf voor de hele tuin: wie ontwerpt, weet ook hoe het aangelegd en bijgehouden moet worden.</p></div>
+ <div class="bento">
+  <div class="vak ontwerp reveal"><div class="grid3d" aria-hidden="true"></div><h3>Tuinontwerp</h3><p>Onze ontwerpers maken het ontwerp in 3D. U ziet hoe terras, beplanting en verlichting samen uitpakken, en past aan wat u nog anders wilt.</p></div>
+  <div class="vak aanleg reveal"><h3>Tuinaanleg</h3><p>Uitvoering van het ontwerp.</p><ul><li>Keramische tegels</li><li>Overkappingen en schuttingen op maat</li><li>Hoogteverschillen</li><li>Verlichting en elektra</li></ul></div>
+  <div class="vak reveal"><h3>Tuinonderhoud</h3><p>Met een onderhoudsplan of op afroep. Ook voor bedrijfstuinen.</p></div>
+ </div>
+</section>
+
+<section class="werk" id="werkwijze">
+ <div class="wrap">
+  <div class="kop reveal"><h2 style="color:var(--krijt)">Zo werken we</h2><p style="color:#d6e2dd">De stappen hieronder zijn een voorstel; de precieze werkwijze vult Bart zelf aan.</p></div>
+  <div class="stappen">
+   <div class="reveal"><h3>Kennismaken</h3><p>Gesprek over uw wensen, bij u in de tuin.</p></div>
+   <div class="reveal"><h3>Ontwerp in 3D</h3><p>U bekijkt het ontwerp en we passen het aan.</p></div>
+   <div class="reveal"><h3>Aanleg</h3><p>Met één vast aanspreekpunt tijdens het werk.</p></div>
+   <div class="reveal"><h3>Nazorg en onderhoud</h3><p>Zodat de tuin blijft zoals ontworpen.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="sec wrap" id="onderhoud">
+ <div class="kop reveal"><h2>Onderhoud: vast plan of op afroep?</h2><p>Kies wat bij u past, dan weet Bart meteen wat u zoekt.</p></div>
+ <div class="keuze reveal">
+  <button class="optie" type="button" data-k="plan" aria-pressed="false"><h3>Onderhoudsplan</h3><p>Vaste momenten per jaar. Snoeien, bijhouden en seizoenswerk zonder dat u eraan hoeft te denken.</p></button>
+  <button class="optie" type="button" data-k="afroep" aria-pressed="false"><h3>Op afroep</h3><p>U belt wanneer het nodig is, bijvoorbeeld voor een snoeibeurt of na de winter.</p></button>
+ </div>
+ <p class="keuzeuit reveal" id="keuzeuit" aria-live="polite">Kies een optie. Prijzen en frequentie: <span class="tbd">nog in te vullen</span>.</p>
+</section>
+
+<section class="sec wrap" id="aanvraag">
+ <div class="aanvraag">
+  <div class="gegevens reveal">
+   <h2 style="font-size:clamp(2rem,4vw,3.2rem)">Ontwerpgesprek aanvragen</h2>
+   <p style="margin-top:12px">Uw aanvraag komt met alle tuininfo in één mail binnen.</p>
+   <dl>
+    <dt>Adres</dt><dd>Kluisstraat 3, 4823 ZH Breda</dd>
+    <dt>Telefoon</dt><dd><a href="tel:+31625560978">06-25560978</a></dd>
+    <dt>E-mail</dt><dd><a href="mailto:info@oordhoveniers.nl">info@oordhoveniers.nl</a></dd>
+    <dt>Bereikbaar</dt><dd><span class="tbd">nog in te vullen</span></dd>
+    <dt>KvK</dt><dd><span class="tbd">nog in te vullen</span></dd>
+   </dl>
+  </div>
+  <form class="reveal" id="form" onsubmit="return false">
+   <div class="twee"><label>Naam<input id="naam" autocomplete="name"></label><label>Plaats<input id="plaats" value="Breda"></label></div>
+   <div class="twee"><label>Telefoon<input id="tel" type="tel" autocomplete="tel"></label>
+    <label>Gewenst<select id="soort"><option>Nieuw ontwerp en aanleg</option><option>Alleen aanleg (ontwerp heb ik al)</option><option>Onderhoud</option><option>Bedrijfstuin</option></select></label></div>
+   <div><b style="font-size:.95rem">Wat wilt u in de tuin?</b>
+    <div class="chk" id="wens" style="margin-top:8px">
+     <label><input type="checkbox" value="terras">Terras</label><label><input type="checkbox" value="overkapping">Overkapping</label><label><input type="checkbox" value="schutting">Schutting</label><label><input type="checkbox" value="verlichting">Verlichting</label><label><input type="checkbox" value="hoogteverschil">Hoogteverschil</label><label><input type="checkbox" value="beplanting">Beplanting</label>
+    </div></div>
+   <div class="twee"><label>Ongeveer m²<input id="m2" type="number" min="5" placeholder="bijv. 80"></label>
+    <label>Budgetindicatie<select id="budget"><option>Weet ik nog niet</option><option>Tot € 10.000</option><option>€ 10.000 - 25.000</option><option>Meer dan € 25.000</option></select></label></div>
+   <label>Opmerking<textarea id="opm" rows="3" placeholder="Bijv. zonnige achtertuin, veel schaduw links"></textarea></label>
+   <div class="voorb" id="voorb" aria-live="polite"></div>
+   <a class="btn koper" id="mail" href="#">Verstuur aanvraag</a>
+  </form>
+ </div>
+</section>
+</main>
+<footer><div class="wrap"><span>Bart van den Oord Hoveniers · Kluisstraat 3, Breda</span><span>Demo-ontwerp, niet de officiële website · <a href="https://oordhoveniers.nl">oordhoveniers.nl</a></span></div></footer>
+<script>
+/* Animatie: (1) isometrische tuin die kantelt met muis of scroll, (2) scroll-reveal met stagger, (3) zachte keuze-overgang. */
+const blok=document.getElementById('blok'),rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!rm){
+ const iso=document.getElementById('iso');
+ if(matchMedia('(hover:hover)').matches){iso.addEventListener('mousemove',e=>{const r=iso.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;blok.style.transform=`rotateX(${58-y*16}deg) rotateZ(${-40+x*26}deg)`});iso.addEventListener('mouseleave',()=>blok.style.transform='')}
+ else{addEventListener('scroll',()=>{const p=Math.min(scrollY/500,1);blok.style.transform=`rotateX(${58-p*10}deg) rotateZ(${-40+p*20}deg)`},{passive:true})}
+}
+const K={plan:'U kiest voor een onderhoudsplan. In uw aanvraag staat "Onderhoud: vast plan".',afroep:'U kiest voor onderhoud op afroep. In uw aanvraag staat "Onderhoud: op afroep".'};let keuze='';
+document.querySelectorAll('.optie').forEach(b=>b.onclick=()=>{document.querySelectorAll('.optie').forEach(x=>x.setAttribute('aria-pressed',x===b));keuze=b.dataset.k;document.getElementById('keuzeuit').textContent=K[keuze];document.getElementById('soort').value='Onderhoud';upd()});
+const $=i=>document.getElementById(i);
+function tekst(){const w=[...document.querySelectorAll('#wens input:checked')].map(i=>i.value).join(', ')||'-';return `Beste Bart,\n\nIk wil graag een ontwerpgesprek.\nGewenst: ${$('soort').value}${keuze?' ('+(keuze==='plan'?'vast plan':'op afroep')+')':''}\nIn de tuin: ${w}\nOppervlakte: ${$('m2').value?$('m2').value+' m²':'onbekend'}\nBudget: ${$('budget').value}\nOpmerking: ${$('opm').value||'-'}\n\nNaam: ${$('naam').value||'...'}\nPlaats: ${$('plaats').value}\nTelefoon: ${$('tel').value||'...'}`}
+function upd(){const t=tekst();$('voorb').textContent=t;$('mail').href='mailto:info@oordhoveniers.nl?subject='+encodeURIComponent('Aanvraag ontwerpgesprek')+'&body='+encodeURIComponent(t)}
+$('form').addEventListener('input',upd);$('form').addEventListener('change',upd);upd();
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('is-visible');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach((el,i)=>{el.style.transitionDelay=(i%3)*90+'ms';io.observe(el)});
+</script>
+</body>
+</html>
