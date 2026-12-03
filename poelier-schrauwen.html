@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Poeliershuis Schrauwen · Breda, Etten-Leur, Roosendaal</title>
+<meta name="description" content="Demo: Poeliershuis Schrauwen. Zie meteen welke winkel nu open is en zet uw kerstbestelling klaar voor uw filiaal.">
+<!--
+PLAN (demo, 3 dec 2026)
+Kleuren: dennengroen #183A2C, goud #C9A227, bes #B3262E, papier #F7F4EC, inkt #1A1A17
+Type: DM Serif Display (display) + Work Sans (tekst)
+Structuur: hero met grote serif en een kerstbestelkaart die schuin over de rand valt (overlap), drie filialen als dagbalken (tijdlijn van open uren), marquee met het assortiment
+Moment: "nu open"-tijdlijn: per filiaal een balk van de dag met een wijzer op het huidige tijdstip
+Panelen: open/dicht per filiaal met openingstijden van poelierschrauwen.nl, kerstbestelling voorbereiden (filiaal, afhaaldag, regels) die u kunt doorbellen of als bestelverzoek mailen
+-->
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Work+Sans:wght@400;500;600;700&display=swap');
+:root{--den:#183A2C;--goud:#C9A227;--bes:#B3262E;--pap:#F7F4EC;--inkt:#1A1A17;--wit:#fff;--lijn:rgba(26,26,23,.14)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+html,body{overflow-x:clip}
+body{font-family:'Work Sans',system-ui,sans-serif;background:var(--pap);color:var(--inkt);line-height:1.55;font-size:17px}
+h1,h2,h3,.wm{font-family:'DM Serif Display',Georgia,serif;font-weight:400;line-height:1.02}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--goud);outline-offset:3px}
+.wrap{width:min(1160px,100% - 32px);margin-inline:auto}
+header{position:sticky;top:0;z-index:20;background:rgba(247,244,236,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--lijn)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:14px;height:64px}
+.wm{font-size:1.35rem;text-decoration:none;color:var(--den)}
+nav{display:flex;gap:22px;align-items:center}
+nav a{text-decoration:none;font-weight:500}
+nav a.nl{opacity:.75}nav a.nl:hover{opacity:1}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;cursor:pointer;font:600 1rem 'Work Sans',system-ui,sans-serif;text-decoration:none;padding:13px 20px;border-radius:3px;background:var(--bes);color:var(--wit);transition:transform .15s,box-shadow .15s;white-space:nowrap}
+.btn:hover{transform:translateY(-2px);box-shadow:0 6px 0 -2px var(--goud)}
+.btn.den{background:var(--den)}
+.btn.ghost{background:transparent;color:var(--pap);box-shadow:inset 0 0 0 2px var(--pap)}
+/* hero */
+.hero{background:var(--den);color:var(--pap);padding:72px 0 80px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 85% 20%,rgba(201,162,39,.22),transparent 40%);pointer-events:none}
+.hero .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:end;position:relative}
+.hero .wrap>*,.fil>*,.kerst>*{min-width:0}
+.eyebrow{color:var(--goud);font-weight:600;margin-bottom:16px}
+.hero h1{font-size:clamp(2.8rem,7vw,5.6rem)}
+.hero h1 i{color:var(--goud)}
+.lead{font-size:1.15rem;max-width:38ch;margin:22px 0 28px;color:#dfe6e1}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.nu{background:var(--pap);color:var(--inkt);border-radius:4px;padding:22px;transform:rotate(2deg);margin-bottom:-40px;box-shadow:0 30px 50px -20px rgba(0,0,0,.45);position:relative;z-index:3}
+.nu h3{font-size:1.5rem;color:var(--den);margin-bottom:10px}
+.nu ul{list-style:none;display:grid;gap:8px}
+.nu li{display:flex;justify-content:space-between;gap:10px;border-bottom:1px dashed var(--lijn);padding-bottom:8px}
+.st{font-weight:700;font-size:.9rem;white-space:nowrap}
+.st.open{color:#1f7a45}.st.dicht{color:var(--bes)}
+.st::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:currentColor;margin-right:6px;vertical-align:1px}
+.nu small{display:block;color:#5c5a52;margin-top:10px;font-size:.82rem}
+/* marquee */
+.strip{background:var(--goud);color:var(--den);overflow:hidden;padding:16px 0;white-space:nowrap;margin-top:0}
+.strip .t{display:inline-flex;gap:40px;animation:mq 34s linear infinite;font-family:'DM Serif Display',serif;font-size:1.5rem}
+.strip .t span:nth-child(even){color:var(--bes)}
+@keyframes mq{to{transform:translateX(-50%)}}
+/* filialen */
+.sec{padding:90px 0}
+.kop{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:34px;flex-wrap:wrap}
+.kop h2{font-size:clamp(2.1rem,4.4vw,3.4rem);max-width:16ch;color:var(--den)}
+.kop p{max-width:44ch;color:#4d4b44}
+.fil{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.f{background:var(--wit);border:1px solid var(--lijn);border-radius:4px;padding:24px;display:flex;flex-direction:column;gap:10px}
+.f:nth-child(2){transform:translateY(28px)}
+.f h3{font-size:1.6rem;color:var(--den)}
+.f .adr{color:#4d4b44}
+.dag{position:relative;height:34px;background:#eee9dc;border-radius:3px;margin:8px 0 2px}
+.dag .o{position:absolute;top:0;bottom:0;background:var(--den);border-radius:3px;transform-origin:left;transform:scaleX(0);transition:transform 1s cubic-bezier(.3,.8,.3,1)}
+.is-visible .dag .o{transform:scaleX(1)}
+.dag .w{position:absolute;top:-6px;bottom:-6px;width:3px;background:var(--bes);border-radius:2px;opacity:0;transition:opacity .4s 1s}
+.is-visible .dag .w{opacity:1}
+.schaal{display:flex;justify-content:space-between;font-size:.75rem;color:#77746a}
+.tijden{font-size:.9rem;display:grid;grid-template-columns:auto 1fr;gap:2px 14px;margin-top:4px}
+.tijden .vd{font-weight:700}
+.f .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:8px}
+.f .acts a{font-size:.92rem;padding:10px 14px}
+/* kerst */
+.kerstband{background:var(--den);color:var(--pap);clip-path:polygon(0 6%,100% 0,100% 100%,0 100%);padding:120px 0 90px}
+.kerstband .kop h2{color:var(--pap)}
+.kerstband .kop p{color:#cfd9d3}
+.kerst{display:grid;grid-template-columns:1.15fr .85fr;gap:28px}
+.card{background:var(--pap);color:var(--inkt);border-radius:4px;padding:28px}
+.card h3{font-size:1.5rem;color:var(--den);margin-bottom:6px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+label.l{font-weight:600;font-size:.93rem;display:grid;gap:6px}
+input[type=text],input[type=date],input[type=tel],select{width:100%;font:inherit;padding:11px 12px;border-radius:3px;border:1.5px solid rgba(26,26,23,.28);background:var(--wit)}
+.regels{display:grid;gap:8px;margin:14px 0}
+.regel{display:grid;grid-template-columns:1fr 110px 40px;gap:8px}
+.regel button{border:0;background:#eee9dc;border-radius:3px;cursor:pointer;font-size:1.1rem}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px}
+.chips button{font:500 .88rem 'Work Sans',sans-serif;padding:7px 12px;border-radius:20px;border:1.5px solid var(--den);background:transparent;color:var(--den);cursor:pointer}
+.chips button:hover{background:var(--den);color:var(--pap)}
+.preview{background:var(--wit);border:1px dashed #8a877c;border-radius:3px;padding:14px;font-size:.88rem;white-space:pre-wrap;min-height:200px}
+.tbd{background:#fff3c4;color:var(--inkt);padding:0 4px;border-radius:3px}
+.uitleg{font-size:.85rem;color:#5c5a52;margin-top:10px}
+footer{background:var(--inkt);color:#cfcabd;padding:40px 0;font-size:.9rem}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.reveal.is-visible{opacity:1;transform:none}
+.f.reveal.is-visible:nth-child(2){transform:translateY(28px)}
+@media (max-width:900px){
+ nav a.nl{display:none}
+ .hero .wrap,.kerst{grid-template-columns:minmax(0,1fr)}
+ .nu{margin-bottom:0;transform:none}
+ .hero{padding-bottom:90px}
+ .fil{grid-template-columns:1fr}
+ .f:nth-child(2),.f.reveal.is-visible:nth-child(2){transform:none}
+ .card{padding:22px}
+}
+@media (max-width:480px){.two{grid-template-columns:1fr}.regel{grid-template-columns:1fr 84px 36px}.bar .btn{padding:10px 12px;font-size:.9rem}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}.dag .o{transform:none}.dag .w{opacity:1}}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap bar">
+  <a class="wm" href="#top">Poeliershuis Schrauwen</a>
+  <nav>
+   <a class="nl" href="#winkels">Winkels</a>
+   <a class="nl" href="#kerst">Kerst 2026</a>
+   <a class="btn" href="#kerst">Kerstbestelling</a>
+  </nav>
+ </div>
+</header>
+
+<main id="top">
+<section class="hero">
+ <div class="wrap">
+  <div class="reveal">
+   <p class="eyebrow">Poelier in Breda, Etten-Leur en Roosendaal</p>
+   <h1>Elk uur vers <i>van de grill.</i></h1>
+   <p class="lead">Verse kip en kipspecialiteiten, kant-en-klare kip- en oosterse gerechten, spareribs, en het hele jaar wild en gevogelte. Kip, kippendelen en spareribs grillen we elk uur vers.</p>
+   <div class="ctas">
+    <a class="btn" href="#kerst">Zet uw kerstbestelling klaar</a>
+    <a class="btn ghost" href="#winkels">Welke winkel is nu open?</a>
+   </div>
+  </div>
+  <aside class="nu reveal" aria-live="polite">
+   <h3>Nu bij Schrauwen</h3>
+   <ul id="nulijst"></ul>
+   <small id="nutijd"></small>
+  </aside>
+ </div>
+</section>
+
+<div class="strip" aria-hidden="true"><div class="t"><span>Gegrilde kip</span><span>Spareribs</span><span>Kippenpannen</span><span>Wild</span><span>Gevogelte</span><span>Kant-en-klare kipgerechten</span><span>Oosterse gerechten</span><span>Gegrilde kip</span><span>Spareribs</span><span>Kippenpannen</span><span>Wild</span><span>Gevogelte</span><span>Kant-en-klare kipgerechten</span><span>Oosterse gerechten</span></div></div>
+
+<section class="sec wrap" id="winkels">
+ <div class="kop reveal"><h2>Drie winkels, één poelier</h2><p>De groene balk is vandaag open, de rode streep is nu. Zo ziet u in één oogopslag waar u nog terecht kunt.</p></div>
+ <div class="fil" id="fil"></div>
+</section>
+
+<section class="kerstband" id="kerst">
+ <div class="wrap">
+  <div class="kop reveal"><h2>Kerst 2026: bestelling klaarzetten</h2><p>Bestellen gaat persoonlijk of telefonisch via uw filiaal. Zet hier uw lijstje klaar, dan heeft u alles bij de hand als u belt of langskomt.</p></div>
+  <div class="kerst">
+   <form class="card reveal" onsubmit="return false">
+    <h3>Mijn kerstbestelling</h3>
+    <div class="two" style="margin-top:12px">
+     <label class="l">Filiaal<select id="k-fil"></select></label>
+     <label class="l">Gewenste afhaaldag<input type="date" id="k-dag" min="2026-12-15" max="2026-12-31"></label>
+    </div>
+    <p class="uitleg">Afhaaldagen en bestel-deadline: <span class="tbd">nog in te vullen uit de bestellijst 2026</span>.</p>
+    <p style="font-weight:600;margin-top:16px">Wat wilt u bestellen?</p>
+    <p class="uitleg" style="margin:2px 0 8px">Snel toevoegen (de producten en prijzen van het kerstmenu komen uit uw bestellijst: <span class="tbd">nog in te vullen</span>)</p>
+    <div class="chips" id="chips"><button type="button">Gegrilde kip</button><button type="button">Spareribs</button><button type="button">Kippenpan</button><button type="button">Wild</button><button type="button">Gevogelte</button><button type="button">Kant-en-klaar kipgerecht</button></div>
+    <div class="regels" id="regels"></div>
+    <button type="button" class="btn den" id="plus" style="padding:9px 14px">Regel toevoegen</button>
+    <div class="two" style="margin-top:16px">
+     <label class="l">Naam<input type="text" id="k-naam" autocomplete="name"></label>
+     <label class="l">Telefoon<input type="tel" id="k-tel" autocomplete="tel"></label>
+    </div>
+   </form>
+   <div class="card reveal" style="display:flex;flex-direction:column;gap:12px">
+    <h3>Uw lijstje</h3>
+    <div class="preview" id="prev" aria-live="polite"></div>
+    <a class="btn" id="bel" href="#">Bel het filiaal</a>
+    <a class="btn den" id="ml" href="#">Mail als bestelverzoek</a>
+    <p class="uitleg">Voorstel: met een vast bestelformulier komt elke kerstbestelling compleet binnen, zonder overtypen aan de telefoon. Of het filiaal per mail bestellingen aanneemt, bepaalt u zelf.</p>
+   </div>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="wrap">
+  <span>Poeliershuis Schrauwen · Moerwijk 30, Breda · Winkelcentrum 31, Etten-Leur · De Roselaar 26, Roosendaal</span>
+  <span>Demo-ontwerp, niet de officiële website · <a href="https://www.poelierschrauwen.nl/">poelierschrauwen.nl</a></span>
+ </div>
+</footer>
+
+<script>
+/* Moment: dagbalken per filiaal met een wijzer op het huidige tijdstip (open/dicht live). Plus scroll-reveal en marquee. */
+// openingstijden van poelierschrauwen.nl (index 0 = zondag). null = gesloten, undefined = niet vermeld
+const F=[
+ {n:'Breda',a:'Moerwijk 30, 4826 HP Breda',x:'Winkelcentrum Hoge Vucht, Breda-Noord',t:'076-5710027',tel:'+31765710027',m:'moerwijk@poelierschrauwen.nl',u:[undefined,null,['9:00','18:00'],['9:00','18:00'],['9:00','18:30'],['9:00','18:00'],['9:00','17:00']]},
+ {n:'Etten-Leur',a:'Winkelcentrum 31, 4873 AB Etten-Leur',x:'Overdekte deel van het Winkelhart',t:'076-5037025',tel:'+31765037025',m:'info@poelierschrauwen.nl',u:[null,['13:00','17:30'],['9:00','17:30'],['9:00','17:30'],['9:00','17:30'],['9:00','18:00'],['9:00','16:30']]},
+ {n:'Roosendaal',a:'De Roselaar 26, 4701 BC Roosendaal',x:'Winkelcentrum de Roselaar',t:'0165-534668',tel:'+31165534668',m:'roosendaal@poelierschrauwen.nl',u:[['12:00','17:00'],['9:30','17:30'],['9:30','17:30'],['9:30','17:30'],['9:30','17:30'],['9:30','18:00'],['9:30','17:00']]}
+];
+const D=['zo','ma','di','wo','do','vr','za'];const VAN=7,TOT=20;
+const min=s=>{const[h,m]=s.split(':');return +h*60+ +m};const pct=m=>Math.max(0,Math.min(100,(m/60-VAN)/(TOT-VAN)*100));
+const nu=new Date(),dag=nu.getDay(),mnu=nu.getHours()*60+nu.getMinutes();
+function status(f){const u=f.u[dag];if(u===undefined)return['onbekend','Zondag: nog in te vullen'];if(!u)return['dicht','Vandaag gesloten'];if(mnu>=min(u[0])&&mnu<min(u[1]))return['open','Open tot '+u[1]];if(mnu<min(u[0]))return['dicht','Opent om '+u[0]];return['dicht','Gesloten']}
+document.getElementById('nulijst').innerHTML=F.map(f=>{const[s,t]=status(f);return `<li><span>${f.n}</span><span class="st ${s}">${t}</span></li>`}).join('');
+document.getElementById('nutijd').textContent='Bijgewerkt om '+nu.toLocaleTimeString('nl-NL',{hour:'2-digit',minute:'2-digit'})+', op basis van de vaste openingstijden.';
+document.getElementById('fil').innerHTML=F.map(f=>{const u=f.u[dag];const bar=u?`<span class="o" style="left:${pct(min(u[0]))}%;width:${pct(min(u[1]))-pct(min(u[0]))}%"></span>`:'';const[s,t]=status(f);
+ const tijden=[1,2,3,4,5,6,0].map(i=>`<span class="${i===dag?'vd':''}">${D[i]}</span><span class="${i===dag?'vd':''}">${f.u[i]===undefined?'<span class="tbd">nog in te vullen</span>':f.u[i]?f.u[i][0]+' tot '+f.u[i][1]:'gesloten'}</span>`).join('');
+ return `<article class="f reveal"><h3>${f.n}</h3><p class="adr">${f.a}<br><small>${f.x}</small></p><span class="st ${s}">${t}</span><div class="dag" aria-hidden="true">${bar}<span class="w" style="left:${pct(mnu)}%"></span></div><div class="schaal"><span>7:00</span><span>13:30</span><span>20:00</span></div><div class="tijden">${tijden}</div><div class="acts"><a class="btn den" href="tel:${f.tel}">${f.t}</a><a class="btn" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('Poeliershuis Schrauwen '+f.a)}">Route</a></div></article>`}).join('');
+/* kerst */
+const $=id=>document.getElementById(id);const sel=$('k-fil');F.forEach((f,i)=>sel.add(new Option(f.n,i)));
+function regel(p=''){const r=document.createElement('div');r.className='regel';r.innerHTML=`<input type="text" placeholder="Product" value="${p}" aria-label="Product"><input type="text" placeholder="Aantal of gewicht" aria-label="Aantal of gewicht"><button type="button" aria-label="Regel verwijderen">×</button>`;r.querySelector('button').onclick=()=>{r.remove();upd()};r.querySelectorAll('input').forEach(i=>i.addEventListener('input',upd));$('regels').appendChild(r);upd();return r}
+$('plus').onclick=()=>regel().querySelector('input').focus();
+document.querySelectorAll('#chips button').forEach(b=>b.onclick=()=>regel(b.textContent).querySelectorAll('input')[1].focus());
+regel();
+function bericht(){const f=F[sel.value],d=$('k-dag').value;const r=[...document.querySelectorAll('.regel')].map(x=>{const[a,b]=x.querySelectorAll('input');return a.value?'- '+a.value+(b.value?': '+b.value:''):''}).filter(Boolean);
+ return `Kerstbestelling Poeliershuis Schrauwen ${f.n}\nNaam: ${$('k-naam').value||'...'}\nTelefoon: ${$('k-tel').value||'...'}\nAfhalen op: ${d?new Date(d).toLocaleDateString('nl-NL',{weekday:'long',day:'numeric',month:'long'}):'...'}\n\n${r.join('\n')||'- ...'}`}
+function upd(){const f=F[sel.value],b=bericht();$('prev').textContent=b;$('bel').href='tel:'+f.tel;$('bel').textContent='Bel '+f.n+': '+f.t;$('ml').href='mailto:'+f.m+'?subject='+encodeURIComponent('Kerstbestelling')+'&body='+encodeURIComponent(b)}
+['k-fil','k-dag','k-naam','k-tel'].forEach(i=>$(i).addEventListener('input',upd));upd();
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('is-visible');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach((el,i)=>{el.style.transitionDelay=(i%3)*100+'ms';io.observe(el)});
+</script>
+</body>
+</html>

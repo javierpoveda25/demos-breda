@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MB Glazenwasserij · glazenwasser in Breda</title>
+<meta name="description" content="Demo: MB Glazenwasserij, glazenwasser in Breda en omstreken. Stel uw offerteaanvraag samen: ramen, houtwerk, zonnepanelen en dakgoten.">
+<!--
+PLAN (demo, 3 dec 2026)
+Kleuren: diepzee #0E3B4A, glaslucht #CFE8F2, wisser-geel #F4C430, leisteen #5B6B73, wit #FFFFFF
+Type: Archivo (display, breed gewicht) + Source Sans 3 (tekst)
+Structuur: hero-raam over volle breedte, offerteblok dat over de onderrand schuift (overlap), diensten als asymmetrisch bento, schuine snede
+Moment: een wisser haalt een streep over een vuil raam en maakt het schoon (clip-path)
+Panelen: offerte-samensteller (diensten, woning, frequentie, postcode) die een WhatsApp/e-mail klaarzet; zonnepanelen-reminder; contact met mobiel
+-->
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Source+Sans+3:wght@400;600;700&display=swap');
+:root{--zee:#0E3B4A;--lucht:#CFE8F2;--geel:#F4C430;--lei:#5B6B73;--wit:#fff;--bg:#F5F9FA;--lijn:rgba(14,59,74,.15)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+html,body{overflow-x:clip}
+[hidden]{display:none!important}
+body{font-family:'Source Sans 3',system-ui,sans-serif;background:var(--bg);color:var(--zee);line-height:1.55;font-size:17px}
+h1,h2,h3,.wm{font-family:'Archivo',system-ui,sans-serif;line-height:1.02;letter-spacing:-.02em}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--geel);outline-offset:3px}
+.wrap{width:min(1160px,100% - 32px);margin-inline:auto}
+header{position:sticky;top:0;z-index:20;background:rgba(245,249,250,.93);backdrop-filter:blur(8px);border-bottom:1px solid var(--lijn)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:14px;height:64px}
+.wm{font-weight:800;font-size:1.15rem;text-decoration:none;display:flex;align-items:center;gap:10px}
+.wm b{background:var(--zee);color:var(--geel);padding:4px 8px;border-radius:4px}
+nav{display:flex;gap:22px;align-items:center}
+nav a{text-decoration:none;font-weight:600}
+nav a.nl{opacity:.75}nav a.nl:hover{opacity:1}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;cursor:pointer;font:700 1rem 'Source Sans 3',system-ui,sans-serif;text-decoration:none;padding:13px 20px;border-radius:4px;background:var(--geel);color:var(--zee);transition:transform .15s,box-shadow .15s;white-space:nowrap}
+.btn:hover{transform:translateY(-2px);box-shadow:0 6px 0 -2px var(--zee)}
+.btn.zee{background:var(--zee);color:var(--wit)}
+.btn.ghost{background:transparent;color:var(--wit);box-shadow:inset 0 0 0 2px var(--wit)}
+/* hero */
+.hero{background:var(--zee);color:var(--wit);padding:64px 0 170px;clip-path:polygon(0 0,100% 0,100% 100%,0 88%)}
+.hero .wrap{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center}
+.hero .wrap>*,.bento>*,.form .two>*{min-width:0}
+.eyebrow{color:var(--geel);font-weight:700;margin-bottom:16px}
+.hero h1{font-size:clamp(2.6rem,6vw,4.8rem);font-weight:800}
+.hero h1 span{display:block;color:var(--lucht)}
+.lead{font-size:1.15rem;max-width:36ch;margin:20px 0 28px;color:#d7e8ee}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.raam{position:relative;aspect-ratio:4/3.2;border:14px solid #f1f5f6;border-radius:6px;background:#9fb3ba;overflow:hidden;box-shadow:0 30px 60px -20px rgba(0,0,0,.5)}
+.raam::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent calc(50% - 7px),#f1f5f6 calc(50% - 7px),#f1f5f6 calc(50% + 7px),transparent calc(50% + 7px))}
+.raam .vuil,.raam .schoon{position:absolute;inset:0}
+.raam .vuil{background:radial-gradient(circle at 20% 30%,rgba(120,100,70,.55) 0 8%,transparent 9%),radial-gradient(circle at 70% 60%,rgba(120,100,70,.45) 0 12%,transparent 13%),radial-gradient(circle at 40% 80%,rgba(120,100,70,.4) 0 7%,transparent 8%),linear-gradient(160deg,#8fa1a6,#a7b2a8)}
+.raam .schoon{background:linear-gradient(180deg,#7ec3de 0%,#cfe8f2 62%,#7fae7a 62%,#5f8f5c 100%);clip-path:inset(0 100% 0 0);animation:wis 2.4s 0.6s cubic-bezier(.6,.1,.3,1) forwards}
+.raam .schoon::before{content:"";position:absolute;left:12%;top:18%;width:22%;aspect-ratio:1;border-radius:50%;background:#fff6c9}
+.raam .schoon::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.55) 36%,transparent 42%)}
+.wisser{position:absolute;top:-6%;height:112%;width:16px;left:-20px;background:var(--geel);border-radius:3px;box-shadow:0 0 0 3px var(--zee);animation:schuif 2.4s .6s cubic-bezier(.6,.1,.3,1) forwards;z-index:2}
+@keyframes wis{to{clip-path:inset(0 0 0 0)}}
+@keyframes schuif{to{left:calc(100% + 6px)}}
+.raam small{position:absolute;bottom:8px;right:10px;z-index:3;font-size:.78rem;color:var(--zee);background:rgba(255,255,255,.8);padding:2px 6px;border-radius:3px}
+/* offerte */
+.offerte{margin-top:-130px;position:relative;z-index:3}
+.card{background:var(--wit);border-radius:8px;padding:30px;border:1px solid var(--lijn)}
+.offerte .card{box-shadow:0 40px 70px -40px rgba(14,59,74,.5);display:grid;grid-template-columns:1.2fr .8fr;gap:34px}
+.card h3{font-size:1.6rem;margin-bottom:6px}
+.sub{color:var(--lei);margin-bottom:16px}
+.stap{font-weight:700;margin:18px 0 8px}
+.diensten{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.dienst{display:flex;gap:10px;align-items:flex-start;padding:12px;border:1.5px solid var(--lijn);border-radius:6px;cursor:pointer;transition:border-color .15s,background .15s}
+.dienst:has(input:checked){border-color:var(--zee);background:var(--lucht)}
+.dienst input{width:18px;height:18px;margin-top:3px;accent-color:var(--zee);flex:none}
+.dienst span small{display:block;color:var(--lei);font-size:.85rem}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg button{font:600 .95rem 'Source Sans 3',sans-serif;padding:9px 14px;border-radius:4px;border:1.5px solid var(--zee);background:transparent;color:var(--zee);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--zee);color:var(--wit)}
+input[type=text],input[type=number],select,textarea{width:100%;font:inherit;padding:11px 12px;border-radius:4px;border:1.5px solid rgba(14,59,74,.3);background:var(--wit)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+label.f{font-weight:700;font-size:.95rem;display:grid;gap:6px}
+.side{background:var(--bg);border-radius:6px;padding:20px;display:flex;flex-direction:column;gap:14px}
+.preview{background:var(--wit);border:1px dashed var(--lei);border-radius:6px;padding:12px;font-size:.88rem;white-space:pre-wrap;min-height:170px;flex:1}
+.gratis{font-weight:700;display:flex;gap:8px;align-items:center}
+.gratis i{width:10px;height:10px;border-radius:50%;background:#3aa76d;display:inline-block}
+/* diensten bento */
+.sec{padding:90px 0}
+.kop{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:34px;flex-wrap:wrap}
+.kop h2{font-size:clamp(2rem,4.2vw,3.2rem);max-width:15ch}
+.kop p{max-width:44ch;color:var(--lei)}
+.bento{display:grid;grid-template-columns:1.3fr 1fr 1fr;grid-auto-rows:minmax(190px,auto);gap:16px}
+.tile{border-radius:8px;padding:26px;background:var(--wit);border:1px solid var(--lijn);display:flex;flex-direction:column;justify-content:flex-end}
+.tile h3{font-size:1.35rem;margin-bottom:6px}
+.tile p{color:var(--lei)}
+.tile.groot{grid-row:span 2;background:var(--zee);color:var(--wit);justify-content:space-between}
+.tile.groot p{color:#cfe0e6}
+.tile.groot .num{font:800 clamp(4rem,9vw,7rem) 'Archivo',sans-serif;color:var(--geel);line-height:.9}
+.tile.zon{background:var(--geel)}
+.tile.zon p{color:var(--zee)}
+.tile.breed{grid-column:span 3;min-height:0}
+/* over */
+.over{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.over blockquote{font:600 clamp(1.4rem,2.8vw,2rem)/1.25 'Archivo',sans-serif;border-left:6px solid var(--geel);padding-left:22px}
+.kv{display:grid;gap:12px}
+.kv div{border-left:3px solid var(--lucht);padding-left:14px}
+.tbd{background:#fff3c4;padding:0 4px;border-radius:3px}
+footer{background:var(--zee);color:#cfe0e6;padding:40px 0;font-size:.9rem}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.reveal.is-visible{opacity:1;transform:none}
+@media (max-width:900px){
+ nav a.nl{display:none}
+ .hero .wrap,.offerte .card,.over{grid-template-columns:minmax(0,1fr)}
+ .bento{grid-template-columns:1fr 1fr}
+ .tile.groot{grid-row:auto;grid-column:span 2}
+ .tile.breed{grid-column:span 2}
+ .card{padding:22px}
+}
+@media (max-width:520px){.diensten,.two,.bento{grid-template-columns:1fr}.tile.groot,.tile.breed{grid-column:auto}.bar .btn{padding:10px 12px;font-size:.9rem}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.raam .schoon{clip-path:none}.wisser{display:none}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap bar">
+  <a class="wm" href="#top"><b>MB</b> Glazenwasserij</a>
+  <nav>
+   <a class="nl" href="#diensten-sec">Diensten</a>
+   <a class="nl" href="#over">Over Michael</a>
+   <a class="btn" href="#offerte">Gratis offerte</a>
+  </nav>
+ </div>
+</header>
+
+<main id="top">
+<section class="hero">
+ <div class="wrap">
+  <div class="reveal">
+   <p class="eyebrow">Glazenwasser in Breda en omstreken</p>
+   <h1>Ramen zonder strepen. <span>Ook de lastige.</span></h1>
+   <p class="lead">Voor bedrijven en particulieren: ramen, kozijnen en deuren, houtwerk, zonnepanelen en dakgoten. Met de wisser of met osmosewater en telescoopsteel.</p>
+   <div class="ctas">
+    <a class="btn" href="#offerte">Stel uw offerte samen</a>
+    <a class="btn ghost" href="https://wa.me/31631956891">WhatsApp Michael</a>
+   </div>
+  </div>
+  <div class="raam reveal" aria-hidden="true">
+   <div class="vuil"></div><div class="schoon"></div><span class="wisser"></span>
+   <small>Plaats hier een eigen voor/na-foto</small>
+  </div>
+ </div>
+</section>
+
+<section class="wrap offerte" id="offerte">
+ <div class="card reveal">
+  <form onsubmit="return false">
+   <h3>Gratis offerte aanvragen</h3>
+   <p class="sub">Vink aan wat u wilt laten doen. Michael komt eerst kijken en maakt dan een vrijblijvende offerte.</p>
+   <p class="stap">Wat moet er gebeuren?</p>
+   <div class="diensten" id="diensten">
+    <label class="dienst"><input type="checkbox" value="Ramen buiten" checked><span>Ramen buiten<small>inclusief kozijnen</small></span></label>
+    <label class="dienst"><input type="checkbox" value="Ramen binnen"><span>Ramen binnen<small>zemen aan de binnenkant</small></span></label>
+    <label class="dienst"><input type="checkbox" value="Houtwerk reinigen"><span>Houtwerk reinigen<small>met osmosewater of met de hand</small></span></label>
+    <label class="dienst"><input type="checkbox" value="Zonnepanelen reinigen" id="zp"><span>Zonnepanelen<small>zonder zeep of chemicaliën</small></span></label>
+    <label class="dienst"><input type="checkbox" value="Dakgoten schoonmaken"><span>Dakgoten<small>vooral na de herfst</small></span></label>
+    <label class="dienst"><input type="checkbox" value="Bedrijfspand"><span>Het gaat om een bedrijfspand<small>winkel, kantoor of praktijk</small></span></label>
+   </div>
+   <p class="stap">Soort woning of pand</p>
+   <div class="seg" id="woning" role="group" aria-label="Soort woning">
+    <button type="button" aria-pressed="true">Tussenwoning</button><button type="button" aria-pressed="false">Hoekwoning</button><button type="button" aria-pressed="false">Twee-onder-een-kap</button><button type="button" aria-pressed="false">Vrijstaand</button><button type="button" aria-pressed="false">Appartement</button><button type="button" aria-pressed="false">Bedrijfspand</button>
+   </div>
+   <p class="stap">Hoe vaak?</p>
+   <div class="seg" id="freq" role="group" aria-label="Frequentie">
+    <button type="button" aria-pressed="true">Eenmalig</button><button type="button" aria-pressed="false">Periodiek</button><button type="button" aria-pressed="false">Weet ik nog niet</button>
+   </div>
+   <div class="two" style="margin-top:16px">
+    <label class="f">Naam<input type="text" id="f-naam" autocomplete="name"></label>
+    <label class="f">Postcode en huisnummer<input type="text" id="f-adres" placeholder="Bijv. 4811 AB 12"></label>
+   </div>
+   <div class="two" style="margin-top:12px">
+    <label class="f" id="zpwrap" hidden>Aantal zonnepanelen<input type="number" id="f-zp" min="1" max="200"></label>
+    <label class="f">Lastig bereikbare ramen?<select id="f-hoog"><option>Nee</option><option>Ja, bijv. dakkapel of serre</option><option>Weet ik niet</option></select></label>
+   </div>
+  </form>
+  <div class="side">
+   <p class="gratis"><i></i>Offerte gratis en vrijblijvend</p>
+   <div class="preview" id="prev" aria-live="polite"></div>
+   <a class="btn zee" id="wa" href="#">Verstuur via WhatsApp</a>
+   <a class="btn" id="ml" href="#">Verstuur per e-mail</a>
+   <p style="font-size:.9rem;color:var(--lei)">Of bel: <a href="tel:+31631956891"><b>06 31956891</b></a></p>
+  </div>
+ </div>
+</section>
+
+<section class="sec wrap" id="diensten-sec">
+ <div class="kop reveal"><h2>Wat MB Glazenwasserij doet</h2><p>Traditioneel met wisser en zeem, of met een telescoopsteel en osmosewater: gedemineraliseerd water dat zonder strepen of vlekken opdroogt.</p></div>
+ <div class="bento">
+  <div class="tile groot reveal"><span class="num">20</span><div><h3>Jaar ervaring</h3><p>Michael Borburgh werkt al zo'n 20 jaar als glazenwasser, is gediplomeerd en komt uit een familie van schoonmakers.</p></div></div>
+  <div class="tile reveal"><h3>Ramen, kozijnen en deuren</h3><p>Periodiek of eenmalig. U spreekt vooraf af welke ramen er gedaan worden.</p></div>
+  <div class="tile zon reveal"><h3>Zonnepanelen</h3><p>Vuil kan de opbrengst tot 25% verlagen. Advies: minstens één keer per jaar laten reinigen.</p></div>
+  <div class="tile reveal"><h3>Houtwerk</h3><p>Buitenhoutwerk met osmosewater, of met de hand zonder slang.</p></div>
+  <div class="tile reveal"><h3>Dakgoten</h3><p>Tegen verstopping en lekkage. Werken op hoogte laat u beter aan een vakman over.</p></div>
+  <div class="tile breed reveal" style="background:var(--lucht)"><h3>Moeilijk bereikbare ramen</h3><p>Ook voor ramen die lastig te bereiken zijn, zoekt Michael een veilige manier.</p></div>
+ </div>
+</section>
+
+<section class="sec wrap" id="over" style="padding-top:20px">
+ <div class="over">
+  <blockquote class="reveal">Ramen schoon tegen een acceptabele prijs, in Breda en omstreken.</blockquote>
+  <div class="kv reveal">
+   <div><b>MB Glazenwasserij</b><br>Michael Borburgh</div>
+   <div><b>Werkgebied</b><br>Breda en omstreken</div>
+   <div><b>Contact</b><br><a href="tel:+31631956891">06 31956891</a> · <a href="mailto:mbglazenwasserij@outlook.com">mbglazenwasserij@outlook.com</a></div>
+   <div><b>Bereikbaar</b><br><span class="tbd">nog in te vullen</span></div>
+   <div><b>KvK</b> 83423834</div>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="wrap">
+  <span>MB Glazenwasserij · Breda · KvK 83423834</span>
+  <span>Demo-ontwerp, niet de officiële website · <a href="https://www.mbglazenwasserij.nl/">mbglazenwasserij.nl</a></span>
+ </div>
+</footer>
+
+<script>
+/* Moment: wisser maakt het raam schoon in de hero. Plus scroll-reveal met stagger. */
+const $=id=>document.getElementById(id);
+function seg(id){document.querySelectorAll('#'+id+' button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#'+id+' button').forEach(x=>x.setAttribute('aria-pressed',x===b));upd()})}
+seg('woning');seg('freq');
+const sel=id=>document.querySelector('#'+id+' button[aria-pressed=true]').textContent;
+function bericht(){const d=[...document.querySelectorAll('#diensten input:checked')].map(i=>'- '+i.value+(i.id==='zp'&&$('f-zp').value?' ('+$('f-zp').value+' panelen)':''));
+ return `Hallo Michael, ik wil graag een vrijblijvende offerte.\nNaam: ${$('f-naam').value||'...'}\nAdres: ${$('f-adres').value||'...'}\nPand: ${sel('woning')}\nHoe vaak: ${sel('freq')}\nWerk:\n${d.join('\n')||'- ...'}\nLastig bereikbare ramen: ${$('f-hoog').value}`}
+function upd(){$('zpwrap').hidden=!$('zp').checked;const b=bericht();$('prev').textContent=b;$('wa').href='https://wa.me/31631956891?text='+encodeURIComponent(b);$('ml').href='mailto:mbglazenwasserij@outlook.com?subject='+encodeURIComponent('Offerteaanvraag glazenwasser')+'&body='+encodeURIComponent(b)}
+document.querySelectorAll('input,select').forEach(i=>i.addEventListener('input',upd));upd();
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('is-visible');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach((el,i)=>{el.style.transitionDelay=(i%3)*90+'ms';io.observe(el)});
+</script>
+</body>
+</html>

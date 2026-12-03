@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hondentrimsalon Melief · Bavel, Breda</title>
+<meta name="description" content="Demo: Hondentrimsalon Melief in Bavel. Zie vooraf wat de trimbeurt van uw hond ongeveer kost en vraag een afspraak aan met alle gegevens erbij.">
+<!--
+PLAN (demo, 3 dec 2026)
+Kleuren: pruim #3E2A3F, honing #E8B04B, abrikoosvacht #F2C9A0, lavendelgrijs #F3F0F4, inkt #1F1A20
+Type: Fraunces (display, zacht en rond) + Nunito Sans (tekst)
+Structuur: hero met hondentekening die over de rand in de prijzenkaart hangt (overlap), asymmetrisch bento, zachte golf als scheiding
+Moment: de hond tekent zich in de hero en groeit/krimpt mee met de gekozen maat in de prijswijzer
+Panelen: prijswijzer met de vanaf-prijzen 2026 van hondentrimsalonmelief.nl, afspraakverzoek met ras/gewicht/vacht (WhatsApp of e-mail), gratis puppykennismaking
+-->
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Nunito+Sans:wght@400;600;700&display=swap');
+:root{--pruim:#3E2A3F;--honing:#E8B04B;--vacht:#F2C9A0;--lav:#F3F0F4;--inkt:#1F1A20;--wit:#fff;--lijn:rgba(31,26,32,.13)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+html,body{overflow-x:clip}
+body{font-family:'Nunito Sans',system-ui,sans-serif;background:var(--lav);color:var(--inkt);line-height:1.6;font-size:17px}
+h1,h2,h3,.wm{font-family:'Fraunces',Georgia,serif;line-height:1.05;letter-spacing:-.01em}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--honing);outline-offset:3px}
+.wrap{width:min(1140px,100% - 32px);margin-inline:auto}
+header{position:sticky;top:0;z-index:20;background:rgba(243,240,244,.93);backdrop-filter:blur(8px);border-bottom:1px solid var(--lijn)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:14px;height:64px}
+.wm{font-weight:700;font-size:1.25rem;text-decoration:none;color:var(--pruim)}
+.wm small{display:block;font:600 .75rem 'Nunito Sans',sans-serif;color:#6d6270;letter-spacing:0}
+nav{display:flex;gap:22px;align-items:center}
+nav a{text-decoration:none;font-weight:600;font-size:.95rem}
+nav a.nl{opacity:.75}nav a.nl:hover{opacity:1}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;cursor:pointer;font:700 1rem 'Nunito Sans',system-ui,sans-serif;text-decoration:none;padding:13px 22px;border-radius:40px;background:var(--pruim);color:var(--wit);transition:transform .15s,background .15s;white-space:nowrap}
+.btn:hover{transform:translateY(-2px);background:#563b57}
+.btn.honing{background:var(--honing);color:var(--inkt)}
+.btn.honing:hover{background:#f0c26a}
+.btn.ghost{background:transparent;color:var(--pruim);box-shadow:inset 0 0 0 2px var(--pruim)}
+/* hero */
+.hero{background:var(--pruim);color:var(--lav);padding:70px 0 150px;position:relative}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.hero .wrap>*,.bento>*,.afs>*{min-width:0}
+.eyebrow{color:var(--vacht);font-weight:700;margin-bottom:16px}
+.hero h1{font-size:clamp(2.6rem,6.2vw,5rem);font-weight:700}
+.hero h1 em{font-style:italic;font-weight:500;color:var(--vacht)}
+.lead{font-size:1.15rem;max-width:36ch;margin:22px 0 30px;color:#e6dfe8}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.hero .btn.ghost{color:var(--lav);box-shadow:inset 0 0 0 2px var(--lav)}
+.dogwrap{position:relative;margin-bottom:-150px;z-index:3}
+.dogwrap svg{width:100%;height:auto;display:block;filter:drop-shadow(0 24px 30px rgba(0,0,0,.25))}
+.dog path.lijn{stroke-dasharray:700;stroke-dashoffset:700;animation:teken 2.6s .3s ease forwards}
+.dog .body{fill:var(--vacht);opacity:0;animation:vul .8s 2.2s ease forwards}
+@keyframes teken{to{stroke-dashoffset:0}}
+@keyframes vul{to{opacity:1}}
+.golf{display:block;width:100%;height:70px;margin-top:-1px}
+/* bento */
+.bento{display:grid;grid-template-columns:1.4fr 1fr;gap:18px;margin-top:-90px;position:relative;z-index:2}
+.card{background:var(--wit);border-radius:22px;padding:28px;border:1px solid var(--lijn)}
+.card h3{font-size:1.55rem;margin-bottom:6px;color:var(--pruim)}
+.sub{color:#5f5562;font-size:.95rem;margin-bottom:16px}
+.wijzer{grid-row:span 2;box-shadow:0 30px 60px -30px rgba(62,42,63,.45);padding-top:40px}
+.stap{font-weight:700;font-size:.95rem;margin:16px 0 8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{font:600 .93rem 'Nunito Sans',sans-serif;padding:9px 15px;border-radius:30px;border:1.5px solid var(--pruim);background:transparent;color:var(--pruim);cursor:pointer;transition:background .15s}
+.chips button[aria-pressed=true]{background:var(--pruim);color:var(--wit)}
+.chips button:disabled{opacity:.35;cursor:not-allowed}
+.vb{font-size:.85rem;color:#6d6270;margin-top:6px;min-height:1.3em}
+.uitkomst{margin-top:20px;background:var(--lav);border-radius:16px;padding:18px 20px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.uitkomst .prijs{font-family:'Fraunces',serif;font-size:2.4rem;font-weight:700;color:var(--pruim)}
+.uitkomst small{display:block;color:#5f5562}
+.mini{width:84px;height:60px;flex:none}
+.mini svg{width:100%;height:100%;transition:transform .5s cubic-bezier(.3,1.6,.5,1);transform-origin:bottom center}
+.extra{display:flex;gap:10px;align-items:center;margin-top:14px;font-size:.95rem}
+.extra input{width:18px;height:18px;accent-color:var(--pruim)}
+.note{font-size:.82rem;color:#6d6270;margin-top:12px}
+.puppy{background:var(--honing)}
+.puppy h3{color:var(--inkt)}
+.puppy ul{margin:10px 0 16px 18px}
+.bel{background:var(--inkt);color:var(--lav)}
+.bel h3{color:var(--vacht)}
+.bel a.tel{font-family:'Fraunces',serif;font-size:1.9rem;font-weight:700;text-decoration:none;display:block;margin:8px 0 6px}
+.bel p{color:#cbc3cd;font-size:.92rem}
+/* verloop */
+.sec{padding:90px 0}
+.kop{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:36px;flex-wrap:wrap}
+.kop h2{font-size:clamp(2rem,4.2vw,3.3rem);max-width:15ch;color:var(--pruim)}
+.kop p{max-width:42ch;color:#4f4652}
+.pad{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;position:relative}
+.pad::before{content:"";position:absolute;left:0;right:0;top:27px;height:3px;background:repeating-linear-gradient(90deg,var(--pruim) 0 10px,transparent 10px 18px);z-index:0}
+.pad div{position:relative;z-index:1}
+.pad .pt{width:56px;height:56px;border-radius:50%;background:var(--honing);display:grid;place-items:center;font:700 1.3rem 'Fraunces',serif;margin-bottom:14px;border:4px solid var(--lav)}
+.pad h3{font-size:1.2rem;margin-bottom:6px}
+.pad p{color:#4f4652;font-size:.96rem}
+.quote{margin-top:46px;font-family:'Fraunces',serif;font-style:italic;font-size:clamp(1.5rem,3vw,2.2rem);color:var(--pruim);max-width:28ch}
+/* afspraak */
+.afsband{background:var(--wit);border-top:1px solid var(--lijn);border-bottom:1px solid var(--lijn)}
+.afs{display:grid;grid-template-columns:.85fr 1.15fr;gap:44px;align-items:start}
+.form{display:grid;gap:14px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.form label{font-weight:700;font-size:.93rem;display:grid;gap:6px}
+input[type=text],input[type=number],input[type=date],select,textarea{width:100%;font:inherit;padding:11px 13px;border-radius:12px;border:1.5px solid rgba(31,26,32,.25);background:var(--lav)}
+.preview{background:var(--lav);border:1px dashed #9c8f9f;border-radius:12px;padding:14px;font-size:.9rem;white-space:pre-wrap;min-height:120px}
+.kv{display:grid;gap:14px;margin-top:22px}
+.kv div{border-left:3px solid var(--honing);padding-left:14px}
+.tbd{background:#fff3c4;padding:0 4px;border-radius:3px}
+footer{background:var(--inkt);color:#cbc3cd;padding:40px 0;font-size:.9rem}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.reveal.is-visible{opacity:1;transform:none}
+@media (max-width:880px){
+ nav a.nl{display:none}
+ .hero .wrap,.bento,.afs{grid-template-columns:minmax(0,1fr)}
+ .dogwrap{margin-bottom:-40px;max-width:420px}
+ .bento{margin-top:-60px}
+ .wijzer{grid-row:auto}
+ .card{padding:22px}
+ .pad{grid-template-columns:1fr 1fr}
+ .pad::before{display:none}
+}
+@media (max-width:480px){.two,.pad{grid-template-columns:1fr}.bar .btn{padding:10px 14px;font-size:.9rem}.uitkomst .prijs{font-size:2rem}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.dog path.lijn{stroke-dashoffset:0}.dog .body{opacity:1}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap bar">
+  <a class="wm" href="#top">Melief<small>Hondentrimsalon · Bavel</small></a>
+  <nav>
+   <a class="nl" href="#prijzen">Prijzen</a>
+   <a class="nl" href="#verloop">Zo gaat het</a>
+   <a class="nl" href="#puppy">Puppy</a>
+   <a class="btn honing" href="#afspraak">Afspraak aanvragen</a>
+  </nav>
+ </div>
+</header>
+
+<main id="top">
+<section class="hero">
+ <div class="wrap">
+  <div class="reveal">
+   <p class="eyebrow">Hondentrimsalon in Bavel, Breda</p>
+   <h1>Liefde voor hond <em>en vacht.</em></h1>
+   <p class="lead">Nicole neemt de tijd voor uw hond: rustig wassen, föhnen, even pauze en dan pas trimmen. Zie hieronder vooraf wat het ongeveer kost.</p>
+   <div class="ctas">
+    <a class="btn honing" href="#prijzen">Bekijk de prijs voor uw hond</a>
+    <a class="btn ghost" href="https://wa.me/31614148509">WhatsApp Nicole</a>
+   </div>
+  </div>
+  <div class="dogwrap" aria-hidden="true">
+   <!-- Foto: een hond op de trimtafel in de salon hoort hier, of laat deze tekening staan -->
+   <svg class="dog" viewBox="0 0 420 330">
+    <ellipse cx="210" cy="306" rx="170" ry="12" fill="rgba(0,0,0,.2)"/>
+    <g class="body">
+     <path d="M70 120q-26-30-8-58q10 20 30 40z" />
+     <rect x="70" y="140" width="230" height="100" rx="50"/>
+     <rect x="96" y="220" width="30" height="80" rx="12"/><rect x="140" y="220" width="30" height="80" rx="12"/>
+     <rect x="232" y="220" width="30" height="80" rx="12"/><rect x="270" y="220" width="30" height="80" rx="12"/>
+     <rect x="250" y="100" width="70" height="90" rx="30"/>
+     <circle cx="318" cy="96" r="52"/>
+     <path d="M350 100q42 0 46 26q-4 24-48 22z"/>
+    </g>
+    <g fill="none" stroke="#1F1A20" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+     <path class="lijn" d="M70 120q-26-30-8-58q10 20 30 40"/>
+     <path class="lijn" d="M126 140h120M300 190q0 50-50 50h-140q-40 0-40-50q0-40 40-50"/>
+     <path class="lijn" d="M96 230v58q0 12 12 12h6q12 0 12-12v-48M140 240v48q0 12 12 12h6q12 0 12-12v-48M232 240v48q0 12 12 12h6q12 0 12-12v-48M270 236v52q0 12 12 12h6q12 0 12-12v-60"/>
+     <path class="lijn" d="M268 120q-4-60 50-76q48-6 58 40q22 6 20 30q-6 26-50 22q-18 30-56 20"/>
+     <path class="lijn" d="M300 70q-30 6-28 50q2 30 22 34q14-30 6-84"/>
+    </g>
+    <circle cx="334" cy="88" r="5" fill="#1F1A20"/><circle cx="394" cy="120" r="7" fill="#1F1A20"/>
+   </svg>
+  </div>
+ </div>
+</section>
+<svg class="golf" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0h1440v20c-240 50-480 50-720 20S240 0 0 40z" fill="#3E2A3F"/></svg>
+
+<section class="wrap" id="prijzen" aria-label="Prijzen">
+ <div class="bento">
+  <div class="card wijzer reveal">
+   <h3>Wat kost de trimbeurt van mijn hond?</h3>
+   <p class="sub">Kies maat en behandeling. Vanaf-prijzen 2026 van hondentrimsalonmelief.nl, inclusief 21% btw.</p>
+   <p class="stap">1. Maat en vacht</p>
+   <div class="chips" id="maat" role="group" aria-label="Maat">
+    <button type="button" data-m="klein" aria-pressed="true">Kleine hond</button>
+    <button type="button" data-m="middel" aria-pressed="false">Middelgrote hond</button>
+    <button type="button" data-m="groot" aria-pressed="false">Grote hond</button>
+    <button type="button" data-m="doodle" aria-pressed="false">Doodle of bijzondere vacht</button>
+    <button type="button" data-m="xxl" aria-pressed="false">Zeer groot</button>
+   </div>
+   <p class="vb" id="vb"></p>
+   <p class="stap">2. Behandeling</p>
+   <div class="chips" id="beh" role="group" aria-label="Behandeling"></div>
+   <label class="extra"><input type="checkbox" id="nagels"> Nagels knippen erbij (€ 9,50)</label>
+   <div class="uitkomst" aria-live="polite">
+    <div class="mini" aria-hidden="true"><svg id="minidog" viewBox="0 0 84 60"><path d="M10 34c-2-10 6-18 14-18 4-8 14-10 20-4 8-2 16 4 16 12 8 2 12 10 8 18v14h-8v-10H24v10h-8V44c-4-2-6-6-6-10z" fill="#F2C9A0" stroke="#1F1A20" stroke-width="2.5" stroke-linejoin="round"/><path d="M58 22c4-8 14-8 18-2s0 12-6 12" fill="#F2C9A0" stroke="#1F1A20" stroke-width="2.5" stroke-linecap="round"/></svg></div>
+    <div><small>Indicatie vanaf</small><span class="prijs" id="prijs">€ 59,50</span></div>
+   </div>
+   <p class="note">De prijs hangt af van grootte, gewicht en conditie van de vacht. Bij klitten of vervilting rekent Nicole € 26,00 per uur extra; soms is helemaal kortscheren nodig, altijd pas na overleg met u. Betalen met Tikkie of contant.</p>
+   <p style="margin-top:16px"><a class="btn" href="#afspraak" id="neem">Neem dit mee in mijn aanvraag</a></p>
+  </div>
+  <div class="card puppy reveal" id="puppy">
+   <h3>Gratis kennismaking voor puppy's</h3>
+   <p>Puppy's van ongeveer 12 tot 16 weken mogen gratis komen wennen:</p>
+   <ul><li>even op de tafel met de föhn aan</li><li>rond de ogen bijknippen, nagels en borstelen</li><li>met snoepjes, en u mag erbij blijven</li></ul>
+   <a class="btn" href="#afspraak" data-puppy>Plan een puppybezoek</a>
+  </div>
+  <div class="card bel reveal">
+   <h3>Liever even bellen?</h3>
+   <a class="tel" href="tel:+31614148509">06-14148509</a>
+   <p>Nicole neemt niet altijd op als ze met een hond bezig is. Een WhatsApp of e-mail kan altijd: <a href="mailto:info@hondentrimsalonmelief.nl">info@hondentrimsalonmelief.nl</a></p>
+  </div>
+ </div>
+</section>
+
+<section class="sec wrap" id="verloop">
+ <div class="kop reveal"><h2>Zo gaat een trimbeurt</h2><p>Geen lopende band. De afspraken staan ruim gepland, met tijd voor een knuffel, even strekken of een slokje water.</p></div>
+ <div class="pad">
+  <div class="reveal"><span class="pt">1</span><h3>Samen op de tafel</h3><p>Nicole bekijkt de vacht, bespreekt uw wensen en vraagt naar de gezondheid van uw hond.</p></div>
+  <div class="reveal"><span class="pt">2</span><h3>Kort afscheid</h3><p>Een knuffel en weg: zo heeft uw hond de minste stress.</p></div>
+  <div class="reveal"><span class="pt">3</span><h3>Wassen en föhnen</h3><p>Daarna eerst een korte pauze, pas dan wordt er getrimd.</p></div>
+  <div class="reveal"><span class="pt">4</span><h3>U krijgt bericht</h3><p>Zodra uw hond klaar is, neemt Nicole contact met u op.</p></div>
+ </div>
+ <p class="quote reveal">Rustig aan, met tijd voor een knuffel tussendoor.</p>
+</section>
+
+<section class="sec afsband" id="afspraak">
+ <div class="wrap afs">
+  <div class="reveal">
+   <div class="kop" style="display:block;margin-bottom:12px"><h2>Afspraak aanvragen</h2></div>
+   <p>Vul in wat u weet over uw hond. Het bericht staat daarna klaar in WhatsApp of uw e-mail, zodat Nicole meteen een passende tijd kan plannen.</p>
+   <div class="kv">
+    <div><b>Hondentrimsalon Melief</b><br>Nicole Vermeulen</div>
+    <div><b>Adres</b><br>Dippert 17, 4854 SJ Bavel</div>
+    <div><b>Open</b><br>Op afspraak</div>
+    <div><b>KvK</b> <span class="tbd">nog in te vullen</span></div>
+   </div>
+  </div>
+  <form class="form card reveal" onsubmit="return false">
+   <div class="two">
+    <label>Uw naam<input type="text" id="f-naam" autocomplete="name"></label>
+    <label>Naam van uw hond<input type="text" id="f-hond"></label>
+   </div>
+   <div class="two">
+    <label>Ras<input type="text" id="f-ras" placeholder="Bijv. Cocker Spaniel"></label>
+    <label>Gewicht (kg)<input type="number" id="f-kg" min="1" max="100"></label>
+   </div>
+   <div class="two">
+    <label>Conditie van de vacht
+     <select id="f-vacht"><option>Goed bijgehouden</option><option>Wat klitten</option><option>Erg vervilt</option><option>Weet ik niet</option></select></label>
+    <label>Laatste trimbeurt
+     <select id="f-laatst"><option>Minder dan 2 maanden</option><option>2 tot 4 maanden</option><option>Langer dan 4 maanden</option><option>Eerste keer</option></select></label>
+   </div>
+   <label>Voorkeursdag<input type="date" id="f-datum"></label>
+   <label>Iets wat Nicole moet weten?<textarea id="f-wat" rows="3" placeholder="Bijv. gevoelig bij de oren, of oud en wat stijf"></textarea></label>
+   <div class="preview" id="prev" aria-live="polite"></div>
+   <div style="display:flex;gap:10px;flex-wrap:wrap">
+    <a class="btn" id="wa" href="#">Verstuur via WhatsApp</a>
+    <a class="btn ghost" id="ml" href="#">Verstuur per e-mail</a>
+   </div>
+  </form>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="wrap">
+  <span>Hondentrimsalon Melief · Dippert 17, Bavel · 06-14148509</span>
+  <span>Demo-ontwerp, niet de officiële website · <a href="https://www.hondentrimsalonmelief.nl/">hondentrimsalonmelief.nl</a></span>
+ </div>
+</footer>
+
+<script>
+/* Moment: hond tekent zich in de hero; de kleine hond in de prijswijzer groeit mee met de maat. Plus scroll-reveal met stagger. */
+const P={
+ klein:{vb:'Bijv. Maltezer, Shih Tzu, Boomer, Teckel. Extra klein: prijs op aanvraag.',s:.7,b:[['Wassen en föhnen, korte vacht',32.5],['Wassen en föhnen, lange vacht',42.5],['Wassen, föhnen, knippen of trimmen',59.5],['Wassen, ontwollen en modelleren',69],['Plukken',78.5]]},
+ middel:{vb:'Bijv. Border Collie, Cocker Spaniel.',s:.85,b:[['Wassen en föhnen, korte vacht',47],['Wassen en föhnen, lange vacht',58.5],['Wassen, föhnen, knippen of trimmen',79.5],['Wassen, ontwollen en modelleren',82.5],['Plukken',91.5]]},
+ groot:{vb:'Bijv. Golden Retriever, Labrador Retriever.',s:1,b:[['Wassen en föhnen, korte vacht',64.5],['Wassen en föhnen, lange vacht',76.75],['Wassen, föhnen, knippen of trimmen',91.5],['Wassen, ontwollen en modelleren',95.5],['Plukken',109]]},
+ doodle:{vb:'Doodles en andere bijzondere vachten, op schofthoogte.',s:.95,b:[['Mini (38 tot 42 cm)',70.5],['Medium (43 tot 52 cm)',81.5],['Large (53 tot 63 cm)',93.5],['XL (vanaf 64 cm)',106.8]]},
+ xxl:{vb:'Zeer grote honden en bijzondere vachten, bijv. Leonberger, Newfoundlander.',s:1.15,b:[['Wassen en modelleren',138]]}
+};
+let maat='klein',beh=2;const eur=n=>'€ '+n.toFixed(2).replace('.',',');const $=id=>document.getElementById(id);
+function toonBeh(){const box=$('beh');box.innerHTML='';P[maat].b.forEach((x,i)=>{const b=document.createElement('button');b.type='button';b.textContent=x[0];b.setAttribute('aria-pressed',i===beh);b.onclick=()=>{beh=i;toonBeh();reken()};box.appendChild(b)})}
+function reken(){const x=P[maat].b[beh];$('prijs').textContent=eur(x[1]+($('nagels').checked?9.5:0));$('vb').textContent=P[maat].vb;$('minidog').style.transform='scale('+P[maat].s+')';upd()}
+document.querySelectorAll('#maat button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#maat button').forEach(x=>x.setAttribute('aria-pressed',x===b));maat=b.dataset.m;beh=Math.min(beh,P[maat].b.length-1);toonBeh();reken()});
+$('nagels').onchange=reken;
+let puppy=false;document.querySelector('[data-puppy]').onclick=()=>{puppy=true;upd()};$('neem').onclick=()=>{puppy=false;upd()};
+const maatNaam={klein:'kleine hond',middel:'middelgrote hond',groot:'grote hond',doodle:'doodle/bijzondere vacht',xxl:'zeer grote hond'};
+function bericht(){const d=$('f-datum').value,kg=$('f-kg').value;
+ let t=`Hallo Nicole, ik wil graag een afspraak${puppy?' voor de gratis puppykennismaking':''}.\nNaam: ${$('f-naam').value||'...'}\nHond: ${$('f-hond').value||'...'}, ${$('f-ras').value||'ras onbekend'}${kg?', '+kg+' kg':''}\nVacht: ${$('f-vacht').value.toLowerCase()}, laatste trimbeurt: ${$('f-laatst').value.toLowerCase()}\nVoorkeursdag: ${d?new Date(d).toLocaleDateString('nl-NL'):'flexibel'}`;
+ if(!puppy){t+=`\nBehandeling: ${P[maat].b[beh][0].toLowerCase()} (${maatNaam[maat]})${$('nagels').checked?' + nagels knippen':''}, indicatie vanaf ${$('prijs').textContent}`}
+ if($('f-wat').value)t+=`\nGoed om te weten: ${$('f-wat').value}`;return t}
+function upd(){const b=bericht();$('prev').textContent=b;$('wa').href='https://wa.me/31614148509?text='+encodeURIComponent(b);$('ml').href='mailto:info@hondentrimsalonmelief.nl?subject='+encodeURIComponent('Afspraak trimsalon')+'&body='+encodeURIComponent(b)}
+['f-naam','f-hond','f-ras','f-kg','f-vacht','f-laatst','f-datum','f-wat'].forEach(i=>$(i).addEventListener('input',upd));
+toonBeh();reken();
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('is-visible');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach((el,i)=>{el.style.transitionDelay=(i%4)*90+'ms';io.observe(el)});
+</script>
+</body>
+</html>
