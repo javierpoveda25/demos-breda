@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lijstenmakerij &amp; Galerie M. Jas · Veemarktstraat 37, Breda</title>
+<meta name="description" content="Demo: Lijstenmakerij &amp; Galerie M. Jas. Stel uw lijst samen (profiel, passe-partout, glas) en stuur de aanvraag compleet mee.">
+<!--
+PLAN (demo, 4 dec 2026)
+Kleuren: museumgroen #2F3B36, vermiljoen #C8442E, washi #F4EFE6, eiken #A9825A, inkt #191714
+Type: Cormorant Garamond (display) + Karla (tekst)
+Structuur: hero met enorme serif links en een ingelijst werk rechts dat over de rand van de hero valt (overlap); bleed-band met leveranciers (marquee); asymmetrische configurator; upgrade-check als drie kaarten op verschillende hoogte; adres + "nu voor de deur parkeren?"
+Moment: de lijst bouwt zich op rond het werk: profiel, passe-partout en glas veranderen live (glans verdwijnt bij ArtGlas)
+Panelen: lijst-aanvraag (maat, werk, profiel, passe-partout, glas) die als mail binnenkomt; upgrade-check uit hun eigen blog; open + parkeren voor de deur op basis van hun openingstijden-post
+-->
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Karla:wght@400;500;700&display=swap');
+:root{--groen:#2F3B36;--verm:#C8442E;--washi:#F4EFE6;--eik:#A9825A;--inkt:#191714;--wit:#fffdf9;--lijn:rgba(25,23,20,.14)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+html,body{overflow-x:clip}
+body{font-family:Karla,system-ui,sans-serif;background:var(--washi);color:var(--inkt);line-height:1.6;font-size:17px}
+h1,h2,h3,.wm{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;line-height:.98}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--verm);outline-offset:3px}
+.wrap{width:min(1180px,100% - 32px);margin-inline:auto}
+header{position:sticky;top:0;z-index:20;background:rgba(244,239,230,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--lijn)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:14px;height:66px}
+.wm{font-size:1.45rem;text-decoration:none;color:var(--groen)}
+.wm span{color:var(--verm)}
+nav{display:flex;gap:22px;align-items:center}
+nav a{text-decoration:none;font-weight:500}
+nav a.nl{opacity:.75}nav a.nl:hover{opacity:1}
+.btn{display:inline-flex;align-items:center;justify-content:center;border:0;cursor:pointer;font:700 1rem Karla,system-ui,sans-serif;text-decoration:none;padding:13px 22px;background:var(--groen);color:var(--washi);transition:transform .15s,box-shadow .15s;white-space:nowrap}
+.btn:hover{transform:translateY(-2px);box-shadow:6px 6px 0 var(--eik)}
+.btn.v{background:var(--verm)}
+.btn.lijn{background:transparent;color:var(--groen);box-shadow:inset 0 0 0 2px var(--groen)}
+/* hero */
+.hero{padding:70px 0 0;position:relative}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+.hero .wrap>*,.conf>*,.info>*{min-width:0}
+.eyebrow{color:var(--verm);font-weight:700;margin-bottom:14px}
+.hero h1{font-size:clamp(3rem,8vw,6.6rem);color:var(--groen)}
+.hero h1 em{font-style:italic;color:var(--eik)}
+.lead{font-size:1.15rem;max-width:40ch;margin:22px 0 28px;color:#3f3c36}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.jaar{display:flex;gap:28px;margin-top:34px;flex-wrap:wrap}
+.jaar div{border-top:2px solid var(--groen);padding-top:8px}
+.jaar b{display:block;font-family:'Cormorant Garamond',serif;font-size:2.2rem;line-height:1;color:var(--groen)}
+.jaar small{color:#5d5950}
+.hangt{position:relative;margin-bottom:-90px;z-index:3}
+.hangt::before{content:"";position:absolute;left:50%;top:-40px;width:1px;height:40px;background:#8b857a}
+/* frame */
+.frame{--pb:14px;--mat:38px;--pf:#1d1d1b;--pf2:#3a3a36;position:relative;padding:var(--pb);background:linear-gradient(135deg,var(--pf2),var(--pf) 55%,var(--pf2));box-shadow:0 30px 50px -18px rgba(25,23,20,.5);transition:padding .5s cubic-bezier(.3,.8,.3,1),background .5s}
+.mat{background:#f7f3ea;padding:var(--mat);transition:padding .5s cubic-bezier(.3,.8,.3,1);box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+.mat.geen{background:transparent;padding:0}
+.werk{position:relative;aspect-ratio:4/5;overflow:hidden;background:#efe6d3}
+.werk svg{width:100%;height:100%;display:block}
+.glans{position:absolute;inset:0;background:linear-gradient(118deg,transparent 30%,rgba(255,255,255,.45) 38%,transparent 46%,transparent 62%,rgba(255,255,255,.18) 66%,transparent 70%);pointer-events:none;transition:opacity .6s}
+.glans.uit{opacity:0}
+.uv{position:absolute;inset:0;background:rgba(214,196,150,.32);mix-blend-mode:multiply;pointer-events:none;transition:opacity .6s}
+.uv.uit{opacity:0}
+.label{font-size:.85rem;color:#5d5950;margin-top:12px;text-align:center}
+.hangt .label{color:#d9d3c6;position:relative;z-index:4}
+/* marquee */
+.strip{background:var(--groen);color:var(--washi);overflow:hidden;padding:120px 0 22px;white-space:nowrap}
+.strip p{width:min(1180px,100% - 32px);margin:0 auto 10px;font-size:.92rem;opacity:.8;white-space:normal}
+.strip .t{display:inline-flex;gap:56px;animation:mq 30s linear infinite;font-family:'Cormorant Garamond',serif;font-size:1.9rem}
+.strip .t span:nth-child(4n+2){color:var(--eik)}
+@keyframes mq{to{transform:translateX(-50%)}}
+.sec{padding:96px 0}
+.kop{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:36px;flex-wrap:wrap}
+.kop h2{font-size:clamp(2.3rem,5vw,3.8rem);max-width:15ch;color:var(--groen)}
+.kop p{max-width:46ch;color:#4b4740}
+/* configurator */
+.conf{display:grid;grid-template-columns:.85fr 1.15fr;gap:40px;align-items:start}
+.conf .vb{position:sticky;top:96px}
+.kaart{background:var(--wit);border:1px solid var(--lijn);padding:28px}
+fieldset{border:0;margin-bottom:20px}
+legend{font-weight:700;margin-bottom:8px}
+.keus{display:flex;gap:8px;flex-wrap:wrap}
+.keus label{cursor:pointer}
+.keus input{position:absolute;opacity:0;pointer-events:none}
+.keus span{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border:1.5px solid rgba(25,23,20,.25);font-size:.95rem;transition:background .15s,border-color .15s}
+.keus input:checked+span{border-color:var(--groen);background:var(--groen);color:var(--washi)}
+.keus input:focus-visible+span{outline:3px solid var(--verm);outline-offset:2px}
+.sw{width:16px;height:16px;border-radius:2px;display:inline-block;box-shadow:inset 0 0 0 1px rgba(0,0,0,.2)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+label.l{font-weight:700;font-size:.93rem;display:grid;gap:6px}
+input[type=text],input[type=number],input[type=email],input[type=tel],select,textarea{width:100%;font:inherit;padding:11px 12px;border:1.5px solid rgba(25,23,20,.25);background:var(--wit)}
+textarea{min-height:70px;resize:vertical}
+.uitleg{font-size:.86rem;color:#5d5950;margin-top:6px}
+.preview{background:var(--washi);border:1px dashed #8b857a;padding:14px;font-size:.88rem;white-space:pre-wrap;margin:16px 0}
+.acts{display:flex;gap:10px;flex-wrap:wrap}
+.tbd{background:#fbe7a8;padding:0 4px}
+/* upgrade */
+.upg{background:var(--wit);clip-path:polygon(0 0,100% 4%,100% 100%,0 96%);padding:130px 0}
+.drie{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:start}
+.check{border:1px solid var(--lijn);padding:26px;background:var(--washi)}
+.check:nth-child(2){margin-top:44px}.check:nth-child(3){margin-top:88px}
+.check h3{font-size:1.7rem;color:var(--groen);margin-bottom:8px}
+.check label{display:flex;gap:10px;align-items:flex-start;margin-top:14px;font-weight:700;cursor:pointer}
+.check input{width:20px;height:20px;accent-color:var(--verm);margin-top:3px;flex:none}
+.advies{margin-top:30px;padding:20px 24px;border-left:4px solid var(--verm);background:var(--washi);max-width:760px}
+/* info */
+.info{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.blok{background:var(--groen);color:var(--washi);padding:32px}
+.blok h3{font-size:2rem;margin-bottom:12px}
+.blok.licht{background:var(--wit);color:var(--inkt);border:1px solid var(--lijn)}
+.blok.licht h3{color:var(--groen)}
+.st{display:inline-flex;align-items:center;gap:8px;font-weight:700;padding:6px 12px;background:rgba(255,255,255,.12);margin-bottom:14px}
+.st::before{content:"";width:10px;height:10px;border-radius:50%;background:currentColor}
+.st.open{color:#9fe0b6}.st.dicht{color:#ffb4a6}
+.blok.licht .st{background:var(--washi)}.blok.licht .st.open{color:#1f7a45}.blok.licht .st.dicht{color:var(--verm)}
+.uren{display:grid;grid-template-columns:auto 1fr;gap:4px 18px;margin:8px 0 18px}
+.uren .vd{font-weight:700;color:var(--eik)}
+footer{background:var(--inkt);color:#cfc9bd;padding:40px 0;font-size:.9rem}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.reveal.is-visible{opacity:1;transform:none}
+@media (max-width:900px){
+ nav a.nl{display:none}
+ .hero .wrap,.conf,.info{grid-template-columns:minmax(0,1fr)}
+ .hangt{margin-bottom:-70px;max-width:340px;margin-inline:auto;width:100%}
+ .conf .vb{position:static;max-width:340px;margin-inline:auto;width:100%}
+ .drie{grid-template-columns:1fr}
+ .check:nth-child(2),.check:nth-child(3){margin-top:0}
+ .kaart{padding:20px}
+}
+@media (max-width:480px){.two{grid-template-columns:1fr}.bar .btn{padding:10px 12px;font-size:.9rem}.blok{padding:24px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap bar">
+  <a class="wm" href="#top">M. Jas <span>lijsten &amp; galerie</span></a>
+  <nav>
+   <a class="nl" href="#samenstellen">Lijst samenstellen</a>
+   <a class="nl" href="#upgraden">Bestaande lijst upgraden</a>
+   <a class="nl" href="#bezoek">Bezoek</a>
+   <a class="btn" href="#samenstellen">Aanvraag</a>
+  </nav>
+ </div>
+</header>
+
+<main id="top">
+<section class="hero">
+ <div class="wrap">
+  <div class="reveal">
+   <p class="eyebrow">Lijstenmakerij &amp; Galerie · Veemarktstraat 37, Breda</p>
+   <h1>Elk werk verdient de <em>juiste lijst.</em></h1>
+   <p class="lead">Lijsten op maat, opspannen en schoonmaken van schilderijen en het upgraden van bestaande lijsten. En in de galerie: moderne kunst en antieke Japanse prenten.</p>
+   <div class="ctas">
+    <a class="btn v" href="#samenstellen">Stel uw lijst samen</a>
+    <a class="btn lijn" href="#upgraden">Is mijn oude lijst nog goed?</a>
+   </div>
+   <div class="jaar"><div><b>1994</b><small>sinds</small></div><div><b>32 jaar</b><small>jong</small></div><div><b>Tru Vue</b><small>glas</small></div></div>
+  </div>
+  <div class="hangt reveal" aria-hidden="true">
+   <div class="frame" id="f1"><div class="mat" id="m1"><div class="werk">
+    <svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice"><rect width="400" height="500" fill="#efe6d3"/><circle cx="292" cy="128" r="58" fill="#C8442E"/><path d="M0 330 Q60 270 120 300 T240 290 T400 270 V500 H0Z" fill="#2F3B36" opacity=".9"/><path d="M0 380 Q80 330 160 360 T320 350 T400 340 V500 H0Z" fill="#46564f"/><path d="M0 430 Q90 400 180 420 T400 410 V500 H0Z" fill="#A9825A" opacity=".85"/><g stroke="#191714" stroke-width="2" fill="none" opacity=".55"><path d="M40 214 q20 -10 40 0 q20 10 40 0"/><path d="M70 236 q16 -8 32 0 q16 8 32 0"/></g></svg>
+    <div class="glans" id="g1"></div><div class="uv uit" id="u1"></div>
+   </div></div></div>
+   <p class="label" id="lab1">Eiken, passe-partout 6 cm, ArtGlas</p>
+  </div>
+ </div>
+</section>
+
+<div class="strip" aria-hidden="true">
+ <p>Wij werken onder meer met</p>
+ <div class="t"><span>Vadia Lijsten</span><span>GB Lijsten</span><span>Euro Lijsten</span><span>Tru Vue glas</span><span>Vadia Lijsten</span><span>GB Lijsten</span><span>Euro Lijsten</span><span>Tru Vue glas</span></div>
+</div>
+
+<section class="sec wrap" id="samenstellen">
+ <div class="kop reveal"><h2>Stel uw lijst samen</h2><p>Kies wat u voor ogen heeft en zie het meteen. Uw keuze komt als complete aanvraag binnen, met maat en glassoort, zodat het advies in de winkel direct verder kan.</p></div>
+ <div class="conf">
+  <div class="vb reveal" aria-hidden="true">
+   <div class="frame" id="f2"><div class="mat" id="m2"><div class="werk">
+    <svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice"><rect width="400" height="500" fill="#efe6d3"/><circle cx="292" cy="128" r="58" fill="#C8442E"/><path d="M0 330 Q60 270 120 300 T240 290 T400 270 V500 H0Z" fill="#2F3B36" opacity=".9"/><path d="M0 380 Q80 330 160 360 T320 350 T400 340 V500 H0Z" fill="#46564f"/><path d="M0 430 Q90 400 180 420 T400 410 V500 H0Z" fill="#A9825A" opacity=".85"/></svg>
+    <div class="glans" id="g2"></div><div class="uv uit" id="u2"></div>
+   </div></div></div>
+   <p class="label" id="lab2"></p>
+  </div>
+  <form class="kaart reveal" id="form" onsubmit="return false">
+   <fieldset><legend>Wat wilt u laten inlijsten?</legend>
+    <div class="keus" data-n="werk">
+     <label><input type="radio" name="werk" value="Schilderij (doek)" checked><span>Schilderij</span></label>
+     <label><input type="radio" name="werk" value="Prent of grafiek"><span>Prent of grafiek</span></label>
+     <label><input type="radio" name="werk" value="Foto"><span>Foto</span></label>
+     <label><input type="radio" name="werk" value="Aquarel of pastel"><span>Aquarel of pastel</span></label>
+     <label><input type="radio" name="werk" value="Object of textiel"><span>Object of textiel</span></label>
+    </div>
+   </fieldset>
+   <div class="two" style="margin-bottom:20px">
+    <label class="l">Breedte werk (cm)<input type="number" id="b" min="1" inputmode="numeric" placeholder="bijv. 40"></label>
+    <label class="l">Hoogte werk (cm)<input type="number" id="h" min="1" inputmode="numeric" placeholder="bijv. 50"></label>
+   </div>
+   <fieldset><legend>Lijstprofiel</legend>
+    <div class="keus">
+     <label><input type="radio" name="lijst" value="Eiken" data-a="#8a6640" data-b="#b48a5c" data-w="16" checked><span><i class="sw" style="background:#A9825A"></i>Eiken</span></label>
+     <label><input type="radio" name="lijst" value="Smal zwart" data-a="#1d1d1b" data-b="#3a3a36" data-w="8"><span><i class="sw" style="background:#1d1d1b"></i>Smal zwart</span></label>
+     <label><input type="radio" name="lijst" value="Wit" data-a="#e9e6df" data-b="#ffffff" data-w="12"><span><i class="sw" style="background:#f4f2ec"></i>Wit</span></label>
+     <label><input type="radio" name="lijst" value="Klassiek goud" data-a="#8c6a22" data-b="#d6b45a" data-w="24"><span><i class="sw" style="background:#c39b3f"></i>Klassiek goud</span></label>
+     <label><input type="radio" name="lijst" value="Advies in de winkel" data-a="#5d5950" data-b="#8b857a" data-w="14"><span>Weet ik nog niet</span></label>
+    </div>
+   </fieldset>
+   <fieldset><legend>Passe-partout (zuurvrij)</legend>
+    <div class="keus">
+     <label><input type="radio" name="pp" value="Geen" data-m="0"><span>Geen</span></label>
+     <label><input type="radio" name="pp" value="Smal, ca. 4 cm" data-m="22"><span>Smal</span></label>
+     <label><input type="radio" name="pp" value="Ruim, ca. 6 cm" data-m="38" checked><span>Ruim</span></label>
+     <label><input type="radio" name="pp" value="Extra ruim, ca. 10 cm" data-m="60"><span>Extra ruim</span></label>
+    </div>
+   </fieldset>
+   <fieldset><legend>Glas</legend>
+    <div class="keus">
+     <label><input type="radio" name="glas" value="Normaal glas" data-g="1" data-u="0"><span>Normaal</span></label>
+     <label><input type="radio" name="glas" value="Glas met UV-bescherming" data-g="1" data-u="0"><span>UV-bescherming</span></label>
+     <label><input type="radio" name="glas" value="ArtGlas (extra helder)" data-g="0" data-u="0" checked><span>ArtGlas</span></label>
+     <label><input type="radio" name="glas" value="Geen glas (doek)" data-g="0" data-u="0"><span>Geen glas</span></label>
+    </div>
+    <p class="uitleg">UV-glas remt het verbleken door daglicht; ArtGlas is extra helder, de glans verdwijnt bijna. Prijzen: <span class="tbd">nog in te vullen</span>, de winkel geeft een prijsopgave.</p>
+   </fieldset>
+   <label class="l" style="margin-bottom:12px">Iets wat we moeten weten?<textarea id="opm" placeholder="Bijv. oude lijst hergebruiken, werk is op doek en moet opgespannen worden"></textarea></label>
+   <div class="two">
+    <label class="l">Naam<input type="text" id="naam" autocomplete="name"></label>
+    <label class="l">Telefoon<input type="tel" id="tel" autocomplete="tel"></label>
+   </div>
+   <div class="preview" id="prev" aria-live="polite"></div>
+   <div class="acts">
+    <a class="btn v" id="ml" href="#">Mail de aanvraag</a>
+    <a class="btn lijn" href="tel:+31765213018">Bel 076-5213018</a>
+   </div>
+   <p class="uitleg">Voorstel: elke aanvraag komt met maat, werk en glassoort binnen. U neemt het werk daarna mee naar de winkel voor advies.</p>
+  </form>
+ </div>
+</section>
+
+<section class="upg" id="upgraden">
+ <div class="wrap">
+  <div class="kop reveal"><h2>Is uw oude lijst nog goed?</h2><p>Zuurvrije materialen en UV-glas waren twintig jaar geleden nog geen standaard. Drie dingen die u thuis zelf kunt bekijken.</p></div>
+  <div class="drie">
+   <div class="check reveal"><h3>De schuine snede</h3><p>Kijk naar de schuin gesneden rand van het passe-partout.</p><label><input type="checkbox" data-a="Het passe-partout heeft een vergeelde schuine snede: vervangen door zuurvrij, anders kan de verzuring overslaan naar de prent.">De rand is vergeeld</label></div>
+   <div class="check reveal"><h3>Het glas</h3><p>Hangt het werk in daglicht en is het glas gewoon vensterglas?</p><label><input type="checkbox" data-a="Het glas heeft geen UV-bescherming: overstappen op UV-glas of ArtGlas remt het verbleken.">Gewoon glas, veel daglicht</label></div>
+   <div class="check reveal"><h3>Achterkant en tape</h3><p>Zit het werk vast met plakband en is het achtervel karton?</p><label><input type="checkbox" data-a="Tape en achtervel zijn mogelijk niet zuurvrij: laten vervangen door zuurvrije tape en een achtervel van museumkwaliteit.">Gewone tape of karton</label></div>
+  </div>
+  <div class="advies reveal" aria-live="polite" id="adv"><strong>Vink aan wat u ziet.</strong> Dan ziet u hier wat er bij een upgrade gebeurt. Informatie en advies zijn vrijblijvend.</div>
+ </div>
+</section>
+
+<section class="sec wrap" id="bezoek">
+ <div class="info">
+  <div class="blok reveal">
+   <h3>Winkel &amp; galerie</h3>
+   <span class="st" id="st"></span>
+   <div class="uren" id="uren"></div>
+   <p>Veemarktstraat 37, Breda</p>
+   <div class="acts" style="margin-top:16px"><a class="btn v" href="tel:+31765213018">076-5213018</a><a class="btn lijn" style="color:var(--washi);box-shadow:inset 0 0 0 2px var(--washi)" href="mailto:info@mjas.nl">info@mjas.nl</a></div>
+  </div>
+  <div class="blok licht reveal">
+   <h3>Met de auto voor de deur</h3>
+   <span class="st" id="pk"></span>
+   <p>U kunt de auto voor de deur parkeren tussen half 10 en 11 uur. Op dinsdag, woensdag en vrijdag ook tussen 17:01 en 17:30 uur.</p>
+   <p class="uitleg" style="margin-top:10px">Route: via de Claudius Prinsenlaan, op het einde linksaf en vervolgens rechtsaf de Molenstraat in.</p>
+   <div class="acts" style="margin-top:16px"><a class="btn" href="https://www.google.com/maps/search/?api=1&query=Veemarktstraat+37+Breda">Route plannen</a></div>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="wrap">
+  <span>Lijstenmakerij &amp; Galerie M. Jas · Veemarktstraat 37, Breda · 076-5213018 · info@mjas.nl</span>
+  <span>Demo-ontwerp, niet de officiële website · <a href="https://mjas-breda.blogspot.com/">mjas-breda.blogspot.com</a></span>
+ </div>
+</footer>
+
+<script>
+/* Moment: de lijst bouwt zich live op (profiel, passe-partout, glas). Plus scroll-reveal en marquee. */
+const $=id=>document.getElementById(id);const form=$('form');
+const val=n=>form.querySelector(`input[name=${n}]:checked`);
+function frame(f,m,g,u,lab){const l=val('lijst'),p=val('pp'),gl=val('glas');
+ f.style.setProperty('--pf',l.dataset.a);f.style.setProperty('--pf2',l.dataset.b);f.style.setProperty('--pb',l.dataset.w+'px');
+ m.style.setProperty('--mat',p.dataset.m+'px');m.classList.toggle('geen',p.dataset.m==='0');
+ g.classList.toggle('uit',gl.dataset.g==='0');u.classList.toggle('uit',true);
+ lab.textContent=l.value+', passe-partout '+p.value.toLowerCase()+', '+gl.value.toLowerCase()}
+function bericht(){const b=$('b').value,h=$('h').value;
+ return `Aanvraag lijst op maat\nWerk: ${val('werk').value}\nMaat werk: ${b&&h?b+' x '+h+' cm':'...'}\nLijst: ${val('lijst').value}\nPasse-partout: ${val('pp').value}\nGlas: ${val('glas').value}${$('opm').value?'\nOpmerking: '+$('opm').value:''}\n\nNaam: ${$('naam').value||'...'}\nTelefoon: ${$('tel').value||'...'}`}
+function upd(){frame($('f2'),$('m2'),$('g2'),$('u2'),$('lab2'));const t=bericht();$('prev').textContent=t;$('ml').href='mailto:info@mjas.nl?subject='+encodeURIComponent('Aanvraag lijst op maat')+'&body='+encodeURIComponent(t)}
+form.addEventListener('input',upd);form.addEventListener('change',upd);upd();
+/* hero-lijst wisselt rustig van profiel */
+const H=[['#8a6640','#b48a5c',16,38,1,'Eiken, passe-partout ruim, normaal glas'],['#1d1d1b','#3a3a36',8,22,0,'Smal zwart, passe-partout smal, ArtGlas'],['#8c6a22','#d6b45a',24,60,0,'Klassiek goud, passe-partout extra ruim, ArtGlas']];let hi=0;
+function hero(){const x=H[hi%H.length],f=$('f1');f.style.setProperty('--pf',x[0]);f.style.setProperty('--pf2',x[1]);f.style.setProperty('--pb',x[2]+'px');$('m1').style.setProperty('--mat',x[3]+'px');$('g1').classList.toggle('uit',!x[4]);$('lab1').textContent=x[5];hi++}
+hero();if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(hero,3200);
+/* upgrade-check */
+document.querySelectorAll('.check input').forEach(c=>c.addEventListener('change',()=>{const a=[...document.querySelectorAll('.check input:checked')].map(x=>'• '+x.dataset.a);
+ $('adv').innerHTML=a.length?'<strong>Wat er bij een upgrade gebeurt:</strong><br>'+a.join('<br>')+'<br><br><a class="btn v" style="margin-top:6px" href="mailto:info@mjas.nl?subject='+encodeURIComponent('Vraag over het upgraden van een lijst')+'&body='+encodeURIComponent(a.join('\n'))+'">Vraag vrijblijvend advies</a>':'<strong>Vink aan wat u ziet.</strong> Dan ziet u hier wat er bij een upgrade gebeurt. Informatie en advies zijn vrijblijvend.'}));
+/* open + parkeren (openingstijden van hun blog, jan 2025) */
+const U=[null,null,['9:30','17:30'],['9:30','17:30'],['9:30','17:30'],['9:30','17:30'],['9:30','17:00']],D=['zondag','maandag','dinsdag','woensdag','donderdag','vrijdag','zaterdag'];
+const mn=s=>{const[a,b]=s.split(':');return +a*60+ +b};const n=new Date(),d=n.getDay(),m=n.getHours()*60+n.getMinutes(),u=U[d];
+let s,t;if(!u){s='dicht';t='Vandaag gesloten'}else if(m<mn(u[0])){s='dicht';t='Opent vandaag om '+u[0]}else if(m<mn(u[1])){s='open';t='Nu open tot '+u[1]}else{s='dicht';t='Vandaag gesloten'}
+$('st').className='st '+s;$('st').textContent=t;
+$('uren').innerHTML=[1,2,3,4,5,6,0].map(i=>`<span class="${i===d?'vd':''}">${D[i]}</span><span class="${i===d?'vd':''}">${U[i]?U[i][0]+' tot '+U[i][1]:'gesloten'}</span>`).join('');
+const pkOk=(m>=570&&m<660)||([2,3,5].includes(d)&&m>=1021&&m<=1050);
+$('pk').className='st '+(pkOk?'open':'dicht');$('pk').textContent=pkOk?'Nu kunt u voor de deur parkeren':'Nu niet voor de deur parkeren';
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('is-visible');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach((el,i)=>{el.style.transitionDelay=(i%3)*100+'ms';io.observe(el)});
+</script>
+</body>
+</html>

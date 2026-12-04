@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A.S. Gul · Kledingreparatie &amp; stomerij · Houtmarkt 17, Breda</title>
+<meta name="description" content="Demo: A.S. Gul, kledingreparatie en stomerij aan de Houtmarkt in Breda. Zie of u een afspraak nodig heeft en meld uw reparatie compleet aan.">
+<!--
+PLAN (demo, 4 dec 2026)
+Kleuren: indigo #1E2A4A, krijt #F3F1EA, kleermakersrood #B8322A, messing #C49A4A, inkt #15161A
+Type: Fraunces (display) + Manrope (tekst)
+Structuur: hero op indigo met een naad die over de hele breedte dichtgenaaid wordt; reparatie-intake in twee kolommen met een "afspraak nodig?"-uitkomst die meebeweegt; band voor winkeliers met merknamen en hun eigen referenties in een asymmetrisch bento; open/dicht met koopavond
+Moment: SVG-steeklijn die de hero dichtnaait (stroke-dashoffset), met naald
+Panelen: reparatie-aanvraag (kledingstuk, werk, spoed, eerst stomen) -> bericht per mail of telefoon, met de regel uit hun FAQ (eenvoudig zonder afspraak, maatwerk op afspraak); open nu (incl. donderdag tot 21:00); winkeliers
+-->
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Manrope:wght@400;500;700&display=swap');
+:root{--ind:#1E2A4A;--krijt:#F3F1EA;--rood:#B8322A;--mes:#C49A4A;--inkt:#15161A;--wit:#fff;--lijn:rgba(21,22,26,.13)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+html,body{overflow-x:clip}
+body{font-family:Manrope,system-ui,sans-serif;background:var(--krijt);color:var(--inkt);line-height:1.6;font-size:17px}
+h1,h2,h3,.wm{font-family:Fraunces,Georgia,serif;font-weight:700;line-height:1}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--mes);outline-offset:3px}
+.wrap{width:min(1160px,100% - 32px);margin-inline:auto}
+header{position:sticky;top:0;z-index:20;background:rgba(30,42,74,.96);color:var(--krijt);backdrop-filter:blur(8px)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:14px;height:64px}
+.wm{font-size:1.5rem;text-decoration:none}
+.wm small{font-family:Manrope,sans-serif;font-weight:500;font-size:.8rem;opacity:.75;margin-left:8px}
+nav{display:flex;gap:22px;align-items:center}
+nav a{text-decoration:none;font-weight:500}
+nav a.nl{opacity:.8}nav a.nl:hover{opacity:1}
+.btn{display:inline-flex;align-items:center;justify-content:center;border:0;cursor:pointer;font:700 1rem Manrope,system-ui,sans-serif;text-decoration:none;padding:13px 22px;border-radius:999px;background:var(--rood);color:var(--wit);transition:transform .15s,box-shadow .15s;white-space:nowrap}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 18px -8px rgba(184,50,42,.7)}
+.btn.ind{background:var(--ind)}
+.btn.rand{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+/* hero */
+.hero{background:var(--ind);color:var(--krijt);padding:70px 0 0;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.25fr .75fr;gap:40px;align-items:end}
+.hero .wrap>*,.intake>*,.bento>*{min-width:0}
+.eyebrow{color:var(--mes);font-weight:700;margin-bottom:14px}
+.hero h1{font-size:clamp(2.8rem,7.4vw,6rem);letter-spacing:-.01em}
+.hero h1 span{color:var(--mes);font-style:italic;font-weight:500}
+.lead{font-size:1.15rem;max-width:42ch;margin:22px 0 28px;color:#d6dbe7}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.nu{background:var(--krijt);color:var(--inkt);border-radius:18px 18px 0 0;padding:24px}
+.nu h3{font-size:1.4rem;color:var(--ind);margin-bottom:8px}
+.st{display:inline-flex;align-items:center;gap:8px;font-weight:700;margin-bottom:10px}
+.st::before{content:"";width:10px;height:10px;border-radius:50%;background:currentColor}
+.st.open{color:#1f7a45}.st.dicht{color:var(--rood)}
+.uren{display:grid;grid-template-columns:auto 1fr;gap:3px 16px;font-size:.93rem}
+.uren .vd{font-weight:700;color:var(--rood)}
+.naad{display:block;width:100%;height:70px;margin-top:40px}
+.naad .stof{fill:var(--krijt)}
+.naad .steek{fill:none;stroke:var(--mes);stroke-width:3;stroke-dasharray:10 8}
+.naad .mask-l{fill:none;stroke:var(--ind);stroke-width:6;stroke-dasharray:1400;stroke-dashoffset:0;animation:naai 3.2s .4s cubic-bezier(.45,.1,.3,1) forwards}
+@keyframes naai{to{stroke-dashoffset:-1400}}
+.naald{animation:loop 3.2s .4s cubic-bezier(.45,.1,.3,1) forwards;offset-path:path('M0 36 C 200 6, 400 66, 600 36 S 1000 6, 1200 36');offset-distance:0%;offset-rotate:0deg}
+@keyframes loop{to{offset-distance:100%;opacity:0}}
+/* intake */
+.sec{padding:90px 0}
+.kop{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:34px;flex-wrap:wrap}
+.kop h2{font-size:clamp(2.2rem,4.6vw,3.5rem);max-width:15ch;color:var(--ind)}
+.kop p{max-width:46ch;color:#47484f}
+.intake{display:grid;grid-template-columns:1.2fr .8fr;gap:28px;align-items:start}
+.kaart{background:var(--wit);border-radius:18px;padding:28px;border:1px solid var(--lijn)}
+.stap{margin-bottom:22px}
+.stap>p{font-weight:700;margin-bottom:10px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chips button{font:500 .93rem Manrope,sans-serif;padding:9px 15px;border-radius:999px;border:1.5px solid rgba(21,22,26,.22);background:transparent;cursor:pointer;color:var(--inkt);transition:background .15s,border-color .15s}
+.chips button[aria-pressed=true]{background:var(--ind);border-color:var(--ind);color:var(--krijt)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+label.l{font-weight:700;font-size:.93rem;display:grid;gap:6px}
+input[type=text],input[type=tel],textarea{width:100%;font:inherit;padding:11px 12px;border-radius:10px;border:1.5px solid rgba(21,22,26,.22);background:var(--wit)}
+textarea{min-height:70px;resize:vertical}
+.tog{display:flex;gap:10px;align-items:flex-start;margin-top:10px;cursor:pointer}
+.tog input{width:20px;height:20px;accent-color:var(--rood);margin-top:3px;flex:none}
+.uit{position:sticky;top:90px;display:grid;gap:16px}
+.uitkomst{border-radius:18px;padding:24px;background:var(--ind);color:var(--krijt);transition:background .3s}
+.uitkomst.afspraak{background:var(--rood)}
+.uitkomst h3{font-size:1.6rem;margin-bottom:6px}
+.preview{background:var(--wit);border:1px dashed #8a8b93;border-radius:12px;padding:14px;font-size:.88rem;white-space:pre-wrap}
+.acts{display:flex;gap:10px;flex-wrap:wrap}
+.klein{font-size:.85rem;color:#5b5c63}
+/* winkeliers */
+.wk{background:var(--inkt);color:var(--krijt);padding:100px 0;clip-path:polygon(0 0,100% 5%,100% 100%,0 100%)}
+.wk .kop h2{color:var(--krijt)}.wk .kop p{color:#c3c6cf}
+.merken{display:flex;flex-wrap:wrap;gap:10px 26px;font-family:Fraunces,serif;font-size:clamp(1.4rem,3vw,2.2rem);margin-bottom:46px}
+.merken span:nth-child(3n+2){color:var(--mes)}
+.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+.q{background:#22242b;border-radius:18px;padding:24px;grid-column:span 2}
+.q:nth-child(1){grid-column:span 3;background:var(--ind)}
+.q:nth-child(2){grid-column:span 3}
+.q:nth-child(6){background:var(--rood);grid-column:span 6}
+.q p{font-family:Fraunces,serif;font-weight:500;font-size:1.15rem;line-height:1.35}
+.q small{display:block;margin-top:12px;color:#c3c6cf}
+.q:nth-child(6) small{color:#fde2df}
+.bron{margin-top:18px;font-size:.85rem;color:#9a9da7}
+/* faq */
+.faq{display:grid;gap:10px;max-width:820px}
+details{background:var(--wit);border-radius:14px;border:1px solid var(--lijn);padding:18px 22px}
+summary{cursor:pointer;font-weight:700}
+details p{margin-top:10px;color:#3c3d43}
+footer{background:var(--ind);color:#cdd2df;padding:40px 0;font-size:.9rem}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.reveal.is-visible{opacity:1;transform:none}
+@media (max-width:900px){
+ nav a.nl{display:none}.wm small{display:none}
+ .hero .wrap,.intake{grid-template-columns:minmax(0,1fr)}
+ .nu{border-radius:18px}
+ .uit{position:static}
+ .bento{grid-template-columns:1fr}
+ .q,.q:nth-child(1),.q:nth-child(2),.q:nth-child(6){grid-column:auto}
+ .kaart{padding:20px}
+}
+@media (max-width:480px){.two{grid-template-columns:1fr}.bar .btn{padding:10px 14px;font-size:.9rem}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}.naad .mask-l{stroke-dashoffset:-1400}.naald{display:none}}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap bar">
+  <a class="wm" href="#top">A.S. Gul<small>kledingreparatie &amp; stomerij</small></a>
+  <nav>
+   <a class="nl" href="#aanmelden">Reparatie aanmelden</a>
+   <a class="nl" href="#winkeliers">Voor winkeliers</a>
+   <a class="nl" href="#vragen">Vragen</a>
+   <a class="btn" href="tel:+31765206181">076 520 6181</a>
+  </nav>
+ </div>
+</header>
+
+<main id="top">
+<section class="hero">
+ <div class="wrap">
+  <div class="reveal">
+   <p class="eyebrow">Houtmarkt 17, Breda</p>
+   <h1>Repareren, vermaken <span>en stomen.</span></h1>
+   <p class="lead">Kleding, leren kleding en accessoires, gordijnen en ander huishoudtextiel. Met deskundig advies van de coupeuse, en spoedwerk in overleg.</p>
+   <div class="ctas">
+    <a class="btn" href="#aanmelden">Meld uw reparatie aan</a>
+    <a class="btn rand" href="#vragen">Moet ik een afspraak maken?</a>
+   </div>
+  </div>
+  <aside class="nu reveal" aria-live="polite">
+   <h3>Vandaag aan de Houtmarkt</h3>
+   <span class="st" id="st"></span>
+   <div class="uren" id="uren"></div>
+  </aside>
+ </div>
+ <svg class="naad" viewBox="0 0 1200 70" preserveAspectRatio="none" aria-hidden="true">
+  <path class="stof" d="M0 36 C 200 6, 400 66, 600 36 S 1000 6, 1200 36 V70 H0Z"/>
+  <path class="steek" d="M0 28 C 200 -2, 400 58, 600 28 S 1000 -2, 1200 28"/>
+  <path class="mask-l" d="M0 28 C 200 -2, 400 58, 600 28 S 1000 -2, 1200 28"/>
+  <g class="naald"><rect x="-26" y="-1.5" width="30" height="3" rx="1.5" fill="#d9dce3"/><circle cx="-22" cy="0" r="1.2" fill="#1E2A4A"/></g>
+ </svg>
+</section>
+
+<section class="sec wrap" id="aanmelden">
+ <div class="kop reveal"><h2>Meld uw reparatie aan</h2><p>Klik aan wat er moet gebeuren. U ziet meteen of u gewoon kunt binnenlopen of beter een afspraak maakt, en de winkel krijgt uw vraag compleet binnen.</p></div>
+ <div class="intake">
+  <form class="kaart reveal" onsubmit="return false">
+   <div class="stap"><p>Welk kledingstuk?</p><div class="chips" data-g="stuk"><button type="button">Broek</button><button type="button">Jeans</button><button type="button">Rok of jurk</button><button type="button">Blouse of overhemd</button><button type="button">Colbert of pak</button><button type="button">Jas of mantel</button><button type="button">Leren kleding</button><button type="button">Gordijnen</button><button type="button">Ander huishoudtextiel</button></div></div>
+   <div class="stap"><p>Wat moet er gebeuren?</p><div class="chips" data-g="werk"><button type="button" data-s="1">Inkorten</button><button type="button" data-s="1">Langer maken</button><button type="button" data-s="1">Innemen of uitleggen</button><button type="button" data-s="1">Rits vervangen</button><button type="button" data-s="1">Scheur of gat herstellen</button><button type="button" data-s="0">Maatwerk of nieuwe pasvorm</button><button type="button" data-s="0">Weet ik niet, graag advies</button></div></div>
+   <label class="tog"><input type="checkbox" id="stomen"><span><strong>Eerst laten stomen</strong><br><span class="klein">Aanbevolen bij vuil of vlekken, vóór de reparatie.</span></span></label>
+   <label class="tog"><input type="checkbox" id="spoed"><span><strong>Ik heb haast</strong><br><span class="klein">Spoed kan in overleg met de coupeuse.</span></span></label>
+   <label class="l" style="margin:18px 0 12px">Toelichting of zorginstructies<textarea id="opm" placeholder="Bijv. 3 cm korter, originele zoom behouden"></textarea></label>
+   <div class="two"><label class="l">Naam<input type="text" id="naam" autocomplete="name"></label><label class="l">Telefoon<input type="tel" id="tel" autocomplete="tel"></label></div>
+  </form>
+  <div class="uit reveal">
+   <div class="uitkomst" id="uk" aria-live="polite"><h3 id="ukh">Kies een kledingstuk</h3><p id="ukp">Dan ziet u hier of u kunt binnenlopen.</p></div>
+   <div class="preview" id="prev"></div>
+   <div class="acts"><a class="btn" id="ml" href="#">Mail uw vraag</a><a class="btn ind" href="tel:+31765206181">Bel 076 520 6181</a></div>
+   <p class="klein">Voorstel: met dit formulier komt elke vraag binnen met kledingstuk, werk en haast, zodat u kunt terugbellen met een prijsopgave. Prijzen: <span style="background:#fbe7a8;padding:0 4px">nog in te vullen</span>.</p>
+  </div>
+ </div>
+</section>
+
+<section class="wk" id="winkeliers">
+ <div class="wrap">
+  <div class="kop reveal"><h2>De vaste kledingmaker van winkels</h2><p>Voor modezaken in Breda verzorgen we vermaak en reparaties van hun klanten. Onder meer voor:</p></div>
+  <div class="merken reveal"><span>Scotch &amp; Soda</span><span>Paprika</span><span>Men at Work</span><span>Mensquare</span><span>Zara</span><span>Van Dal Mannenmode</span><span>Expresso Fashion</span><span>Miss Etam</span></div>
+  <div class="bento">
+   <div class="q reveal"><p>“Al ruim 15 jaar werken wij perfect samen met Fawad, een erg fijn en meedenkend persoon met veel passie voor zijn werk.”</p><small>Serge, Mensquare</small></div>
+   <div class="q reveal"><p>“Wij werken al ruim 13 jaar samen met Fawad.”</p><small>Jurgen, Jollywood</small></div>
+   <div class="q reveal"><p>“Altijd op tijd en erg gunstig geprijsd.”</p><small>Peter, One By Thomas Baldwin</small></div>
+   <div class="q reveal"><p>“Al zeker 8 jaar werken wij fijn samen met A.S. Gul, erg vriendelijke kledingmakers.”</p><small>Kees, van Vliet naaimachine</small></div>
+   <div class="q reveal"><p>“Ook voor technisch ingewikkelde klussen krijgen wij altijd deskundig advies.”</p><small>Maud, The Makers</small></div>
+   <div class="q reveal"><p>“Mede door de uitstekende klantgerichtheid en service werken wij al ruim 5 jaar erg graag samen met A.S. Gul.”</p><small>Team Breda, Scotch &amp; Soda</small></div>
+  </div>
+  <p class="bron">Referenties zoals ze op asgulbreda.nl staan.</p>
+ </div>
+</section>
+
+<section class="sec wrap" id="vragen">
+ <div class="kop reveal"><h2>Goed om te weten</h2></div>
+ <div class="faq">
+  <details class="reveal" open><summary>Moet ik een afspraak maken?</summary><p>Voor eenvoudige reparaties niet: loop gewoon binnen. Voor complexere aanpassingen of maatwerk raden we een afspraak aan, zodat er tijd is om uw wensen te bespreken.</p></details>
+  <details class="reveal"><summary>Hoe lang duurt een reparatie?</summary><p>Eenvoudige reparaties duren meestal enkele dagen, complexere aanpassingen een week of langer. Stomen is binnen twee dagen klaar.</p></details>
+  <details class="reveal"><summary>Repareren jullie ook leren kleding?</summary><p>Ja, zoals ritsen vervangen en scheuren herstellen. We bekijken het stuk eerst en geven dan een prijsopgave.</p></details>
+  <details class="reveal"><summary>Is mijn kledingstuk de moeite waard om te repareren?</summary><p>Kom langs voor een beoordeling. U krijgt advies over de kosten en wat haalbaar is.</p></details>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="wrap">
+  <span>A.S. Gul · Houtmarkt 17, 4811 JC Breda · 076 520 6181 · info@asgulbreda.nl</span>
+  <span>Demo-ontwerp, niet de officiële website · <a href="https://asgulbreda.nl/">asgulbreda.nl</a></span>
+ </div>
+</footer>
+
+<script>
+/* Moment: SVG-naad die de hero dichtnaait. Plus scroll-reveal. */
+const $=id=>document.getElementById(id);
+// openingstijden van asgulbreda.nl (zondag niet vermeld)
+const U=[undefined,['13:00','18:00'],['10:00','18:00'],['10:00','18:00'],['10:00','21:00'],['10:00','18:00'],['10:00','17:00']],D=['zondag','maandag','dinsdag','woensdag','donderdag','vrijdag','zaterdag'];
+const mn=s=>{const[a,b]=s.split(':');return +a*60+ +b};const n=new Date(),d=n.getDay(),m=n.getHours()*60+n.getMinutes(),u=U[d];
+let s,t;if(u===undefined){s='dicht';t='Zondag: nog in te vullen'}else if(m<mn(u[0])){s='dicht';t='Opent vandaag om '+u[0]}else if(m<mn(u[1])){s='open';t='Nu open tot '+u[1]}else{s='dicht';t='Gesloten, '+(d===6?'maandag vanaf 13:00':'morgen weer open')}
+$('st').className='st '+s;$('st').textContent=t;
+$('uren').innerHTML=[1,2,3,4,5,6,0].map(i=>`<span class="${i===d?'vd':''}">${D[i]}</span><span class="${i===d?'vd':''}">${U[i]===undefined?'nog in te vullen':U[i][0]+' tot '+U[i][1]+(i===4?' (koopavond)':'')}</span>`).join('');
+/* intake */
+const sel={stuk:new Set(),werk:new Set()};
+document.querySelectorAll('.chips').forEach(g=>g.querySelectorAll('button').forEach(b=>{b.setAttribute('aria-pressed','false');b.onclick=()=>{const k=g.dataset.g,on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);on?sel[k].add(b.textContent):sel[k].delete(b.textContent);upd()}}));
+function upd(){const stuk=[...sel.stuk],werk=[...sel.werk];
+ const complex=[...document.querySelectorAll('[data-g=werk] button[aria-pressed=true]')].some(b=>b.dataset.s==='0');
+ const uk=$('uk');uk.classList.toggle('afspraak',complex);
+ if(!stuk.length&&!werk.length){$('ukh').textContent='Kies een kledingstuk';$('ukp').textContent='Dan ziet u hier of u kunt binnenlopen.'}
+ else if(complex){$('ukh').textContent='Maak een afspraak';$('ukp').textContent='Voor maatwerk of advies is het fijn als de coupeuse tijd voor u heeft. Mail of bel, dan plannen we een moment.'}
+ else{$('ukh').textContent='U kunt gewoon binnenlopen';$('ukp').textContent='Eenvoudige reparaties kunt u zonder afspraak brengen. '+(u&&s==='open'?'We zijn nu open tot '+u[1]+'.':'')}
+ if($('spoed').checked)$('ukp').textContent+=' Haast? Bel even, spoed gaat in overleg met de coupeuse.';
+ const b=`Reparatie aanmelden\nKledingstuk: ${stuk.join(', ')||'...'}\nWerk: ${werk.join(', ')||'...'}\nEerst stomen: ${$('stomen').checked?'ja':'nee'}\nSpoed: ${$('spoed').checked?'ja, graag in overleg':'nee'}${$('opm').value?'\nToelichting: '+$('opm').value:''}\n\nNaam: ${$('naam').value||'...'}\nTelefoon: ${$('tel').value||'...'}`;
+ $('prev').textContent=b;$('ml').href='mailto:info@asgulbreda.nl?subject='+encodeURIComponent('Reparatie: '+(stuk[0]||'kleding'))+'&body='+encodeURIComponent(b)}
+['stomen','spoed','opm','naam','tel'].forEach(i=>$(i).addEventListener('input',upd));upd();
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('is-visible');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach((el,i)=>{el.style.transitionDelay=(i%3)*100+'ms';io.observe(el)});
+</script>
+</body>
+</html>

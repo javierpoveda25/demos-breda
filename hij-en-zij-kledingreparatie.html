@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hij &amp; Zij Kledingreparatie · Torenstraat 8, Breda</title>
+<meta name="description" content="Demo: Hij &amp; Zij Kledingreparatie in de Torenstraat. Zeven dagen open, koopavond op donderdag. Meet uw broek op en meld de reparatie aan.">
+<!--
+PLAN (demo, 4 dec 2026)
+Kleuren: garengroen #2E5E4E, speldroze #E7A39C, kraft #D9C3A0, nacht #22201F, linnen #FBF8F3
+Type: Syne (display) + DM Sans (tekst)
+Structuur: schuin gesplitste hero (groen/linnen) met de broek-meter die over de snede valt; weekstrip met 7 dagen (zondag en koopavond uitgelicht); asymmetrisch bento met reparatie, stomerij en halen & brengen; aanvraag met ophaalverzoek
+Moment: broek in SVG met een krijtlijn die u versleept: de pijp wordt korter en het aantal cm gaat mee in de aanvraag
+Panelen: inkort-meter + reparatie-aanvraag (mail of bellen), week met open/dicht live, halen & brengen-verzoek (voorwaarden nog in te vullen)
+-->
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@600;800&family=DM+Sans:wght@400;500;700&display=swap');
+:root{--groen:#2E5E4E;--roze:#E7A39C;--kraft:#D9C3A0;--nacht:#22201F;--linnen:#FBF8F3;--wit:#fff;--lijn:rgba(34,32,31,.13)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+html,body{overflow-x:clip}
+body{font-family:'DM Sans',system-ui,sans-serif;background:var(--linnen);color:var(--nacht);line-height:1.6;font-size:17px}
+h1,h2,h3,.wm{font-family:Syne,system-ui,sans-serif;font-weight:800;line-height:.98;letter-spacing:-.015em}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--roze);outline-offset:3px}
+.wrap{width:min(1160px,100% - 32px);margin-inline:auto}
+header{position:sticky;top:0;z-index:20;background:rgba(251,248,243,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--lijn)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:14px;height:64px}
+.wm{font-size:1.3rem;text-decoration:none;color:var(--groen)}
+.wm b{color:var(--roze)}
+nav{display:flex;gap:22px;align-items:center}
+nav a{text-decoration:none;font-weight:500}
+nav a.nl{opacity:.75}nav a.nl:hover{opacity:1}
+.btn{display:inline-flex;align-items:center;justify-content:center;border:0;cursor:pointer;font:700 1rem 'DM Sans',system-ui,sans-serif;text-decoration:none;padding:13px 20px;border-radius:8px;background:var(--groen);color:var(--linnen);transition:transform .15s,box-shadow .15s;white-space:nowrap}
+.btn:hover{transform:translateY(-2px);box-shadow:0 6px 0 -1px var(--roze)}
+.btn.roze{background:var(--roze);color:var(--nacht)}
+.btn.rand{background:transparent;color:var(--groen);box-shadow:inset 0 0 0 2px var(--groen)}
+/* hero */
+.hero{position:relative;padding:64px 0 80px;background:linear-gradient(104deg,var(--groen) 0 56%,var(--linnen) 56.1%)}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center}
+.hero .wrap>*,.bento>*,.aanvraag>*{min-width:0}
+.hero .tekst{color:var(--linnen)}
+.eyebrow{color:var(--roze);font-weight:700;margin-bottom:14px}
+.hero h1{font-size:clamp(2.7rem,6.8vw,5.4rem)}
+.lead{font-size:1.12rem;max-width:40ch;margin:20px 0 26px;color:#dbe7e1}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.ctas .btn.rand{color:var(--linnen);box-shadow:inset 0 0 0 2px var(--linnen)}
+/* meter */
+.meter{background:var(--wit);border-radius:14px;padding:22px;box-shadow:0 30px 60px -26px rgba(34,32,31,.45);transform:rotate(-1.5deg)}
+.meter h3{font-size:1.35rem;color:var(--groen)}
+.meter p.k{font-size:.9rem;color:#5c5853;margin:4px 0 10px}
+.mv{display:grid;grid-template-columns:150px 1fr;gap:18px;align-items:center}
+.mv>*{min-width:0}
+.mv .btn{white-space:normal}
+.mv svg{width:100%;height:auto;touch-action:none}
+.pijp{fill:#3b4f6b}
+.zoom{fill:#2c3d55}
+.krijt{stroke:var(--roze);stroke-width:3;stroke-dasharray:7 5}
+.greep{fill:var(--roze);cursor:ns-resize}
+.cm{font-family:Syne,sans-serif;font-size:3.2rem;color:var(--groen);line-height:1}
+.cm small{font-size:1.1rem}
+input[type=range]{width:100%;accent-color:var(--groen);margin:8px 0}
+/* week */
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin-top:-40px;position:relative;z-index:3}
+.d{background:var(--wit);border:1px solid var(--lijn);border-radius:12px;padding:14px 12px;text-align:center}
+.d b{display:block;font-family:Syne,sans-serif;font-size:1.1rem;color:var(--groen)}
+.d span{font-size:.86rem}
+.d.vandaag{background:var(--groen);color:var(--linnen);border-color:var(--groen)}
+.d.vandaag b{color:var(--roze)}
+.d em{display:block;font-style:normal;font-size:.74rem;font-weight:700;color:#a8574f;margin-top:4px}
+.d.vandaag em{color:var(--roze)}
+.nu{margin-top:16px;font-weight:700;display:flex;align-items:center;gap:8px}
+.nu::before{content:"";width:10px;height:10px;border-radius:50%;background:currentColor}
+.nu.open{color:#1f7a45}.nu.dicht{color:#a8574f}
+/* bento */
+.sec{padding:90px 0}
+.kop{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:32px;flex-wrap:wrap}
+.kop h2{font-size:clamp(2.1rem,4.4vw,3.3rem);max-width:16ch;color:var(--groen)}
+.kop p{max-width:44ch;color:#4c4844}
+.bento{display:grid;grid-template-columns:1.3fr 1fr;grid-template-rows:auto auto;gap:16px}
+.tegel{border-radius:16px;padding:28px;background:var(--wit);border:1px solid var(--lijn)}
+.tegel h3{font-size:1.6rem;margin-bottom:10px}
+.tegel.groot{grid-row:span 2;background:var(--kraft);border:0}
+.tegel.groot ul{columns:2;gap:24px;margin-top:12px;padding-left:18px}
+.tegel.groot li{margin-bottom:6px}
+.tegel.roze{background:var(--roze);border:0}
+.tbd{background:#fbe7a8;padding:0 4px;border-radius:3px}
+/* aanvraag */
+.band{background:var(--nacht);color:var(--linnen);padding:100px 0;clip-path:polygon(0 4%,100% 0,100% 100%,0 100%)}
+.band .kop h2{color:var(--linnen)}.band .kop p{color:#cbc6bf}
+.aanvraag{display:grid;grid-template-columns:1.1fr .9fr;gap:24px}
+.kaart{background:var(--linnen);color:var(--nacht);border-radius:16px;padding:26px}
+.wissel{display:inline-flex;background:#ece6dc;border-radius:10px;padding:4px;margin-bottom:18px}
+.wissel button{font:700 .95rem 'DM Sans',sans-serif;border:0;background:transparent;padding:9px 14px;border-radius:8px;cursor:pointer;color:var(--nacht)}
+.wissel button[aria-pressed=true]{background:var(--groen);color:var(--linnen)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+label.l{font-weight:700;font-size:.93rem;display:grid;gap:6px;margin-bottom:12px}
+input[type=text],input[type=tel],select,textarea{width:100%;font:inherit;padding:11px 12px;border-radius:8px;border:1.5px solid rgba(34,32,31,.25);background:var(--wit)}
+textarea{min-height:70px;resize:vertical}
+.ophaal{display:none}.ophaal.aan{display:block}
+.preview{background:var(--wit);border:1px dashed #8d877f;border-radius:10px;padding:14px;font-size:.88rem;white-space:pre-wrap;min-height:180px;margin-bottom:14px}
+.acts{display:flex;gap:10px;flex-wrap:wrap}
+.klein{font-size:.85rem;color:#5c5853;margin-top:10px}
+footer{background:var(--groen);color:#d6e3dd;padding:40px 0;font-size:.9rem}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.reveal.is-visible{opacity:1;transform:none}
+@media (max-width:900px){
+ nav a.nl{display:none}
+ .hero{background:var(--groen);padding-bottom:70px}
+ .hero .wrap,.aanvraag,.bento{grid-template-columns:minmax(0,1fr)}
+ .tegel.groot{grid-row:auto}
+ .meter{transform:none}
+ .week{grid-template-columns:repeat(4,1fr);margin-top:-30px}
+}
+@media (max-width:480px){.two{grid-template-columns:1fr}.week{grid-template-columns:repeat(2,1fr)}.mv{grid-template-columns:110px 1fr}.tegel.groot ul{columns:1}.bar .btn{padding:10px 12px;font-size:.9rem}.kaart{padding:20px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap bar">
+  <a class="wm" href="#top">Hij <b>&amp;</b> Zij</a>
+  <nav>
+   <a class="nl" href="#diensten">Diensten</a>
+   <a class="nl" href="#aanvraag">Aanvraag</a>
+   <a class="btn" href="tel:+31768880387">076-8880387</a>
+  </nav>
+ </div>
+</header>
+
+<main id="top">
+<section class="hero">
+ <div class="wrap">
+  <div class="tekst reveal">
+   <p class="eyebrow">Kledingreparatie &amp; stomerij · Torenstraat 8, Breda</p>
+   <h1>Te lang? Te wijd? Kapot?</h1>
+   <p class="lead">Wij verstellen broeken, blouses, rokken, colberts, jassen, mantels, overhemden en topjes. Inkorten, langer maken, innemen of uitleggen, en scheuren, gaten en ritsen herstellen.</p>
+   <div class="ctas"><a class="btn roze" href="#aanvraag">Reparatie aanmelden</a><a class="btn rand" href="#diensten">Stomerij &amp; halen en brengen</a></div>
+  </div>
+  <div class="meter reveal">
+   <h3>Hoeveel moet eraf?</h3>
+   <p class="k">Sleep de krijtlijn of gebruik de schuif. Het aantal centimeters gaat mee in uw aanvraag.</p>
+   <div class="mv">
+    <svg id="broek" viewBox="0 0 120 260" aria-hidden="true">
+     <path d="M14 6 H106 L104 40 L96 254 H64 L60 70 L56 254 H24 L16 40Z" fill="#3b4f6b" opacity=".18"/>
+     <path class="pijp" d="M14 6 H106 L104 40 L96 254 H64 L60 70 L56 254 H24 L16 40Z"/>
+     <rect class="zoom" id="zoomL" x="24" y="244" width="32" height="10"/>
+     <rect class="zoom" id="zoomR" x="64" y="244" width="32" height="10"/>
+     <line class="krijt" id="lijn" x1="6" x2="114" y1="254" y2="254"/>
+     <circle class="greep" id="greep" cx="112" cy="254" r="7"/>
+    </svg>
+    <div>
+     <div class="cm"><span id="cmv">0</span> <small>cm korter</small></div>
+     <input type="range" id="cm" min="0" max="15" step="0.5" value="0" aria-label="Aantal centimeter inkorten">
+     <a class="btn" href="#aanvraag" id="neem">Neem mee in aanvraag</a>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<div class="wrap">
+ <div class="week reveal" id="week"></div>
+ <p class="nu" id="nu" aria-live="polite"></p>
+</div>
+
+<section class="sec wrap" id="diensten">
+ <div class="kop reveal"><h2>Repareren, stomen, halen en brengen</h2><p>Midden in het centrum, in de Torenstraat. Zeven dagen per week open en op donderdag tot 21:00.</p></div>
+ <div class="bento">
+  <div class="tegel groot reveal"><h3>Kledingreparatie</h3><p>Meestal wordt kleding ingekort, maar langer maken kan ook.</p>
+   <ul><li>Broeken en jeans inkorten</li><li>Langer maken</li><li>Tailleband innemen of uitleggen</li><li>Gescheurde naden</li><li>Gaten in jeans</li><li>Ritsen vervangen</li><li>Colberts en jassen</li><li>Rokken en blouses</li></ul>
+   <p class="klein">Prijzen en doorlooptijd: <span class="tbd">nog in te vullen</span></p>
+  </div>
+  <div class="tegel reveal"><h3>Stomerij</h3><p>Laat uw kleding reinigen, los of samen met een reparatie.</p><p class="klein">Tarieven: <span class="tbd">nog in te vullen</span></p></div>
+  <div class="tegel roze reveal"><h3>Halen en brengen</h3><p>Geen tijd om langs te komen? Vraag hieronder een ophaalmoment aan.</p><p class="klein" style="color:#4c2d29">Werkgebied en kosten: <span class="tbd">nog in te vullen</span></p></div>
+ </div>
+</section>
+
+<section class="band" id="aanvraag">
+ <div class="wrap">
+  <div class="kop reveal"><h2>Aanvraag in één bericht</h2><p>Brengt u het zelf of laat u het ophalen? Vul in wat u weet, dan komt alles in één keer binnen.</p></div>
+  <div class="aanvraag">
+   <form class="kaart reveal" onsubmit="return false">
+    <div class="wissel" role="group" aria-label="Hoe komt de kleding bij ons"><button type="button" aria-pressed="true" data-w="breng">Ik breng het langs</button><button type="button" aria-pressed="false" data-w="haal">Graag ophalen</button></div>
+    <div class="two">
+     <label class="l">Kledingstuk<select id="stuk"><option>Broek</option><option>Jeans</option><option>Rok</option><option>Blouse of overhemd</option><option>Colbert</option><option>Jas of mantel</option><option>Topje</option><option>Anders</option></select></label>
+     <label class="l">Wat moet er gebeuren?<select id="werk"><option>Inkorten</option><option>Langer maken</option><option>Innemen</option><option>Uitleggen</option><option>Naad of scheur herstellen</option><option>Gat in jeans</option><option>Rits vervangen</option><option>Stomen</option></select></label>
+    </div>
+    <label class="l">Toelichting<textarea id="opm" placeholder="Bijv. originele zoom behouden"></textarea></label>
+    <div class="ophaal" id="oph">
+     <div class="two"><label class="l">Ophaaladres<input type="text" id="adr" autocomplete="street-address"></label><label class="l">Voorkeursmoment<input type="text" id="mom" placeholder="Bijv. dinsdagmiddag"></label></div>
+    </div>
+    <div class="two"><label class="l">Naam<input type="text" id="naam" autocomplete="name"></label><label class="l">Telefoon<input type="tel" id="tel" autocomplete="tel"></label></div>
+   </form>
+   <div class="kaart reveal">
+    <div class="preview" id="prev" aria-live="polite"></div>
+    <div class="acts"><a class="btn" id="ml" href="#">Mail de aanvraag</a><a class="btn rand" href="tel:+31768880387">Bel 076-8880387</a></div>
+    <p class="klein">Voorstel: deze aanvraag vervangt de bestelstappen die nu op de site staan, en werkt ook voor halen en brengen.</p>
+   </div>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="wrap">
+  <span>Hij &amp; Zij Kledingreparatie · Torenstraat 8, Breda · 076-8880387 · info@hijzijkledingreparatie.nl</span>
+  <span>Demo-ontwerp, niet de officiële website · <a href="https://hijzijkledingreparatie.nl/">hijzijkledingreparatie.nl</a></span>
+ </div>
+</footer>
+
+<script>
+/* Moment: broek met versleepbare krijtlijn (inkorten in cm). Plus scroll-reveal. */
+const $=id=>document.getElementById(id);
+/* meter: 0-15 cm -> 0-60 svg-eenheden */
+const Y0=254,K=4;let cm=0;
+function zet(v){cm=Math.max(0,Math.min(15,Math.round(v*2)/2));const y=Y0-cm*K;$('lijn').setAttribute('y1',y);$('lijn').setAttribute('y2',y);$('greep').setAttribute('cy',y);
+ $('zoomL').setAttribute('y',y-10);$('zoomR').setAttribute('y',y-10);
+ const p=document.querySelector('.pijp');p.setAttribute('d',`M14 6 H106 L104 40 L${96+cm*0.03} ${y} H64 L60 70 L56 ${y} H24 L16 40Z`);
+ $('cmv').textContent=String(cm).replace('.',',');$('cm').value=cm;upd()}
+$('cm').addEventListener('input',e=>zet(+e.target.value));
+const svg=$('broek');let drag=false;
+function punt(e){const r=svg.getBoundingClientRect();const y=(e.clientY-r.top)/r.height*260;zet((Y0-y)/K)}
+$('greep').addEventListener('pointerdown',e=>{drag=true;svg.setPointerCapture(e.pointerId)});
+svg.addEventListener('pointermove',e=>{if(drag)punt(e)});svg.addEventListener('pointerup',()=>drag=false);
+$('neem').addEventListener('click',()=>{$('stuk').value='Broek';$('werk').value='Inkorten';upd()});
+/* week (openingstijden van hijzijkledingreparatie.nl/contact) */
+const U=[['13:00','17:00'],['13:00','18:00'],['9:30','18:00'],['9:30','18:00'],['9:30','21:00'],['9:30','18:00'],['9:30','17:00']],D=['zo','ma','di','wo','do','vr','za'];
+const mn=s=>{const[a,b]=s.split(':');return +a*60+ +b};const n=new Date(),d=n.getDay(),m=n.getHours()*60+n.getMinutes();
+$('week').innerHTML=[1,2,3,4,5,6,0].map(i=>`<div class="d${i===d?' vandaag':''}"><b>${D[i]}</b><span>${U[i][0]}–${U[i][1]}</span>${i===4?'<em>koopavond</em>':i===0?'<em>ook zondag</em>':''}</div>`).join('');
+const u=U[d];let s,t;if(m<mn(u[0])){s='dicht';t='Nu gesloten, vandaag open vanaf '+u[0]}else if(m<mn(u[1])){s='open';t='Nu open tot '+u[1]}else{const v=U[(d+1)%7];s='dicht';t='Nu gesloten, morgen open vanaf '+v[0]}
+$('nu').className='nu '+s;$('nu').textContent=t;
+/* aanvraag */
+let wijze='breng';
+document.querySelectorAll('.wissel button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.wissel button').forEach(x=>x.setAttribute('aria-pressed',x===b));wijze=b.dataset.w;$('oph').classList.toggle('aan',wijze==='haal');upd()});
+function upd(){const w=$('werk').value;const b=`Aanvraag kledingreparatie\nKledingstuk: ${$('stuk').value}\nWerk: ${w}${w==='Inkorten'&&cm?' ('+String(cm).replace('.',',')+' cm)':''}${$('opm').value?'\nToelichting: '+$('opm').value:''}\n${wijze==='haal'?'Graag ophalen\nAdres: '+($('adr').value||'...')+'\nVoorkeursmoment: '+($('mom').value||'...'):'Ik breng het langs in de winkel'}\n\nNaam: ${$('naam').value||'...'}\nTelefoon: ${$('tel').value||'...'}`;
+ $('prev').textContent=b;$('ml').href='mailto:info@hijzijkledingreparatie.nl?subject='+encodeURIComponent((wijze==='haal'?'Ophaalverzoek: ':'Reparatie: ')+$('stuk').value)+'&body='+encodeURIComponent(b)}
+['stuk','werk','opm','adr','mom','naam','tel'].forEach(i=>$(i).addEventListener('input',upd));
+zet(0);
+/* intro: krijtlijn schuift één keer naar 4 cm */
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){let k=0;const iv=setInterval(()=>{k+=.5;zet(k);if(k>=4)clearInterval(iv)},90)}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('is-visible');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach((el,i)=>{el.style.transitionDelay=(i%3)*100+'ms';io.observe(el)});
+</script>
+</body>
+</html>
