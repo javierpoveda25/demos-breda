@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Van Butselaar Meubelstoffeerderij · Korte Raamstraat 12, Breda</title>
+<meta name="description" content="Demo: Van Butselaar Meubelstoffeerderij in Breda. Vier generaties ervaring in herstofferen, nieuwe vulling en designmeubels. Vraag een offerte aan met foto's via WhatsApp.">
+<!--
+PLAN (demo, 5 dec 2026)
+Kleuren: aubergine #3B2236, mosterdvelours #C8962E, linnen #F3EEE6, inkt #1B1718, salie #8FA08A
+Type: Instrument Serif (display) + Manrope (tekst)
+Structuur: hero met de fauteuil in lagen (overlap met een aubergine kolom die doorloopt in de volgende sectie); 'wat er gebeurt'-strip met de vier lagen; asymmetrische dienstenlijst; werkgebied als kaartloze lijst; offerte-aanvraag met WhatsApp-foto's
+Moment: fauteuil in SVG die in lagen uit elkaar schuift (frame, vering, schuim, stof). Kiest u een klus, dan lichten de lagen op die vervangen worden.
+Panelen: offerte-aanvraag (meubel, aantal, klus, stof) die als mail of WhatsApp met foto's verstuurd wordt; bereikbaarheid live (werkplaats tot 18:00, telefoon tot 22:00)
+-->
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;600;800&display=swap');
+:root{--aub:#3B2236;--most:#C8962E;--linnen:#F3EEE6;--inkt:#1B1718;--salie:#8FA08A;--wit:#fff;--lijn:rgba(27,23,24,.14)}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+html,body{overflow-x:clip}
+body{font-family:Manrope,system-ui,sans-serif;background:var(--linnen);color:var(--inkt);line-height:1.6;font-size:17px}
+h1,h2,h3,.wm{font-family:'Instrument Serif',Georgia,serif;font-weight:400;line-height:.98;letter-spacing:-.01em}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--most);outline-offset:3px}
+.wrap{width:min(1180px,100% - 32px);margin-inline:auto}
+header{position:sticky;top:0;z-index:20;background:rgba(243,238,230,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--lijn)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:14px;height:66px}
+.wm{font-size:1.5rem;text-decoration:none;color:var(--aub)}
+.wm i{color:var(--most)}
+nav{display:flex;gap:22px;align-items:center}
+nav a{text-decoration:none;font-weight:600}
+nav a.nl{opacity:.75}nav a.nl:hover{opacity:1}
+.btn{display:inline-flex;align-items:center;justify-content:center;border:0;cursor:pointer;font:800 .98rem Manrope,system-ui,sans-serif;text-decoration:none;padding:13px 20px;border-radius:99px;background:var(--aub);color:var(--linnen);transition:transform .15s,box-shadow .15s;white-space:nowrap}
+.btn:hover{transform:translateY(-2px);box-shadow:0 6px 0 -1px var(--most)}
+.btn.most{background:var(--most);color:var(--inkt)}
+.btn.rand{background:transparent;color:var(--aub);box-shadow:inset 0 0 0 2px var(--aub)}
+/* hero */
+.hero{position:relative;padding:56px 0 90px}
+.hero::before{content:"";position:absolute;top:0;right:0;width:42%;height:calc(100% + 120px);background:var(--aub);z-index:-1}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.hero .wrap>*,.diensten>*,.aanvraag>*,.lagen>*{min-width:0}
+.eyebrow{font-weight:800;color:#7b5a2a;margin-bottom:12px}
+.hero h1{font-size:clamp(3rem,7.4vw,6.2rem);color:var(--aub)}
+.hero h1 i{color:var(--most)}
+.lead{font-size:1.12rem;max-width:40ch;margin:20px 0 26px}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.score{display:inline-flex;gap:10px;align-items:center;margin-top:28px;font-size:.92rem;text-decoration:none;border-bottom:1px solid var(--lijn);padding-bottom:4px}
+.score b{font-family:'Instrument Serif',serif;font-size:2rem;color:var(--aub);line-height:1}
+.stoel{position:relative}
+.stoel svg{width:86%;max-width:420px;padding:60px 0;height:auto;display:block;margin-inline:auto;overflow:visible}
+.laag{transition:transform .9s cubic-bezier(.2,.8,.2,1),opacity .4s}
+.laag.dim{opacity:.55}
+.labels{position:absolute;inset:0;pointer-events:none}
+.tag{position:absolute;right:0;font-size:.8rem;font-weight:800;color:var(--linnen);background:rgba(27,23,24,.35);padding:3px 9px;border-radius:99px;transition:opacity .4s}
+/* lagen strip */
+.lagen{display:grid;grid-template-columns:repeat(4,1fr);gap:0;background:var(--wit);border-radius:14px;box-shadow:0 30px 60px -34px rgba(27,23,24,.45);position:relative;z-index:2}
+.lg{padding:22px 20px;border-right:1px solid var(--lijn)}
+.lg:last-child{border-right:0}
+.lg b{font-family:'Instrument Serif',serif;font-size:1.6rem;font-weight:400;color:var(--aub);display:block}
+.lg p{font-size:.92rem}
+/* diensten */
+.sec{padding:96px 0}
+.kop{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:36px;flex-wrap:wrap}
+.kop h2{font-size:clamp(2.4rem,5vw,4rem);color:var(--aub);max-width:15ch}
+.kop h2 i{color:var(--most)}
+.kop p{max-width:44ch}
+.diensten{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+.dn{background:var(--wit);border:1px solid var(--lijn);border-radius:14px;padding:24px;grid-column:span 2}
+.dn:nth-child(1){grid-column:span 3;background:var(--aub);color:var(--linnen)}
+.dn:nth-child(1) h3{color:var(--most)}
+.dn:nth-child(2){grid-column:span 3;background:var(--salie)}
+.dn h3{font-size:1.8rem;color:var(--aub);margin-bottom:6px}
+.dn p{font-size:.95rem}
+.citaat{margin-top:40px;font-family:'Instrument Serif',serif;font-style:italic;font-size:clamp(1.6rem,3.4vw,2.5rem);max-width:30ch;color:var(--aub);line-height:1.15}
+/* werkgebied */
+.gebied{background:var(--aub);color:var(--linnen);padding:80px 0;clip-path:polygon(0 0,100% 5%,100% 100%,0 95%)}
+.gebied h2{font-size:clamp(2.2rem,4.6vw,3.6rem);color:var(--most)}
+.gebied ul{list-style:none;display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.gebied li{border:1px solid rgba(243,238,230,.35);border-radius:99px;padding:8px 16px;font-weight:600}
+.gebied p{max-width:52ch;margin-top:16px;color:#e3d8e0}
+/* aanvraag */
+.aanvraag{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:start}
+.kaart{background:var(--wit);border:1px solid var(--lijn);border-radius:14px;padding:24px;display:grid;gap:14px}
+label.l{display:flex;flex-direction:column;gap:4px;font-size:.86rem;font-weight:800}
+input,select,textarea{font:inherit;font-size:16px;padding:10px 11px;border:1px solid var(--lijn);border-radius:8px;background:var(--wit);color:var(--inkt);width:100%}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.klus{display:flex;flex-wrap:wrap;gap:6px}
+.klus button{font:600 .9rem Manrope,sans-serif;border:1px solid var(--lijn);background:var(--linnen);border-radius:99px;padding:8px 13px;cursor:pointer}
+.klus button[aria-pressed=true]{background:var(--aub);color:var(--linnen);border-color:var(--aub)}
+.preview{white-space:pre-wrap;font-size:.9rem;background:var(--linnen);border-radius:10px;padding:14px;min-height:190px}
+.acts{display:flex;gap:10px;flex-wrap:wrap}
+.klein{font-size:.85rem;color:#5d5456}
+.nu{font-weight:800;display:flex;align-items:center;gap:8px}
+.nu::before{content:"";width:10px;height:10px;border-radius:50%;background:currentColor}
+.nu.open{color:#2f7a4a}.nu.tel{color:#8a5f12}.nu.dicht{color:#9a3b3b}
+footer{background:var(--inkt);color:#cfc7c9;padding:34px 0;font-size:.9rem}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .6s,transform .6s}
+.reveal.is-visible{opacity:1;transform:none}
+@media (max-width:900px){
+ .hero .wrap,.aanvraag{grid-template-columns:1fr}
+ .hero::before{width:100%;top:auto;bottom:-120px;height:58%}
+ .lagen{grid-template-columns:1fr 1fr}
+ .lg:nth-child(2){border-right:0}.lg:nth-child(-n+2){border-bottom:1px solid var(--lijn)}
+ .diensten{grid-template-columns:1fr 1fr}.dn,.dn:nth-child(1),.dn:nth-child(2){grid-column:span 1}
+ nav a.nl{display:none}
+}
+@media (max-width:560px){
+ .lagen,.diensten,.two{grid-template-columns:1fr}
+ .lg{border-right:0;border-bottom:1px solid var(--lijn)}
+ .bar .btn{padding:10px 14px}
+ .wm{font-size:1.25rem}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap bar">
+  <a class="wm" href="#top">van Butselaar <i>meubelstoffeerderij</i></a>
+  <nav><a class="nl" href="#diensten">Diensten</a><a class="nl" href="#werkgebied">Werkgebied</a><a class="btn" href="#offerte">Offerte</a></nav>
+ </div>
+</header>
+<main id="top">
+<section class="hero">
+ <div class="wrap">
+  <div>
+   <p class="eyebrow">Familiebedrijf · Korte Raamstraat 12, Breda</p>
+   <h1>Uw stoel, <i>opnieuw</i> gemaakt.</h1>
+   <p class="lead">Herstofferen, nieuwe vulling en designmeubels, met vier generaties ervaring. Stuur een foto en u hoort wat het wordt.</p>
+   <div class="ctas"><a class="btn most" href="#offerte">Offerte aanvragen</a><a class="btn rand" href="https://wa.me/31642622941">WhatsApp 06 42 62 29 41</a></div>
+   <a class="score" href="https://trustoo.nl/noord-brabant/breda/stoffeerder/j-van-butselaar/"><b>9,5</b><span>op Trustoo, 64 beoordelingen<br>(stand 5 dec 2026)</span></a>
+  </div>
+  <div class="stoel" aria-label="Fauteuil in lagen: frame, vering, schuim en stof">
+   <svg id="svg" viewBox="0 0 360 380" role="img" aria-labelledby="st">
+    <title id="st">Fauteuil die in lagen uit elkaar schuift</title>
+    <defs><pattern id="vel" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#C8962E"/><path d="M0 8L8 0" stroke="#b5841f" stroke-width="1.4"/></pattern></defs>
+    <g class="laag" id="L-frame" data-dx="40" data-dy="70">
+     <path d="M70 120 V300 M290 120 V300 M86 330 L92 368 M274 330 L268 368" stroke="#b48a5e" stroke-width="12" stroke-linecap="round" fill="none"/>
+     <rect x="64" y="292" width="232" height="40" rx="8" fill="#a07448"/>
+     <path d="M96 60 Q180 30 264 60 V200 H96Z" fill="none" stroke="#b48a5e" stroke-width="10"/>
+    </g>
+    <g class="laag" id="L-vering" data-dx="14" data-dy="24">
+     <path d="M104 250 h152 M104 268 h152" stroke="#8FA08A" stroke-width="4"/>
+     <g fill="none" stroke="#5e6f59" stroke-width="3"><path d="M120 236 q8 -10 0 -20 q-8 -10 0 -20"/><path d="M160 236 q8 -10 0 -20 q-8 -10 0 -20"/><path d="M200 236 q8 -10 0 -20 q-8 -10 0 -20"/><path d="M240 236 q8 -10 0 -20 q-8 -10 0 -20"/></g>
+    </g>
+    <g class="laag" id="L-schuim" data-dx="-14" data-dy="-26">
+     <rect x="96" y="196" width="168" height="44" rx="14" fill="#efe3b8"/>
+     <path d="M108 70 Q180 46 252 70 V190 H108Z" fill="#efe3b8"/>
+     <path d="M120 210h120M120 222h120" stroke="#d8c98f" stroke-width="2"/>
+    </g>
+    <g class="laag" id="L-stof" data-dx="-42" data-dy="-74">
+     <path d="M90 64 Q180 26 270 64 L276 200 H84Z" fill="url(#vel)"/>
+     <rect x="82" y="190" width="196" height="56" rx="18" fill="url(#vel)"/>
+     <rect x="50" y="150" width="46" height="150" rx="20" fill="url(#vel)"/>
+     <rect x="264" y="150" width="46" height="150" rx="20" fill="url(#vel)"/>
+     <path d="M100 218 H260" stroke="#9e7420" stroke-width="2" stroke-dasharray="5 5"/>
+    </g>
+   </svg>
+  </div>
+ </div>
+</section>
+
+<div class="wrap">
+ <div class="lagen reveal" id="lagen">
+  <div class="lg"><b>Stof</b><p>Herstofferen naar uw wens, ook designmeubels.</p></div>
+  <div class="lg"><b>Schuim</b><p>Nieuwe opvulling en schuimwerk als de zitting is ingezakt.</p></div>
+  <div class="lg"><b>Vering</b><p>Het binnenwerk onder de vulling.</p></div>
+  <div class="lg"><b>Frame</b><p>Het meubel dat u kent, blijft.</p></div>
+ </div>
+</div>
+
+<section class="sec" id="diensten">
+ <div class="wrap">
+  <div class="kop"><h2>Wat wij <i>stofferen</i>.</h2><p>Banken, stoelen en andere meubels, maar ook kussens voor boten en campers. Met aandacht en respect, en een eerlijke prijs.</p></div>
+  <div class="diensten">
+   <article class="dn reveal"><h3>Meubels stofferen</h3><p>Banken, fauteuils en stoelen herstofferen, met nieuwe opvulling en schuimwerk waar het nodig is.</p></article>
+   <article class="dn reveal"><h3>Designmeubels</h3><p>Stoffering van designmeubels, met de technieken die zulk werk vraagt.</p></article>
+   <article class="dn reveal"><h3>Boot en camper</h3><p>Kussens en bekleding voor boten en campers.</p></article>
+   <article class="dn reveal"><h3>Reinigen</h3><p>Reiniging van meubelstoffen.</p></article>
+   <article class="dn reveal"><h3>Meubels verzorgen</h3><p>Advies om uw meubel na het stofferen mooi te houden.</p></article>
+  </div>
+  <p class="citaat reveal">“Ons werk is specialistisch en wij zijn generaties ervaren.”</p>
+ </div>
+</section>
+
+<section class="gebied" id="werkgebied">
+ <div class="wrap">
+  <h2>Vanuit Breda, verder dan u denkt.</h2>
+  <ul><li>Noord-Brabant</li><li>Zuid-Holland</li><li>Utrecht</li><li>Limburg</li><li>Gelderland</li><li>West-Vlaanderen</li></ul>
+  <p>Ophalen en terugbrengen: voorwaarden nog in te vullen door Van Butselaar.</p>
+ </div>
+</section>
+
+<section class="sec" id="offerte">
+ <div class="wrap">
+  <div class="kop"><h2>Vrijblijvende <i>offerte</i>.</h2><p>Kies uw meubel en de klus. De stoel hierboven laat zien welke lagen vernieuwd worden, en uw aanvraag komt compleet binnen.</p></div>
+  <div class="aanvraag">
+   <form class="kaart reveal" onsubmit="return false">
+    <div class="two">
+     <label class="l">Meubel<select id="meubel"><option>Bank</option><option>Fauteuil</option><option>Eetkamerstoelen</option><option>Hocker of poef</option><option>Designmeubel</option><option>Boot- of camperkussens</option></select></label>
+     <label class="l">Aantal<input type="number" id="aantal" min="1" max="40" value="1" inputmode="numeric"></label>
+    </div>
+    <div><span class="l" style="display:block;font-size:.86rem;font-weight:800;margin-bottom:6px">Klus</span>
+     <div class="klus" role="group" aria-label="Klus">
+      <button type="button" data-k="her" aria-pressed="true">Herstofferen</button>
+      <button type="button" data-k="vul" aria-pressed="false">Nieuwe vulling</button>
+      <button type="button" data-k="beide" aria-pressed="false">Allebei</button>
+      <button type="button" data-k="rein" aria-pressed="false">Reinigen</button>
+     </div>
+    </div>
+    <label class="l">Stof<select id="stof"><option>Graag advies over stof</option><option>Ik heb zelf stof</option><option>Zelfde soort als nu</option></select></label>
+    <label class="l">Toelichting<textarea id="opm" rows="3" placeholder="Bijv. zitting ingezakt, kat heeft de armleuning bewerkt"></textarea></label>
+    <div class="two"><label class="l">Naam<input type="text" id="naam" autocomplete="name"></label><label class="l">Woonplaats<input type="text" id="plaats" autocomplete="address-level2"></label></div>
+   </form>
+   <div class="kaart reveal">
+    <p class="nu" id="nu"></p>
+    <div class="preview" id="prev" aria-live="polite"></div>
+    <div class="acts"><a class="btn most" id="wa" href="#">Stuur via WhatsApp, met foto's</a><a class="btn rand" id="ml" href="#">Mail</a></div>
+    <p class="klein">Werkplaats ma–za 08:00–18:00, telefonisch ma–za tot 22:00. Prijzen: nog in te vullen.</p>
+   </div>
+  </div>
+ </div>
+</section>
+</main>
+<footer>
+ <div class="wrap">
+  <span>van Butselaar Meubelstoffeerderij · Korte Raamstraat 12, 4818 CJ Breda · 06 42 62 29 41 · info@vanbutselaarmeubelstoffeerderij.nl · KvK 50385097</span>
+  <span>Demo-ontwerp, niet de officiële website · <a href="https://vanbutselaarmeubelstoffeerderij.nl/">vanbutselaarmeubelstoffeerderij.nl</a></span>
+ </div>
+</footer>
+<script>
+/* Moment: fauteuil schuift in lagen uit elkaar; de gekozen klus licht de lagen op. Plus scroll-reveal. */
+const $=id=>document.getElementById(id);const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const L=['frame','vering','schuim','stof'].map(n=>$('L-'+n));
+function uit(open){L.forEach(g=>g.style.transform=open?`translate(${g.dataset.dx}px,${g.dataset.dy}px)`:'none')}
+const LAAG={her:['stof'],vul:['schuim'],beide:['stof','schuim'],rein:['stof']};
+let klus='her';
+function licht(){const a=LAAG[klus];L.forEach(g=>g.classList.toggle('dim',!a.includes(g.id.slice(2))))}
+if(!rm){uit(false);setTimeout(()=>uit(true),400)}else uit(true);
+licht();
+document.querySelectorAll('.klus button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.klus button').forEach(x=>x.setAttribute('aria-pressed',x===b));klus=b.dataset.k;licht();upd()});
+/* bereikbaarheid (contactpagina): werkplaats ma-za 08-18, telefoon ma-za 08-22 */
+const n=new Date(),d=n.getDay(),h=n.getHours()+n.getMinutes()/60;let st,tx;
+if(d===0){st='dicht';tx='Zondag gesloten, maandag vanaf 08:00 bereikbaar'}
+else if(h>=8&&h<18){st='open';tx='Werkplaats nu open tot 18:00'}
+else if(h>=18&&h<22){st='tel';tx='Werkplaats dicht, telefonisch bereikbaar tot 22:00'}
+else{st='dicht';tx=(h<8?'Vandaag':'Morgen')+' vanaf 08:00 bereikbaar'+(h>=22&&d===6?' (maandag)':'')}
+$('nu').className='nu '+st;$('nu').textContent=tx;
+const KT={her:'Herstofferen',vul:'Nieuwe vulling / schuim',beide:'Herstofferen + nieuwe vulling',rein:'Reinigen'};
+function upd(){const b=`Offerte-aanvraag stoffering\nMeubel: ${$('aantal').value} × ${$('meubel').value}\nKlus: ${KT[klus]}\nStof: ${$('stof').value}${$('opm').value?'\nToelichting: '+$('opm').value:''}\n\nNaam: ${$('naam').value||'...'}\nWoonplaats: ${$('plaats').value||'...'}\n(foto's stuur ik mee)`;
+ $('prev').textContent=b;$('wa').href='https://wa.me/31642622941?text='+encodeURIComponent(b);
+ $('ml').href='mailto:info@vanbutselaarmeubelstoffeerderij.nl?subject='+encodeURIComponent('Offerte: '+$('meubel').value)+'&body='+encodeURIComponent(b)}
+['meubel','aantal','stof','opm','naam','plaats'].forEach(i=>$(i).addEventListener('input',upd));upd();
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('is-visible');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach((el,i)=>{el.style.transitionDelay=(i%3)*100+'ms';io.observe(el)});
+</script>
+</body>
+</html>

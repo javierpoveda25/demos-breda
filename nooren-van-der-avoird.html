@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nooren van der Avoird · Rolluiken en zonwering in Princenhage sinds 1930</title>
+<meta name="description" content="Demo: Nooren van der Avoird, rolluiken, zonwering, horren en shutters uit Princenhage sinds 1930. Meet uw raam op en vraag een adviesafspraak aan.">
+<!--
+PLAN (demo, 5 dec 2026)
+Kleuren: petrol #12404A, zongeel #F2B33D, doekgrijs #D8D3C8, kalk #F7F6F2, inkt #14191B, baksteen #9C4A33 (alleen gevel-SVG)
+Type: Bricolage Grotesque (display) + Public Sans (tekst)
+Structuur: hero met gevel waarvan het rolluik/scherm op uw maat zakt (overlap met de petrol band); weekstrip met hun eigen ritme (ma dicht, di/do op afspraak); bento met productgroepen; tijdlijn 1930 → nu in een volle-breedte bleed; aanvraag adviesafspraak
+Moment: SVG-raam waar het gekozen product (rolluik, screen, knikarmscherm, hor) live in zakt op de breedte/hoogte die u invult
+Panelen: maat-opname + adviesafspraak (mail/bellen), open-nu met 'op afspraak'-dagen, reparatie & onderdelen-aanvraag
+-->
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Public+Sans:wght@400;600;700&display=swap');
+:root{--petrol:#12404A;--zon:#F2B33D;--doek:#D8D3C8;--kalk:#F7F6F2;--inkt:#14191B;--steen:#9C4A33;--wit:#fff;--lijn:rgba(20,25,27,.14)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+html,body{overflow-x:clip}
+body{font-family:'Public Sans',system-ui,sans-serif;background:var(--kalk);color:var(--inkt);line-height:1.6;font-size:17px}
+h1,h2,h3,.wm{font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:800;line-height:.96;letter-spacing:-.02em}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--zon);outline-offset:3px}
+.wrap{width:min(1180px,100% - 32px);margin-inline:auto}
+header{position:sticky;top:0;z-index:20;background:rgba(247,246,242,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--lijn)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:14px;height:66px}
+.wm{font-size:1.25rem;text-decoration:none;color:var(--petrol)}
+.wm small{display:block;font:600 .72rem 'Public Sans',sans-serif;letter-spacing:0;color:#5b6466}
+nav{display:flex;gap:22px;align-items:center}
+nav a{text-decoration:none;font-weight:600}
+nav a.nl{opacity:.75}nav a.nl:hover{opacity:1}
+.btn{display:inline-flex;align-items:center;justify-content:center;border:0;cursor:pointer;font:700 1rem 'Public Sans',system-ui,sans-serif;text-decoration:none;padding:13px 20px;border-radius:6px;background:var(--petrol);color:var(--kalk);transition:transform .15s,box-shadow .15s;white-space:nowrap}
+.btn:hover{transform:translateY(-2px);box-shadow:0 6px 0 -1px var(--zon)}
+.btn.zon{background:var(--zon);color:var(--inkt)}
+.btn.rand{background:transparent;color:var(--petrol);box-shadow:inset 0 0 0 2px var(--petrol)}
+/* hero */
+.hero{padding:60px 0 0;position:relative;z-index:2}
+[hidden]{display:none!important}
+.hero .wrap{display:grid;grid-template-columns:1fr 1.05fr;gap:48px;align-items:start}
+.hero .wrap>*,.bento>*,.aanvraag>*,.tl>*{min-width:0}
+.eyebrow{font-weight:700;color:var(--steen);margin-bottom:14px}
+.hero h1{font-size:clamp(2.7rem,6.6vw,5.6rem);color:var(--petrol)}
+.lead{font-size:1.12rem;max-width:42ch;margin:20px 0 26px}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.feit{display:flex;gap:26px;margin-top:34px;flex-wrap:wrap}
+.feit div b{display:block;font-family:'Bricolage Grotesque',sans-serif;font-size:2.2rem;color:var(--petrol);line-height:1}
+.feit div span{font-size:.9rem;color:#4c5557}
+/* gevel */
+.gevel{z-index:2;background:var(--wit);border-radius:12px;padding:20px;box-shadow:0 34px 70px -30px rgba(20,25,27,.5);position:relative;margin-bottom:-60px}
+.gevel h3{font-size:1.35rem;color:var(--petrol)}
+.gevel .k{font-size:.9rem;color:#5b6466;margin:2px 0 12px}
+.gv{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:center}
+.gv>*{min-width:0}
+.gv svg{width:100%;height:auto;display:block}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.chips button{font:600 .86rem 'Public Sans',sans-serif;border:1px solid var(--lijn);background:var(--kalk);border-radius:99px;padding:6px 11px;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--petrol);color:var(--kalk);border-color:var(--petrol)}
+.maat{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+label.l{display:flex;flex-direction:column;gap:4px;font-size:.86rem;font-weight:600}
+input,select,textarea{font:inherit;font-size:16px;padding:10px 11px;border:1px solid var(--lijn);border-radius:6px;background:var(--wit);color:var(--inkt);width:100%}
+input[type=range]{padding:0;accent-color:var(--petrol);border:0}
+.som{margin-top:12px;font-size:.92rem;background:var(--kalk);border-radius:6px;padding:10px 12px}
+.som b{color:var(--petrol)}
+#doekR{transition:height .5s cubic-bezier(.2,.8,.2,1)}
+/* band */
+.band{background:var(--petrol);color:var(--kalk);padding:110px 0 70px}
+.week{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.d{border:1px solid rgba(247,246,242,.22);border-radius:10px;padding:14px 10px;text-align:center}
+.d b{display:block;font-family:'Bricolage Grotesque',sans-serif;font-size:1.1rem;color:var(--zon)}
+.d span{font-size:.86rem}
+.d.vandaag{background:var(--zon);color:var(--inkt);border-color:var(--zon)}
+.d.vandaag b{color:var(--inkt)}
+.d.afs span{font-style:italic}
+.nu{margin-top:18px;font-weight:700;display:flex;align-items:center;gap:8px}
+.nu::before{content:"";width:10px;height:10px;border-radius:50%;background:currentColor}
+.nu.open{color:#8fe0a8}.nu.dicht{color:#ffb4a0}.nu.afspraak{color:var(--zon)}
+.band p.klein{font-size:.88rem;color:#c9d6d8;margin-top:6px}
+/* secties */
+.sec{padding:96px 0}
+.kop{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:34px;flex-wrap:wrap}
+.kop h2{font-size:clamp(2.1rem,4.6vw,3.6rem);color:var(--petrol);max-width:16ch}
+.kop p{max-width:44ch}
+.bento{display:grid;grid-template-columns:1.3fr 1fr 1fr;grid-auto-rows:minmax(170px,auto);gap:14px}
+.tegel{background:var(--wit);border:1px solid var(--lijn);border-radius:12px;padding:24px;position:relative;overflow:hidden}
+.tegel h3{font-size:1.5rem;color:var(--petrol);margin-bottom:8px}
+.tegel p{font-size:.95rem}
+.tegel.groot{grid-row:span 2;background:var(--petrol);color:var(--kalk)}
+.tegel.groot h3{color:var(--zon);font-size:2rem}
+.tegel.zon{background:var(--zon)}
+.tegel.zon h3{color:var(--inkt)}
+.strepen{position:absolute;right:-30px;bottom:-30px;width:180px;height:180px;background:repeating-linear-gradient(90deg,var(--zon) 0 18px,transparent 18px 36px);opacity:.25;transform:rotate(-12deg)}
+.merken{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:16px;font-family:'Bricolage Grotesque',sans-serif;font-size:1.3rem}
+/* tijdlijn bleed */
+.tlsec{background:var(--doek);padding:90px 0;clip-path:polygon(0 6%,100% 0,100% 94%,0 100%)}
+.tl{display:grid;grid-template-columns:1fr 2fr;gap:44px;align-items:center}
+.jaar{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(5rem,15vw,11rem);line-height:.8;color:var(--petrol)}
+.tl blockquote{font-size:1.35rem;font-weight:600;max-width:36ch;border-left:5px solid var(--zon);padding-left:18px}
+.tl p{margin-top:14px;max-width:52ch}
+/* aanvraag */
+.aanvraag{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:start}
+form.kaart,.kaart{background:var(--wit);border:1px solid var(--lijn);border-radius:12px;padding:24px;display:grid;gap:14px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.wissel{display:flex;gap:6px;flex-wrap:wrap}
+.wissel button{font:600 .92rem 'Public Sans',sans-serif;border:1px solid var(--lijn);background:var(--kalk);border-radius:6px;padding:9px 13px;cursor:pointer}
+.wissel button[aria-pressed=true]{background:var(--petrol);color:var(--kalk);border-color:var(--petrol)}
+.preview{white-space:pre-wrap;font-size:.9rem;background:var(--kalk);border-radius:8px;padding:14px;min-height:180px}
+.acts{display:flex;gap:10px;flex-wrap:wrap}
+.klein{font-size:.85rem;color:#5b6466}
+footer{background:var(--inkt);color:#c9cfd0;padding:34px 0;font-size:.9rem}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .6s,transform .6s}
+.reveal.is-visible{opacity:1;transform:none}
+@media (max-width:900px){
+ .hero .wrap,.aanvraag,.tl{grid-template-columns:1fr}
+ .bento{grid-template-columns:1fr 1fr}
+ .tegel.groot{grid-column:span 2;grid-row:auto}
+ nav a.nl{display:none}
+}
+@media (max-width:560px){
+ .gv{grid-template-columns:1fr}
+ .gv svg{max-width:240px;margin-inline:auto}
+ .week{grid-template-columns:repeat(3,1fr)}
+ .bento{grid-template-columns:1fr}.tegel.groot{grid-column:auto}
+ .two,.maat{grid-template-columns:1fr}
+ .bar .btn{padding:10px 14px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap bar">
+  <a class="wm" href="#top">Nooren van der Avoird<small>Rolluiken · zonwering · sinds 1930</small></a>
+  <nav><a class="nl" href="#producten">Producten</a><a class="nl" href="#sinds">Sinds 1930</a><a class="btn" href="#afspraak">Adviesafspraak</a></nav>
+ </div>
+</header>
+<main id="top">
+<section class="hero">
+ <div class="wrap">
+  <div>
+   <p class="eyebrow">Esserstraat 1a, Princenhage</p>
+   <h1>Zon op maat, al sinds 1930.</h1>
+   <p class="lead">Rolluiken, screens, markiezen, horren en shutters, op maat geleverd door een familiebedrijf waar het vak van vader op zoon gaat.</p>
+   <div class="ctas"><a class="btn zon" href="#afspraak">Plan een adviesafspraak</a><a class="btn rand" href="tel:+31765222944">076 522 29 44</a></div>
+   <div class="feit"><div><b>1930</b><span>in Princenhage</span></div><div><b>40 jaar</b><span>Weinor-dealer in Breda</span></div></div>
+  </div>
+  <div class="gevel reveal" aria-labelledby="gt">
+   <h3 id="gt">Meet uw raam op</h3>
+   <p class="k">Kies wat u zoekt en vul de maat in. De tekening en uw aanvraag gaan mee.</p>
+   <div class="chips" role="group" aria-label="Product">
+    <button type="button" data-p="Rolluik" aria-pressed="true">Rolluik</button>
+    <button type="button" data-p="Screen" aria-pressed="false">Screen</button>
+    <button type="button" data-p="Knikarmscherm" aria-pressed="false">Knikarmscherm</button>
+    <button type="button" data-p="Hor" aria-pressed="false">Hor</button>
+   </div>
+   <div class="gv">
+    <svg id="raam" viewBox="0 0 200 220" role="img" aria-label="Gevel met raam en het gekozen product">
+     <defs>
+      <pattern id="baks" width="20" height="10" patternUnits="userSpaceOnUse"><rect width="20" height="10" fill="#9C4A33"/><path d="M0 9.5H20M10 0V5M0 5H20M20 5V10M0 5V10" stroke="#b66a52" stroke-width="1"/></pattern>
+      <pattern id="lamel" width="10" height="7" patternUnits="userSpaceOnUse"><rect width="10" height="7" fill="#D8D3C8"/><path d="M0 6.5H10" stroke="#a9a397" stroke-width="1"/></pattern>
+      <pattern id="streep" width="16" height="10" patternUnits="userSpaceOnUse"><rect width="8" height="10" fill="#F2B33D"/><rect x="8" width="8" height="10" fill="#12404A"/></pattern>
+      <pattern id="gaas" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M0 0H4M0 0V4" stroke="#14191B" stroke-opacity=".35" stroke-width=".6"/></pattern>
+      <clipPath id="opening"><rect id="opR" x="40" y="58" width="120" height="120"/></clipPath>
+     </defs>
+     <rect width="200" height="220" fill="url(#baks)"/>
+     <rect id="kozijn" x="34" y="52" width="132" height="132" fill="#F7F6F2"/>
+     <g id="glas"><rect x="40" y="58" width="120" height="120" fill="#b9d3d8"/><path d="M100 58V178M40 118H160" stroke="#F7F6F2" stroke-width="4"/><path d="M52 70l26 26M110 70l16 16" stroke="#fff" stroke-opacity=".6" stroke-width="3"/></g>
+     <g clip-path="url(#opening)"><rect id="doekR" x="40" y="58" width="120" height="0" fill="url(#lamel)"/></g>
+     <rect id="kast" x="36" y="46" width="128" height="12" rx="2" fill="#12404A"/>
+     <g id="arm" opacity="0"><path id="armDoek" d="M28 40 H172 L186 92 H14Z" fill="url(#streep)"/><path d="M14 92 H186" stroke="#14191B" stroke-width="3"/><path d="M28 42 L70 88 M172 42 L130 88" stroke="#14191B" stroke-width="2"/></g>
+     <rect x="30" y="184" width="140" height="8" fill="#e5e1d8"/>
+    </svg>
+    <div>
+     <div class="maat">
+      <label class="l">Breedte (cm)<input type="number" id="br" min="40" max="600" value="120" inputmode="numeric"></label>
+      <label class="l">Hoogte (cm)<input type="number" id="ho" min="40" max="400" value="140" inputmode="numeric"></label>
+     </div>
+     <label class="l" style="margin-top:10px">Hoe ver dicht? <input type="range" id="dicht" min="0" max="100" value="70" aria-label="Hoe ver het product dicht is"></label>
+     <label class="l" style="margin-top:6px">Bediening<select id="bed"><option>Weet ik nog niet</option><option>Handmatig</option><option>Elektrisch met schakelaar</option><option>Elektrisch met afstandsbediening</option></select></label>
+    </div>
+   </div>
+   <p class="som" id="som" aria-live="polite"></p>
+   <a class="btn" href="#afspraak" id="neem" style="margin-top:12px">Neem mee in de afspraak</a>
+  </div>
+ </div>
+</section>
+
+<section class="band" aria-labelledby="ot">
+ <div class="wrap">
+  <h2 id="ot" class="sr" style="position:absolute;left:-9999px">Openingstijden</h2>
+  <div class="week" id="week"></div>
+  <p class="nu" id="nu"></p>
+  <p class="klein">Showroom Esserstraat 1a, 4813 EJ Breda. Dinsdag en donderdag op afspraak, maandag en zondag gesloten.</p>
+ </div>
+</section>
+
+<section class="sec" id="producten">
+ <div class="wrap">
+  <div class="kop"><h2>Binnen, buiten en alles ertussen.</h2><p>Voor particulieren, bedrijven, scholen en instellingen. Op maat gemaakt, met vervangings- en reparatieonderdelen voor wat u al heeft.</p></div>
+  <div class="bento">
+   <article class="tegel groot reveal"><h3>Rolluiken</h3><p>Op maat gemaakt, en ook handgemaakte houten rolluiken en markiezen. Met vervangings- en reparatieonderdelen voor rolluiken die u al heeft.</p><div class="strepen" aria-hidden="true"></div></article>
+   <article class="tegel reveal"><h3>Buitenzonwering</h3><p>Screens, markiezen, knikarmschermen en uitvalschermen.</p></article>
+   <article class="tegel zon reveal"><h3>Raamdecoratie</h3><p>Binnenzonwering en shutters voor elk raam.</p></article>
+   <article class="tegel reveal"><h3>Horren</h3><p>Voor ramen en deuren, op maat.</p></article>
+   <article class="tegel reveal"><h3>Vouwwanden en houtwerk</h3><p>Vouwwanden, raamluiken en houtwerk.</p></article>
+  </div>
+  <p class="klein" style="margin-top:22px">Merken die wij leveren</p>
+  <div class="merken"><span>Luxaflex</span><span>Weinor</span><span>PBS</span><span>Heroal</span><span>Griesser</span></div>
+ </div>
+</section>
+
+<section class="tlsec" id="sinds">
+ <div class="wrap tl">
+  <div class="jaar reveal" aria-hidden="true">1930</div>
+  <div class="reveal">
+   <blockquote>Al meer dan 80 jaar gevestigd in Princenhage, en het vak gaat van vader op zoon.</blockquote>
+   <p>Een product voor elk budget, met een eerlijke verhouding tussen prijs en kwaliteit. Kom kijken in de showroom aan de Esserstraat of maak een adviesafspraak.</p>
+  </div>
+ </div>
+</section>
+
+<section class="sec" id="afspraak">
+ <div class="wrap">
+  <div class="kop"><h2>Adviesafspraak of reparatie.</h2><p>Uw maat en keuze staan al in het bericht. Zo kunnen wij meteen zeggen wat er mogelijk is.</p></div>
+  <div class="aanvraag">
+   <form class="kaart reveal" onsubmit="return false">
+    <div class="wissel" role="group" aria-label="Soort aanvraag">
+     <button type="button" data-w="advies" aria-pressed="true">Adviesafspraak</button>
+     <button type="button" data-w="showroom" aria-pressed="false">Showroom op afspraak</button>
+     <button type="button" data-w="reparatie" aria-pressed="false">Reparatie of onderdeel</button>
+    </div>
+    <label class="l" id="repl" hidden>Wat is er stuk?<input type="text" id="rep" placeholder="Bijv. rolluik zakt scheef, motor reageert niet"></label>
+    <div class="two"><label class="l">Voorkeursdag<select id="dag"><option>Woensdag</option><option>Vrijdag</option><option>Zaterdag</option><option>Dinsdag (op afspraak)</option><option>Donderdag (op afspraak)</option></select></label><label class="l">Postcode<input type="text" id="pc" autocomplete="postal-code" placeholder="4813 .."></label></div>
+    <label class="l">Toelichting<textarea id="opm" rows="3" placeholder="Bijv. drie ramen op het zuiden, slaapkamer moet donker"></textarea></label>
+    <div class="two"><label class="l">Naam<input type="text" id="naam" autocomplete="name"></label><label class="l">Telefoon<input type="tel" id="tel" autocomplete="tel"></label></div>
+   </form>
+   <div class="kaart reveal">
+    <div class="preview" id="prev" aria-live="polite"></div>
+    <div class="acts"><a class="btn" id="ml" href="#">Mail de aanvraag</a><a class="btn rand" href="tel:+31765222944">Bel 076 522 29 44</a></div>
+    <p class="klein">Prijzen en levertijden: nog in te vullen door Nooren van der Avoird.</p>
+   </div>
+  </div>
+ </div>
+</section>
+</main>
+<footer>
+ <div class="wrap">
+  <span>Nooren van der Avoird · Esserstraat 1a, 4813 EJ Breda (Princenhage) · 076 522 29 44 · info@noorenvanderavoird.nl</span>
+  <span>Demo-ontwerp, niet de officiële website · <a href="https://noorenvanderavoird.nl/">noorenvanderavoird.nl</a></span>
+ </div>
+</footer>
+<script>
+/* Moment: product zakt live in het raam, geschaald op de ingevulde maat. Plus scroll-reveal. */
+const $=id=>document.getElementById(id);let prod='Rolluik';
+function teken(){
+ const b=Math.max(40,Math.min(600,+$('br').value||120)),h=Math.max(40,Math.min(400,+$('ho').value||140));
+ const s=Math.min(132/b,120/h);const w=b*s,hh=h*s;const x=100-w/2;
+ $('kozijn').setAttribute('x',x-6);$('kozijn').setAttribute('width',w+12);$('kozijn').setAttribute('height',hh+12);$('kozijn').setAttribute('y',52);
+ const g=$('glas');g.setAttribute('transform',`translate(${x} 58) scale(${w/120} ${hh/120}) translate(-40 -58)`);
+ $('opR').setAttribute('x',x);$('opR').setAttribute('width',w);$('opR').setAttribute('height',hh);
+ const d=+$('dicht').value/100,dr=$('doekR');dr.setAttribute('x',x);dr.setAttribute('width',w);
+ const buiten=prod==='Knikarmscherm';
+ dr.setAttribute('height',buiten?0:hh*(prod==='Hor'?1:d));
+ dr.setAttribute('fill',prod==='Rolluik'?'url(#lamel)':prod==='Screen'?'#12404A':'url(#gaas)');
+ dr.setAttribute('fill-opacity',prod==='Screen'?.82:1);
+ $('kast').setAttribute('x',x-4);$('kast').setAttribute('width',w+8);$('kast').setAttribute('opacity',buiten?0:1);
+ const a=$('arm');a.setAttribute('opacity',buiten?1:0);
+ const uit=30+52*d;$('armDoek').setAttribute('d',`M${x-6} 40 H${x+w+6} L${x+w+18} ${40+uit} H${x-18}Z`);
+ a.querySelector('path:nth-of-type(2)').setAttribute('d',`M${x-18} ${40+uit} H${x+w+18}`);
+ a.querySelector('path:nth-of-type(3)').setAttribute('d',`M${x} 42 L${x+w*.35} ${38+uit} M${x+w} 42 L${x+w*.65} ${38+uit}`);
+ $('som').innerHTML=`<b>${prod}</b> · ${b} × ${h} cm · ${$('bed').value.toLowerCase()}`;upd()}
+document.querySelectorAll('.chips button').forEach(bt=>bt.onclick=()=>{document.querySelectorAll('.chips button').forEach(x=>x.setAttribute('aria-pressed',x===bt));prod=bt.dataset.p;teken()});
+['br','ho','dicht','bed'].forEach(i=>$(i).addEventListener('input',teken));
+/* week (contactpagina noorenvanderavoird.nl) */
+const U={1:null,2:'afs',3:['09:00','18:00'],4:'afs',5:['09:00','18:00'],6:['10:00','15:30'],0:null},D=['zo','ma','di','wo','do','vr','za'];
+const n=new Date(),dg=n.getDay(),m=n.getHours()*60+n.getMinutes(),mn=s=>{const[a,b]=s.split(':');return +a*60+ +b};
+$('week').innerHTML=[1,2,3,4,5,6].map(i=>{const u=U[i];return `<div class="d${i===dg?' vandaag':''}${u==='afs'?' afs':''}"><b>${D[i]}</b><span>${u===null?'gesloten':u==='afs'?'op afspraak':u[0]+'–'+u[1]}</span></div>`}).join('');
+const u=U[dg];let st,tx;
+if(u==='afs'){st='afspraak';tx='Vandaag alleen op afspraak, bel even van tevoren'}
+else if(u&&m>=mn(u[0])&&m<mn(u[1])){st='open';tx='Showroom nu open tot '+u[1]}
+else{let k=1;while(!Array.isArray(U[(dg+k)%7]))k++;const v=U[(dg+k)%7];st='dicht';tx=(u&&m<mn(u[0])?'Nu gesloten, vandaag open vanaf '+u[0]:'Nu gesloten, weer open '+(k===1?'morgen':D[(dg+k)%7]+'dag').replace('zodag','zondag')+' vanaf '+v[0])}
+$('nu').className='nu '+st;$('nu').textContent=tx;
+/* aanvraag */
+let soort='advies';
+document.querySelectorAll('.wissel button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.wissel button').forEach(x=>x.setAttribute('aria-pressed',x===b));soort=b.dataset.w;$('repl').hidden=soort!=='reparatie';upd()});
+function upd(){const t={advies:'Adviesafspraak',showroom:'Showroombezoek op afspraak',reparatie:'Reparatie of onderdeel'}[soort];
+ const b=`${t}\nProduct: ${prod}, ${$('br').value} × ${$('ho').value} cm\nBediening: ${$('bed').value}${soort==='reparatie'?'\nProbleem: '+($('rep').value||'...'):''}\nVoorkeursdag: ${$('dag').value}\nPostcode: ${$('pc').value||'...'}${$('opm').value?'\nToelichting: '+$('opm').value:''}\n\nNaam: ${$('naam').value||'...'}\nTelefoon: ${$('tel').value||'...'}`;
+ $('prev').textContent=b;$('ml').href='mailto:info@noorenvanderavoird.nl?subject='+encodeURIComponent(t+': '+prod)+'&body='+encodeURIComponent(b)}
+['rep','dag','pc','opm','naam','tel'].forEach(i=>$(i).addEventListener('input',upd));
+teken();
+/* intro: het rolluik zakt één keer */
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){$('dicht').value=0;teken();setTimeout(()=>{$('dicht').value=70;teken()},500)}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('is-visible');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach((el,i)=>{el.style.transitionDelay=(i%3)*100+'ms';io.observe(el)});
+</script>
+</body>
+</html>
