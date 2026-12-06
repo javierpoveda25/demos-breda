@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>De Maretak Nieuwetijdswinkel · Van Goorstraat 1, Breda</title>
+<meta name="description" content="Demo: De Maretak Nieuwetijdswinkel in Breda. Winkel voor spirituele producten, ondersteuning en inspiratie, met persoonlijk advies.">
+<!--
+PLAN (demo, 6 dec 2026)
+Kleuren: maretakgroen #4F6B3A, bes #F4F1E8, aubergine #3B2A4A, amber #D9A441, salie #A9B89A
+Type: Cormorant Garamond (display) + Karla (tekst)
+Structuur: hero op aubergine met maretaktak die zich tekent en bessen die opbloeien; overlappende bes-kleurige kaart met 'nu open'; 'waar zoek je naar' als kronkelend pad met de negen productgroepen (asymmetrisch, niet in een raster); team als drie ronde portretplekken; inspiratiebrief-band met diagonale snede
+Moment: de tak tekent zich (stroke) en de bessen verschijnen een voor een.
+Panelen: wegwijzer (wat zoek je → productgroep + vraag of het er is, als mail); persoonlijk advies-vraag; open-nu met do-avond
+-->
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&family=Karla:wght@400;600;700&display=swap');
+:root{--groen:#4F6B3A;--bes:#F4F1E8;--aub:#3B2A4A;--amber:#D9A441;--salie:#A9B89A;--wit:#fff;--lijn:rgba(59,42,74,.16)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+html,body{overflow-x:clip}
+body{font-family:'Karla',system-ui,sans-serif;background:var(--bes);color:var(--aub);line-height:1.65;font-size:17px}
+h1,h2,h3,.wm{font-family:'Cormorant Garamond',Georgia,serif;font-weight:700;line-height:1;letter-spacing:-.01em}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+.wrap{width:min(1160px,100% - 32px);margin-inline:auto}
+header{position:absolute;top:0;left:0;right:0;z-index:20;color:var(--bes)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:14px;height:72px}
+.wm{font-size:1.6rem;text-decoration:none}
+nav{display:flex;gap:22px;align-items:center}
+nav a{text-decoration:none;font-weight:600}
+nav a.nl{opacity:.8}nav a.nl:hover{opacity:1}
+.btn{display:inline-flex;align-items:center;justify-content:center;border:0;cursor:pointer;font:700 1rem 'Karla',system-ui,sans-serif;text-decoration:none;padding:13px 22px;border-radius:999px;background:var(--amber);color:var(--aub);transition:transform .15s,box-shadow .15s;white-space:nowrap}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(59,42,74,.25)}
+.btn.groen{background:var(--groen);color:var(--bes)}
+.btn.rand{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+/* hero */
+.hero{background:var(--aub);color:var(--bes);padding:120px 0 150px;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center}
+.hero .wrap>*,.pad>*,.advies>*{min-width:0}
+.hero h1{font-size:clamp(3rem,7.6vw,6.4rem);font-weight:500}
+.hero h1 b{font-weight:700;color:var(--amber)}
+.lead{font-size:1.15rem;max-width:44ch;margin:22px 0 30px;color:#e8e0ee}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.tak svg{width:100%;max-width:460px;display:block;margin-inline:auto;overflow:visible}
+#stengel path{stroke:var(--salie);stroke-width:5;fill:none;stroke-linecap:round}
+.blad{fill:var(--groen);stroke:var(--salie);stroke-width:2;transform-box:fill-box;transform-origin:0% 50%;transition:transform .7s cubic-bezier(.3,1.4,.5,1)}
+.bes{fill:var(--bes);transform-box:fill-box;transform-origin:center;transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
+.klein-dicht .blad,.klein-dicht .bes{transform:scale(0)}
+/* open kaart (overlap) */
+.open{position:relative;z-index:3;margin-top:-90px}
+.ok{background:var(--wit);border-radius:22px;box-shadow:0 20px 50px rgba(59,42,74,.16);padding:28px 30px;display:grid;grid-template-columns:1fr 1.5fr;gap:26px;align-items:center}
+.ok h2{font-size:clamp(1.8rem,3.4vw,2.6rem)}
+.ok .adres{margin-top:6px}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.d{border-radius:12px;padding:10px 4px;text-align:center;background:var(--bes)}
+.d b{display:block;font-family:'Cormorant Garamond',serif;font-size:1.25rem}
+.d span{font-size:.76rem;display:block;line-height:1.3}
+.d.vandaag{background:var(--groen);color:var(--bes)}
+.nu{margin-top:12px;font-weight:700;display:flex;align-items:center;gap:8px}
+.nu::before{content:"";width:10px;height:10px;border-radius:50%;background:currentColor}
+.nu.open{color:var(--groen)}.nu.dicht{color:#9b3b52}
+/* wegwijzer */
+.sec{padding:110px 0}
+.kop{max-width:640px;margin-bottom:40px}
+.kop h2{font-size:clamp(2.4rem,5vw,4.2rem)}
+.kop p{margin-top:12px}
+.pad{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
+.vragen{display:flex;flex-direction:column;gap:10px}
+.vragen button{text-align:left;font:600 1.05rem 'Karla',sans-serif;background:transparent;border:0;border-bottom:1px solid var(--lijn);padding:14px 4px;cursor:pointer;color:var(--aub);display:flex;justify-content:space-between;gap:10px;transition:padding .2s,color .2s}
+.vragen button:nth-child(even){margin-left:9%}
+.vragen button[aria-pressed=true]{color:var(--groen);padding-left:16px;border-bottom-color:var(--groen)}
+.vragen button span{font-family:'Cormorant Garamond',serif;font-size:1.2rem;opacity:.7}
+.groep{background:var(--groen);color:var(--bes);border-radius:24px 24px 24px 4px;padding:32px;position:sticky;top:24px}
+.groep .label{color:var(--salie);font-weight:700}
+.groep h3{font-size:clamp(2.2rem,4vw,3rem);margin:6px 0 10px}
+.groep .klein{color:#dfe6d6}
+.groep textarea,.groep input{background:rgba(244,241,232,.96)}
+label.l{display:flex;flex-direction:column;gap:4px;font-size:.88rem;font-weight:700}
+input,select,textarea{font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--lijn);border-radius:10px;background:var(--wit);color:var(--aub);width:100%}
+.form{display:grid;gap:12px;margin-top:18px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.acts{display:flex;gap:10px;flex-wrap:wrap}
+.klein{font-size:.86rem;color:#6b5d76}
+/* team */
+.team{background:#ebe5d6;padding:100px 0}
+.advies{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center}
+.advies h2{font-size:clamp(2.2rem,4.6vw,3.6rem)}
+.advies p{margin-top:12px;max-width:52ch}
+.mensen{display:flex;gap:16px;flex-wrap:wrap}
+.mens{flex:1 1 150px;text-align:center}
+.foto{aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,var(--salie),var(--groen));display:grid;place-items:center;color:var(--bes);font-family:'Cormorant Garamond',serif;font-size:2.4rem;margin-bottom:10px;max-width:170px;margin-inline:auto}
+.mens:nth-child(2){transform:translateY(24px)}
+.mens:nth-child(2) .foto{background:radial-gradient(circle at 35% 30%,#c9b06a,var(--amber));color:var(--aub)}
+.mens:nth-child(3) .foto{background:radial-gradient(circle at 35% 30%,#7d6690,var(--aub))}
+.mens b{display:block}
+/* brief */
+.brief{background:var(--groen);color:var(--bes);padding:110px 0 90px;clip-path:polygon(0 10%,100% 0,100% 100%,0 100%)}
+.brief .wrap{display:flex;justify-content:space-between;gap:24px;align-items:center;flex-wrap:wrap}
+.brief h2{font-size:clamp(2.2rem,4.4vw,3.4rem)}
+.brief p{max-width:48ch;margin-top:8px}
+footer{background:var(--aub);color:#d8cfe0;padding:40px 0 30px;font-size:.9rem}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .6s,transform .6s}
+.reveal.is-visible{opacity:1;transform:none}
+@media (max-width:900px){
+ .hero .wrap,.ok,.pad,.advies{grid-template-columns:1fr}
+ .groep{position:static}
+ nav a.nl{display:none}
+ .hero{padding-bottom:130px}
+}
+@media (max-width:560px){
+ .week{grid-template-columns:repeat(4,1fr)}
+ .two{grid-template-columns:1fr}
+ .ok{padding:22px}
+ .vragen button:nth-child(even){margin-left:0}
+ .bar .btn{padding:10px 14px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.reveal{opacity:1;transform:none}.klein-dicht .blad,.klein-dicht .bes{transform:none}}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap bar">
+  <a class="wm" href="#top">De Maretak</a>
+  <nav><a class="nl" href="#wegwijzer">Assortiment</a><a class="nl" href="#team">Wie wij zijn</a><a class="btn" href="#wegwijzer">Vraag het ons</a></nav>
+ </div>
+</header>
+<main id="top">
+<section class="hero">
+ <div class="wrap">
+  <div>
+   <h1>Een warme plek voor <b>rust en inspiratie.</b></h1>
+   <p class="lead">Winkel voor spirituele producten, ondersteuning en inspiratie, in het centrum van Breda. Kom binnen, rondkijken mag, en we denken graag met je mee.</p>
+   <div class="ctas"><a class="btn" href="#wegwijzer">Waar zoek je naar?</a><a class="btn rand" href="tel:+31765155646">Bel 076 515 5646</a></div>
+  </div>
+  <div class="tak" aria-hidden="true"><svg id="tak" viewBox="0 0 400 360" class="klein-dicht"></svg></div>
+ </div>
+</section>
+
+<section class="open" aria-labelledby="ot">
+ <div class="wrap">
+  <div class="ok reveal">
+   <div><h2 id="ot">Van Goorstraat 1</h2><p class="adres">4811 HH Breda · donderdag tot 20 uur open</p></div>
+   <div><div class="week" id="week"></div><p class="nu" id="nu"></p></div>
+  </div>
+ </div>
+</section>
+
+<section class="sec" id="wegwijzer">
+ <div class="wrap">
+  <div class="kop"><h2>Waar zoek je naar?</h2><p>Kies wat bij je past. We laten zien in welke hoek van de winkel je moet zijn, en je kunt ons vooraf vragen of iets er is of apart wordt gelegd.</p></div>
+  <div class="pad">
+   <div class="vragen" role="group" aria-label="Waar zoek je naar">
+    <button type="button" data-g="Rust" aria-pressed="true">Ik wil meer rust ervaren <span>Rust</span></button>
+    <button type="button" data-g="Zuiveren" aria-pressed="false">Mijn huis of mezelf zuiveren <span>Zuiveren</span></button>
+    <button type="button" data-g="Schatten uit de aarde" aria-pressed="false">Iets uit de natuur, van de aarde <span>Schatten uit de aarde</span></button>
+    <button type="button" data-g="Wijsheid" aria-pressed="false">Iets om te lezen en te leren <span>Wijsheid</span></button>
+    <button type="button" data-g="Verrassende inzichten" aria-pressed="false">Een nieuwe kijk op mijn vraag <span>Verrassende inzichten</span></button>
+    <button type="button" data-g="Lief voor je lijf" aria-pressed="false">Goed zorgen voor mijn lichaam <span>Lief voor je lijf</span></button>
+    <button type="button" data-g="Mooi voor je lijf" aria-pressed="false">Iets moois om te dragen <span>Mooi voor je lijf</span></button>
+    <button type="button" data-g="Sfeervol thuis" aria-pressed="false">Sfeer in huis <span>Sfeervol thuis</span></button>
+    <button type="button" data-g="Nog meer moois" aria-pressed="false">Een cadeau voor iemand <span>Nog meer moois</span></button>
+   </div>
+   <div class="groep reveal" aria-live="polite">
+    <p class="label">Dan kijk je bij</p>
+    <h3 id="gn">Rust</h3>
+    <p class="klein" id="gk">Wat er in deze productgroep staat: nog in te vullen met foto's uit de winkel.</p>
+    <form class="form" onsubmit="return false">
+     <label class="l">Wat zoek je precies?<textarea id="wat" rows="2" placeholder="Bijv. iets voor een vriendin die slecht slaapt"></textarea></label>
+     <div class="two"><label class="l">Naam<input type="text" id="naam" autocomplete="name"></label><label class="l">E-mail of telefoon<input type="text" id="cont" autocomplete="email"></label></div>
+     <label class="l" style="flex-direction:row;align-items:center;gap:8px;font-weight:600"><input type="checkbox" id="apart" style="width:auto;accent-color:var(--amber)"> Graag apart leggen, ik kom het ophalen</label>
+     <div class="acts"><a class="btn" id="ml" href="#">Stuur je vraag</a></div>
+    </form>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="team" id="team">
+ <div class="wrap advies">
+  <div class="reveal">
+   <h2>Advies dat bij jou past.</h2>
+   <p>Bij De Maretak kom je om spiritualiteit en bewustwording te ervaren. We nemen de tijd voor je vraag en kijken naar het geheel.</p>
+   <p>Eigenaar Alinda Smits heeft een achtergrond in kruidengeneeskunde, orthomoleculaire voeding en voetreflexologie.</p>
+   <p class="klein" style="margin-top:14px">Agenda met activiteiten in de winkel: nog in te vullen.</p>
+  </div>
+  <div class="mensen reveal">
+   <div class="mens"><div class="foto">A</div><b>Alinda Smits</b><span class="klein">eigenaar</span></div>
+   <div class="mens"><div class="foto">M</div><b>Mirjam Breedveld</b></div>
+   <div class="mens"><div class="foto">P</div><b>Patriz Cornelisse</b></div>
+  </div>
+ </div>
+</section>
+
+<section class="brief">
+ <div class="wrap">
+  <div class="reveal"><h2>Elke maand een inspiratiebrief.</h2><p>Nieuws uit de winkel en iets om over na te denken, in je mailbox.</p></div>
+  <a class="btn" href="mailto:info@maretak-nieuwetijdswinkel.nl?subject=Aanmelden%20inspiratiebrief">Meld je aan</a>
+ </div>
+</section>
+</main>
+<footer>
+ <div class="wrap">
+  <span>De Maretak Nieuwetijdswinkel · Van Goorstraat 1, 4811 HH Breda · 076 515 5646 · info@maretak-nieuwetijdswinkel.nl · <a href="https://www.facebook.com/DeMaretakNieuwetijdswinkel/">Facebook</a></span>
+  <span>Demo-ontwerp, niet de officiële website · <a href="https://maretak-nieuwetijdswinkel.nl/">maretak-nieuwetijdswinkel.nl</a></span>
+ </div>
+</footer>
+<script>
+/* Moment: de maretaktak tekent zich en de bessen bloeien op. Plus scroll-reveal. */
+const $=id=>document.getElementById(id);const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const S=[[200,350,200,230],[200,230,120,150],[200,230,290,140],[120,150,70,90],[120,150,150,70],[290,140,340,80],[290,140,250,60]];
+let h='<g id="stengel">'+S.map(s=>`<path d="M${s[0]} ${s[1]} Q${(s[0]+s[2])/2+12} ${(s[1]+s[3])/2} ${s[2]} ${s[3]}"/>`).join('')+'</g>';
+const BL=[[70,90,-140],[150,70,-70],[340,80,-30],[250,60,-110],[120,150,200],[290,140,-20]];
+BL.forEach((b,i)=>{h+=`<g transform="rotate(${b[2]} ${b[0]} ${b[1]})"><ellipse class="blad" cx="${b[0]+32}" cy="${b[1]}" rx="34" ry="12" style="transition-delay:${1.1+i*.12}s"/></g>`});
+const BE=[[200,222],[188,232],[212,234],[120,142],[110,152],[290,132],[300,144],[280,146],[70,84],[150,64],[340,74]];
+BE.forEach((b,i)=>{h+=`<circle class="bes" cx="${b[0]}" cy="${b[1]}" r="8" style="transition-delay:${1.8+i*.09}s"/>`});
+$('tak').innerHTML=h;
+const ps=[...$('tak').querySelectorAll('#stengel path')];
+if(!rm){ps.forEach((p,i)=>{const L=p.getTotalLength();p.style.strokeDasharray=L;p.style.strokeDashoffset=L;p.getBoundingClientRect();p.style.transition=`stroke-dashoffset .9s ease-out ${i<1?0:.35+i*.08}s`});
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{ps.forEach(p=>p.style.strokeDashoffset=0);$('tak').classList.remove('klein-dicht')}))}else $('tak').classList.remove('klein-dicht');
+/* week: maretak-nieuwetijdswinkel.nl (ma 13-18, di-vr 10-18, do tot 20, za 10-17) */
+const U={0:null,1:['13:00','18:00'],2:['10:00','18:00'],3:['10:00','18:00'],4:['10:00','20:00'],5:['10:00','18:00'],6:['10:00','17:00']},D=['zo','ma','di','wo','do','vr','za'],DL=['zondag','maandag','dinsdag','woensdag','donderdag','vrijdag','zaterdag'];
+const n=new Date(),dg=n.getDay(),m=n.getHours()*60+n.getMinutes(),mn=s=>{const[a,b]=s.split(':');return +a*60+ +b};
+$('week').innerHTML=[1,2,3,4,5,6,0].map(i=>`<div class="d${i===dg?' vandaag':''}"><b>${D[i]}</b><span>${U[i]?U[i][0].slice(0,2)+'–'+U[i][1].slice(0,2):'dicht'}</span></div>`).join('');
+const u=U[dg];let st,tx;
+if(u&&m>=mn(u[0])&&m<mn(u[1])){st='open';tx='Nu open tot '+u[1]}
+else if(u&&m<mn(u[0])){st='dicht';tx='Nu gesloten, vandaag open vanaf '+u[0]}
+else{let k=1;while(!U[(dg+k)%7])k++;st='dicht';tx='Nu gesloten, weer open '+(k===1?'morgen':DL[(dg+k)%7])+' vanaf '+U[(dg+k)%7][0]}
+$('nu').className='nu '+st;$('nu').textContent=tx;
+/* wegwijzer: productgroepen van maretak-nieuwetijdswinkel.nl; de koppeling vraag→groep is een voorstel */
+let groep='Rust';const bs=[...document.querySelectorAll('.vragen button')];
+function upd(){const b=`Vraag via de website\nProductgroep: ${groep}\nIk zoek: ${$('wat').value||'...'}${$('apart').checked?'\nGraag apart leggen, ik kom het ophalen.':''}\n\nNaam: ${$('naam').value||'...'}\nContact: ${$('cont').value||'...'}`;
+ $('ml').href='mailto:info@maretak-nieuwetijdswinkel.nl?subject='+encodeURIComponent('Vraag over '+groep)+'&body='+encodeURIComponent(b)}
+bs.forEach(b=>b.onclick=()=>{bs.forEach(x=>x.setAttribute('aria-pressed',x===b));groep=b.dataset.g;$('gn').textContent=groep;upd()});
+['wat','naam','cont','apart'].forEach(i=>$(i).addEventListener('input',upd));$('apart').addEventListener('change',upd);upd();
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('is-visible');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach((el,i)=>{el.style.transitionDelay=(i%3)*100+'ms';io.observe(el)});
+</script>
+</body>
+</html>

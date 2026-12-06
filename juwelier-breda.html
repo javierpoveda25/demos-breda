@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Juwelier Breda · Ginnekenstraat 82</title>
+<meta name="description" content="Demo: Juwelier Breda aan de Ginnekenstraat. Horloges, sieraden, trouwringen, maatwerk uit eigen atelier, reparatie, graveren en goudinkoop. Ook op zondag open.">
+<!--
+PLAN (demo, 6 dec 2026)
+Kleuren: nachtblauw #14213D, goud #B8924A, parel #F6F3EE, rosé #E7C9BF, grafiet #2B2B2B
+Type: Bodoni Moda (display) + Manrope (tekst)
+Structuur: split-hero met een groot horloge dat de echte tijd aanwijst en of de winkel nu open is; merkenrij als langzame marquee; balie-panel in asymmetrisch raster (keuze links, bon rechts die over de rand steekt); diensten als ongelijke tegels; footerband
+Moment: wijzers draaien bij het laden vanaf 12 uur naar de werkelijke tijd; de gouden boog op de wijzerplaat toont de openingstijd van vandaag.
+Panelen: reparatie/service-aanmelding (batterij €12,95 van hun site, sieraadreparatie, graveren, oorbellen schieten, goud verkopen, maatwerk) als mail met de gegevens; open-nu (7 dagen)
+-->
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,700&family=Manrope:wght@400;600;700&display=swap');
+:root{--nacht:#14213D;--goud:#B8924A;--parel:#F6F3EE;--rose:#E7C9BF;--grafiet:#2B2B2B;--wit:#fff;--lijn:rgba(20,33,61,.14)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+html,body{overflow-x:clip}
+body{font-family:'Manrope',system-ui,sans-serif;background:var(--parel);color:var(--grafiet);line-height:1.6;font-size:17px}
+h1,h2,h3,.wm{font-family:'Bodoni Moda',Georgia,serif;font-weight:700;line-height:1;letter-spacing:-.01em}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--goud);outline-offset:3px}
+.wrap{width:min(1180px,100% - 32px);margin-inline:auto}
+header{position:sticky;top:0;z-index:20;background:rgba(246,243,238,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--lijn)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:14px;height:66px}
+.wm{font-size:1.4rem;text-decoration:none;color:var(--nacht)}
+nav{display:flex;gap:22px;align-items:center}
+nav a{text-decoration:none;font-weight:600}
+nav a.nl{opacity:.75}nav a.nl:hover{opacity:1}
+.btn{display:inline-flex;align-items:center;justify-content:center;border:0;cursor:pointer;font:700 1rem 'Manrope',system-ui,sans-serif;text-decoration:none;padding:13px 22px;border-radius:2px;background:var(--nacht);color:var(--parel);transition:transform .15s,background .15s;white-space:nowrap}
+.btn:hover{transform:translateY(-2px);background:#0c1528}
+.btn.goud{background:var(--goud);color:var(--nacht)}
+.btn.rand{background:transparent;color:var(--nacht);box-shadow:inset 0 0 0 1.5px var(--nacht)}
+/* hero */
+.hero{display:grid;grid-template-columns:1fr 1fr;min-height:min(86vh,760px)}
+.hero>*{min-width:0}
+.hl{padding:70px 6vw 60px max(16px,calc((100vw - 1180px)/2));display:flex;flex-direction:column;justify-content:center}
+.eyebrow{font-weight:700;color:var(--goud);margin-bottom:14px}
+.hero h1{font-size:clamp(2.8rem,6.4vw,5.6rem);color:var(--nacht)}
+.lead{font-size:1.12rem;max-width:42ch;margin:22px 0 28px}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.hr{background:var(--nacht);display:grid;place-items:center;padding:40px 20px;position:relative}
+.klok{width:min(440px,100%)}
+.klok svg{width:100%;height:auto;display:block}
+.wijzer{transform-origin:200px 200px;transition:transform 2.4s cubic-bezier(.2,.8,.2,1)}
+.status{color:var(--parel);text-align:center;margin-top:18px;font-weight:600}
+.status b{color:var(--goud)}
+/* marquee */
+.merken{border-block:1px solid var(--lijn);overflow:hidden;padding:18px 0;background:var(--wit)}
+.rij{display:flex;gap:56px;width:max-content;animation:loop 38s linear infinite}
+.rij span{font-family:'Bodoni Moda',serif;font-size:1.5rem;color:var(--nacht);white-space:nowrap}
+@keyframes loop{to{transform:translateX(-50%)}}
+/* balie */
+.sec{padding:100px 0}
+.kop{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:34px;flex-wrap:wrap}
+.kop h2{font-size:clamp(2.3rem,5vw,4rem);color:var(--nacht);max-width:14ch}
+.kop p{max-width:46ch}
+.balie{display:grid;grid-template-columns:1.15fr .85fr;gap:0;align-items:start}
+.balie>*{min-width:0}
+.links{background:var(--wit);border:1px solid var(--lijn);padding:28px;display:grid;gap:16px}
+.dienst{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.dienst button{font:600 .95rem 'Manrope',sans-serif;text-align:left;border:1px solid var(--lijn);background:var(--parel);padding:12px;cursor:pointer;color:var(--nacht);border-radius:2px;min-height:64px}
+.dienst button small{display:block;color:var(--goud);font-weight:700}
+.dienst button[aria-pressed=true]{background:var(--nacht);color:var(--parel);border-color:var(--nacht)}
+label.l{display:flex;flex-direction:column;gap:4px;font-size:.88rem;font-weight:700}
+input,select,textarea{font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--lijn);border-radius:2px;background:var(--wit);color:var(--grafiet);width:100%}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.bon{background:var(--rose);padding:28px;margin:34px 0 0 -24px;position:relative;box-shadow:0 18px 40px rgba(20,33,61,.15);display:grid;gap:14px}
+.bon::before{content:"";position:absolute;left:0;right:0;top:-8px;height:16px;background:radial-gradient(circle at 8px 0,transparent 7px,var(--rose) 8px) 0 0/16px 16px repeat-x}
+.bon h3{font-size:1.7rem;color:var(--nacht)}
+.preview{white-space:pre-wrap;font-size:.9rem;background:rgba(255,255,255,.6);padding:14px;min-height:160px}
+.acts{display:flex;gap:10px;flex-wrap:wrap}
+.klein{font-size:.86rem;color:#5e5a55}
+/* diensten */
+.tegels{display:grid;grid-template-columns:2fr 1fr 1fr;grid-auto-rows:minmax(170px,auto);gap:14px}
+.t{background:var(--wit);border:1px solid var(--lijn);padding:24px;display:flex;flex-direction:column;justify-content:flex-end}
+.t h3{font-size:1.6rem;color:var(--nacht);margin-bottom:6px}
+.t.groot{grid-row:span 2;background:var(--nacht);color:var(--parel);border:0;justify-content:space-between}
+.t.groot h3{color:var(--parel);font-size:clamp(2rem,3.6vw,2.8rem)}
+.t.groot .ring{width:120px;height:120px;border-radius:50%;border:10px solid var(--goud);box-shadow:inset 0 0 0 4px rgba(255,255,255,.15),30px 10px 0 -2px var(--nacht),30px 10px 0 8px var(--rose)}
+.t.goud{background:var(--goud);color:var(--nacht);border:0}
+.t.breed{grid-column:span 2}
+footer{background:var(--nacht);color:#c8cdd8;padding:44px 0 32px;font-size:.9rem}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .6s,transform .6s}
+.reveal.is-visible{opacity:1;transform:none}
+@media (max-width:900px){
+ .hero,.balie{grid-template-columns:1fr}
+ .hl{padding:50px 16px}
+ .bon{margin:-6px 12px 0}
+ .tegels{grid-template-columns:1fr 1fr}
+ .t.groot{grid-row:auto;grid-column:span 2}
+ nav a.nl{display:none}
+}
+@media (max-width:560px){
+ .dienst{grid-template-columns:1fr 1fr}
+ .two{grid-template-columns:1fr}
+ .tegels{grid-template-columns:1fr}
+ .t.groot,.t.breed{grid-column:auto}
+ .bar .btn{padding:10px 14px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap bar">
+  <a class="wm" href="#top">Juwelier Breda</a>
+  <nav><a class="nl" href="#diensten">Diensten</a><a class="nl" href="https://www.bredajuwelier.nl/">Collectie</a><a class="btn" href="#balie">Reparatie aanmelden</a></nav>
+ </div>
+</header>
+<main id="top">
+<section class="hero">
+ <div class="hl">
+  <p class="eyebrow">Ginnekenstraat 82, ook op zondag open</p>
+  <h1>Horloges, sieraden en vakwerk uit eigen atelier.</h1>
+  <p class="lead">Van een nieuwe horlogebatterij tot trouwringen op maat. Reparatie, graveren, oorbellen schieten en goudinkoop, midden in de Ginnekenstraat.</p>
+  <div class="ctas"><a class="btn" href="#balie">Meld uw reparatie aan</a><a class="btn rand" href="tel:+31768801937">Bel 076 - 880 1937</a></div>
+ </div>
+ <div class="hr">
+  <div class="klok" aria-hidden="true"><svg id="klok" viewBox="0 0 400 400"></svg></div>
+  <p class="status" id="nu" aria-live="polite"></p>
+ </div>
+</section>
+
+<div class="merken" aria-label="Merken in de winkel"><div class="rij" id="rij"></div></div>
+
+<section class="sec" id="balie">
+ <div class="wrap">
+  <div class="kop"><h2>Uw sieraad of horloge naar de balie.</h2><p>Kies wat er moet gebeuren en vertel kort om welk stuk het gaat. Uw aanvraag komt compleet binnen, zodat we u snel kunnen zeggen wat het kost en wanneer het klaar is.</p></div>
+  <div class="balie">
+   <form class="links reveal" onsubmit="return false">
+    <div class="dienst" role="group" aria-label="Wat moet er gebeuren">
+     <button type="button" data-d="Batterij vervangen" data-p="€12,95" aria-pressed="true">Batterij vervangen<small>€12,95</small></button>
+     <button type="button" data-d="Sieraad repareren" aria-pressed="false">Sieraad repareren<small>prijs op aanvraag</small></button>
+     <button type="button" data-d="Graveren" aria-pressed="false">Graveren<small>prijs op aanvraag</small></button>
+     <button type="button" data-d="Oorbellen schieten" aria-pressed="false">Oorbellen schieten<small>ook voor kinderen</small></button>
+     <button type="button" data-d="Goud of zilver verkopen" aria-pressed="false">Goud verkopen<small>goud- en zilverinkoop</small></button>
+     <button type="button" data-d="Maatwerk of trouwringen" aria-pressed="false">Maatwerk of trouwringen<small>eigen atelier</small></button>
+    </div>
+    <div class="two">
+     <label class="l">Om welk stuk gaat het?<input type="text" id="stuk" placeholder="Bijv. Rosefield dameshorloge"></label>
+     <label class="l" id="extral">Toelichting<input type="text" id="extra" placeholder="Bijv. sluiting zit los"></label>
+    </div>
+    <label class="l">Wanneer komt u langs?<select id="wanneer"></select></label>
+    <div class="two"><label class="l">Naam<input type="text" id="naam" autocomplete="name"></label><label class="l">Telefoon<input type="tel" id="tel" autocomplete="tel"></label></div>
+   </form>
+   <div class="bon reveal">
+    <h3 id="bt">Batterij vervangen</h3>
+    <div class="preview" id="prev" aria-live="polite"></div>
+    <div class="acts"><a class="btn" id="ml" href="#">Mail de aanvraag</a></div>
+    <p class="klein">Prijzen behalve de batterij en de doorlooptijd: nog in te vullen door Juwelier Breda.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="sec" id="diensten" style="padding-top:0">
+ <div class="wrap">
+  <div class="tegels">
+   <div class="t groot reveal"><div class="ring" aria-hidden="true"></div><div><h3>Trouw- en verlovingsringen</h3><p>Advies bij het kiezen, of een ontwerp dat in ons eigen atelier voor u wordt gemaakt.</p></div></div>
+   <div class="t reveal"><h3>Horloges</h3><p>Voor dames, heren en kinderen.</p></div>
+   <div class="t goud reveal"><h3>Goudinkoop</h3><p>Verkoop uw oude goud of zilver.</p></div>
+   <div class="t breed reveal"><h3>Sieraden van Zinzi, Sif Jakobs en meer</h3><p>Bekijk de collectie online en kom passen in de winkel. <a href="https://www.bredajuwelier.nl/">Naar de collectie</a></p></div>
+  </div>
+ </div>
+</section>
+</main>
+<footer>
+ <div class="wrap">
+  <span>Juwelier Breda · Ginnekenstraat 82, 4811 JJ Breda · 076 - 880 1937 · info@bredajuwelier.nl · <a href="https://instagram.com/juwelierbreda">Instagram</a></span>
+  <span>Demo-ontwerp, niet de officiële website · <a href="https://www.bredajuwelier.nl/">bredajuwelier.nl</a></span>
+ </div>
+</footer>
+<script>
+/* Moment: wijzers draaien naar de echte tijd; gouden boog = openingstijd van vandaag. Plus marquee en scroll-reveal. */
+const $=id=>document.getElementById(id);const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* tijden: bredajuwelier.nl/contact */
+const U={0:['12:00','17:00'],1:['12:00','18:00'],2:['10:00','18:00'],3:['10:00','18:00'],4:['10:00','21:00'],5:['10:00','18:00'],6:['10:00','17:30']},DL=['zondag','maandag','dinsdag','woensdag','donderdag','vrijdag','zaterdag'];
+const n=new Date(),dg=n.getDay(),m=n.getHours()*60+n.getMinutes(),mn=s=>{const[a,b]=s.split(':');return +a*60+ +b};
+const pt=(a,r)=>[200+r*Math.sin(a),200-r*Math.cos(a)];
+let s=`<circle cx="200" cy="200" r="180" fill="#F6F3EE"/><circle cx="200" cy="200" r="180" fill="none" stroke="#B8924A" stroke-width="10"/>`;
+const u=U[dg],a0=mn(u[0])/720*2*Math.PI,a1=mn(u[1])/720*2*Math.PI,R=150;
+const [x0,y0]=pt(a0,R),[x1,y1]=pt(a1,R);
+s+=`<path d="M${x0.toFixed(1)} ${y0.toFixed(1)} A${R} ${R} 0 ${(a1-a0)%(2*Math.PI)>Math.PI?1:0} 1 ${x1.toFixed(1)} ${y1.toFixed(1)}" stroke="#E7C9BF" stroke-width="14" fill="none" stroke-linecap="round"/>`;
+for(let i=0;i<60;i++){const a=i/60*2*Math.PI,[xa,ya]=pt(a,i%5?166:160),[xb,yb]=pt(a,172);s+=`<line x1="${xa.toFixed(1)}" y1="${ya.toFixed(1)}" x2="${xb.toFixed(1)}" y2="${yb.toFixed(1)}" stroke="#14213D" stroke-width="${i%5?1.2:3.5}"/>`}
+s+=`<text x="200" y="122" text-anchor="middle" font-family="Bodoni Moda, serif" font-size="22" font-weight="700" fill="#14213D">Breda</text><text x="200" y="290" text-anchor="middle" font-family="Manrope, sans-serif" font-size="13" fill="#5e5a55">vandaag ${u[0]}–${u[1]}</text>`;
+s+=`<g class="wijzer" id="uw"><rect x="196" y="100" width="8" height="108" rx="4" fill="#14213D"/></g><g class="wijzer" id="mw"><rect x="198" y="58" width="4" height="150" rx="2" fill="#14213D"/></g><g class="wijzer" id="sw"><rect x="199.3" y="48" width="1.4" height="172" fill="#B8924A"/></g><circle cx="200" cy="200" r="9" fill="#B8924A"/>`;
+$('klok').innerHTML=s;
+function zet(first){const t=new Date(),h=t.getHours()%12,mi=t.getMinutes(),se=t.getSeconds();
+ const ext=first?360:0;
+ $('uw').style.transform=`rotate(${(h+mi/60)*30+ext}deg)`;$('mw').style.transform=`rotate(${(mi+se/60)*6+ext}deg)`;$('sw').style.transform=`rotate(${se*6+(first?720:0)}deg)`}
+if(rm){zet(false)}else{['uw','mw','sw'].forEach(i=>$(i).style.transform='rotate(0deg)');requestAnimationFrame(()=>requestAnimationFrame(()=>zet(true)));
+ setTimeout(()=>{['uw','mw','sw'].forEach(i=>$(i).style.transition='none');zet(false);setInterval(()=>zet(false),1000)},2600)}
+let tx;
+if(m>=mn(u[0])&&m<mn(u[1]))tx=`<b>Nu open</b> tot ${u[1]}`;
+else if(m<mn(u[0]))tx=`Nu gesloten, vandaag open vanaf <b>${u[0]}</b>`;
+else{const v=(dg+1)%7;tx=`Nu gesloten, morgen (${DL[v]}) open vanaf <b>${U[v][0]}</b>`}
+$('nu').innerHTML=tx;
+/* merken: genoemd op bredajuwelier.nl */
+const M=['Zinzi','Sif Jakobs','Guess','Bering','Rosefield','Michael Kors','Pulsar','Davis','Boos','Prisma'];
+$('rij').innerHTML=[...M,...M].map(x=>`<span>${x}</span>`).join('');
+/* balie */
+const opts=[];for(let k=0;k<7;k++){const d=new Date();d.setDate(d.getDate()+k);const w=U[d.getDay()];opts.push(`<option>${k===0?'Vandaag':k===1?'Morgen':DL[d.getDay()]} ${d.toLocaleDateString('nl-NL',{day:'numeric',month:'short'})} (${w[0]}–${w[1]})</option>`)}
+$('wanneer').innerHTML=opts.join('');
+const bs=[...document.querySelectorAll('.dienst button')];let dienst=bs[0];
+const HINT={'Batterij vervangen':'Bijv. horloge staat stil','Sieraad repareren':'Bijv. sluiting zit los','Graveren':'Tekst, bijv. initialen en datum','Oorbellen schieten':'Voor wie, en welke leeftijd','Goud of zilver verkopen':'Bijv. oude ringen en een ketting','Maatwerk of trouwringen':'Bijv. budget en wens'};
+function upd(){$('bt').textContent=dienst.dataset.d;$('extra').placeholder=HINT[dienst.dataset.d];
+ const b=`Aanvraag via de website\nDienst: ${dienst.dataset.d}${dienst.dataset.p?' ('+dienst.dataset.p+')':''}\nStuk: ${$('stuk').value||'...'}\nToelichting: ${$('extra').value||'...'}\nKomt langs: ${$('wanneer').value}\n\nNaam: ${$('naam').value||'...'}\nTelefoon: ${$('tel').value||'...'}`;
+ $('prev').textContent=b;$('ml').href='mailto:info@bredajuwelier.nl?subject='+encodeURIComponent(dienst.dataset.d)+'&body='+encodeURIComponent(b)}
+bs.forEach(b=>b.onclick=()=>{bs.forEach(x=>x.setAttribute('aria-pressed',x===b));dienst=b;upd()});
+['stuk','extra','wanneer','naam','tel'].forEach(i=>$(i).addEventListener('input',upd));upd();
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('is-visible');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach((el,i)=>{el.style.transitionDelay=(i%3)*100+'ms';io.observe(el)});
+</script>
+</body>
+</html>

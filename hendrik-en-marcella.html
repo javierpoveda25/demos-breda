@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hendrik en Marcella · kenners in kaas, Valkeniersplein Breda</title>
+<meta name="description" content="Demo: Hendrik en Marcella, kenners in kaas en delicatessen aan het Valkeniersplein in Breda. Beste kaasspeciaalzaak van Nederland 2019.">
+<!--
+PLAN (demo, 6 dec 2026)
+Kleuren: korst-oker #C98A1B, blauwader #4E6A7A, wijnrood #6E1F2B, room #FBF5E6, notenbruin #2A1D14
+Type: Fraunces (display, italic accent alleen in de wordmark) + Instrument Sans (tekst)
+Structuur: hero met een rond plateau dat zich vult; schuine wijnrode band met de week; plateau-samensteller in asymmetrisch bento (plateau groot, keuzes smal, bericht overlapt); verhaal-blok met jaartal 2011 als bleed-typografie
+Moment: het plateau vult zich met parten in de serveervolgorde (mild naar pittig); in de samensteller verschijnen de parten per gekozen kaassoort.
+Panelen: plateau aanvragen (gasten, moment, ophaaldag, smaken, wat niet, bijzonderheden) als mail; open-nu
+-->
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Instrument+Sans:wght@400;600;700&display=swap');
+:root{--oker:#C98A1B;--blauw:#4E6A7A;--wijn:#6E1F2B;--room:#FBF5E6;--bruin:#2A1D14;--wit:#fff;--lijn:rgba(42,29,20,.15)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+html,body{overflow-x:clip}
+body{font-family:'Instrument Sans',system-ui,sans-serif;background:var(--room);color:var(--bruin);line-height:1.6;font-size:17px}
+h1,h2,h3,.wm{font-family:'Fraunces',Georgia,serif;font-weight:800;line-height:.98;letter-spacing:-.02em}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--wijn);outline-offset:3px}
+.wrap{width:min(1180px,100% - 32px);margin-inline:auto}
+header{position:sticky;top:0;z-index:20;background:rgba(251,245,230,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--lijn)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:14px;height:66px}
+.wm{font-size:1.35rem;text-decoration:none;color:var(--wijn)}
+.wm i{font-weight:600;color:var(--oker)}
+nav{display:flex;gap:22px;align-items:center}
+nav a{text-decoration:none;font-weight:600}
+nav a.nl{opacity:.75}nav a.nl:hover{opacity:1}
+.btn{display:inline-flex;align-items:center;justify-content:center;border:0;cursor:pointer;font:700 1rem 'Instrument Sans',system-ui,sans-serif;text-decoration:none;padding:13px 22px;border-radius:999px;background:var(--wijn);color:var(--room);transition:transform .15s,background .15s;white-space:nowrap}
+.btn:hover{transform:translateY(-2px);background:#561622}
+.btn.rand{background:transparent;color:var(--wijn);box-shadow:inset 0 0 0 2px var(--wijn)}
+.btn.rand:hover{background:rgba(110,31,43,.08)}
+/* hero */
+.hero{padding:54px 0 70px}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
+.hero .wrap>*,.bento>*{min-width:0}
+.prijs{display:inline-flex;gap:10px;align-items:center;background:var(--oker);color:var(--bruin);font-weight:700;border-radius:999px;padding:6px 14px 6px 8px;margin-bottom:18px;font-size:.92rem}
+.prijs b{background:var(--bruin);color:var(--room);border-radius:999px;padding:2px 9px}
+.hero h1{font-size:clamp(2.9rem,7.4vw,6rem);color:var(--bruin)}
+.hero h1 span{color:var(--wijn)}
+.lead{font-size:1.14rem;max-width:44ch;margin:22px 0 28px}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.plateau svg{width:100%;max-width:520px;height:auto;display:block;margin-inline:auto}
+.part{transform-origin:200px 200px;transition:opacity .5s,transform .5s cubic-bezier(.3,1.4,.5,1)}
+.part.weg{opacity:0;transform:scale(.6) rotate(-14deg)}
+.volg{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin-top:12px;font-size:.86rem}
+.volg span{display:inline-flex;align-items:center;gap:6px}
+.volg i{width:12px;height:12px;border-radius:50%;display:inline-block}
+/* band */
+.band{background:var(--wijn);color:var(--room);padding:96px 0 74px;clip-path:polygon(0 0,100% 14%,100% 100%,0 100%);margin-top:-30px}
+.band .wrap{display:grid;grid-template-columns:1fr 1.4fr;gap:34px;align-items:center}
+.band h2{font-size:clamp(2rem,4.2vw,3.3rem)}
+.band .adres{margin-top:10px;color:#f0d9c8}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:7px}
+.d{border:1px solid rgba(251,245,230,.28);border-radius:10px;padding:12px 4px;text-align:center}
+.d b{display:block;font-family:'Fraunces',serif;color:#f3c66a;font-size:1.1rem}
+.d span{font-size:.78rem;display:block}
+.d.vandaag{background:var(--room);color:var(--bruin);border-color:var(--room)}
+.d.vandaag b{color:var(--wijn)}
+.nu{margin-top:14px;font-weight:700;display:flex;align-items:center;gap:8px}
+.nu::before{content:"";width:10px;height:10px;border-radius:50%;background:currentColor}
+.nu.open{color:#f3c66a}.nu.dicht{color:#ffc1b8}
+.band .klein{color:#f0d9c8}
+/* samensteller */
+.sec{padding:100px 0}
+.kop{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:34px;flex-wrap:wrap}
+.kop h2{font-size:clamp(2.3rem,5vw,4rem);max-width:13ch}
+.kop p{max-width:46ch}
+.bento{display:grid;grid-template-columns:1.1fr 1fr;grid-template-rows:auto auto;gap:18px}
+.kaart{background:var(--wit);border:1px solid var(--lijn);border-radius:18px;padding:24px;display:grid;gap:14px;align-content:start}
+.keus{grid-row:span 2}
+.vis{background:var(--blauw);color:var(--room);border:0;position:relative}
+.vis svg{width:100%;max-width:300px;display:block;margin:0 auto}
+.vis h3{font-size:1.5rem}
+label.l{display:flex;flex-direction:column;gap:4px;font-size:.88rem;font-weight:700}
+input,select,textarea{font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--lijn);border-radius:10px;background:var(--wit);color:var(--bruin);width:100%}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+fieldset{border:0}
+legend{font-weight:700;font-size:.88rem;margin-bottom:6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{display:inline-flex;gap:7px;align-items:center;border:1px solid var(--lijn);border-radius:999px;padding:7px 13px;cursor:pointer;font-size:.95rem;background:var(--room)}
+.chips input{width:auto;accent-color:var(--wijn)}
+.chips label:has(input:checked){background:var(--bruin);color:var(--room);border-color:var(--bruin)}
+.stap{display:flex;align-items:center;gap:10px}
+.stap button{width:42px;height:42px;border-radius:50%;border:2px solid var(--wijn);background:var(--wit);color:var(--wijn);font:700 1.3rem 'Instrument Sans',sans-serif;cursor:pointer}
+.stap output{font-family:'Fraunces',serif;font-size:2rem;min-width:2.2ch;text-align:center}
+.preview{white-space:pre-wrap;font-size:.9rem;background:var(--room);border-radius:12px;padding:14px;min-height:190px}
+.acts{display:flex;gap:10px;flex-wrap:wrap}
+.klein{font-size:.86rem;color:#6d5d50}
+.vis .klein{color:#dfe7ec}
+.waarsch{color:var(--wijn);font-weight:700;font-size:.9rem}
+/* verhaal */
+.verhaal{position:relative;overflow:hidden;padding:110px 0 120px;background:#f3e8cf}
+.jaar{position:absolute;right:-2vw;top:10px;font-family:'Fraunces',serif;font-weight:800;font-size:clamp(9rem,28vw,24rem);line-height:.8;color:rgba(201,138,27,.22);pointer-events:none}
+.verhaal .wrap{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.verhaal h2{font-size:clamp(2.2rem,4.6vw,3.6rem);color:var(--wijn)}
+.verhaal p+p{margin-top:12px}
+.feit{background:var(--room);border-radius:18px;padding:26px;align-self:end;border:1px solid var(--lijn)}
+.feit b{font-family:'Fraunces',serif;font-size:1.6rem;display:block;color:var(--bruin);line-height:1.1;margin-bottom:6px}
+footer{background:var(--bruin);color:#d9cbbd;padding:46px 0 34px;font-size:.9rem}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .6s,transform .6s}
+.reveal.is-visible{opacity:1;transform:none}
+@media (max-width:900px){
+ .hero .wrap,.band .wrap,.bento,.verhaal .wrap{grid-template-columns:1fr}
+ .keus{grid-row:auto}
+ nav a.nl{display:none}
+}
+@media (max-width:560px){
+ .week{grid-template-columns:repeat(4,1fr)}
+ .two{grid-template-columns:1fr}
+ .bar .btn{padding:10px 14px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.reveal{opacity:1;transform:none}.part.weg{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap bar">
+  <a class="wm" href="#top">Hendrik <i>&amp;</i> Marcella</a>
+  <nav><a class="nl" href="#open">Openingstijden</a><a class="nl" href="#verhaal">Over ons</a><a class="btn" href="#plateau">Plateau aanvragen</a></nav>
+ </div>
+</header>
+<main id="top">
+<section class="hero">
+ <div class="wrap">
+  <div>
+   <p class="prijs"><b>2019</b> Beste kaasspeciaalzaak van Nederland</p>
+   <h1>Kenners in kaas, <span>aan het Valkeniersplein.</span></h1>
+   <p class="lead">Hollandse en buitenlandse kazen, charcuterie en delicatessen. Met persoonlijk advies, en een Plateau de Fromages waarbij u de juiste volgorde en het verhaal van elke kaas krijgt.</p>
+   <div class="ctas"><a class="btn" href="#plateau">Stel een plateau samen</a><a class="btn rand" href="tel:+31765650433">Bel 076 565 04 33</a></div>
+  </div>
+  <div class="plateau" aria-hidden="true">
+   <svg id="p1" viewBox="0 0 400 400"></svg>
+   <div class="volg"><span><i style="background:#F3D98B"></i>mild</span><span><i style="background:#E2B04A"></i>romig</span><span><i style="background:#C98A1B"></i>belegen</span><span><i style="background:#9BB0BC"></i>blauw</span><span><i style="background:#8a5a2b"></i>pittig</span></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="open" aria-labelledby="ot">
+ <div class="wrap">
+  <div><h2 id="ot">Proeven doet u in de winkel.</h2><p class="adres">Valkeniersplein 1, 4835 RA Breda</p></div>
+  <div><div class="week" id="week"></div><p class="nu" id="nu"></p><p class="klein" style="margin-top:6px">Maandag en zondag: geen tijden vermeld, nog in te vullen. Tijden rond de feestdagen: nog in te vullen.</p></div>
+ </div>
+</section>
+
+<section class="sec" id="plateau">
+ <div class="wrap">
+  <div class="kop"><h2>Uw Plateau de Fromages, vooraf geregeld.</h2><p>Vertel ons voor hoeveel mensen, bij welk moment en wat u lekker vindt. Wij stellen het plateau samen, met de volgorde en het verhaal van elke kaas erbij.</p></div>
+  <div class="bento">
+   <form class="kaart keus reveal" onsubmit="return false">
+    <div class="two">
+     <div><span class="l" style="font-weight:700;font-size:.88rem">Aantal gasten</span>
+      <div class="stap"><button type="button" id="min" aria-label="Minder gasten">−</button><output id="gast" aria-live="polite">6</output><button type="button" id="plus" aria-label="Meer gasten">+</button></div></div>
+     <label class="l">Moment<select id="moment"><option>Borrel</option><option>Na het diner</option><option>Als hoofdgerecht</option><option>Kerst of oud en nieuw</option></select></label>
+    </div>
+    <fieldset><legend>Wat mag erop?</legend>
+     <div class="chips" id="smaak">
+      <label><input type="checkbox" value="Jong en mild" data-k="0" checked> Jong en mild</label>
+      <label><input type="checkbox" value="Zacht en romig" data-k="1" checked> Zacht en romig</label>
+      <label><input type="checkbox" value="Belegen en oud" data-k="2" checked> Belegen en oud</label>
+      <label><input type="checkbox" value="Blauwe kaas" data-k="3"> Blauw</label>
+      <label><input type="checkbox" value="Geit of schaap" data-k="4"> Geit of schaap</label>
+      <label><input type="checkbox" value="Pittig en uitgesproken" data-k="5" checked> Pittig</label>
+     </div>
+    </fieldset>
+    <fieldset><legend>Graag erbij</legend>
+     <div class="chips" id="erbij">
+      <label><input type="checkbox" value="charcuterie"> Charcuterie</label>
+      <label><input type="checkbox" value="brood en crackers"> Brood en crackers</label>
+      <label><input type="checkbox" value="chutney en noten"> Chutney en noten</label>
+     </div>
+    </fieldset>
+    <label class="l">Liever niet of let op<select id="let"><option value="">Niets bijzonders</option><option>Geen rauwmelkse kaas (bijv. zwanger)</option><option>Vegetarisch stremsel</option><option>Lactosearm waar mogelijk</option></select></label>
+    <div class="two">
+     <label class="l">Ophalen op<input type="date" id="dag"></label>
+     <label class="l">Rond<select id="tijd"><option>ochtend</option><option>middag</option><option>eind van de middag</option></select></label>
+    </div>
+    <p class="waarsch" id="dagw" hidden></p>
+    <div class="two"><label class="l">Naam<input type="text" id="naam" autocomplete="name"></label><label class="l">Telefoon<input type="tel" id="tel" autocomplete="tel"></label></div>
+   </form>
+   <div class="kaart vis reveal">
+    <h3 id="vt">Plateau voor 6</h3>
+    <svg id="p2" viewBox="0 0 400 400" aria-hidden="true"></svg>
+    <p class="klein" id="vk"></p>
+   </div>
+   <div class="kaart reveal">
+    <div class="preview" id="prev" aria-live="polite"></div>
+    <div class="acts"><a class="btn" id="ml" href="#">Mail de aanvraag</a><a class="btn rand" href="tel:+31765650433">Liever bellen</a></div>
+    <p class="klein">Prijs per persoon en hoe ver vooruit u moet bestellen: nog in te vullen door Hendrik en Marcella. Wij bevestigen altijd even.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="verhaal" id="verhaal">
+ <div class="jaar" aria-hidden="true">2011</div>
+ <div class="wrap">
+  <div class="reveal">
+   <h2>Van schoolvrienden tot kaasspeciaalzaak.</h2>
+   <p>Hendrik en Marcella leerden elkaar kennen op de middelbare school. Hendrik werd kok, Marcella groeide op in een familie waar goed eten vanzelf sprak.</p>
+   <p>Op 21 juli 2011 openden ze samen de winkel aan het Valkeniersplein. Acht jaar later werden ze uitgeroepen tot beste kaasspeciaalzaak van Nederland, vooral om het brede assortiment en het Plateau de Fromages.</p>
+  </div>
+  <div class="feit reveal">
+   <b>Kaas, charcuterie en delicatessen</b>
+   <p>Kom proeven en laat u adviseren. Volg wat er nieuw binnen is op Instagram <a href="https://www.instagram.com/bredakaas/">@bredakaas</a> of op <a href="https://www.facebook.com/hendrikenmarcellakennersinkaas">Facebook</a>.</p>
+  </div>
+ </div>
+</section>
+</main>
+<footer>
+ <div class="wrap">
+  <span>Hendrik en Marcella, kenners in kaas en delicatessen · Valkeniersplein 1, 4835 RA Breda · 076 565 04 33 · info@hendrikenmarcella.nl</span>
+  <span>Demo-ontwerp, niet de officiële website · <a href="https://www.hendrikenmarcella.nl/">hendrikenmarcella.nl</a></span>
+ </div>
+</footer>
+<script>
+/* Moment: het plateau vult zich part voor part in serveervolgorde. Plus scroll-reveal. */
+const $=id=>document.getElementById(id);const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const KL=['#F3D98B','#F6EBCB','#C98A1B','#9BB0BC','#EDE3D0','#8a5a2b'];
+const KORST=['#d9b44f','#e6d9b6','#8f5f10','#6f8796','#cbbd9f','#5e3b19'];
+function plateau(svg,keys){
+ const n=keys.length||1;let h=`<circle cx="200" cy="200" r="186" fill="#EADBB9" stroke="#2A1D14" stroke-width="3"/><circle cx="200" cy="200" r="168" fill="none" stroke="#2A1D14" stroke-opacity=".15" stroke-width="2" stroke-dasharray="3 7"/>`;
+ keys.forEach((k,i)=>{const a0=-Math.PI/2+i*2*Math.PI/n+.08,a1=-Math.PI/2+(i+1)*2*Math.PI/n-.08,r=150,ri=40;
+  const p=(a,rr)=>[200+rr*Math.cos(a),200+rr*Math.sin(a)].map(v=>v.toFixed(1)).join(' ');
+  const big=(a1-a0)>Math.PI?1:0;
+  h+=`<g class="part" style="transition-delay:${i*180}ms"><path d="M${p(a0,ri)} L${p(a0,r)} A${r} ${r} 0 ${big} 1 ${p(a1,r)} L${p(a1,ri)} A${ri} ${ri} 0 ${big} 0 ${p(a0,ri)}Z" fill="${KL[k]}" stroke="${KORST[k]}" stroke-width="6" stroke-linejoin="round"/>${k===3?`<path d="M${p((a0+a1)/2-.1,80)} Q${p((a0+a1)/2,110)} ${p((a0+a1)/2+.12,135)}" stroke="#4E6A7A" stroke-width="3" fill="none"/>`:''}${k===1||k===4?`<circle cx="${p((a0+a1)/2,100).split(' ')[0]}" cy="${p((a0+a1)/2,100).split(' ')[1]}" r="5" fill="${KORST[k]}" opacity=".5"/>`:''}</g>`});
+ h+=`<circle cx="200" cy="200" r="30" fill="#6E1F2B"/><circle cx="192" cy="194" r="7" fill="#9b3a4a"/><circle cx="207" cy="206" r="7" fill="#9b3a4a"/><circle cx="196" cy="210" r="6" fill="#9b3a4a"/>`;
+ svg.innerHTML=h;
+ const ps=svg.querySelectorAll('.part');if(!rm){ps.forEach(e=>e.classList.add('weg'));svg.getBoundingClientRect();requestAnimationFrame(()=>requestAnimationFrame(()=>ps.forEach(e=>e.classList.remove('weg'))))}
+}
+plateau($('p1'),[0,1,2,3,4,5]);
+/* week: hendrikenmarcella.nl (di-vr 09:00-18:00, za 08:30-17:00; ma en zo niet vermeld) */
+const U={0:null,1:null,2:['09:00','18:00'],3:['09:00','18:00'],4:['09:00','18:00'],5:['09:00','18:00'],6:['08:30','17:00']},D=['zo','ma','di','wo','do','vr','za'],DL=['zondag','maandag','dinsdag','woensdag','donderdag','vrijdag','zaterdag'];
+const n=new Date(),dg=n.getDay(),m=n.getHours()*60+n.getMinutes(),mn=s=>{const[a,b]=s.split(':');return +a*60+ +b};
+$('week').innerHTML=[1,2,3,4,5,6,0].map(i=>`<div class="d${i===dg?' vandaag':''}"><b>${D[i]}</b><span>${U[i]?U[i][0]+'–'+U[i][1]:'n.v.t.'}</span></div>`).join('');
+const u=U[dg];let st,tx;
+if(u&&m>=mn(u[0])&&m<mn(u[1])){st='open';tx='Nu open tot '+u[1]}
+else if(u&&m<mn(u[0])){st='dicht';tx='Nu gesloten, vandaag open vanaf '+u[0]}
+else{let k=1;while(!U[(dg+k)%7])k++;st='dicht';tx='Nu gesloten, weer open '+(k===1?'morgen':DL[(dg+k)%7])+' vanaf '+U[(dg+k)%7][0]}
+$('nu').className='nu '+st;$('nu').textContent=tx;
+/* samensteller */
+let g=6;const sm=[...document.querySelectorAll('#smaak input')],eb=[...document.querySelectorAll('#erbij input')];
+const dt=new Date();dt.setDate(dt.getDate()+3);$('dag').value=dt.toISOString().slice(0,10);
+function upd(redraw){
+ $('gast').textContent=g;$('vt').textContent='Plateau voor '+g;
+ const ks=sm.filter(c=>c.checked).map(c=>+c.dataset.k);
+ if(redraw)plateau($('p2'),ks);
+ $('vk').textContent=ks.length?`${ks.length} soorten, van mild naar uitgesproken. Welke kazen het precies worden, kiezen wij voor u.`:'Kies minstens één smaak.';
+ const dv=$('dag').value?new Date($('dag').value+'T12:00'):null;let dl='';
+ if(dv&&!U[dv.getDay()]){$('dagw').hidden=false;$('dagw').textContent='Op '+DL[dv.getDay()]+' staan geen openingstijden vermeld. Kies liever een andere dag of overleg even.'}else $('dagw').hidden=true;
+ if(dv)dl=DL[dv.getDay()]+' '+dv.toLocaleDateString('nl-NL',{day:'numeric',month:'long'});
+ const b=`Aanvraag Plateau de Fromages\nGasten: ${g}\nMoment: ${$('moment').value}\nSmaken: ${ks.length?sm.filter(c=>c.checked).map(c=>c.value).join(', '):'...'}\nErbij: ${eb.filter(c=>c.checked).map(c=>c.value).join(', ')||'alleen kaas'}${$('let').value?'\nLet op: '+$('let').value:''}\nOphalen: ${dl||'...'}, ${$('tijd').value}\n\nNaam: ${$('naam').value||'...'}\nTelefoon: ${$('tel').value||'...'}`;
+ $('prev').textContent=b;$('ml').href='mailto:info@hendrikenmarcella.nl?subject='+encodeURIComponent('Plateau de Fromages voor '+g)+'&body='+encodeURIComponent(b)}
+$('min').onclick=()=>{if(g>2){g--;upd()}};$('plus').onclick=()=>{if(g<40){g++;upd()}};
+sm.forEach(c=>c.addEventListener('change',()=>upd(true)));eb.forEach(c=>c.addEventListener('change',()=>upd()));
+['moment','let','dag','tijd','naam','tel'].forEach(i=>$(i).addEventListener('input',()=>upd()));
+upd(true);
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('is-visible');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach((el,i)=>{el.style.transitionDelay=(i%3)*100+'ms';io.observe(el)});
+</script>
+</body>
+</html>
