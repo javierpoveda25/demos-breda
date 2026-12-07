@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sfeer Gordijnen, kledingreparatie en stomerij · Heksenwiel Breda</title>
+<meta name="description" content="Demo: gordijnen op maat, kledingreparatie en stomerij in winkelcentrum Heksenwiel in Breda.">
+<!-- PLAN (demo, 7 dec 2026)
+Kleuren: mosgroen #3F4A22, poederroze #F0C4BE, hemel #CFE3EA, knoopgeel #E3C53C, wit #FBFCF8
+Type: Gloock + Hanken Grotesk
+Structuur: hero is een raam van rand tot rand waar de gordijnen van opengaan; drie ongelijke vlakken voor de drie diensten die de aanvraag wisselen; tijden als verticale lijst naast het adres
+Moment: gordijnen schuiven open
+Panelen: één aanvraag voor drie balies (inmeten met raammaten, reparatie, stomerij); open-nu -->
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Gloock&family=Hanken+Grotesk:wght@400;600;700&display=swap');
+:root{--mos:#3F4A22;--roze:#F0C4BE;--hemel:#CFE3EA;--geel:#E3C53C;--wit:#FBFCF8;--ink:#20260F;--acc:#3F4A22}
+html{overflow-x:hidden;scroll-behavior:smooth}
+*{box-sizing:border-box;margin:0;padding:0}
+body{overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit}img{max-width:100%}
+:focus-visible{outline:3px solid var(--acc,#06f);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.pg{position:fixed;top:0;left:0;height:3px;width:0;background:var(--acc,#06f);z-index:90}
+.demo-bar{font-size:.82rem;text-align:center;padding:8px 16px}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i,0)*70ms)}
+.reveal.is-visible{opacity:1;transform:none}
+.tbc{display:inline-block;background:rgba(128,128,128,.16);border-radius:6px;padding:1px 8px;font-size:.82em}
+footer.ft{padding:30px 0;font-size:.85rem;opacity:.75}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+
+body{font:400 17px/1.6 'Hanken Grotesk',system-ui,sans-serif;background:var(--wit);color:var(--ink)}
+h1,h2,h3,.wm{font-family:Gloock,Georgia,serif;font-weight:400;line-height:1.03;letter-spacing:-.01em}
+.demo-bar{background:var(--ink);color:#e6ead8}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:14px;padding-top:16px;padding-bottom:16px}.wm{font-size:1.3rem;text-decoration:none}
+.nu{font-weight:700;font-size:.95rem;text-align:right}
+.btn{display:inline-block;background:var(--mos);color:#fff;border:2px solid var(--mos);font:700 1rem 'Hanken Grotesk',sans-serif;border-radius:0;padding:12px 20px;text-decoration:none;cursor:pointer}.btn:hover{background:#2d3618}.btn.lt{background:transparent;color:var(--mos)}.btn.lt:hover{background:rgba(63,74,34,.08)}
+.raam{position:relative;min-height:600px;background:linear-gradient(90deg,transparent 49.6%,#fff 49.6% 50.4%,transparent 50.4%),linear-gradient(180deg,var(--hemel) 0 100%);display:grid;place-items:center;overflow:hidden;border-top:12px solid var(--ink)}
+.g{position:absolute;top:0;bottom:0;width:51%;background:repeating-linear-gradient(90deg,#333d1a 0 12px,var(--mos) 12px 34px,#566331 34px 46px,var(--mos) 46px 60px);animation:o 2.2s .3s cubic-bezier(.6,0,.2,1) both}
+.g.l{left:0;transform-origin:left}.g.r{right:0;transform-origin:right}
+@keyframes o{from{transform:scaleX(1)}to{transform:scaleX(.36)}}
+.g{transform:scaleX(.36)}
+.mid{position:relative;background:var(--wit);padding:44px 40px;max-width:620px;margin:40px 16px;text-align:center}
+.mid h1{font-size:clamp(2.5rem,6vw,4.6rem);margin-bottom:16px}.mid p{margin-bottom:22px}
+.ctas{display:flex;gap:10px;flex-wrap:wrap}.mid .ctas{justify-content:center}
+.dienst{padding:90px 0 0}h2{font-size:clamp(2.1rem,4.8vw,3.5rem);margin-bottom:24px}
+.drie{display:grid;grid-template-columns:1.7fr 1fr 1fr;align-items:end}
+.drie button{font:inherit;color:inherit;text-align:left;border:0;cursor:pointer;padding:28px 26px;min-height:210px;display:flex;flex-direction:column;justify-content:end;gap:8px;transition:padding .25s}
+.drie button:nth-child(1){background:var(--hemel);min-height:270px}.drie button:nth-child(2){background:var(--roze)}.drie button:nth-child(3){background:var(--geel);min-height:240px}
+.drie b{font:400 1.7rem/1.05 Gloock,serif}.drie button[aria-pressed=true]{padding-bottom:56px}.drie button[aria-pressed=true] b{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px}
+.paneel{padding:44px 0 60px;transition:background .3s}
+.paneel .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:40px}.paneel .wrap>*{min-width:0}
+.f{display:grid;grid-template-columns:1fr 1fr;gap:14px}.f label{font-weight:700;font-size:.92rem;display:grid;gap:4px;align-content:start}.f .w{grid-column:1/-1}.f [hidden]{display:none!important}
+.sub{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.f input,.f select{font:400 16px 'Hanken Grotesk',sans-serif;padding:11px 12px;border:2px solid var(--ink);border-radius:0;background:#fff;color:var(--ink);width:100%}
+.rm{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;grid-column:1/-1}
+.prev{white-space:pre-wrap;background:var(--wit);padding:22px;margin-bottom:16px;overflow-wrap:anywhere}
+.stof{padding:96px 24px;display:grid;gap:0}.stof .rij{display:grid;grid-template-columns:.8fr 1.2fr;gap:30px;padding:24px 0;border-top:2px solid var(--ink)}.stof h3{font-size:2rem}
+.best{background:var(--mos);color:#fff;padding:80px 0}.best .wrap{display:grid;grid-template-columns:1fr 1fr;gap:50px}.best a{color:#fff}
+.best li{display:flex;justify-content:space-between;list-style:none;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.3)}.best li.v{font-weight:700;color:#f5dc62}.best :focus-visible{outline-color:#f5dc62}
+@media(max-width:860px){.drie,.paneel .wrap,.best .wrap{grid-template-columns:1fr}.drie button,.drie button:nth-child(n){min-height:0;padding:22px}.raam{min-height:560px}.stof .rij{grid-template-columns:1fr;gap:6px}.mid{padding:32px 22px}}
+@media(max-width:480px){.f,.sub{grid-template-columns:1fr}.wm{font-size:1.1rem}.nu{font-size:.85rem}}
+</style></head><body><div class="pg" id="pg"></div><div class="demo-bar">Demo-ontwerp, niet de officiële website</div>
+<header class="wrap bar"><a class="wm" href="#top">Sfeer Gordijnen Breda</a><span class="nu" id="nu"></span></header>
+<main id="top"><section class="raam"><div class="g l"></div><div class="g r"></div><div class="mid"><h1>Gordijnen, kleding en stomerij onder één dak.</h1><p>In winkelcentrum Heksenwiel. Gratis parkeren voor de deur.</p><div class="ctas"><a class="btn" href="#balie">Regel het vooraf</a><a class="btn lt" href="tel:+31765418578">Bel 076 541 85 78</a></div></div></section>
+<section class="dienst" id="balie"><div class="wrap"><h2>Waarmee kunnen we helpen?</h2><div class="drie" id="drie"><button type="button" data-k="g" aria-pressed="true"><b>Gordijnen op maat</b><span>Stof kiezen, rails en inmeten bij u thuis</span></button><button type="button" data-k="r" aria-pressed="false"><b>Kleding laten maken</b><span>Innemen, uitleggen, korter, langer, nieuwe rits</span></button><button type="button" data-k="s" aria-pressed="false"><b>Stomen en wassen</b><span>Kleding, dekbedden, gordijnen en trouwjurken</span></button></div></div>
+<div class="paneel" id="pan"><div class="wrap"><form class="f" onsubmit="return false">
+<div class="sub" data-s="g"><label>Kamer<select id="km"><option>Woonkamer</option><option>Slaapkamer</option><option>Kinderkamer</option><option>Werkkamer</option></select></label><label>Collectie<select id="co"><option>Weet ik nog niet</option><option>Homers</option><option>Artende</option><option>byTzum</option></select></label><label>Breedte raam in cm, ongeveer<input id="br" type="number" min="20" max="1200"></label><label>Hoogte in cm, ongeveer<input id="hg" type="number" min="20" max="600"></label><label>Aantal ramen<input id="an" type="number" min="1" max="30" value="1"></label><label>Rails<select id="ra"><option>Heb ik al</option><option>Ook nodig</option></select></label></div>
+<div class="sub" data-s="r" hidden><label>Kledingstuk<select id="ks"><option>Broek</option><option>Jurk</option><option>Rok</option><option>Jas</option><option>Colbert</option><option>Gordijn</option></select></label><label>Wat moet er gebeuren?<select id="wt"><option>Korter maken</option><option>Langer maken</option><option>Innemen</option><option>Uitleggen</option><option>Nieuwe rits</option><option>Iets anders</option></select></label></div>
+<div class="sub" data-s="s" hidden><label>Wat brengt u?<select id="st"><option>Kleding</option><option>Dekbed</option><option>Gordijnen</option><option>Trouwjurk</option></select></label><label>Vlekken?<input id="vl" placeholder="Bijvoorbeeld wijn op de mouw"></label></div>
+<label>Wanneer heeft u het nodig?<input id="dt" type="date"></label><label>Telefoon<input id="tl" type="tel" autocomplete="tel"></label><label class="w">Naam<input id="nm" autocomplete="name"></label></form>
+<div><div class="prev" id="pv"></div><div class="ctas"><a class="btn" id="ml">Verstuur per mail</a><a class="btn lt" href="tel:+31765418578">Liever bellen</a></div><p style="margin-top:12px;font-size:.92rem">Prijzen en levertijden: <span class="tbc">nog in te vullen</span></p></div></div></div></section>
+<section class="stof wrap"><h2>Drie stoffencollecties</h2><div class="rij reveal"><h3>Homers</h3><p>Een brede basiscollectie, effen en met dessin, met een vriendelijke instapprijs.</p></div><div class="rij reveal"><h3>Artende</h3><p>Designstoffen in diepe, uitgesproken kleuren, soms met een lichte glans.</p></div><div class="rij reveal"><h3>byTzum</h3><p>Aardetinten, stevige weefsels en organische patronen.</p></div></section>
+<section class="best"><div class="wrap"><div><h2>In Heksenwiel</h2><p>Heksenakker 116<br>4823 JP Breda</p><p style="margin-top:12px"><a href="tel:+31765418578">076 541 85 78</a><br><a href="mailto:Sfeergordijnenbreda@gmail.com">Sfeergordijnenbreda@gmail.com</a></p></div><ul id="wk"></ul></div></section></main>
+<footer class="ft"><div class="wrap">Kledingreparatie en stomerij Breda, Sfeer Gordijnen · Huidige site: <a href="https://www.sfeergordijnenbreda.nl/">sfeergordijnenbreda.nl</a></div></footer>
+<script>
+var $=function(i){return document.getElementById(i)};
+var pg=$('pg');addEventListener('scroll',function(){var h=document.documentElement;pg.style.width=(h.scrollTop/Math.max(1,h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('is-visible');io.unobserve(e.target)}})},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(function(el,k){el.style.setProperty('--i',k%4);io.observe(el)});
+function copyTxt(btn,txt,label){var d=function(){btn.textContent='Gekopieerd';setTimeout(function(){btn.textContent=label||'Kopieer'},1800)};if(navigator.clipboard){navigator.clipboard.writeText(txt).then(d,d)}else{var t=document.createElement('textarea');t.value=txt;document.body.appendChild(t);t.select();try{document.execCommand('copy')}catch(e){}document.body.removeChild(t);d()}}
+function nlNow(){var p=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Amsterdam',weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date()),o={};p.forEach(function(x){o[x.type]=x.value});var dm={Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6};return{d:dm[o.weekday],m:(+o.hour%24)*60+(+o.minute)}}
+function hm(s){var a=s.split(':');return(+a[0])*60+(+a[1])}
+/* H: {dag(0-6): ['09:00','18:00']} */
+function openState(H){var n=nlNow(),h=H[n.d];if(h&&n.m>=hm(h[0])&&n.m<hm(h[1]))return{open:true,txt:'Nu open tot '+h[1]};for(var k=0;k<8;k++){var dd=(n.d+k)%7,x=H[dd];if(x&&(k>0||n.m<hm(x[0]))){var nm=['zondag','maandag','dinsdag','woensdag','donderdag','vrijdag','zaterdag'][dd];return{open:false,txt:'Gesloten, open '+(k===0?'vandaag':k===1?'morgen':nm)+' om '+x[0]}}}return{open:false,txt:'Gesloten'}}
+
+var H={1:['13:00','18:00'],2:['09:00','18:00'],3:['09:00','18:00'],4:['09:00','18:00'],5:['09:00','18:00'],6:['09:00','16:00']};
+$('nu').textContent=openState(H).txt;var dn=nlNow().d;
+$('wk').innerHTML=[1,2,3,4,5,6,0].map(function(d){return'<li'+(d===dn?' class="v"':'')+'><span>'+['Zondag','Maandag','Dinsdag','Woensdag','Donderdag','Vrijdag','Zaterdag'][d]+'</span><span>'+(H[d]?H[d].join(' tot '):'Gesloten')+'</span></li>'}).join('');
+var k='g',KL={g:'var(--hemel)',r:'var(--roze)',s:'var(--geel)'};
+function upd(){$('pan').style.background=KL[k];document.querySelectorAll('[data-s]').forEach(function(e){e.hidden=e.dataset.s!==k});
+var d=$('dt').value?new Date($('dt').value+'T12:00').toLocaleDateString('nl-NL',{weekday:'long',day:'numeric',month:'long'}):'geen haast',o;
+if(k==='g')o='Graag een afspraak om gordijnen in te meten.\n\nKamer: '+$('km').value.toLowerCase()+'\nRamen: '+($('an').value||1)+', ongeveer '+($('br').value||'...')+' x '+($('hg').value||'...')+' cm (b x h)\nCollectie: '+$('co').value+'\nRails: '+$('ra').value.toLowerCase();
+if(k==='r')o='Ik wil graag iets laten maken.\n\nKledingstuk: '+$('ks').value.toLowerCase()+'\nWerk: '+$('wt').value.toLowerCase();
+if(k==='s')o='Ik wil graag iets laten reinigen.\n\nWat: '+$('st').value.toLowerCase()+'\nVlekken: '+($('vl').value||'geen');
+o+='\nNodig: '+d+'\n\nNaam: '+($('nm').value||'...')+'\nTelefoon: '+($('tl').value||'...');
+$('pv').textContent=o;$('ml').href='mailto:Sfeergordijnenbreda@gmail.com?subject='+encodeURIComponent({g:'Gordijnen inmeten',r:'Kledingreparatie',s:'Stomerij'}[k])+'&body='+encodeURIComponent(o)}
+$('drie').onclick=function(e){var b=e.target.closest('button');if(!b)return;k=b.dataset.k;[].forEach.call(this.children,function(x){x.setAttribute('aria-pressed',x===b)});upd()};
+document.addEventListener('input',upd);upd();
+</script></body></html>

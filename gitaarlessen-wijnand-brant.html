@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gitaarlessen Wijnand Brant · gitaarles in het Ginneken, Breda</title>
+<meta name="description" content="Demo: gitaarles in het Ginneken in Breda. Kies een lesvorm, zie de prijs en vraag een proefles aan.">
+<!-- PLAN (demo, 7 dec 2026)
+Kleuren: lakblauw #8CC7D6, diepzee #12343B, schildpad #7A2E1D, esdoorn #F2CF8A, wit #F7FBFC
+Type: Bricolage Grotesque + Figtree
+Structuur: hero met zes snaren als bleed over de volle breedte; lesvorm-wijzer als slagplaat; weekrooster als fretbord; verhaal in smalle kolom
+Moment: snaren die trillen bij laden en bij aanraken
+Panelen: prijs per lesvorm (echte tarieven), proefles-aanvraag met alles wat Wijnand vraagt -->
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;800&family=Figtree:wght@400;600;700&display=swap');
+:root{--blauw:#8CC7D6;--zee:#12343B;--schild:#7A2E1D;--esd:#F2CF8A;--wit:#F7FBFC;--acc:#7A2E1D}
+html{overflow-x:hidden;scroll-behavior:smooth}
+*{box-sizing:border-box;margin:0;padding:0}
+body{overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit}img{max-width:100%}
+:focus-visible{outline:3px solid var(--acc,#06f);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.pg{position:fixed;top:0;left:0;height:3px;width:0;background:var(--acc,#06f);z-index:90}
+.demo-bar{font-size:.82rem;text-align:center;padding:8px 16px}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i,0)*70ms)}
+.reveal.is-visible{opacity:1;transform:none}
+.tbc{display:inline-block;background:rgba(128,128,128,.16);border-radius:6px;padding:1px 8px;font-size:.82em}
+footer.ft{padding:30px 0;font-size:.85rem;opacity:.75}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+
+body{font:400 17px/1.6 Figtree,system-ui,sans-serif;background:var(--wit);color:var(--zee)}
+h1,h2,h3,.wm{font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:800;line-height:1;letter-spacing:-.03em}
+.demo-bar{background:var(--zee);color:#d7ecf1}
+header{background:var(--blauw)}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:18px;padding-bottom:18px}
+.wm{font-size:1.25rem;text-decoration:none}
+nav{display:flex;gap:22px;align-items:center}nav a{font-weight:600;text-decoration:none}
+.btn{display:inline-block;border:2px solid var(--zee);background:var(--zee);color:var(--wit);font:700 1rem Figtree,system-ui,sans-serif;padding:12px 20px;border-radius:10px;text-decoration:none;cursor:pointer}
+.btn:hover{background:#0b2227}.btn.lt{background:transparent;color:var(--zee)}.btn.lt:hover{background:rgba(18,52,59,.08)}
+.hero{background:var(--blauw);position:relative;padding:40px 0 0}
+.hero h1{font-size:clamp(3rem,9.5vw,8rem);max-width:9ch}
+.hl{display:grid;grid-template-columns:1.5fr 1fr;gap:30px;align-items:end}
+.hl>*{min-width:0}.hl p{font-size:1.12rem;margin-bottom:20px;max-width:38ch}
+.ctas{display:flex;gap:10px;flex-wrap:wrap}
+#snaar{display:block;width:100%;height:240px;margin-top:26px;touch-action:pan-y;background:linear-gradient(180deg,var(--blauw) 0 18%,var(--schild) 18% 100%)}
+.wijzer{padding:90px 0}
+.wijzer .wrap{display:grid;grid-template-columns:1fr 1.05fr;gap:44px;align-items:start}.wijzer .wrap>*{min-width:0}
+h2{font-size:clamp(2.1rem,5vw,3.7rem);margin-bottom:18px}
+fieldset{border:0;margin-top:22px}legend{font-weight:700;margin-bottom:8px}
+.ch{display:flex;flex-wrap:wrap;gap:8px}
+.ch label{position:relative;border:2px solid rgba(18,52,59,.25);border-radius:10px;padding:8px 14px;cursor:pointer;font-weight:600}
+.ch input{position:absolute;opacity:0}
+.ch label:has(:checked){background:var(--zee);color:var(--wit);border-color:var(--zee)}
+.ch label:has(:focus-visible){outline:3px solid var(--schild);outline-offset:2px}
+.plaat{background:var(--esd);border-radius:34px 120px 34px 90px;padding:44px 48px;margin-top:-150px;position:relative;z-index:2;box-shadow:0 24px 50px -28px rgba(18,52,59,.6)}
+.plaat .eur{font:800 clamp(3.4rem,9vw,6rem)/1 'Bricolage Grotesque',sans-serif;letter-spacing:-.04em;margin:8px 0 4px}
+.plaat dl{display:grid;grid-template-columns:1fr auto;gap:8px 16px;margin:20px 0;border-top:2px solid rgba(18,52,59,.2);padding-top:16px}
+.plaat dd{font-weight:700;text-align:right}.sm{font-size:.9rem}
+.rooster{background:var(--zee);color:var(--wit);padding:84px 0}
+.frets{display:grid;gap:0;margin-top:26px}
+.rij{display:grid;grid-template-columns:110px repeat(7,1fr);align-items:center;position:relative;min-height:58px}
+.rij::before{content:"";position:absolute;left:110px;right:0;top:50%;height:var(--h);background:var(--esd);opacity:.55}
+.rij b{font-weight:700}
+.rij button{justify-self:center;position:relative;border:0;background:#1f4a53;color:var(--wit);font:600 .95rem Figtree,sans-serif;padding:9px 12px;border-radius:99px;cursor:pointer}
+.rij button:hover{background:#2c616c}.rij button[aria-pressed=true]{background:var(--esd);color:var(--zee)}
+.rooster :focus-visible{outline-color:var(--esd)}
+.proef{padding:90px 0}.proef .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:40px}.proef .wrap>*{min-width:0}
+.f{display:grid;grid-template-columns:1fr 1fr;gap:14px}.f label{font-weight:700;font-size:.92rem;display:grid;gap:4px;align-content:start}.f .w{grid-column:1/-1}
+.f input,.f select{font:400 16px Figtree,sans-serif;padding:11px 12px;border:2px solid rgba(18,52,59,.25);border-radius:10px;background:#fff;color:var(--zee);width:100%}
+.prev{white-space:pre-wrap;background:#e2f0f4;border-radius:16px;padding:22px;overflow-wrap:anywhere;margin-bottom:16px}
+.wie{background:var(--blauw);padding:80px 0;clip-path:polygon(0 8%,100% 0,100% 100%,0 100%)}
+.wie .wrap{display:grid;grid-template-columns:auto 1fr;gap:50px;align-items:center}
+.wie .big{font:800 clamp(6rem,17vw,13rem)/.8 'Bricolage Grotesque',sans-serif;letter-spacing:-.06em;color:var(--schild)}
+.wie p{max-width:54ch}.wie p+p{margin-top:12px}
+footer.ft{background:var(--blauw);opacity:1;border-top:2px solid var(--zee)}
+@media(max-width:860px){.hl,.wijzer .wrap,.proef .wrap,.wie .wrap{grid-template-columns:1fr}.plaat{margin-top:0;padding:34px 28px;border-radius:26px 70px 26px 50px}nav a:not(.btn){display:none}.rij{grid-template-columns:repeat(4,1fr);gap:8px;padding:12px 0}.rij b{grid-column:1/-1}.rij::before{display:none}.rij button{justify-self:stretch;padding:10px 4px}#snaar{height:180px}}
+@media(max-width:480px){.f{grid-template-columns:1fr}}
+</style></head><body><div class="pg" id="pg"></div>
+<div class="demo-bar">Demo-ontwerp, niet de officiële website</div>
+<header><div class="wrap bar"><a class="wm" href="#top">Wijnand Brant</a><nav><a href="#prijs">Lesvormen en prijs</a><a href="#tijden">Lestijden</a><a class="btn" href="#proef">Proefles</a></nav></div></header>
+<main id="top">
+<section class="hero"><div class="wrap hl"><h1>Gitaarles in het Ginneken.</h1><div><p>Akoestisch en elektrisch, vanaf 8 jaar. Alleen, met z'n tweeën of in een groep, en altijd 45 minuten.</p><div class="ctas"><a class="btn" href="#proef">Plan een proefles</a><a class="btn lt" href="#prijs">Bekijk de prijs</a></div></div></div>
+<canvas id="snaar" aria-hidden="true"></canvas></section>
+<section class="wijzer" id="prijs"><div class="wrap"><div>
+<h2>Wat past bij jou?</h2><p>Kies hoe je wilt lessen. De prijs is per persoon per les en geldt tot en met 31 december 2027. Lesmateriaal zit erbij.</p>
+<fieldset><legend>Lesvorm</legend><div class="ch" id="vorm"></div></fieldset>
+<fieldset id="lft"><legend>Leeftijd</legend><div class="ch"><label><input type="radio" name="l" value="0" checked>Jonger dan 21</label><label><input type="radio" name="l" value="1">21 of ouder</label></div></fieldset>
+<fieldset><legend>Hoe vaak</legend><div class="ch"><label><input type="radio" name="h" value="15" checked>Elke week</label><label><input type="radio" name="h" value="8">Twee keer per maand</label></div></fieldset>
+<fieldset><legend>Betalen</legend><div class="ch"><label><input type="radio" name="b" value="0" checked>Vooraf, 5% korting</label><label><input type="radio" name="b" value="1">In 4 termijnen</label></div></fieldset>
+</div><div class="plaat" aria-live="polite"><h3 id="pn"></h3><p class="eur" id="pe"></p><p id="pp"></p><dl id="pd"></dl><a class="btn" href="#proef">Neem dit mee naar de proefles</a></div></div></section>
+<section class="rooster" id="tijden"><div class="wrap"><h2>Wanneer kun je?</h2><p>Tik alle tijden aan die jou uitkomen. Ze gaan mee in je aanvraag. Of een plek vrij is, hoor je van Wijnand.</p><div class="frets" id="frets"></div></div></section>
+<section class="proef" id="proef"><div class="wrap"><div><h2>Eerst een proefles</h2><p style="margin-bottom:22px">Een proefles kost € 30. Ga je door met lessen, dan gaat dat bedrag van je eerste factuur af.</p>
+<form class="f" onsubmit="return false"><label>Je naam<input id="nm" autocomplete="name"></label><label>Voor wie<select id="vw"><option>Voor mijzelf</option><option>Voor mijn kind</option></select></label><label class="kind" hidden>Naam kind<input id="kn"></label><label class="kind" hidden>Leeftijd kind<input id="kl" type="number" min="8" max="20"></label><label>Niveau<select id="nv"><option>Beginner</option><option>Gevorderd</option></select></label><label>Gitaar<select id="gt"><option>Akoestisch</option><option>Elektrisch</option><option>Weet ik nog niet</option></select></label><label>Mobiel<input id="tl" type="tel" autocomplete="tel"></label><label>E-mail<input id="em" type="email" autocomplete="email"></label></form></div>
+<div><div class="prev" id="pv"></div><div class="ctas"><a class="btn" id="wa">Verstuur via WhatsApp</a><a class="btn lt" id="ml">Verstuur per mail</a></div><p class="sm" style="margin-top:14px">Liever bellen? <a href="tel:+31614216700">06 14 21 67 00</a>, het liefst op werkdagen tussen 13:00 en 13:30.</p></div></div></section>
+<section class="wie"><div class="wrap"><div class="big">100+</div><div class="reveal"><h2>leerlingen in de wijk</h2><p>Wijnand Brant geeft fulltime gitaarles. Eerst vijf jaar in Nijmegen, daarna acht jaar in Leeuwarden en sinds 2011 in Breda. Hij speelde in bands in binnen- en buitenland en schreef muziek in opdracht.</p><p>Voor kinderen van 8 tot 10 jaar ontwikkelde hij een eigen ouder-kindmethode: een ouder leert de basis mee, zodat oefenen thuis beter lukt.</p></div></div></section>
+</main><footer class="ft"><div class="wrap">Gitaarlessen Wijnand Brant · Werfstraat 31, 4835 KA Breda · info@gitaarlessenbreda.nl · KvK 01152026 · Huidige site: <a href="https://www.gitaarlessenbreda.nl/">gitaarlessenbreda.nl</a></div></footer>
+<script>
+var $=function(i){return document.getElementById(i)};
+var pg=$('pg');addEventListener('scroll',function(){var h=document.documentElement;pg.style.width=(h.scrollTop/Math.max(1,h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('is-visible');io.unobserve(e.target)}})},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(function(el,k){el.style.setProperty('--i',k%4);io.observe(el)});
+function copyTxt(btn,txt,label){var d=function(){btn.textContent='Gekopieerd';setTimeout(function(){btn.textContent=label||'Kopieer'},1800)};if(navigator.clipboard){navigator.clipboard.writeText(txt).then(d,d)}else{var t=document.createElement('textarea');t.value=txt;document.body.appendChild(t);t.select();try{document.execCommand('copy')}catch(e){}document.body.removeChild(t);d()}}
+function nlNow(){var p=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Amsterdam',weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date()),o={};p.forEach(function(x){o[x.type]=x.value});var dm={Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6};return{d:dm[o.weekday],m:(+o.hour%24)*60+(+o.minute)}}
+function hm(s){var a=s.split(':');return(+a[0])*60+(+a[1])}
+/* H: {dag(0-6): ['09:00','18:00']} */
+function openState(H){var n=nlNow(),h=H[n.d];if(h&&n.m>=hm(h[0])&&n.m<hm(h[1]))return{open:true,txt:'Nu open tot '+h[1]};for(var k=0;k<8;k++){var dd=(n.d+k)%7,x=H[dd];if(x&&(k>0||n.m<hm(x[0]))){var nm=['zondag','maandag','dinsdag','woensdag','donderdag','vrijdag','zaterdag'][dd];return{open:false,txt:'Gesloten, open '+(k===0?'vandaag':k===1?'morgen':nm)+' om '+x[0]}}}return{open:false,txt:'Gesloten'}}
+
+/* tarieven: gitaarlessenbreda.nl/pagina/tarieven, gelezen 7 dec 2026. [<21 vooraf, <21 termijn, 21+ vooraf, 21+ termijn] */
+var T={'Individueel':[36.89,38.73,44.64,46.87],'Duoles':[29.95,31.45,36.24,38.05],'Trioles':[27.21,28.57,33.53,35.21],'Groepsles':[24.75,25.99,29.95,31.45],'Ouder en kind':[45.87,48.16],'Ouder en 2 kinderen':[53.37,56.04]};
+$('vorm').innerHTML=Object.keys(T).map(function(k,i){return'<label><input type="radio" name="v" value="'+k+'"'+(i?'':' checked')+'>'+k+'</label>'}).join('');
+var R={maandag:'14:15 15:00 15:45 16:30 19:00 19:45 20:30',dinsdag:'14:30 15:15 16:00 16:45 19:00 19:45 20:30',woensdag:'14:15 15:00 15:45 16:30 19:00 19:45 20:30',donderdag:'14:15 15:00 15:45 16:30 18:45 19:30 20:15',vrijdag:'10:15 11:00 11:45 15:00 15:45 16:30 17:15'};
+$('frets').innerHTML=Object.keys(R).map(function(d,i){return'<div class="rij" style="--h:'+(i+1)+'px"><b>'+d[0].toUpperCase()+d.slice(1)+'</b>'+R[d].split(' ').map(function(t){return'<button type="button" aria-pressed="false" data-d="'+d+'" aria-label="'+d+' '+t+'">'+t+'</button>'}).join('')+'</div>'}).join('');
+function v(n){return document.querySelector('[name='+n+']:checked').value}
+function eu(x){return'€ '+x.toFixed(2).replace('.',',')}
+function upd(){var f=v('v'),t=T[f],fam=t.length===2,h=+v('h'),b=+v('b'),p=t[(fam?0:+v('l')*2)+b],tot=p*h;
+$('lft').hidden=fam;$('pn').textContent=f;$('pe').textContent=eu(p);$('pp').textContent=fam?'per les van 45 minuten, samen':'per persoon, per les van 45 minuten';
+$('pd').innerHTML='<dt>Lesperiode</dt><dd>'+h+' lessen</dd><dt>Totaal per periode</dt><dd>'+eu(tot)+'</dd>'+(b?'<dt>In 4 termijnen van ongeveer</dt><dd>'+eu(tot/4)+'</dd>':'');
+var kind=$('vw').selectedIndex===1;document.querySelectorAll('.kind').forEach(function(e){e.hidden=!kind;e.style.display=kind?'':'none'});
+var s={};document.querySelectorAll('#frets [aria-pressed=true]').forEach(function(x){(s[x.dataset.d]=s[x.dataset.d]||[]).push(x.textContent)});
+var st=Object.keys(s).map(function(d){return d+' '+s[d].join(', ')}).join('; ');
+var m='Hoi Wijnand, ik wil graag een proefles.\n\nNaam: '+($('nm').value||'...')+(kind?'\nVoor mijn kind: '+($('kn').value||'...')+', '+($('kl').value||'...')+' jaar':'')+'\nNiveau: '+$('nv').value.toLowerCase()+'\nGitaar: '+$('gt').value.toLowerCase()+'\nInteresse: '+f.toLowerCase()+', '+(h===15?'elke week':'twee keer per maand')+'\nIk kan op: '+(st||'nog te kiezen in het rooster')+'\nMobiel: '+($('tl').value||'...')+'\nE-mail: '+($('em').value||'...');
+$('pv').textContent=m;$('wa').href='https://wa.me/31614216700?text='+encodeURIComponent(m);$('ml').href='mailto:info@gitaarlessenbreda.nl?subject=Proefles%20gitaar&body='+encodeURIComponent(m)}
+$('frets').onclick=function(e){if(e.target.dataset.d){e.target.setAttribute('aria-pressed',e.target.getAttribute('aria-pressed')!=='true');upd()}};
+document.addEventListener('input',upd);upd();
+/* snaren */
+(function(){var c=$('snaar'),x=c.getContext('2d'),W,H,A=[0,0,0,0,0,0],run=0,rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function y(i){return H*.28+i*H*.125}
+function size(){var d=Math.min(2,devicePixelRatio||1);W=c.clientWidth;H=c.clientHeight;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0);draw(0)}
+function draw(t){x.clearRect(0,0,W,H);for(var i=0;i<6;i++){x.beginPath();x.lineWidth=1.2+i*.75;x.strokeStyle=i<3?'#F7FBFC':'#F2CF8A';for(var p=0;p<=W;p+=8){var q=y(i)+Math.sin(p/W*Math.PI)*Math.sin(t/(14+i*5)+p/W*3)*A[i];p?x.lineTo(p,q):x.moveTo(p,q)}x.stroke()}}
+function tick(t){draw(t);var on=0;for(var i=0;i<6;i++){A[i]*=.975;if(A[i]>.15)on=1;else A[i]=0}if(on)requestAnimationFrame(tick);else{run=0;draw(0)}}
+function pluck(i){if(rm)return;A[i]=11;if(!run){run=1;requestAnimationFrame(tick)}}
+c.addEventListener('pointermove',function(e){var q=e.offsetY;for(var i=0;i<6;i++)if(Math.abs(q-y(i))<7&&A[i]<5)pluck(i)});
+addEventListener('resize',size);size();for(var i=0;i<6;i++)(function(i){setTimeout(function(){pluck(5-i)},350+i*130)})(i)})();
+</script></body></html>
