@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Dierenpension Breda Bed &amp; Brok · Oude Baan 60, Breda</title>
+<meta name="description" content="Voorbeeldsite: hond of kat logeren bij Dierenpension Breda. Bereken het verblijf en vraag direct aan.">
+<!-- PLAN 8 dec 2026. Kleuren: petrol #0F3F46, maan #F6CB52, dauw #E3EFEE, neus #17252A, deken #E8795A. Type: Fredoka + Figtree.
+Moment: slapende hond onder een nachtlucht; elke geboekte nacht is een maan. Paneel: verblijf berekenen + aanvraag compleet per mail. -->
+<style>@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Figtree:wght@400;600;700&display=swap');
+:root{--acc:#E8795A;--pet:#0F3F46;--maan:#F6CB52;--dauw:#E3EFEE;--ink:#17252A}
+html{overflow-x:hidden;scroll-behavior:smooth}
+*{box-sizing:border-box;margin:0;padding:0}
+body{overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit}img{max-width:100%}
+:focus-visible{outline:3px solid var(--acc,#06f);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.pg{position:fixed;top:0;left:0;height:3px;width:0;background:var(--acc,#06f);z-index:90}
+.demo-bar{font-size:.82rem;text-align:center;padding:8px 16px}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i,0)*70ms)}
+.reveal.is-visible{opacity:1;transform:none}
+.tbc{display:inline-block;background:rgba(128,128,128,.16);border-radius:6px;padding:1px 8px;font-size:.82em}
+footer.ft{padding:30px 0;font-size:.85rem;opacity:.75}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+
+[hidden]{display:none!important}
+body{font:400 17px/1.6 Figtree,system-ui,sans-serif;background:var(--dauw);color:var(--ink)}
+h1,h2,h3,.wm{font-family:Fredoka,system-ui,sans-serif;font-weight:600;line-height:1.04}
+header{background:var(--pet);color:#fff}.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:16px;padding-bottom:16px}
+.wm{font-size:1.35rem;text-decoration:none}.btn{display:inline-block;font:700 1rem Figtree,sans-serif;border:0;border-radius:14px;padding:13px 20px;background:var(--maan);color:var(--ink);text-decoration:none;cursor:pointer}
+.btn.l{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+.hero{background:var(--pet);color:#fff;padding:44px 0 0;position:relative}
+.hero .g{display:grid;grid-template-columns:1.05fr .95fr;gap:30px;align-items:end}.g>*{min-width:0}
+h1{font-size:clamp(2.7rem,6.6vw,5.2rem)}.hero p{max-width:42ch;margin:18px 0 24px;font-size:1.1rem}
+.ct{display:flex;gap:12px;flex-wrap:wrap;padding-bottom:110px}
+.hero svg{display:block;width:100%;height:auto}
+.buik{transform-origin:250px 300px;animation:adem 4s ease-in-out infinite}@keyframes adem{50%{transform:scaleY(1.045)}}
+.boek{margin-top:-70px;position:relative;z-index:2;background:#fff;border-radius:28px;padding:30px;display:grid;grid-template-columns:1.15fr .85fr;gap:34px;box-shadow:0 26px 60px -36px #0F3F46}
+.boek>*{min-width:0}h2{font-size:clamp(1.9rem,4vw,3rem);color:var(--pet);margin-bottom:14px}
+.f{display:grid;grid-template-columns:1fr 1fr;gap:14px}.f .w{grid-column:1/-1}
+label.v{display:block;font-weight:700;font-size:.9rem}input:not([type=checkbox]),select{display:block;width:100%;min-width:0;font:400 16px Figtree,sans-serif;padding:11px;border:1.5px solid #a9c2c1;border-radius:10px;background:#fff;color:var(--ink);margin-top:4px}
+.seg{display:flex;gap:8px}.seg button{flex:1;font:600 1.15rem Fredoka,sans-serif;padding:13px;border-radius:14px;border:2px solid var(--pet);background:#fff;color:var(--pet);cursor:pointer}.seg button[aria-pressed=true]{background:var(--pet);color:#fff}
+.ck{display:flex;gap:10px;align-items:flex-start;font-size:.96rem}.ck input{width:20px;height:20px;flex:none;margin-top:3px;accent-color:var(--pet)}
+.bon{background:var(--pet);color:#fff;border-radius:20px;padding:24px;align-self:start}
+.manen{display:flex;flex-wrap:wrap;gap:6px;min-height:28px;margin-bottom:12px}.manen i{width:20px;height:20px;border-radius:50%;background:radial-gradient(circle at 78% 34%,var(--pet) 46%,var(--maan) 50%)}
+.r{display:flex;justify-content:space-between;gap:14px;padding:7px 0;border-bottom:1px solid #ffffff2e}.tot{font:600 2.5rem Fredoka,sans-serif;margin:12px 0 2px}.bon .kl{font-size:.88rem;color:#d5e6e5}.fout{color:#ffd6ca;font-weight:700}
+.bon .btn{margin:14px 8px 0 0}
+.sec{padding:84px 0}.twee{display:grid;grid-template-columns:1.25fr .75fr;gap:26px}.twee>*{min-width:0}
+.hond{background:var(--maan);border-radius:28px;padding:32px}.kat{background:#fff;border-radius:28px;padding:32px;margin-top:70px}
+.hond h3,.kat h3{font-size:2rem;margin-bottom:10px}ul{padding-left:20px}li{margin:6px 0}
+.asiel{background:var(--acc);color:#1d0d08;padding:64px 0;clip-path:polygon(0 7%,100% 0,100% 93%,0 100%)}.asiel p{font:500 clamp(1.5rem,3.4vw,2.5rem)/1.2 Fredoka,sans-serif;max-width:27ch}
+.ko{display:grid;grid-template-columns:1fr 1fr;gap:30px}.ko a{font-weight:700}.ko .big{font:600 2rem Fredoka,sans-serif;color:var(--pet)}
+@media(max-width:840px){.hero .g,.boek,.twee,.ko{grid-template-columns:1fr}.ct{padding-bottom:0}.hero svg{margin-bottom:50px}.kat{margin-top:0}.boek{padding:20px}}
+@media(max-width:440px){.f{grid-template-columns:1fr}.wm{font-size:1.1rem}}
+</style></head><body><div class="pg" id="pg"></div>
+<header><div class="wrap bar"><a class="wm" href="#top">Dierenpension Breda</a><a class="btn" href="#boek">Verblijf aanvragen</a></div></header>
+<main id="top"><section class="hero"><div class="wrap g"><div><h1>Slaap lekker, tot na de vakantie.</h1><p>Bed &amp; Brok is het pension voor honden en katten aan de Oude Baan in Breda. Reken uit wat een verblijf kost en stuur uw aanvraag in één keer compleet.</p><div class="ct"><a class="btn" href="#boek">Bereken het verblijf</a><a class="btn l" href="tel:+31765712712">076 57 12 712</a></div></div>
+<svg viewBox="0 0 500 390" role="img" aria-label="Slapende hond in een mand onder de maan"><circle cx="390" cy="85" r="46" fill="#F6CB52"/><circle cx="410" cy="72" r="40" fill="#0F3F46"/><g fill="#E3EFEE"><circle cx="90" cy="70" r="3"/><circle cx="190" cy="40" r="2.5"/><circle cx="290" cy="90" r="3"/><circle cx="460" cy="170" r="2.5"/><circle cx="50" cy="160" r="2.5"/></g><ellipse cx="250" cy="318" rx="205" ry="52" fill="#E8795A"/><path d="M398 268q46-14 40-50" fill="none" stroke="#C9965F" stroke-width="17" stroke-linecap="round"/><g class="buik"><path d="M140 305Q150 190 275 190Q410 195 412 305Z" fill="#DDB07A"/><path d="M262 192q70-8 110 40q-50 40-96 12q-26-20-14-52z" fill="#8A5A3A"/></g><ellipse cx="148" cy="272" rx="72" ry="50" fill="#DDB07A"/><ellipse cx="104" cy="290" rx="40" ry="27" fill="#F1DDBF"/><ellipse cx="72" cy="280" rx="12" ry="9" fill="#17252A"/><path d="M120 258q11 9 22 0" fill="none" stroke="#17252A" stroke-width="4" stroke-linecap="round"/><path d="M172 228q46 4 40 70q-34 8-46-28z" fill="#8A5A3A"/><path d="M45 318q205 60 410 0v12q-30 52-205 52t-205-52z" fill="#C95B3D"/></svg></div></section>
+<div class="wrap"><section class="boek" id="boek"><form onsubmit="return false"><h2>Wie komt er logeren?</h2><div class="f">
+<div class="seg w" role="group" aria-label="Dier"><button type="button" id="bh" aria-pressed="true">Hond</button><button type="button" id="bk" aria-pressed="false">Kat</button></div>
+<label class="v">Brengen (15.00 tot 16.00)<input type="date" id="van"></label><label class="v">Halen (10.30 tot 11.30)<input type="date" id="tot"></label>
+<label class="v"><span id="sl">Formaat</span><select id="soort"></select></label><label class="v">Aantal<select id="n"><option value="1">1 dier</option><option value="2">2 dieren</option></select></label>
+<label class="v w" id="t2" hidden>Formaat tweede hond<select id="soort2"><option value="17">Klein, € 17 per nacht</option><option value="18">Middel, € 18 per nacht</option><option value="19">Groot, € 19 per nacht</option></select></label>
+<label class="ck w"><input type="checkbox" id="vak"><span>In of rond een schoolvakantie (€ 1 toeslag per nacht)</span></label>
+<label class="ck w"><input type="checkbox" id="taxi"><span>Diertaxi: € 15 start en € 0,50 per km, binnen het werkgebied van Dierenasiel Breda</span></label>
+<label class="v w" id="kmw" hidden>Afstand tot Oude Baan 60 (km)<input type="number" id="km" min="1" max="60" value="5"></label>
+<label class="ck w"><input type="checkbox" id="vac"><span id="vact"></span></label>
+<label class="v">Naam van uw dier<input id="dier"></label><label class="v">Uw naam<input id="naam" autocomplete="name"></label><label class="v">Telefoon<input id="tel" type="tel" autocomplete="tel"></label><label class="v">Medicijnen of dieet<input id="med" placeholder="Geen"></label></div></form>
+<div class="bon" aria-live="polite"><div class="manen" id="manen" aria-hidden="true"></div><div id="regels"></div><div class="tot" id="som"></div><p class="kl" id="aanb"></p><a class="btn" id="mail" href="#">Mail de aanvraag</a><button class="btn l" id="kop" type="button">Kopieer</button><p class="kl" style="margin-top:14px">Indicatie op basis van de tarieven op dierenpensionbreda.nl, gelezen op 8 december 2026. Het pension bevestigt de plek en de prijs.</p></div></section></div>
+<section class="sec"><div class="wrap"><h2 class="reveal">Goed om te regelen voor vertrek</h2><div class="twee"><article class="hond reveal"><h3>Honden</h3><ul><li>Jaarlijkse cocktailenting, DHP en kennelhoest, minstens drie weken voor de eerste dag. Een titerbepaling geldt niet als bewijs.</li><li>Minstens zes maanden oud, gechipt en behandeld tegen vlooien en wormen.</li><li>Eigen voer mag mee, per maaltijd verpakt. Anders eet uw hond Hill's.</li><li>Neem het vaccinatieboekje en eventuele medicijnen mee.</li></ul></article><article class="kat reveal"><h3>Katten</h3><ul><li>Geënt tegen niesziekte en kattenziekte, minstens drie weken vooraf.</li><li>Gecastreerd of gesteriliseerd, gechipt en minstens zes maanden oud.</li><li>Behandeld tegen vlooien en wormen.</li><li>Mandje en speelgoed zijn er al.</li><li>Dieet? Kies individuele opvang.</li></ul></article></div></div></section>
+<section class="asiel"><div class="wrap"><p class="reveal">Bed &amp; Brok hoort bij het asiel in Breda. De opbrengst van elke logeerpartij gaat naar de asieldieren.</p></div></section>
+<section class="sec"><div class="wrap ko"><div class="reveal"><h2>Eerst even kijken?</h2><p>Dat kan op afspraak. Bel maandag tot en met zaterdag tussen 11.00 en 16.00 uur.</p><p><a class="big" href="tel:+31765712712">076 57 12 712</a></p></div><div class="reveal"><p><b>Oude Baan 60, 4825 BL Breda</b><br><a href="mailto:pension@docbreda.nl">pension@docbreda.nl</a><br><a href="https://www.google.com/maps/search/?api=1&query=Oude+Baan+60+Breda">Route bekijken</a></p><p style="margin-top:12px">Feestdagen: <span class="tbc">nog in te vullen</span></p></div></div></section></main>
+<footer class="ft"><div class="wrap">Voorbeeldsite door Javier Poveda. Dit is niet de officiële website van Dierenpension Breda.</div></footer>
+<script>
+var $=function(i){return document.getElementById(i)};
+var pg=$('pg');addEventListener('scroll',function(){var h=document.documentElement;pg.style.width=(h.scrollTop/Math.max(1,h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('is-visible');io.unobserve(e.target)}})},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(function(el,k){el.style.setProperty('--i',k%4);io.observe(el)});
+function copyTxt(btn,txt,label){var d=function(){btn.textContent='Gekopieerd';setTimeout(function(){btn.textContent=label||'Kopieer'},1800)};if(navigator.clipboard){navigator.clipboard.writeText(txt).then(d,d)}else{var t=document.createElement('textarea');t.value=txt;document.body.appendChild(t);t.select();try{document.execCommand('copy')}catch(e){}document.body.removeChild(t);d()}}
+function nlNow(){var p=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Amsterdam',weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date()),o={};p.forEach(function(x){o[x.type]=x.value});var dm={Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6};return{d:dm[o.weekday],m:(+o.hour%24)*60+(+o.minute)}}
+function hm(s){var a=s.split(':');return(+a[0])*60+(+a[1])}
+/* H: {dag(0-6): ['09:00','18:00']} */
+function openState(H){var n=nlNow(),h=H[n.d];if(h&&n.m>=hm(h[0])&&n.m<hm(h[1]))return{open:true,txt:'Nu open tot '+h[1]};for(var k=0;k<8;k++){var dd=(n.d+k)%7,x=H[dd];if(x&&(k>0||n.m<hm(x[0]))){var nm=['zondag','maandag','dinsdag','woensdag','donderdag','vrijdag','zaterdag'][dd];return{open:false,txt:'Gesloten, open '+(k===0?'vandaag':k===1?'morgen':nm)+' om '+x[0]}}}return{open:false,txt:'Gesloten'}}
+
+var K='h';function iso(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+var t=new Date();t.setDate(t.getDate()+28);while(t.getDay()!==1)t.setDate(t.getDate()+1);$('van').value=iso(t);t.setDate(t.getDate()+5);$('tot').value=iso(t);$('van').min=$('tot').min=iso(new Date());
+function eu(x){return '€ '+x.toFixed(2).replace('.',',')}function dt(s){return new Date(s+'T12:00')}function nl(s){return dt(s).toLocaleDateString('nl-NL',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}
+function soort(){$('sl').textContent=K==='h'?'Formaat':'Opvang';$('soort').innerHTML=K==='h'?'<option value="17">Klein, € 17 per nacht</option><option value="18" selected>Middel, € 18 per nacht</option><option value="19">Groot, € 19 per nacht</option>':'<option value="13">In de groep, € 13 per nacht</option><option value="20">Individueel, vanaf € 17,50 per nacht</option>';$('vact').textContent=K==='h'?'Mijn hond is op de brengdag minstens drie weken geleden geënt (cocktail, DHP, kennelhoest)':'Mijn kat is op de brengdag minstens drie weken geleden geënt (niesziekte, kattenziekte)';$('bh').setAttribute('aria-pressed',K==='h');$('bk').setAttribute('aria-pressed',K==='k')}
+var txt='';function calc(){var a=$('van').value,b=$('tot').value,n=+$('n').value,p=+$('soort').value,f='',R=[];$('t2').hidden=!(K==='h'&&n===2);$('kmw').hidden=!$('taxi').checked;
+var N=a&&b?Math.round((dt(b)-dt(a))/864e5):0;if(!a||!b)f='Kies een breng- en haaldag.';else if(N<1)f='De haaldag moet na de brengdag liggen.';else if(dt(a).getDay()===0||dt(b).getDay()===0)f='Op zondag kunt u niet brengen of halen. Kies maandag tot en met zaterdag.';
+$('manen').innerHTML=f?'':new Array(Math.min(N,28)+1).join('<i></i>');$('mail').hidden=$('kop').hidden=!!f;if(f){$('regels').innerHTML='<p class="fout">'+f+'</p>';$('som').textContent='';$('aanb').textContent='';return}
+var nn=N+(N===1?' nacht':' nachten'),s=0;function add(l,v){R.push([l,v]);s+=v}
+if(K==='k'&&p===20){add(nn+(n===2?', 2 katten samen':', individueel'),n===2?N*35:N*20)}else{add(nn+', '+(K==='h'?'hond':'kat'),N*p);if(n===2)add('Tweede '+(K==='h'?'hond':'kat')+', 20% korting',N*(K==='h'?+$('soort2').value:p)*.8)}
+if($('vak').checked)add('Vakantietoeslag',N*n);var v=s;if($('taxi').checked)add('Diertaxi, één rit',15+.5*Math.max(0,+$('km').value||0));
+$('regels').innerHTML=R.map(function(r){return '<div class="r"><span>'+r[0]+'</span><b>'+eu(r[1])+'</b></div>'}).join('');$('som').textContent=eu(s);$('aanb').textContent='De reservering gaat in na betaling van 50% van het verblijf: '+eu(v/2)+'.';
+txt='Aanvraag verblijf\n\nDier: '+(K==='h'?'hond':'kat')+', '+n+'x'+($('dier').value?' ('+$('dier').value+')':'')+'\n'+(K==='h'?'Formaat: ':'Opvang: ')+$('soort').selectedOptions[0].text.split(',')[0]+(K==='h'&&n===2?' en '+$('soort2').selectedOptions[0].text.split(',')[0].toLowerCase():'')+'\nBrengen: '+nl(a)+'\nHalen: '+nl(b)+' ('+nn+')\nSchoolvakantie: '+($('vak').checked?'ja':'nee')+'\nDiertaxi: '+($('taxi').checked?'ja, '+$('km').value+' km':'nee')+'\nEntingen op tijd: '+($('vac').checked?'ja':'nog controleren')+'\nMedicijnen of dieet: '+($('med').value||'geen')+'\nIndicatie: '+eu(s)+'\n\nNaam: '+$('naam').value+'\nTelefoon: '+$('tel').value;
+$('mail').href='mailto:pension@docbreda.nl?subject='+encodeURIComponent('Aanvraag verblijf '+(K==='h'?'hond':'kat')+', '+nn)+'&body='+encodeURIComponent(txt)}
+$('bh').onclick=function(){K='h';soort();calc()};$('bk').onclick=function(){K='k';soort();calc()};$('kop').onclick=function(){copyTxt(this,txt)};document.querySelector('form').addEventListener('input',calc);soort();calc();
+</script></body></html>

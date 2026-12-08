@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Meubelmakerij Olavsson · Meubels op maat in Breda</title><meta name="description" content="Voorbeeldsite: Olav Visser maakt sinds 1988 meubels op maat in Breda. Geef uw maten door en bespreek uw meubel.">
+<!-- PLAN 8 dec 2026. Kleuren: werkbankgroen #1F4A3D, krijt #F1F4F0, beuken #E0A862, rood potlood #CF3A2B, grafiet #1C2321. Type: Young Serif + Work Sans.
+Moment: de werktekening op schaal tekent zichzelf en volgt de maten. Paneel: maten, hout en plek komen compleet binnen via WhatsApp of mail. -->
+<style>@import url('https://fonts.googleapis.com/css2?family=Young+Serif&family=Work+Sans:wght@400;600;700&display=swap');
+:root{--acc:#CF3A2B;--gr:#1F4A3D;--kr:#F1F4F0;--be:#E0A862;--ink:#1C2321}
+html{overflow-x:hidden;scroll-behavior:smooth}
+*{box-sizing:border-box;margin:0;padding:0}
+body{overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit}img{max-width:100%}
+:focus-visible{outline:3px solid var(--acc,#06f);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.pg{position:fixed;top:0;left:0;height:3px;width:0;background:var(--acc,#06f);z-index:90}
+.demo-bar{font-size:.82rem;text-align:center;padding:8px 16px}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i,0)*70ms)}
+.reveal.is-visible{opacity:1;transform:none}
+.tbc{display:inline-block;background:rgba(128,128,128,.16);border-radius:6px;padding:1px 8px;font-size:.82em}
+footer.ft{padding:30px 0;font-size:.85rem;opacity:.75}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+
+body{font:400 17px/1.6 'Work Sans',system-ui,sans-serif;background:var(--kr);color:var(--ink)}h1,h2,h3,.wm{font-family:'Young Serif',Georgia,serif;font-weight:400;line-height:1.05}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:14px;padding-top:20px;padding-bottom:20px}.wm{font-size:1.7rem;text-decoration:none;color:var(--gr)}
+.btn{display:inline-block;font:700 1rem 'Work Sans',sans-serif;background:var(--gr);color:#fff;border:0;border-radius:3px;padding:13px 20px;text-decoration:none;cursor:pointer}.btn.l{background:none;color:var(--gr);box-shadow:inset 0 0 0 2px var(--gr)}
+.kopt{padding:34px 24px 40px}h1{font-size:clamp(2.7rem,8vw,6.8rem);color:var(--gr);max-width:12ch}.kopt p{max-width:44ch;font-size:1.12rem;margin:20px 0 0 auto}
+.plank{background:var(--be);padding:46px 0;position:relative}.teken{display:grid;grid-template-columns:1.3fr .7fr;gap:0;align-items:stretch}.teken>*{min-width:0}
+.vel{background:#fff;padding:18px;background-image:linear-gradient(#dfe8e2 1px,transparent 1px),linear-gradient(90deg,#dfe8e2 1px,transparent 1px);background-size:22px 22px}.vel svg{display:block;width:100%;height:auto;max-height:600px}
+.lijn{fill:none;stroke:var(--ink);stroke-width:2.5;stroke-dasharray:1;animation:trek 1.8s ease both}@keyframes trek{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}.maat{stroke:var(--acc);stroke-width:1.6}.mt{fill:var(--acc);font:700 15px 'Work Sans',sans-serif}
+.form{background:var(--gr);color:#fff;padding:26px;display:grid;gap:13px;align-content:start;margin:-76px 0 -90px;position:relative;z-index:2}.form h2{font-size:1.8rem}
+label{display:block;font-weight:600;font-size:.9rem}input,select,textarea{display:block;width:100%;min-width:0;font:400 16px 'Work Sans',sans-serif;padding:10px;border:0;border-radius:3px;margin-top:4px;background:#fff;color:var(--ink)}.d{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.form .btn{background:var(--be);color:var(--ink)}.form .btn.l{background:none;color:#fff;box-shadow:inset 0 0 0 2px #fff}.ac{display:flex;gap:10px;flex-wrap:wrap}.form small{color:#d3e2da}
+.sec{padding:150px 24px 80px}h2{font-size:clamp(2rem,4.6vw,3.6rem)}.werk{list-style:none;margin-top:30px;columns:2;column-gap:50px}.werk li{break-inside:avoid;border-bottom:2px solid var(--gr)}.werk a{display:flex;justify-content:space-between;align-items:baseline;gap:12px;text-decoration:none;font:400 clamp(1.35rem,2.8vw,2.1rem)/1.2 'Young Serif',serif;padding:14px 0;color:var(--gr);transition:padding .25s}.werk a:hover{padding-left:14px}.werk span{font:600 .85rem 'Work Sans',sans-serif;color:var(--ink)}
+.ov{background:var(--gr);color:#fff;padding:80px 0;clip-path:polygon(0 0,100% 6%,100% 100%,0 94%)}.ov .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:40px;align-items:center}.jr{font:400 clamp(5rem,15vw,11rem)/.9 'Young Serif',serif;color:var(--be)}.ov p{max-width:50ch;margin-top:14px}
+.ct{padding:80px 24px;display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;align-items:end}
+@media(max-width:860px){.teken,.ov .wrap{grid-template-columns:1fr}.form{margin:0 0 -90px}.werk{columns:1}.kopt p{margin-left:0}}
+</style></head><body><div class="pg" id="pg"></div>
+<header class="wrap bar"><a class="wm" href="#top">Olavsson!</a><a class="btn" href="tel:+31610526826">06 105 268 26</a></header>
+<main id="top"><section class="wrap kopt"><h1>Gemaakt op de millimeter.</h1><p>Olav Visser maakt sinds 1988 meubels en interieurs in Breda, voor thuis en voor bedrijven. Vul uw maten in en de werktekening past zich aan.</p></section>
+<section class="plank" id="maat"><div class="wrap teken"><div class="vel"><svg id="sv" viewBox="0 0 640 520" role="img" aria-label="Schets op schaal van uw meubel naast een persoon van 1,75 meter"></svg></div>
+<form class="form" onsubmit="return false"><h2>Uw meubel</h2><label>Wat wordt het?<select id="wat"><option>Boekenkast</option><option>Vitrinekast</option><option>Badkamermeubel</option><option>Tafel</option><option>Kruk</option><option>Iets anders</option></select></label>
+<div class="d"><label>Breed, mm<input type="number" id="b" min="100" max="4000"></label><label>Hoog, mm<input type="number" id="h" min="100" max="3000"></label><label>Diep, mm<input type="number" id="dp" min="50" max="2000"></label></div>
+<label>Hout<select id="hout"><option>Graag advies</option><option>Eiken</option><option>Beuken</option><option>Noten</option><option>Anders</option></select></label><label>Waar komt het te staan?<input id="plek" placeholder="Bijvoorbeeld een nis naast de schouw"></label><label>Uw naam<input id="naam" autocomplete="name"></label>
+<div class="ac"><a class="btn" id="wa" href="#">WhatsApp</a><a class="btn l" id="ml" href="#">Mail</a></div><small>Stuur in WhatsApp een foto van de plek mee. De schets is een hulpmiddel, Olav meet zelf na.</small></form></div></section>
+<section class="sec wrap"><h2 class="reveal">Eerder uit de werkplaats</h2><ul class="werk reveal" id="werk"></ul></section>
+<section class="ov"><div class="wrap"><div class="jr reveal">1988</div><div class="reveal"><h2>Met wat geduld vanzelf antiek</h2><p>Voordat er gezaagd wordt, kijkt Olav waar het hout vandaan komt en of het genoeg heeft kunnen wennen. Zo trekt uw meubel later niet krom.</p></div></div></section>
+<section class="wrap ct"><div><h2>Langs de werkplaats</h2><p style="margin-top:12px">Bastionstraat 13, 4817 LD Breda<br><a href="mailto:info@olavsson.nl">info@olavsson.nl</a><br><a href="https://www.facebook.com/MeubelmakerijOlavsson">Facebook</a></p><p>Bezoektijden: <span class="tbc">nog in te vullen</span></p></div><a class="btn" href="#maat">Geef uw maten door</a></section></main>
+<footer class="ft"><div class="wrap">Voorbeeldsite door Javier Poveda. Dit is niet de officiële website van Olavsson. Houtsoorten in het formulier zijn voorbeelden.</div></footer>
+<script>
+var $=function(i){return document.getElementById(i)};
+var pg=$('pg');addEventListener('scroll',function(){var h=document.documentElement;pg.style.width=(h.scrollTop/Math.max(1,h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('is-visible');io.unobserve(e.target)}})},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(function(el,k){el.style.setProperty('--i',k%4);io.observe(el)});
+function copyTxt(btn,txt,label){var d=function(){btn.textContent='Gekopieerd';setTimeout(function(){btn.textContent=label||'Kopieer'},1800)};if(navigator.clipboard){navigator.clipboard.writeText(txt).then(d,d)}else{var t=document.createElement('textarea');t.value=txt;document.body.appendChild(t);t.select();try{document.execCommand('copy')}catch(e){}document.body.removeChild(t);d()}}
+function nlNow(){var p=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Amsterdam',weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date()),o={};p.forEach(function(x){o[x.type]=x.value});var dm={Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6};return{d:dm[o.weekday],m:(+o.hour%24)*60+(+o.minute)}}
+function hm(s){var a=s.split(':');return(+a[0])*60+(+a[1])}
+/* H: {dag(0-6): ['09:00','18:00']} */
+function openState(H){var n=nlNow(),h=H[n.d];if(h&&n.m>=hm(h[0])&&n.m<hm(h[1]))return{open:true,txt:'Nu open tot '+h[1]};for(var k=0;k<8;k++){var dd=(n.d+k)%7,x=H[dd];if(x&&(k>0||n.m<hm(x[0]))){var nm=['zondag','maandag','dinsdag','woensdag','donderdag','vrijdag','zaterdag'][dd];return{open:false,txt:'Gesloten, open '+(k===0?'vandaag':k===1?'morgen':nm)+' om '+x[0]}}}return{open:false,txt:'Gesloten'}}
+
+$('werk').innerHTML=[['Vitrinekast',1],['Ombouw voor klok',2],['Kruidendroogkast',3],['Kruidensnijplank',4],['Badkamermeubel',5],['Boekencaroussel',6],['Borstelkrukje',7],['Trapkrukjes',10]].map(function(x){return '<li><a href="https://olavsson.nl/opdrachten/view/'+x[1]+'.html">'+x[0]+'<span>Bekijk foto</span></a></li>'}).join('');
+var P={'Boekenkast':[1200,2100,320],'Vitrinekast':[900,1800,400],'Badkamermeubel':[1000,850,480],'Tafel':[2000,750,900],'Kruk':[400,450,350],'Iets anders':[1000,1000,400]};
+function preset(){var p=P[$('wat').value];$('b').value=p[0];$('h').value=p[1];$('dp').value=p[2]}
+function cl(i){var e=$(i);return Math.min(+e.max,Math.max(+e.min,+e.value||+e.min))}
+function draw(anim){var w=$('wat').value,b=cl('b'),h=cl('h'),d=cl('dp'),s=Math.min(400/b,400/Math.max(h,1750)),W=b*s,H=h*s,x=70,y=460,t=y-H,L='',c=function(p){return '<path pathLength="1" class="lijn"'+(anim?'':' style="animation:none"')+' d="'+p+'"/>'};
+var T=w==='Tafel'||w==='Kruk',k=Math.min(W*.12,H*.1,12);
+if(T){L+=c('M'+x+' '+t+'h'+W+'v'+k+'h-'+W+'z')+c('M'+(x+k)+' '+(t+k)+'V'+y+'h'+k+'V'+(t+k))+c('M'+(x+W-k)+' '+(t+k)+'V'+y+'h-'+k+'V'+(t+k))}
+else{L+=c('M'+x+' '+t+'h'+W+'V'+y+'h-'+W+'z');var n=w==='Badkamermeubel'?1:Math.max(1,Math.round(h/360)),i,v=Math.max(1,Math.round(b/(w==='Boekenkast'?800:500)));if(w!=='Iets anders'){for(i=1;i<n;i++)L+=c('M'+x+' '+(t+H*i/n)+'h'+W);for(i=1;i<v;i++)L+=c('M'+(x+W*i/v)+' '+t+'V'+y)}}
+var m=1750*s,px=Math.min(x+W+80,575),r=m*.065;
+L+='<g fill="#1F4A3D" opacity=".22"><circle cx="'+px+'" cy="'+(y-m+r)+'" r="'+r+'"/><rect x="'+(px-m*.11)+'" y="'+(y-m*.85)+'" width="'+m*.22+'" height="'+m*.42+'" rx="'+m*.06+'"/><rect x="'+(px-m*.08)+'" y="'+(y-m*.47)+'" width="'+m*.07+'" height="'+m*.47+'" rx="4"/><rect x="'+(px+m*.01)+'" y="'+(y-m*.47)+'" width="'+m*.07+'" height="'+m*.47+'" rx="4"/></g>';
+L+='<path d="M20 '+y+'H620" stroke="#1C2321" stroke-width="2"/><path class="maat" d="M'+x+' 482h'+W+'M'+x+' 475v14M'+(x+W)+' 475v14M48 '+t+'V'+y+'M41 '+t+'h14M41 '+y+'h14"/><text class="mt" x="'+(x+W/2)+'" y="507" text-anchor="middle">'+b+' mm</text><text class="mt" transform="translate(36 '+(t+H/2)+') rotate(-90)" text-anchor="middle">'+h+' mm</text><text class="mt" x="620" y="24" text-anchor="end">'+d+' mm diep</text>';$('sv').innerHTML=L;
+var m2='Hallo Olav,\n\nIk wil graag een meubel laten maken.\nMeubel: '+w+'\nMaten (b x h x d): '+b+' x '+h+' x '+d+' mm\nHout: '+$('hout').value.toLowerCase()+'\nPlek: '+($('plek').value||'nog te bespreken')+'\n\nGroet, '+$('naam').value;$('wa').href='https://wa.me/31610526826?text='+encodeURIComponent(m2);$('ml').href='mailto:info@olavsson.nl?subject='+encodeURIComponent('Meubel op maat: '+w)+'&body='+encodeURIComponent(m2)}
+$('wat').addEventListener('change',function(){preset();draw(true)});document.querySelector('form').addEventListener('input',function(e){if(e.target.id!=='wat')draw(false)});preset();draw(true);
+</script></body></html>
