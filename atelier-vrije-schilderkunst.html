@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Atelier voor Vrije Schilderkunst · Schilderlessen bij Hans Mutsers in Breda</title><meta name="description" content="Voorbeeldsite: schilderlessen voor beginners en gevorderden bij beeldend kunstenaar Hans Mutsers in Breda, sinds 1987.">
+<!-- PLAN 9 dec 2026. Kleuren: papier #FBFAF6, cadmiumgeel #F2C230, vermiljoen #E0442E, phthalogroen #0F5C4E, ultramarijn grijs #3B4256, inkt #22201C.
+Type: Caprasimo + Karla. Moment: drie penseelstreken in gouache verven zich achter de titel.
+Paneel: kies dinsdag of woensdag en een startdatum, zie de 20 lesochtenden van je blok en de prijs per les; aanvraag oriënterend gesprek via mail of telefoon. -->
+<style>@import url('https://fonts.googleapis.com/css2?family=Caprasimo&family=Karla:wght@400;600;800&display=swap');
+:root{--acc:#E0442E;--pa:#FBFAF6;--ge:#F2C230;--ve:#E0442E;--gr:#0F5C4E;--ul:#3B4256;--ink:#22201C}
+html{overflow-x:hidden;scroll-behavior:smooth}
+*{box-sizing:border-box;margin:0;padding:0}
+body{overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit}img{max-width:100%}
+:focus-visible{outline:3px solid var(--acc,#06f);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.pg{position:fixed;top:0;left:0;height:3px;width:0;background:var(--acc,#06f);z-index:90}
+.demo-bar{font-size:.82rem;text-align:center;padding:8px 16px}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i,0)*70ms)}
+.reveal.is-visible{opacity:1;transform:none}
+.tbc{display:inline-block;background:rgba(128,128,128,.16);border-radius:6px;padding:1px 8px;font-size:.82em}
+footer.ft{padding:30px 0;font-size:.85rem;opacity:.75}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+
+body{font:400 18px/1.6 'Karla',system-ui,sans-serif;background:var(--pa);color:var(--ink)}
+h1,h2,h3,.wm{font-family:'Caprasimo',Georgia,serif;font-weight:400;line-height:1.02}
+.demo-bar{background:var(--gr);color:#e6f0ec}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:14px;padding-top:20px;padding-bottom:20px}.wm{font-size:1.25rem;text-decoration:none;max-width:16ch;line-height:1.1}
+.btn{display:inline-block;font:800 1rem 'Karla',sans-serif;background:var(--ink);color:#fff;border:0;border-radius:4px;padding:13px 20px;text-decoration:none;cursor:pointer}.btn.v{background:var(--ve)}.btn.l{background:none;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.hero{position:relative;padding:50px 24px 110px}
+.streken{position:absolute;inset:0 0 auto 0;height:100%;width:100%;z-index:0;pointer-events:none}
+.streek{fill:none;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;animation:verf 1.3s cubic-bezier(.6,.1,.3,1) forwards;opacity:.92}
+.s2{animation-delay:.45s}.s3{animation-delay:.9s}@keyframes verf{to{stroke-dashoffset:0}}
+.hero .in{position:relative;z-index:1;max-width:1120px;margin:0 auto}
+.hero h1{font-size:clamp(3rem,9vw,7.4rem);max-width:11ch}
+.hero p{max-width:46ch;font-size:1.15rem;margin:26px 0;background:var(--pa);padding:4px 0}
+.feit{display:flex;gap:14px;flex-wrap:wrap;margin-top:8px}.feit span{background:#fff;border:2px solid var(--ink);border-radius:999px;padding:6px 14px;font-weight:600}
+.plan{background:var(--gr);color:#fff;padding:80px 0 90px;clip-path:polygon(0 0,100% 7%,100% 100%,0 100%)}
+.plan h2{font-size:clamp(2.2rem,5vw,3.8rem);color:var(--ge)}.plan .lead{max-width:56ch;margin-top:12px;color:#d6e8e2}
+.pg2{display:grid;grid-template-columns:.9fr 1.1fr;gap:34px;margin-top:40px;align-items:start}
+.box{background:var(--pa);color:var(--ink);border-radius:6px;padding:26px;box-shadow:10px 10px 0 var(--ge)}
+.keus{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0 16px}.keus button{font:800 1.05rem 'Karla',sans-serif;padding:16px 10px;border-radius:6px;border:2px solid var(--ink);background:#fff;cursor:pointer;color:var(--ink)}.keus button[aria-pressed=true]{background:var(--ink);color:#fff}
+.keus small{display:block;font-weight:400}
+label{display:block;font-weight:800;font-size:.92rem;margin-top:12px}input,select,textarea{display:block;width:100%;min-width:0;font:400 16px 'Karla',sans-serif;padding:11px;border:2px solid var(--ink);border-radius:4px;margin-top:4px;background:#fff;color:var(--ink)}
+.som{display:flex;justify-content:space-between;align-items:baseline;border-top:2px solid var(--ink);margin-top:18px;padding-top:14px}.som b{font:400 2.4rem 'Caprasimo',serif;color:var(--ve)}
+.ac{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.kal{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.kal div{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);border-radius:6px;padding:10px 6px;text-align:center;font-size:.92rem;opacity:0;transform:scale(.85);transition:opacity .35s,transform .35s}.kal div.on{opacity:1;transform:none}
+.kal b{display:block;font:400 1.4rem 'Caprasimo',serif;color:var(--ge)}
+.kal div:first-child{background:var(--ge);color:var(--ink);border-color:var(--ge)}.kal div:first-child b{color:var(--ink)}
+.eind{margin-top:14px;color:#d6e8e2;font-size:.95rem}
+.paden{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:-40px;position:relative;z-index:2}
+.pad{padding:40px 34px}.pad.b{background:var(--ge)}.pad.g{background:var(--ul);color:#fff;transform:translateY(40px)}
+.pad h3{font-size:2rem;margin-bottom:10px}
+.sec{padding:110px 0 70px}h2{font-size:clamp(2.2rem,5vw,3.8rem)}
+.jaren{display:grid;grid-template-columns:auto 1fr;gap:12px 30px;margin-top:30px;align-items:baseline}
+.jaren b{font:400 clamp(3rem,8vw,5.6rem)/1 'Caprasimo',serif;color:var(--ve)}.jaren b:nth-of-type(2){color:var(--gr)}
+.ct{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;align-items:end;padding:40px 24px 80px}
+@media(max-width:860px){.pg2,.paden{grid-template-columns:1fr}.pad.g{transform:none}.paden{margin-top:0}}
+@media(max-width:480px){.kal{grid-template-columns:repeat(4,1fr)}.box{padding:20px;box-shadow:6px 6px 0 var(--ge)}.pad{padding:30px 22px}}
+</style></head><body><div class="pg" id="pg"></div>
+<div class="demo-bar">Voorbeeldsite, gemaakt als voorstel. Niet de officiële website van het Atelier voor Vrije Schilderkunst.</div>
+<header class="wrap bar"><a class="wm" href="#top">Atelier voor Vrije Schilderkunst</a><a class="btn" href="tel:+31612918892">06 12918892</a></header>
+<main id="top">
+<section class="hero"><svg class="streken" viewBox="0 0 1200 600" preserveAspectRatio="none" aria-hidden="true">
+<path class="streek" pathLength="1" d="M40 210 C300 170 560 240 900 190" stroke="#F2C230" stroke-width="70"/>
+<path class="streek s2" pathLength="1" d="M180 330 C420 300 700 360 1120 300" stroke="#E0442E" stroke-width="44" opacity=".75"/>
+<path class="streek s3" pathLength="1" d="M700 520 C850 470 1000 520 1180 460" stroke="#0F5C4E" stroke-width="56"/></svg>
+<div class="in"><h1>Leren kijken, dan leren schilderen.</h1><p>Schilderlessen voor beginners en gevorderden bij beeldend kunstenaar Hans Mutsers, in zijn ruime atelier aan de Scheldestraat in Breda. U kunt op elk moment in de lopende cursus instappen.</p>
+<a class="btn v" href="#plan">Plan uw lesochtenden</a><div class="feit" style="margin-top:22px"><span>Dinsdag- of woensdagochtend</span><span>Sinds 1987 les in het atelier</span><span>Materiaal inbegrepen</span></div></div></section>
+
+<section class="plan" id="plan"><div class="wrap"><h2 class="reveal">Twintig ochtenden aan de ezel</h2><p class="lead reveal">Een blok is twintig lessen van 9.30 tot 12.00 uur. U kiest één vaste ochtend per week. Het blok kost € 450,00, inclusief een materiaalpakket met verf, penselen, papier en een handleiding voor het beginnersprogramma.</p>
+<div class="pg2"><div class="box reveal"><h3 style="font-size:1.5rem">Uw ochtend</h3><div class="keus"><button type="button" aria-pressed="true" data-d="2">Dinsdag<small>9.30-12.00</small></button><button type="button" aria-pressed="false" data-d="3">Woensdag<small>9.30-12.00</small></button></div>
+<label>Wanneer wilt u beginnen?<input type="date" id="st"></label><label>Niveau<select id="nv"><option>Beginner</option><option>Gevorderd</option></select></label><label>Uw naam<input id="nm" autocomplete="name"></label>
+<div class="som"><span>Per les, materiaal inbegrepen</span><b>€ 22,50</b></div>
+<div class="ac"><a class="btn v" id="ml" href="#">Gesprek aanvragen per mail</a><a class="btn l" href="tel:+31612918892">Bellen</a></div><p style="font-size:.88rem;margin-top:10px">Eerst een vrijblijvend oriënterend gesprek, dan beslist u.</p></div>
+<div class="reveal"><h3 style="font-size:1.5rem;margin-bottom:12px" id="kt">Uw blok op dinsdag</h3><div class="kal" id="kal"></div><p class="eind" id="eind"></p></div></div></div></section>
+
+<div class="wrap paden"><div class="pad b reveal"><h3>Beginners</h3><p>U werkt eerst met gouache. Olieverf is in het begin om praktische redenen nog niet geschikt. Het lesprogramma volgt de handleiding uit het materiaalpakket.</p></div>
+<div class="pad g reveal"><h3>Gevorderden</h3><p>Werk aan uw eigen schilderijen met begeleiding van Hans. Programma en technieken: <span class="tbc">nog in te vullen</span></p></div></div>
+
+<section class="sec wrap"><h2 class="reveal">Hans Mutsers</h2><div class="jaren reveal"><b>1979</b><p>Sindsdien werkt Hans als beeldend kunstenaar.</p><b>1987</b><p>Sindsdien geeft hij les in zijn eigen atelier, in een ontspannen en enthousiaste sfeer.</p></div>
+<p style="margin-top:26px" class="reveal"><a href="https://www.schilderlessen.nu/index.php?cat=Galerie_Hans_Mutsers&image=categorie%2Fpages%2FGalerie_Hans_Mutsers%2Fgalleries%2FIMG_0380.jpg">Bekijk het werk van Hans</a> · <a href="https://www.schilderlessen.nu/index.php?cat=schilderijen&image=categorie%2Fpages%2Fschilderijen%2Fgalleries%2FIMG_0144.jpeg">Werk van cursisten</a></p></section>
+<section class="wrap ct"><div><h2>Kom kennismaken</h2><p style="margin-top:12px">Scheldestraat 26, 4812 VK Breda<br><a href="mailto:hansmutsers@hetnet.nl">hansmutsers@hetnet.nl</a> · <a href="tel:+31612918892">06 12918892</a></p></div><a class="btn v" href="#plan">Plan uw lesochtenden</a></section></main>
+<footer class="ft"><div class="wrap">Voorbeeldsite door Javier Poveda. Dit is niet de officiële website van het Atelier voor Vrije Schilderkunst. Teksten en prijs komen van schilderlessen.nu (december 2026). De vakanties van het atelier zijn nog niet in de planner verwerkt.</div></footer>
+<script>
+var $=function(i){return document.getElementById(i)};
+var pg=$('pg');addEventListener('scroll',function(){var h=document.documentElement;pg.style.width=(h.scrollTop/Math.max(1,h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('is-visible');io.unobserve(e.target)}})},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(function(el,k){el.style.setProperty('--i',k%4);io.observe(el)});
+function copyTxt(btn,txt,label){var d=function(){btn.textContent='Gekopieerd';setTimeout(function(){btn.textContent=label||'Kopieer'},1800)};if(navigator.clipboard){navigator.clipboard.writeText(txt).then(d,d)}else{var t=document.createElement('textarea');t.value=txt;document.body.appendChild(t);t.select();try{document.execCommand('copy')}catch(e){}document.body.removeChild(t);d()}}
+function nlNow(){var p=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Amsterdam',weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date()),o={};p.forEach(function(x){o[x.type]=x.value});var dm={Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6};return{d:dm[o.weekday],m:(+o.hour%24)*60+(+o.minute)}}
+function hm(s){var a=s.split(':');return(+a[0])*60+(+a[1])}
+/* H: {dag(0-6): ['09:00','18:00']} */
+function openState(H){var n=nlNow(),h=H[n.d];if(h&&n.m>=hm(h[0])&&n.m<hm(h[1]))return{open:true,txt:'Nu open tot '+h[1]};for(var k=0;k<8;k++){var dd=(n.d+k)%7,x=H[dd];if(x&&(k>0||n.m<hm(x[0]))){var nm=['zondag','maandag','dinsdag','woensdag','donderdag','vrijdag','zaterdag'][dd];return{open:false,txt:'Gesloten, open '+(k===0?'vandaag':k===1?'morgen':nm)+' om '+x[0]}}}return{open:false,txt:'Gesloten'}}
+
+var dag=2,M=['jan','feb','mrt','apr','mei','jun','jul','aug','sep','okt','nov','dec'];
+function iso(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+(function(){var d=new Date();d.setDate(d.getDate()+7);$('st').value=iso(d);$('st').min=iso(new Date())})();
+function plan(){var s=new Date(($('st').value||iso(new Date()))+'T12:00:00');while(s.getDay()!==dag)s.setDate(s.getDate()+1);var L=[],d=new Date(s),i;for(i=0;i<20;i++){L.push(new Date(d));d.setDate(d.getDate()+7)}
+var nm=dag===2?'dinsdag':'woensdag';$('kt').textContent='Uw blok op '+nm;
+$('kal').innerHTML=L.map(function(x,k){return '<div><b>'+x.getDate()+'</b>'+M[x.getMonth()]+(k===0||x.getMonth()===0&&L[k-1].getMonth()===11?' '+x.getFullYear():'')+'</div>'}).join('');
+[].forEach.call($('kal').children,function(el,k){setTimeout(function(){el.classList.add('on')},k*45)});
+var e=L[19];$('eind').textContent='Eerste les '+nm+' '+L[0].getDate()+' '+M[L[0].getMonth()]+', twintigste les rond '+e.getDate()+' '+M[e.getMonth()]+' '+e.getFullYear()+'. Indicatie: vakanties van het atelier zijn nog niet meegerekend.';
+var t='Beste Hans,\n\nIk wil graag een oriënterend gesprek over schilderles.\nOchtend: '+nm+' 9.30-12.00\nBeginnen vanaf: '+L[0].getDate()+' '+M[L[0].getMonth()]+' '+L[0].getFullYear()+'\nNiveau: '+$('nv').value+'\n\nMet vriendelijke groet,\n'+$('nm').value;
+$('ml').href='mailto:hansmutsers@hetnet.nl?subject='+encodeURIComponent('Schilderles op '+nm+'ochtend')+'&body='+encodeURIComponent(t)}
+document.querySelectorAll('.keus button').forEach(function(b){b.addEventListener('click',function(){document.querySelectorAll('.keus button').forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');dag=+b.dataset.d;plan()})});
+['st','nv','nm'].forEach(function(i){$(i).addEventListener('input',plan)});plan();
+</script></body></html>

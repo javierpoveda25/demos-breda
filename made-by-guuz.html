@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>made by: GUUZ · Keramiekatelier in Breda</title><meta name="description" content="Voorbeeldsite: het keramiekatelier van Guusje Beeftink in Breda. Cursus pottenbakken, ouder-kindworkshop en wachtlijst.">
+<!-- PLAN 9 dec 2026. Kleuren: porselein #F7F6F1, kobaltglazuur #233C8F, celadon #A9CBB7, okerglazuur #E2B23A, kleigrijs #8A8279, inkt #1B1D26.
+Type: Bagel Fat One + Figtree. Moment: een pot wordt gedraaid op de schijf (profiel tekent zich, ringen draaien).
+Panelen: (1) cursus: strippenkaart met prijs per les en moment, en omdat de cursus vol is gaat het bericht als wachtlijstaanmelding met voorkeur;
+(2) ouder-kindworkshop: kies datum en aantal, ziet totaal (max 4), bericht via WhatsApp of mail. -->
+<style>@import url('https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Figtree:wght@400;600;800&display=swap');
+:root{--acc:#233C8F;--po:#F7F6F1;--ko:#233C8F;--ce:#A9CBB7;--ok:#E2B23A;--kl:#8A8279;--ink:#1B1D26}
+html{overflow-x:hidden;scroll-behavior:smooth}
+*{box-sizing:border-box;margin:0;padding:0}
+body{overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit}img{max-width:100%}
+:focus-visible{outline:3px solid var(--acc,#06f);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.pg{position:fixed;top:0;left:0;height:3px;width:0;background:var(--acc,#06f);z-index:90}
+.demo-bar{font-size:.82rem;text-align:center;padding:8px 16px}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i,0)*70ms)}
+.reveal.is-visible{opacity:1;transform:none}
+.tbc{display:inline-block;background:rgba(128,128,128,.16);border-radius:6px;padding:1px 8px;font-size:.82em}
+footer.ft{padding:30px 0;font-size:.85rem;opacity:.75}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+
+body{font:400 17px/1.6 'Figtree',system-ui,sans-serif;background:var(--po);color:var(--ink)}
+h1,h2,h3,.wm{font-family:'Bagel Fat One',Georgia,serif;font-weight:400;line-height:1}
+.demo-bar{background:var(--ink);color:#e9e7e0}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:14px;padding-top:18px;padding-bottom:18px}.wm{font-size:1.5rem;text-decoration:none;color:var(--ko)}
+.nav{display:flex;gap:18px;align-items:center;font-weight:600}.nav a{text-decoration:none}.nav a:hover{color:var(--ko)}
+.btn{display:inline-block;font:800 1rem 'Figtree',sans-serif;background:var(--ko);color:#fff;border:0;border-radius:999px;padding:13px 22px;text-decoration:none;cursor:pointer;transition:transform .2s}.btn:hover{transform:translateY(-2px)}.btn.l{background:none;color:var(--ko);box-shadow:inset 0 0 0 2px var(--ko)}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center;padding-top:30px;padding-bottom:60px}
+.hero h1{font-size:clamp(2.8rem,7.4vw,6rem);color:var(--ko)}.hero p{max-width:44ch;margin:22px 0 26px;font-size:1.12rem}
+.schijf{position:relative;aspect-ratio:1;max-width:460px;width:100%;justify-self:center}
+.schijf svg{width:100%;height:100%;display:block}
+.ring ellipse{animation:draai 1.6s linear infinite}@keyframes draai{to{stroke-dashoffset:-140}}
+.prof{fill:none;stroke:var(--ink);stroke-width:5;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;animation:trek 2.6s .3s cubic-bezier(.5,.1,.2,1) forwards}@keyframes trek{to{stroke-dashoffset:0}}
+.vul{opacity:0;animation:in 1s 2.4s forwards}@keyframes in{to{opacity:1}}
+.band{background:var(--ko);color:var(--po);overflow:hidden;padding:16px 0;transform:rotate(-2deg);margin:0 -20px}
+.mq{display:flex;gap:48px;white-space:nowrap;animation:mq 26s linear infinite;font:400 1.6rem 'Bagel Fat One',serif}@keyframes mq{to{transform:translateX(-50%)}}
+.sec{padding:90px 0}h2{font-size:clamp(2.1rem,5vw,3.6rem);color:var(--ko)}.lead{max-width:56ch;margin-top:14px}
+.cur{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:40px;border-radius:28px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(35,60,143,.45)}
+.cur .kl{background:#fff;padding:32px}.cur .kr{background:var(--ce);padding:32px;position:relative}
+.opt{display:grid;gap:10px;margin:14px 0 22px}
+.opt label{display:flex;justify-content:space-between;gap:10px;align-items:center;border:2px solid #dcd9d0;border-radius:16px;padding:12px 16px;cursor:pointer;font-weight:600;transition:border-color .2s,background .2s}
+.opt input{position:absolute;opacity:0;pointer-events:none}.opt label:has(input:checked){border-color:var(--ko);background:#eef1fb}.opt label:has(input:focus-visible){outline:3px solid var(--ko);outline-offset:2px}
+.opt b{white-space:nowrap}.opt small{font-weight:400;color:#5b5750}
+.prijs{font:400 3.4rem/1 'Bagel Fat One',serif;color:var(--ko)}.per{font-weight:600}
+.vol{display:inline-block;background:var(--ok);border-radius:999px;padding:4px 12px;font-weight:800;font-size:.9rem;margin-bottom:12px}
+label.f{display:block;font-weight:600;font-size:.92rem;margin-top:12px}input.t,select,textarea{display:block;width:100%;min-width:0;font:400 16px 'Figtree',sans-serif;padding:11px 12px;border:2px solid #dcd9d0;border-radius:12px;margin-top:4px;background:#fff;color:var(--ink)}
+.ac{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.ws{display:grid;grid-template-columns:.8fr 1.2fr;gap:40px;align-items:start;margin-top:36px}
+.data{display:grid;gap:10px}.data button{font:600 1rem 'Figtree',sans-serif;text-align:left;background:#fff;border:2px solid #dcd9d0;border-radius:16px;padding:14px 18px;cursor:pointer;display:flex;justify-content:space-between;color:var(--ink)}.data button[aria-pressed=true]{border-color:var(--ko);background:var(--ko);color:#fff}
+.tel{display:flex;align-items:center;gap:12px;justify-content:space-between;padding:12px 0;border-bottom:1px dashed #cfcac0}.tel b{font-size:1.05rem}.st{display:flex;align-items:center;gap:10px}.st button{width:40px;height:40px;border-radius:50%;border:2px solid var(--ko);background:#fff;color:var(--ko);font:800 1.2rem 'Figtree';cursor:pointer}.st output{min-width:1.4em;text-align:center;font-weight:800;font-size:1.2rem}
+.tot{display:flex;justify-content:space-between;align-items:baseline;margin-top:16px}.tot .prijs{font-size:2.6rem}
+.kaart{background:#fff;border-radius:28px;padding:28px;box-shadow:0 20px 50px -30px rgba(27,29,38,.4)}
+.wk{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:34px}
+.wk div{background:#fff;border-radius:22px;padding:22px;border-top:8px solid var(--ce)}.wk div:nth-child(2){border-color:var(--ok);transform:translateY(24px)}.wk div:nth-child(3){border-color:var(--ko)}.wk div:nth-child(4){border-color:var(--kl);transform:translateY(24px)}
+.wk h3{font-size:1.35rem;color:var(--ko);margin-bottom:6px}
+.over{background:var(--ink);color:var(--po);padding:100px 0;clip-path:polygon(0 5%,100% 0,100% 95%,0 100%)}
+.over .wrap{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}.over h2{color:var(--ce)}.big{font:400 clamp(4rem,12vw,9rem)/.9 'Bagel Fat One',serif;color:var(--ok)}
+.ct{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;align-items:end;padding:80px 24px}
+@media(max-width:860px){.hero,.cur,.ws,.over .wrap{grid-template-columns:1fr}.wk{grid-template-columns:1fr 1fr}.nav a:not(.btn){display:none}.schijf{max-width:340px}}
+@media(max-width:480px){.wk{grid-template-columns:1fr}.wk div{transform:none!important}.cur .kl,.cur .kr,.kaart{padding:22px}}
+</style></head><body><div class="pg" id="pg"></div>
+<div class="demo-bar">Voorbeeldsite, gemaakt als voorstel. Niet de officiële website van made by: GUUZ.</div>
+<header class="wrap bar"><a class="wm" href="#top">made by: GUUZ</a><nav class="nav"><a href="#cursus">Cursus</a><a href="#workshop">Workshop</a><a href="#atelier">Atelier</a><a class="btn" href="tel:+31610585177">06 10585177</a></nav></header>
+<main id="top">
+<section class="wrap hero"><div><h1>Klei aan je handen, elke week.</h1><p>Het keramiekatelier van Guusje Beeftink aan de van Schootenstraat in Breda. Leer draaien, gipsmallen maken en decoreren in lessen van drie uur, of kom een middag met je kind aan de schijf.</p><a class="btn" href="#cursus">Bekijk de cursus</a> <a class="btn l" href="#workshop">Ouder-kindworkshop</a></div>
+<div class="schijf"><svg viewBox="0 0 460 460" role="img" aria-label="Een pot die op de draaischijf wordt gedraaid">
+<ellipse cx="230" cy="392" rx="190" ry="36" fill="#8A8279" opacity=".35"/><ellipse cx="230" cy="380" rx="190" ry="36" fill="#A9CBB7"/>
+<g class="ring" opacity=".45" fill="none" stroke="#1B1D26" stroke-width="2"><ellipse cx="230" cy="380" rx="150" ry="28" stroke-dasharray="40 30"/><ellipse cx="230" cy="380" rx="100" ry="19" stroke-dasharray="25 20"/></g>
+<path class="vul" d="M168 380 C150 330 132 280 150 230 C164 192 196 176 200 140 L260 140 C264 176 296 192 310 230 C328 280 310 330 292 380 Z" fill="#233C8F"/>
+<path class="vul" d="M150 262 C200 280 260 280 310 262" stroke="#E2B23A" stroke-width="10" fill="none"/>
+<path class="prof" pathLength="1" d="M168 380 C150 330 132 280 150 230 C164 192 196 176 200 140 M292 380 C310 330 328 280 310 230 C296 192 264 176 260 140"/>
+<ellipse class="vul" cx="230" cy="140" rx="30" ry="7" fill="#1B1D26"/></svg></div></section>
+<div class="band" aria-hidden="true"><div class="mq"><span>Pottenbakken · Gipsmallen · Decoreren · kleiPRINT · Porselein draaien · Ouder-kind · Kinderfeest ·</span><span>Pottenbakken · Gipsmallen · Decoreren · kleiPRINT · Porselein draaien · Ouder-kind · Kinderfeest ·</span></div></div>
+
+<section class="sec wrap" id="cursus"><h2 class="reveal">keramiekLAB voor volwassenen</h2><p class="lead reveal">Elke strip is één les van drie uur, inclusief materialen en thee of koffie. Beginners krijgen eerst vijf lessen basis, gevorderden kiezen uit zes thema's. Neem een oude handdoek mee.</p>
+<div class="cur reveal"><div class="kl"><span class="vol">De cursus zit op dit moment vol</span><h3 style="font-size:1.5rem">1. Kies je kaart</h3><div class="opt" id="kaart">
+<label><span><input type="radio" name="k" value="0" checked>Proefles<br><small>Krijg je terug als korting bij je eerste kaart</small></span><b>€ 37,50</b></label>
+<label><span><input type="radio" name="k" value="1">5-strippenkaart<br><small>6 maanden geldig na de eerste les</small></span><b>€ 182,50</b></label>
+<label><span><input type="radio" name="k" value="2">10-strippenkaart<br><small>6 maanden geldig na de eerste les</small></span><b>€ 355,00</b></label></div>
+<h3 style="font-size:1.5rem">2. Wanneer past het?</h3><div class="opt" id="moment">
+<label><span><input type="checkbox" value="maandag 19.00-22.00" checked>Maandagavond</span><small>19.00-22.00</small></label>
+<label><span><input type="checkbox" value="vrijdag 13.30-16.30">Vrijdagmiddag</span><small>13.30-16.30</small></label>
+<label><span><input type="checkbox" value="zaterdag 9.30-12.30">Zaterdagochtend</span><small>9.30-12.30</small></label></div></div>
+<div class="kr"><p class="per" id="perl">Per les van 3 uur</p><div class="prijs" id="pp">€ 37,50</div><p id="pkort" style="margin-top:8px">Eén proefles. Bevalt het, dan gaat € 37,50 van je eerste kaart af.</p>
+<h3 style="font-size:1.5rem;margin-top:22px">3. Zet je op de wachtlijst</h3><label class="f">Naam<input class="t" id="cn" autocomplete="name"></label><label class="f">Ervaring<select id="cv"><option>Beginner, nog nooit met klei gewerkt</option><option>Gevorderd, ik heb al ervaring met klei</option></select></label>
+<div class="ac"><a class="btn" id="cwa" href="#">Via WhatsApp</a><a class="btn l" id="cml" href="#">Via mail</a></div><p style="font-size:.88rem;margin-top:12px">Komt er een plek vrij, dan krijg je een uitnodiging voor een proefles. Guusje reageert op maandag of donderdag.</p></div></div></section>
+
+<section class="sec wrap" id="workshop" style="padding-top:20px"><h2 class="reveal">Ouder-kindworkshop</h2><p class="lead reveal">Samen aan de draaischijf: centreren, een bodem maken en de wanden optrekken, daarna beschilderen met kleiverf. Guusje glazuurt en stookt alles; na ongeveer zes weken haal je het op, of het wordt verzonden voor € 8,95. Voor een volwassene met een kind van 8 tot en met 16 jaar, van 14.00 tot 16.30 uur, maximaal vier deelnemers.</p>
+<div class="ws"><div class="data reveal" id="dat"><button type="button" aria-pressed="true" data-d="zaterdag 23 januari 2027">23 januari 2027<span>14.00</span></button><button type="button" aria-pressed="false" data-d="zaterdag 27 februari 2027">27 februari 2027<span>14.00</span></button><button type="button" aria-pressed="false" data-d="zaterdag 20 maart 2027">20 maart 2027<span>14.00</span></button></div>
+<div class="kaart reveal"><div class="tel"><div><b>Volwassenen</b><br><small>€ 51,50 per persoon</small></div><div class="st"><button type="button" data-t="v" data-s="-1" aria-label="Volwassene minder">-</button><output id="nv">1</output><button type="button" data-t="v" data-s="1" aria-label="Volwassene meer">+</button></div></div>
+<div class="tel"><div><b>Kinderen (8-16)</b><br><small>€ 46,50 per kind</small></div><div class="st"><button type="button" data-t="k" data-s="-1" aria-label="Kind minder">-</button><output id="nk">1</output><button type="button" data-t="k" data-s="1" aria-label="Kind meer">+</button></div></div>
+<p id="max" style="font-size:.88rem;margin-top:8px">Nog plek voor 2 deelnemers in deze groep van maximaal 4.</p>
+<div class="tot"><span class="per">Totaal</span><span class="prijs" id="wt">€ 98,00</span></div>
+<div class="ac"><a class="btn" id="wwa" href="#">Aanmelden via WhatsApp</a><a class="btn l" id="wml" href="#">Via mail</a></div><p style="font-size:.85rem;margin-top:10px">Data en prijzen van de huidige site. De aanmelding is definitief na bevestiging van Guusje.</p></div></div></section>
+
+<section class="sec wrap" style="padding-top:30px"><h2 class="reveal">Meer met klei</h2><div class="wk">
+<div class="reveal"><h3>kleiPRINT</h3><p>Workshop. Inhoud en data: <span class="tbc">nog in te vullen</span></p></div>
+<div class="reveal"><h3>Porselein draaien</h3><p>Workshop. Inhoud en data: <span class="tbc">nog in te vullen</span></p></div>
+<div class="reveal"><h3>Kinderfeest</h3><p>Een feestje in het atelier. Details: <span class="tbc">nog in te vullen</span></p></div>
+<div class="reveal"><h3>Shop</h3><p>Keramiek van Guusje zelf, te koop in de webshop.</p></div></div></section>
+
+<section class="over" id="atelier"><div class="wrap"><div class="big reveal">17</div><div class="reveal"><h2>Op m'n 17e verslingerd</h2><p style="margin-top:14px">Zo begon Guusje met pottenbakken. Ze studeerde Industrieel Product Ontwerp en Ambachtelijke Keramische Technieken, en werkt nu in haar eigen atelier aan de van Schootenstraat 23a.</p></div></div></section>
+<section class="wrap ct"><div><h2>Langskomen of vragen?</h2><p style="margin-top:12px">van Schootenstraat 23a, 4835 CJ Breda<br><a href="mailto:info@madebyguuz.com">info@madebyguuz.com</a> · <a href="tel:+31610585177">06 10585177</a><br><a href="https://www.instagram.com/madebyguuz/">Instagram</a> · <a href="https://www.facebook.com/madebyguuz/">Facebook</a></p></div><a class="btn" href="#cursus">Op de wachtlijst</a></section></main>
+<footer class="ft"><div class="wrap">Voorbeeldsite door Javier Poveda. Dit is niet de officiële website van made by: GUUZ. Teksten, prijzen en data komen van madebyguuz.com (december 2026).</div></footer>
+<script>
+var $=function(i){return document.getElementById(i)};
+var pg=$('pg');addEventListener('scroll',function(){var h=document.documentElement;pg.style.width=(h.scrollTop/Math.max(1,h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('is-visible');io.unobserve(e.target)}})},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(function(el,k){el.style.setProperty('--i',k%4);io.observe(el)});
+function copyTxt(btn,txt,label){var d=function(){btn.textContent='Gekopieerd';setTimeout(function(){btn.textContent=label||'Kopieer'},1800)};if(navigator.clipboard){navigator.clipboard.writeText(txt).then(d,d)}else{var t=document.createElement('textarea');t.value=txt;document.body.appendChild(t);t.select();try{document.execCommand('copy')}catch(e){}document.body.removeChild(t);d()}}
+function nlNow(){var p=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Amsterdam',weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date()),o={};p.forEach(function(x){o[x.type]=x.value});var dm={Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6};return{d:dm[o.weekday],m:(+o.hour%24)*60+(+o.minute)}}
+function hm(s){var a=s.split(':');return(+a[0])*60+(+a[1])}
+/* H: {dag(0-6): ['09:00','18:00']} */
+function openState(H){var n=nlNow(),h=H[n.d];if(h&&n.m>=hm(h[0])&&n.m<hm(h[1]))return{open:true,txt:'Nu open tot '+h[1]};for(var k=0;k<8;k++){var dd=(n.d+k)%7,x=H[dd];if(x&&(k>0||n.m<hm(x[0]))){var nm=['zondag','maandag','dinsdag','woensdag','donderdag','vrijdag','zaterdag'][dd];return{open:false,txt:'Gesloten, open '+(k===0?'vandaag':k===1?'morgen':nm)+' om '+x[0]}}}return{open:false,txt:'Gesloten'}}
+
+var E='info@madebyguuz.com',W='31610585177',K=[[37.5,1,'Proefles'],[182.5,5,'5-strippenkaart'],[355,10,'10-strippenkaart']];
+function eur(n){return '€ '+n.toFixed(2).replace('.',',')}
+function cur(){var k=K[+document.querySelector('#kaart input:checked').value],m=[].map.call(document.querySelectorAll('#moment input:checked'),function(i){return i.value});
+$('pp').textContent=eur(k[0]/k[1]);$('perl').textContent=k[1]>1?'Per les van 3 uur ('+eur(k[0])+' totaal)':'Per les van 3 uur';
+$('pkort').textContent=k[1]>1?'Met je proefles erbij betaal je voor de kaart nog '+eur(k[0]-37.5)+'.':'Eén proefles. Bevalt het, dan gaat € 37,50 van je eerste kaart af.';
+var t='Hoi Guusje,\n\nIk wil graag op de wachtlijst voor de cursus pottenbakken.\nKaart: '+k[2]+'\nMomenten die passen: '+(m.join(', ')||'nog niet bekend')+'\nErvaring: '+$('cv').value.split(',')[0]+'\n\nGroet, '+$('cn').value;
+$('cwa').href='https://wa.me/'+W+'?text='+encodeURIComponent(t);$('cml').href='mailto:'+E+'?subject='+encodeURIComponent('Wachtlijst cursus pottenbakken')+'&body='+encodeURIComponent(t)}
+document.getElementById('cursus').addEventListener('input',cur);document.getElementById('cursus').addEventListener('change',cur);cur();
+var n={v:1,k:1},D='zaterdag 23 januari 2027';
+function ws(){var tot=n.v*51.5+n.k*46.5;$('nv').textContent=n.v;$('nk').textContent=n.k;$('wt').textContent=eur(tot);var r=4-n.v-n.k;$('max').textContent=r?'Nog plek voor '+r+' deelnemer'+(r>1?'s':'')+' in deze groep van maximaal 4.':'De groep is met jullie vol (maximaal 4).';
+var t='Hoi Guusje,\n\nWe willen ons aanmelden voor de ouder-kindworkshop op '+D.replace('zaterdag ','')+'.\nVolwassenen: '+n.v+'\nKinderen (8-16): '+n.k+'\nTotaal volgens de site: '+eur(tot)+'\n\nGroet,';$('wwa').href='https://wa.me/'+W+'?text='+encodeURIComponent(t);$('wml').href='mailto:'+E+'?subject='+encodeURIComponent('Ouder-kindworkshop '+D.replace('zaterdag ',''))+'&body='+encodeURIComponent(t)}
+document.querySelectorAll('.st button').forEach(function(b){b.addEventListener('click',function(){var t=b.dataset.t,s=+b.dataset.s,nw=n[t]+s;if(nw<(t==='v'?1:1)||n.v+n.k+s>4)return;n[t]=nw;ws()})});
+document.querySelectorAll('#dat button').forEach(function(b){b.addEventListener('click',function(){document.querySelectorAll('#dat button').forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');D=b.dataset.d;ws()})});ws();
+</script></body></html>
