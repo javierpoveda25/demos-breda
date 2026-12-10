@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Artstudio23 · Fotostudio Hans van Nunen, Breda</title><meta name="description" content="Voorbeeldsite: profielfoto's, portret, zwangerschap en familie, events en fotolessen in het Backer &amp; Rueb gebouw in Breda. Bereken uw prijs en plan een shoot.">
+<!-- PLAN 10 dec 2026. Kleuren: doka-rood #B3261E, amber #E8A33D, papier #F7F3EA, zilver #D9D6CF, nacht #1B1A1F, staal #3C5A73.
+Type: Instrument Serif + Space Grotesk. Moment: een 'afdruk' die in de hero ontwikkelt onder rood doka-licht, met lopende belichtingsteller.
+Paneel: prijswijzer met de echte tarieven (profielfoto per stuk of set van 10, locatie, afkoop rechten; particulier pakket; masterclass) -> bericht via WhatsApp of mail. Contactstrook als filmstrip; overlap van de afdruk over de sectiegrens. -->
+<style>@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@400;500;700&display=swap');
+:root{--acc:#E8A33D;--dr:#B3261E;--am:#E8A33D;--pa:#F7F3EA;--zi:#D9D6CF;--na:#1B1A1F;--st:#3C5A73}
+html{overflow-x:hidden;scroll-behavior:smooth}
+*{box-sizing:border-box;margin:0;padding:0}
+body{overflow-x:hidden;-webkit-font-smoothing:antialiased;font:400 17px/1.6 'Space Grotesk',system-ui,sans-serif;background:var(--pa);color:var(--na)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1140px;margin:0 auto;padding:0 24px}
+.pg{position:fixed;top:0;left:0;height:3px;width:0;background:var(--dr);z-index:90}
+.demo-bar{font-size:.82rem;text-align:center;padding:8px 16px;background:#000;color:#bbb}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i,0)*70ms)}
+.reveal.is-visible{opacity:1;transform:none}
+.tbc{display:inline-block;background:rgba(128,128,128,.18);border-radius:6px;padding:1px 8px;font-size:.82em}
+h1,h2,h3,.wm{font-family:'Instrument Serif',Georgia,serif;font-weight:400;line-height:.98}
+.doka{background:radial-gradient(ellipse 70% 80% at 70% 30%,#3a1412,var(--na) 70%);color:var(--pa);padding-bottom:40px}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:14px;padding-top:20px;padding-bottom:20px}.wm{font-size:1.7rem;text-decoration:none}
+.btn{display:inline-block;font:700 1rem 'Space Grotesk',sans-serif;background:var(--am);color:var(--na);border:0;border-radius:2px;padding:13px 22px;text-decoration:none;cursor:pointer;transition:background .2s}.btn:hover{background:#f3bd66}
+.btn.l{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;padding-top:30px}
+.hero h1{font-size:clamp(3.2rem,8vw,6.6rem)}.hero h1 i{color:var(--am)}
+.hero p{max-width:46ch;margin:22px 0 28px;color:#d8d2cc;font-size:1.1rem}
+.ac{display:flex;gap:12px;flex-wrap:wrap}
+.print{position:relative;background:#fff;padding:16px 16px 54px;transform:rotate(2deg);box-shadow:0 40px 70px -30px #000;margin-bottom:-110px;z-index:2}
+.print svg{display:block;width:100%;aspect-ratio:4/5;background:#fff}
+.print .cap{position:absolute;bottom:14px;left:16px;right:16px;display:flex;justify-content:space-between;color:#333;font-size:.85rem;font-variant-numeric:tabular-nums}
+#beeld{filter:contrast(0) brightness(2.2);transition:none}
+.dien{padding-top:160px;padding-bottom:80px}
+h2{font-size:clamp(2.6rem,6vw,4.6rem)}.lead{max-width:58ch;margin-top:12px}
+.dl{display:grid;grid-template-columns:repeat(12,1fr);gap:14px;margin-top:36px}
+.dl article{padding:26px;border:1.5px solid var(--na);background:#fff}
+.dl article:nth-child(1){grid-column:span 7;background:var(--st);color:var(--pa);border-color:var(--st)}
+.dl article:nth-child(2){grid-column:span 5}.dl article:nth-child(3){grid-column:span 4}.dl article:nth-child(4){grid-column:span 4}
+.dl article:nth-child(5){grid-column:span 4;background:var(--dr);color:var(--pa);border-color:var(--dr)}
+.dl h3{font-size:2rem;margin-bottom:8px}
+.wz{background:var(--na);color:var(--pa);padding:90px 0}
+.wz h2 i{color:var(--am)}
+.tabs{display:flex;gap:0;margin-top:30px;border:1.5px solid var(--zi);width:max-content;max-width:100%;flex-wrap:wrap}
+.tabs button{font:700 .98rem 'Space Grotesk',sans-serif;background:none;color:var(--pa);border:0;padding:12px 18px;cursor:pointer}.tabs button[aria-selected=true]{background:var(--am);color:var(--na)}
+.pn{display:grid;grid-template-columns:1.1fr .9fr;gap:0;margin-top:16px;border:1.5px solid var(--zi)}
+.pn .kl{padding:28px}.pn .kr{padding:28px;background:#26242b;display:flex;flex-direction:column;gap:6px}
+.q{font-weight:700;font-size:.93rem;margin-top:16px}
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.seg button{font:500 .95rem 'Space Grotesk',sans-serif;border:1.5px solid var(--zi);background:none;color:var(--pa);padding:9px 14px;cursor:pointer}.seg button[aria-pressed=true]{background:var(--pa);color:var(--na)}
+input[type=range]{width:100%;accent-color:var(--am);margin-top:8px}
+label{display:block;font-weight:700;font-size:.93rem;margin-top:16px}input:not([type=range]){display:block;width:100%;min-width:0;font:400 16px 'Space Grotesk',sans-serif;padding:11px;border:1.5px solid var(--zi);margin-top:4px;background:var(--pa);color:var(--na)}
+.big{font:400 clamp(3rem,7vw,4.6rem)/1 'Instrument Serif',serif;color:var(--am)}.big small{font:500 1rem 'Space Grotesk',sans-serif;color:var(--zi)}
+.kr p{color:#cfc9c2}.tip{border-left:3px solid var(--dr);padding-left:12px}.kr .ac{margin-top:auto;padding-top:14px}
+.hans{display:grid;grid-template-columns:.8fr 1.2fr;gap:50px;padding:90px 24px}
+.quote{font:italic 400 clamp(2rem,4.4vw,3.3rem)/1.05 'Instrument Serif',serif;color:var(--dr)}
+.hans ul{list-style:none;margin-top:14px}.hans li{padding:10px 0;border-bottom:1px solid var(--zi)}
+.strip{background:#000;color:var(--pa);padding:22px 0;position:relative}
+.strip::before,.strip::after{content:'';position:absolute;left:0;right:0;height:10px;background:repeating-linear-gradient(90deg,transparent 0 14px,#3a3a3a 14px 26px)}.strip::before{top:4px}.strip::after{bottom:4px}
+.strip .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;padding-top:14px;padding-bottom:14px}
+.ct{padding:70px 0}.ct .wrap{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap}
+footer.ft{padding:30px 0;font-size:.85rem;background:var(--na);color:#bbb}
+@media(max-width:880px){.hero,.pn,.hans{grid-template-columns:1fr}.print{max-width:360px;margin:0 auto -90px}.dl article:nth-child(n){grid-column:span 12}}
+@media(max-width:480px){.pn .kl,.pn .kr{padding:20px}.tabs{width:100%}.tabs button{flex:1;padding:12px 8px}.dien{padding-top:130px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}#beeld{filter:none!important}}
+</style></head><body><div class="pg" id="pg"></div>
+<div class="demo-bar">Voorbeeldsite, gemaakt als voorstel. Niet de officiële website van Artstudio23.</div>
+<div class="doka"><header class="wrap bar"><a class="wm" href="#top">Artstudio23</a><a class="btn l" href="tel:+31650578372">06 50578372</a></header>
+<section class="wrap hero" id="top"><div><h1>Eigenzinnige beelden van <i>uw verhaal.</i></h1><p>Fotograaf Hans van Nunen fotografeert zakelijk, particulier en op events, en geeft fotolessen. In zijn studio in het Backer &amp; Rueb gebouw, bij u thuis of op locatie. Ook 's avonds en in het weekend.</p>
+<div class="ac"><a class="btn" href="#prijs">Bereken uw prijs</a><a class="btn l" href="#diensten">Wat Hans doet</a></div></div>
+<figure class="print" aria-hidden="true"><svg viewBox="0 0 400 500" id="beeld"><defs><radialGradient id="lg" cx="35%" cy="25%" r="80%"><stop offset="0" stop-color="#e9e4dc"/><stop offset=".6" stop-color="#8d8880"/><stop offset="1" stop-color="#2a282c"/></radialGradient><linearGradient id="hd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#cfc7bb"/><stop offset="1" stop-color="#3a3638"/></linearGradient></defs>
+<rect width="400" height="500" fill="url(#lg)"/><path d="M40 500 C60 380 120 340 200 330 C280 340 340 380 360 500Z" fill="#1d1b20"/><ellipse cx="200" cy="230" rx="78" ry="98" fill="url(#hd)"/><path d="M122 220 C120 140 170 112 210 115 C262 118 286 160 280 222 C268 175 238 160 200 162 C160 164 134 185 122 220Z" fill="#1d1b20"/><path d="M200 330 L182 362 L200 352 L218 362Z" fill="#B3261E"/></svg>
+<figcaption class="cap"><span id="sec">ontwikkelen 0 s</span><span>Artstudio23</span></figcaption></figure></section></div>
+<main>
+<section class="dien wrap" id="diensten"><h2 class="reveal">Vijf manieren om met Hans te werken</h2>
+<div class="dl"><article class="reveal"><h3>Zakelijk</h3><p>Bedrijfsreportages, professionele profielfoto's en beelden voor website en marketing. Een team kan op afgesproken tijden los langskomen en toch als één set worden gefotografeerd.</p></article>
+<article class="reveal"><h3>Profielfoto</h3><p>Kleur en zwart-wit, op wit, grijs of zwart. U kiest zelf de beste uit 10 tot 15 foto's. HR voor print, LR voor LinkedIn.</p></article>
+<article class="reveal"><h3>Zwangerschap en geboorte</h3><p>Buikfoto's en babyportretten, in de studio of bij u thuis.</p></article>
+<article class="reveal"><h3>Familie en events</h3><p>Familieportretten, bruiloften en eventfotografie.</p></article>
+<article class="reveal"><h3>Fotoles</h3><p>Masterclass 1-op-1, basiscursus, training bij organisaties en fotowandelingen 'Puur Zien met Anders Kijken'.</p></article></div></section>
+
+<section class="wz" id="prijs"><div class="wrap"><h2 class="reveal">Wat kost <i>uw shoot?</i></h2><p class="lead reveal">Met de tarieven van Artstudio23. Uw keuze gaat mee in het bericht, dan hoeft u niets uit te leggen.</p>
+<div class="tabs reveal" role="tablist"><button role="tab" aria-selected="true" data-t="pf">Profielfoto</button><button role="tab" aria-selected="false" data-t="pa">Particulier</button><button role="tab" aria-selected="false" data-t="mc">Masterclass</button></div>
+<div class="pn reveal"><div class="kl" id="kl"></div>
+<div class="kr"><span id="rk"></span><div class="big" id="pz"></div><p id="pt"></p><p class="tip" id="tip" hidden></p><div class="ac"><a class="btn" id="wa" href="#">WhatsApp Hans</a><a class="btn l" id="ml" href="#">Mail</a></div></div></div></div></section>
+
+<section class="wrap hans"><div class="quote reveal">"Professionele fotostudio waar verbeelding inspireert."</div><div class="reveal"><h2 style="font-size:clamp(2rem,4vw,3rem)">Hans van Nunen</h2><ul><li>Studio in het Backer &amp; Rueb gebouw, Speelhuislaan 173, unit 006</li><li>Op afspraak, ook 's avonds en op zondag</li><li>Uit de studio groeide Stichting PUUR Zien</li><li>Recensies van klanten: <span class="tbc">nog in te vullen</span></li></ul></div></section>
+<div class="strip"><div class="wrap"><span>Speelhuislaan 173, 4815 CD Breda</span><a href="tel:+31650578372">06 50578372</a><a href="mailto:info@artstudio23.com">info@artstudio23.com</a></div></div>
+<section class="ct"><div class="wrap"><div><h2>Een afspraak inplannen</h2><p style="margin-top:12px">Mail, bel of WhatsApp. KvK 82888574.</p></div><a class="btn" href="#prijs">Bereken uw prijs</a></div></section></main>
+<footer class="ft"><div class="wrap">Voorbeeldsite door Javier Poveda. Dit is niet de officiële website van Artstudio23. Diensten en tarieven komen van artstudio23.com (december 2026). Zakelijke prijzen exclusief 21% btw.</div></footer>
+<script>
+var $=function(i){return document.getElementById(i)};
+var pg=$('pg');addEventListener('scroll',function(){var h=document.documentElement;pg.style.width=(h.scrollTop/Math.max(1,h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('is-visible');io.unobserve(e.target)}})},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(function(el,k){el.style.setProperty('--i',k%4);io.observe(el)});
+var W='31650578372',E='info@artstudio23.com',S={t:'pf',n:1,loc:'studio',r:'bron',pl:'studio'};
+function eur(n){return '€ '+String(n).replace('.',',')}
+var FORM={pf:'<div class="q">Aantal foto\'s: <span id="nv">1</span></div><input type="range" id="n" min="1" max="10" value="1" aria-label="Aantal foto\'s"><div class="q">Waar</div><div class="seg" data-k="loc"><button type="button" aria-pressed="true" data-v="studio">In de studio</button><button type="button" aria-pressed="false" data-v="076">Op locatie, regio 076</button><button type="button" aria-pressed="false" data-v="nl">Op locatie, elders in NL</button></div><div class="q">Gebruik</div><div class="seg" data-k="r"><button type="button" aria-pressed="true" data-v="bron">Met naamsvermelding</button><button type="button" aria-pressed="false" data-v="afk">Rechten afkopen</button></div><label>Uw naam en bedrijf<input id="nm"></label>',
+pa:'<div class="q">Pakket</div><p style="margin-top:6px">1,5 uur fotografie met alle foto\'s in hoge resolutie. Het meest gekozen pakket.</p><div class="q">Waar</div><div class="seg" data-k="pl"><button type="button" aria-pressed="true" data-v="studio">In de studio</button><button type="button" aria-pressed="false" data-v="huis">Bij u thuis</button><button type="button" aria-pressed="false" data-v="loc">Op locatie</button></div><div class="q">Gelegenheid</div><div class="seg" data-k="g"><button type="button" aria-pressed="true" data-v="familieportret">Familie</button><button type="button" aria-pressed="false" data-v="zwangerschapsshoot">Zwangerschap</button><button type="button" aria-pressed="false" data-v="geboorteshoot">Baby</button><button type="button" aria-pressed="false" data-v="bruiloft">Bruiloft</button></div><label>Uw naam<input id="nm"></label>',
+mc:'<div class="q">Masterclass 1-op-1</div><p style="margin-top:6px">Les van een professioneel fotograaf: Photoshop, flitstechniek, portret, landschap of architectuur.</p><div class="q">Voor wie</div><div class="seg" data-k="v"><button type="button" aria-pressed="true" data-v="mijzelf">Voor mijzelf</button><button type="button" aria-pressed="false" data-v="cadeaubon">Als cadeaubon</button></div><label>Onderwerp dat u wilt leren<input id="ond" placeholder="bijv. portret met flits"></label><label>Uw naam<input id="nm"></label>'};
+function bind(){document.querySelectorAll('#kl .seg').forEach(function(g){var k=g.dataset.k;if(!S[k])S[k]=g.querySelector('button').dataset.v;g.querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.v===S[k]);b.addEventListener('click',function(){S[k]=b.dataset.v;g.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});calc()})})});
+document.querySelectorAll('#kl input').forEach(function(i){i.addEventListener('input',calc)});if($('n'))$('n').value=S.n}
+function show(t){S.t=t;$('kl').innerHTML=FORM[t];bind();calc()}
+function calc(){var r={},nm=($('nm')||{}).value||'',tip='';
+if(S.t==='pf'){S.n=+$('n').value;$('nv').textContent=S.n;var los=S.n*45,set=199,b=S.n===10?set:los;if(S.n>=5&&S.n<10)tip='Tip: de set van 10 foto\'s kost € 199, minder dan '+S.n+' losse foto\'s ('+eur(los)+').';
+var rk=S.r==='afk'?' + 100% afkoop':'';r.k=(S.n===10?'Set van 10 profielfoto\'s':S.n+' profielfoto'+(S.n>1?'\'s':'')+' à € 45')+rk;var tot=S.r==='afk'?b*2:b;
+r.p=eur(tot)+' <small>excl. btw</small>';r.t=S.loc==='studio'?'In de studio. U kiest zelf uit 10 tot 15 foto\'s.':S.loc==='076'?'Op locatie in regio 076: geen reiskosten.':'Op locatie elders in Nederland: vanaf € 95 starttarief.';
+r.m='Ik wil graag '+r.k.toLowerCase()+', '+(S.loc==='studio'?'in de studio':S.loc==='076'?'op locatie in regio 076':'op locatie elders in Nederland')+'.'}
+else if(S.t==='pa'){r.k='Pakket 1,5 uur, alle foto\'s HR';r.p='€ 498';r.t=S.pl==='studio'?'In de studio in het Backer & Rueb gebouw.':'Exclusief reiskosten als het buiten Breda is.';r.m='Ik wil graag een '+S.g+' (pakket 1,5 uur) '+(S.pl==='studio'?'in de studio':S.pl==='huis'?'bij ons thuis':'op locatie')+'.'}
+else{r.k='10 uur les, 1-op-1';r.p='€ 599';r.t='€ 59,90 per uur in plaats van € 125.';tip=S.v==='cadeaubon'?'De lesreeks is ook als cadeaubon te koop.':'';var o=($('ond')||{}).value||'';r.m='Ik heb interesse in de masterclass van 10 uur'+(S.v==='cadeaubon'?' als cadeaubon':'')+(o?', onderwerp: '+o:'')+'.'}
+$('rk').textContent=r.k;$('pz').innerHTML=r.p;$('pt').textContent=r.t;$('tip').hidden=!tip;$('tip').textContent=tip;
+var t='Hallo Hans,\n\n'+r.m+'\nWanneer zou het kunnen?\n\nGroet,\n'+nm;$('wa').href='https://wa.me/'+W+'?text='+encodeURIComponent(t);$('ml').href='mailto:'+E+'?subject='+encodeURIComponent('Aanvraag: '+r.k)+'&body='+encodeURIComponent(t)}
+document.querySelectorAll('.tabs button').forEach(function(b){b.addEventListener('click',function(){document.querySelectorAll('.tabs button').forEach(function(x){x.setAttribute('aria-selected',x===b)});show(b.dataset.t)})});show('pf');
+/* ontwikkelen */
+var red=matchMedia('(prefers-reduced-motion: reduce)').matches,bd=$('beeld'),t0=null;
+function dev(t){if(t0===null)t0=t;var s=Math.min(1,(t-t0)/6000),e=1-Math.pow(1-s,3);bd.style.filter='contrast('+e.toFixed(3)+') brightness('+(2.2-1.2*e).toFixed(3)+') sepia('+(0.35*(1-e)).toFixed(3)+')';$('sec').textContent=s<1?'ontwikkelen '+Math.floor(s*60)+' s':'fixeren, klaar';if(s<1)requestAnimationFrame(dev)}
+if(red){bd.style.filter='none';$('sec').textContent='fixeren, klaar'}else requestAnimationFrame(dev);
+</script></body></html>

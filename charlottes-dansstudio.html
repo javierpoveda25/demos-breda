@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Charlotte's Dansstudio · Dansles in Princenhage, Breda</title><meta name="description" content="Voorbeeldsite: kleuterdans, kidsdance, streetdance, hip hop en dance workout in Princenhage. Vind de les die past en vraag een gratis proefles aan.">
+<!-- PLAN 10 dec 2026. Kleuren: kobalt #1D3FBF, kauwgom #FF8FB1, zon #FFD23F, krijt #FAF7F0, inkt #14142B, mint #7FD1B9.
+Type: Bricolage Grotesque + DM Sans. Moment: danspassen (voetstappen) die in de hero een pas uitdansen, in de maat.
+Paneel: lesvinder (leeftijd + dag) met het echte rooster, wachtlijst-status en contributie; bericht voor gratis proefles. Bento-weekrooster met diagonale snede. -->
+<style>@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=DM+Sans:wght@400;600;700&display=swap');
+:root{--acc:#1D3FBF;--ko:#1D3FBF;--kg:#FF8FB1;--zo:#FFD23F;--kr:#FAF7F0;--ink:#14142B;--mi:#7FD1B9}
+html{overflow-x:hidden;scroll-behavior:smooth}
+*{box-sizing:border-box;margin:0;padding:0}
+body{overflow-x:hidden;-webkit-font-smoothing:antialiased;font:400 17px/1.6 'DM Sans',system-ui,sans-serif;background:var(--kr);color:var(--ink)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1140px;margin:0 auto;padding:0 24px}
+.pg{position:fixed;top:0;left:0;height:4px;width:0;background:var(--kg);z-index:90}
+.demo-bar{font-size:.82rem;text-align:center;padding:8px 16px;background:var(--ink);color:#c9c9e0}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i,0)*70ms)}
+.reveal.is-visible{opacity:1;transform:none}
+.tbc{display:inline-block;background:rgba(128,128,128,.16);border-radius:6px;padding:1px 8px;font-size:.82em}
+h1,h2,h3,.wm{font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:800;line-height:.95;letter-spacing:-.02em}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:14px;padding-top:18px;padding-bottom:18px}.wm{font-size:1.35rem;text-decoration:none}
+.btn{display:inline-block;font:700 1rem 'DM Sans',sans-serif;background:var(--ink);color:var(--kr);border:0;border-radius:14px;padding:13px 22px;text-decoration:none;cursor:pointer;transition:transform .2s,box-shadow .2s}.btn:hover{transform:translateY(-2px);box-shadow:4px 4px 0 var(--kg)}
+.bar .btn{white-space:nowrap}.btn.l{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.hero{background:var(--ko);color:var(--kr);position:relative;overflow:hidden;padding:70px 0 120px;clip-path:polygon(0 0,100% 0,100% 88%,0 100%)}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center}
+.hero h1{font-size:clamp(3.2rem,9vw,7.4rem)}.hero h1 span{color:var(--zo)}
+.hero p{max-width:46ch;margin:22px 0 28px;font-size:1.12rem;color:#dfe4ff}
+.hero .btn{background:var(--zo);color:var(--ink)}.hero .btn.l{background:none;color:var(--kr);box-shadow:inset 0 0 0 2px var(--kr)}
+.ac{display:flex;gap:12px;flex-wrap:wrap}
+.vloer{width:100%;max-width:440px;justify-self:end;aspect-ratio:1;background:rgba(255,255,255,.07);border-radius:50%;position:relative}
+.vloer svg{width:100%;height:100%}.stap{opacity:0;transform-origin:center;transform-box:fill-box}
+.stap.on{animation:stap .5s cubic-bezier(.3,1.6,.5,1) forwards}
+@keyframes stap{0%{opacity:0;transform:scale(.4)}100%{opacity:1;transform:scale(1)}}
+.tel{position:absolute;bottom:14%;left:50%;transform:translateX(-50%);font:800 1.1rem 'Bricolage Grotesque',sans-serif;color:var(--zo);letter-spacing:.2em}
+.feit{display:flex;gap:10px;flex-wrap:wrap;margin-top:-50px;position:relative;z-index:2}
+.feit span{background:var(--kr);border:2px solid var(--ink);border-radius:999px;padding:8px 16px;font-weight:700;box-shadow:3px 3px 0 var(--ink)}
+.vind{padding-top:90px;padding-bottom:70px}
+h2{font-size:clamp(2.4rem,5.6vw,4.3rem)}.lead{max-width:58ch;margin-top:12px}
+.vz{display:grid;grid-template-columns:.9fr 1.1fr;gap:26px;margin-top:36px}
+.kaart{background:#fff;border:2px solid var(--ink);border-radius:22px;padding:26px;box-shadow:6px 6px 0 var(--ink)}
+.q{font-weight:700;font-size:.95rem;margin-top:14px}
+.lft{font:800 clamp(3rem,7vw,4.4rem)/1 'Bricolage Grotesque',sans-serif;color:var(--ko)}.lft small{font-size:1.1rem;color:var(--ink)}
+input[type=range]{width:100%;accent-color:var(--ko);margin-top:8px}
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.seg button{font:700 .95rem 'DM Sans',sans-serif;border:2px solid var(--ink);background:#fff;color:var(--ink);border-radius:10px;padding:8px 13px;cursor:pointer}.seg button[aria-pressed=true]{background:var(--ink);color:var(--kr)}
+.res{display:flex;flex-direction:column;gap:12px}
+.les{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;background:#fff;border:2px solid var(--ink);border-radius:16px;padding:14px 16px;cursor:pointer;text-align:left;font:inherit;color:inherit;width:100%}
+.les[aria-pressed=true]{background:var(--zo);box-shadow:4px 4px 0 var(--ink)}
+.les .d{font:800 1.05rem 'Bricolage Grotesque',sans-serif;background:var(--ko);color:var(--kr);border-radius:10px;padding:8px 10px;min-width:62px;text-align:center}
+.les b{display:block}.les em{font-style:normal;font-size:.85rem;font-weight:700;border-radius:999px;padding:4px 10px;white-space:nowrap}
+.vrij{background:var(--mi)}.wacht{background:var(--kg)}.nw{background:var(--zo);border:2px solid var(--ink)}
+.leeg{padding:20px;border:2px dashed var(--ink);border-radius:16px}
+.uit{margin-top:16px;background:var(--ink);color:var(--kr);border-radius:18px;padding:22px}
+.uit .p{font:800 2.4rem/1 'Bricolage Grotesque',sans-serif;color:var(--zo)}
+label{display:block;font-weight:700;font-size:.92rem;margin-top:12px}input:not([type=range]){display:block;width:100%;min-width:0;font:400 16px 'DM Sans',sans-serif;padding:11px;border:2px solid var(--ink);border-radius:12px;margin-top:4px;background:#fff;color:var(--ink)}
+.uit .btn{background:var(--zo);color:var(--ink)}.uit .btn.l{background:none;color:var(--kr);box-shadow:inset 0 0 0 2px var(--kr)}
+.week{background:var(--kg);padding:110px 0 90px;clip-path:polygon(0 6%,100% 0,100% 100%,0 100%)}
+.bento{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:34px}
+.dag{background:var(--kr);border:2px solid var(--ink);border-radius:18px;padding:16px}
+.dag h3{font-size:1.5rem;margin-bottom:10px}.dag:nth-child(2){grid-row:span 2}
+.dag p{font-size:.9rem;padding:7px 0;border-top:1px solid rgba(20,20,43,.15)}.dag p b{display:block;font-size:.95rem}
+.dag.vr{background:var(--ink);color:var(--kr)}.dag.vr p{border-color:rgba(255,255,255,.2)}
+.prijs{padding-top:90px;padding-bottom:90px}
+.pl{display:grid;grid-template-columns:repeat(4,1fr);margin-top:30px;border:2px solid var(--ink);border-radius:22px;overflow:hidden;background:#fff}
+.pl div{padding:24px;border-right:2px solid var(--ink)}.pl div:last-child{border-right:0}
+.pl strong{display:block;font:800 2.6rem/1 'Bricolage Grotesque',sans-serif;color:var(--ko);margin:10px 0 6px}
+.over{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;padding-bottom:90px}
+.big{font:800 clamp(2rem,4.6vw,3.4rem)/1 'Bricolage Grotesque',sans-serif}.big span{color:var(--kg);-webkit-text-stroke:2px var(--ink)}
+.ct{background:var(--zo);padding:70px 0;border-top:2px solid var(--ink)}.ct .wrap{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap}
+footer.ft{padding:30px 0;font-size:.85rem;background:var(--ink);color:#c9c9e0}
+@media(max-width:900px){.hero .wrap,.vz,.over{grid-template-columns:1fr}.vloer{justify-self:center;max-width:230px}.bento{grid-template-columns:1fr 1fr}.dag:nth-child(2){grid-row:auto}.pl{grid-template-columns:1fr 1fr}.pl div:nth-child(2){border-right:0}.pl div:nth-child(-n+2){border-bottom:2px solid var(--ink)}}
+@media(max-width:480px){.bento,.pl{grid-template-columns:1fr}.pl div{border-right:0!important;border-bottom:2px solid var(--ink)}.kaart{padding:20px}.les{grid-template-columns:auto 1fr}.les em{grid-column:2;justify-self:start}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal,.stap{opacity:1;transform:none}}
+</style></head><body><div class="pg" id="pg"></div>
+<div class="demo-bar">Voorbeeldsite, gemaakt als voorstel. Niet de officiële website van Charlotte's Dansstudio.</div>
+<header class="wrap bar"><a class="wm" href="#top">Charlotte's Dansstudio</a><a class="btn l" href="tel:+31628162126">06 28162126</a></header>
+<main id="top">
+<section class="hero"><div class="wrap"><div><h1>Vanaf 4 jaar <span>de vloer op.</span></h1><p>Kleuterdans, kidsdance, streetdance en hip hop voor kinderen, en een dance workout voor volwassenen. In de gymzaal van De Eerste Rith in Princenhage, sinds 2018.</p>
+<div class="ac"><a class="btn" href="#vind">Vind jouw les</a><a class="btn l" href="#rooster">Bekijk het rooster</a></div></div>
+<div class="vloer" aria-hidden="true"><svg viewBox="0 0 400 400" id="pas"></svg><div class="tel" id="tel">5 6 7 8</div></div></div></section>
+<div class="wrap feit"><span>Gratis proefles</span><span>Kleuterdans € 24 p/m</span><span>Hovenierstraat 54</span></div>
+
+<section class="vind wrap" id="vind"><h2 class="reveal">Welke les past?</h2><p class="lead reveal">Kies leeftijd en dag. Je ziet meteen welke lessen er zijn, of er plek is of een wachtlijst, en wat het per maand kost.</p>
+<div class="vz"><div class="kaart reveal"><div class="q">Leeftijd van de danser</div><div class="lft"><span id="lv">7</span> <small>jaar</small></div><input type="range" id="age" min="4" max="70" value="7" aria-label="Leeftijd">
+<div class="q">Dag</div><div class="seg" id="dag"><button type="button" aria-pressed="true" data-v="*">Alle dagen</button><button type="button" aria-pressed="false" data-v="1">Ma</button><button type="button" aria-pressed="false" data-v="2">Di</button><button type="button" aria-pressed="false" data-v="3">Wo</button><button type="button" aria-pressed="false" data-v="4">Do</button></div>
+<label>Naam van de danser<input id="nm" autocomplete="name"></label></div>
+<div><div class="res" id="res" aria-live="polite"></div><div class="uit" id="uit" hidden><div id="uk"></div><div class="p" id="up"></div><p id="ut" style="margin:8px 0 14px;color:#d8d8ec"></p><div class="ac"><a class="btn" id="wa" href="#">Proefles via WhatsApp</a><a class="btn l" id="ml" href="#">Mail</a></div></div></div></div></section>
+
+<section class="week" id="rooster"><div class="wrap"><h2 class="reveal">Het weekrooster</h2><p class="lead reveal">Alle lessen in de gymzaal van Basisschool De Eerste Rith, Hovenierstraat 54. De dansontmoeting is in de wijkcentra.</p>
+<div class="bento" id="bento"></div></div></section>
+
+<section class="prijs wrap"><h2 class="reveal">Contributie</h2><p class="lead reveal">Per maand, via automatische incasso op de 10e. Eenmalig € 10 inschrijfgeld.</p>
+<div class="pl reveal"><div>Kleuterdans<strong>€ 24</strong>per maand</div><div>Kidsdance, streetdance, hip hop<strong>€ 26</strong>per maand</div><div>Dance workout<strong>€ 31</strong>per maand</div><div>Dance workout, twee keer per week<strong>€ 49</strong>per maand</div></div></section>
+
+<section class="wrap over"><div class="big reveal">Eerst een <span>gratis</span> proefles. Daarna pas inschrijven.</div><div class="reveal"><p>Charlotte Blauw-Chatrér geeft les aan kinderen vanaf 4 jaar en aan volwassenen. Op vrijdagochtend is er om de week ook een dansontmoeting in Princenhof en Heksenwiel, samen met Dansnest en De Ader.</p><p style="margin-top:12px">Foto's van de lessen: <span class="tbc">nog in te vullen</span></p></div></section>
+<section class="ct"><div class="wrap"><div><h2>Kom een keer meedoen</h2><p style="margin-top:12px">Hovenierstraat 54, 4813 GM Breda<br><a href="tel:+31628162126">06 28162126</a> · <a href="mailto:info@charlottes-dansstudio.nl">info@charlottes-dansstudio.nl</a><br>KvK 51178842</p></div><a class="btn" href="#vind">Vind jouw les</a></div></section></main>
+<footer class="ft"><div class="wrap">Voorbeeldsite door Javier Poveda. Dit is niet de officiële website van Charlotte's Dansstudio. Rooster en contributie komen van charlottes-dansstudio.nl (december 2026).</div></footer>
+<script>
+var $=function(i){return document.getElementById(i)};
+var pg=$('pg');addEventListener('scroll',function(){var h=document.documentElement;pg.style.width=(h.scrollTop/Math.max(1,h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('is-visible');io.unobserve(e.target)}})},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(function(el,k){el.style.setProperty('--i',k%4);io.observe(el)});
+var W='31628162126',E='info@charlottes-dansstudio.nl',DG=['','maandag','dinsdag','woensdag','donderdag','vrijdag'];
+/* d: dag, t: tijd, n: les, a/b: leeftijd, s: v(rij)/w(achtlijst)/n(ieuw), p: maandbedrag */
+var L=[{d:1,t:'20:15–21:15',n:'Dance workout',a:21,b:99,s:'v',p:31},
+{d:2,t:'14:15–15:00',n:'Kleuterdans',a:4,b:6,s:'v',p:24},{d:2,t:'15:00–16:00',n:'Kidsdance',a:6,b:8,s:'w',p:26},{d:2,t:'16:00–17:00',n:'Streetdance',a:8,b:10,s:'w',p:26},{d:2,t:'17:00–18:00',n:'Streetdance',a:10,b:12,s:'w',p:26},{d:2,t:'18:00–19:00',n:'Hip hop',a:12,b:13,s:'w',p:26},{d:2,t:'19:00–20:00',n:'Hip hop',a:13,b:15,s:'v',p:26},
+{d:3,t:'15:15–16:00',n:'Kleuterdans',a:4,b:6,s:'w',p:24},{d:3,t:'16:00–17:00',n:'Kidsdance',a:6,b:8,s:'v',p:26},{d:3,t:'19:45–20:45',n:'Dance workout',a:21,b:99,s:'v',p:31},
+{d:4,t:'15:00–16:00',n:'Kidsdance',a:6,b:8,s:'n',p:26},{d:4,t:'16:00–17:00',n:'Streetdance',a:8,b:10,s:'w',p:26},{d:4,t:'17:00–18:00',n:'Streetdance',a:10,b:12,s:'v',p:26}];
+var ST={v:['vrij','Proefles mogelijk'],w:['wacht','Wachtlijst'],n:['nw','Nieuwe groep']};
+var S={dag:'*',sel:null};
+function leeftijd(l){return l.b>=99?l.a+'+ jaar':l.a+'–'+l.b+' jaar'}
+function render(){var a=+$('age').value,r=$('res');$('lv').textContent=a;
+var m=L.filter(function(l){return a>=l.a&&a<=l.b&&(S.dag==='*'||l.d==S.dag)});r.innerHTML='';
+if(!m.length){r.innerHTML='<div class="leeg">'+(a>15&&a<21?'Voor 16 tot 21 jaar staat er nu geen groep op het rooster. Stuur Charlotte een bericht: misschien past er toch een les.':'Op deze dag is er geen les voor deze leeftijd. Kies een andere dag.')+'</div>';S.sel=null;upd();return}
+if(S.sel===null||m.indexOf(L[S.sel])<0)S.sel=L.indexOf(m[0]);
+m.forEach(function(l){var i=L.indexOf(l),b=document.createElement('button');b.type='button';b.className='les';b.setAttribute('aria-pressed',i===S.sel);
+b.innerHTML='<span class="d">'+DG[l.d].slice(0,2)+'</span><span><b>'+l.n+' · '+leeftijd(l)+'</b>'+DG[l.d]+' '+l.t+'</span><em class="'+ST[l.s][0]+'">'+ST[l.s][1]+'</em>';
+b.addEventListener('click',function(){S.sel=i;render()});r.appendChild(b)});upd()}
+function upd(){var u=$('uit');if(S.sel===null){u.hidden=true;return}u.hidden=false;var l=L[S.sel],nm=$('nm').value.trim();
+$('uk').textContent=l.n+', '+DG[l.d]+' '+l.t;$('up').textContent='€ '+l.p+' per maand';
+var w=l.s==='w';$('ut').textContent=(w?'Deze groep heeft een wachtlijst. Je bericht vraagt om een plek op de lijst. ':'Eerst een gratis proefles. ')+'Bij inschrijving eenmalig € 10 inschrijfgeld.';
+var t='Hallo Charlotte,\n\n'+(w?'Graag zet ik ':'Graag komt ')+(nm||'mijn kind/ik')+(w?' op de wachtlijst voor ':' een gratis proefles doen bij ')+l.n+' ('+leeftijd(l)+') op '+DG[l.d]+' '+l.t+'.\nLeeftijd: '+$('age').value+' jaar.\n\nGroet,';
+$('wa').textContent=w?'Wachtlijst via WhatsApp':'Proefles via WhatsApp';
+$('wa').href='https://wa.me/'+W+'?text='+encodeURIComponent(t);$('ml').href='mailto:'+E+'?subject='+encodeURIComponent((w?'Wachtlijst ':'Proefles ')+l.n+' '+DG[l.d])+'&body='+encodeURIComponent(t)}
+document.querySelectorAll('#dag button').forEach(function(b){b.addEventListener('click',function(){document.querySelectorAll('#dag button').forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');S.dag=b.dataset.v;S.sel=null;render()})});
+$('age').addEventListener('input',function(){S.sel=null;render()});$('nm').addEventListener('input',upd);render();
+/* bento rooster */
+var bh='';for(var d=1;d<=4;d++){bh+='<div class="dag reveal"><h3>'+DG[d][0].toUpperCase()+DG[d].slice(1)+'</h3>';L.filter(function(l){return l.d===d}).forEach(function(l){bh+='<p><b>'+l.t+'</b>'+l.n+', '+leeftijd(l)+(l.s==='w'?' · wachtlijst':l.s==='n'?' · nieuw':'')+'</p>'});bh+='</div>'}
+bh+='<div class="dag vr reveal"><h3>Vrijdag</h3><p><b>10:30–11:30</b>Dansontmoeting, om de week. Koffie vanaf 10:00.</p><p>Wijkcentrum Princenhof en wijkcentrum Heksenwiel, met Dansnest en De Ader.</p></div>';
+$('bento').innerHTML=bh;document.querySelectorAll('#bento .reveal').forEach(function(el,k){el.style.setProperty('--i',k%5);io.observe(el)});
+/* danspassen */
+var red=matchMedia('(prefers-reduced-motion: reduce)').matches,P=[[120,300,-20],[170,250,10],[230,280,-5],[260,210,25],[200,170,-15],[250,120,15],[170,110,-30],[140,170,0]],sv=$('pas'),h='';
+P.forEach(function(p,i){var c=i%2?'#FFD23F':'#FF8FB1';h+='<g class="stap" transform="translate('+p[0]+' '+p[1]+') rotate('+p[2]+')"><ellipse cx="0" cy="0" rx="13" ry="22" fill="'+c+'"/><ellipse cx="0" cy="30" rx="10" ry="11" fill="'+c+'"/></g>'});sv.innerHTML=h;
+var st=sv.querySelectorAll('.stap'),k=0,tl=['5','6','7','8'];
+if(red)st.forEach(function(s){s.classList.add('on')});else setInterval(function(){if(k%st.length===0)st.forEach(function(s){s.classList.remove('on')});st[k%st.length].classList.add('on');$('tel').textContent=tl.slice(0,k%4+1).join(' ');k++},560);
+</script></body></html>

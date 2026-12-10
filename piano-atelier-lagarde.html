@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Piano Atelier Lagarde · Pianostemmer Breda en West-Brabant</title><meta name="description" content="Voorbeeldsite: piano stemmen, onderhoud, reparatie, restauratie, aanpassingen en silent piano in Breda en omstreken. Stembeurt € 85, geen voorrijkosten in de regio.">
+<!-- PLAN 10 dec 2026. Kleuren: ebben #17130F, ivoor #F4EEDF, vilt #A8322D, messing #C49A4A, spar #E3C99A, walnoot #5A3B26.
+Type: Fraunces + Work Sans. Moment: stemmeter in de hero; de naald zwabbert en komt tot rust op A 440 Hz terwijl de toon 'zuiver' wordt.
+Paneel: stembeurt aanvragen (woonplaats uit het werkgebied met 'geen voorrijkosten', instrument, wat speelt er, voorkeursdagen) -> bericht per WhatsApp of mail. Toetsenbord-strip als navigatie naar de diensten; overlap van de meter over de sectiegrens. -->
+<style>@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,700&family=Work+Sans:wght@400;600;700&display=swap');
+:root{--acc:#C49A4A;--eb:#17130F;--iv:#F4EEDF;--vi:#A8322D;--me:#C49A4A;--sp:#E3C99A;--wn:#5A3B26}
+html{overflow-x:hidden;scroll-behavior:smooth}
+*{box-sizing:border-box;margin:0;padding:0}
+body{overflow-x:hidden;-webkit-font-smoothing:antialiased;font:400 17px/1.65 'Work Sans',system-ui,sans-serif;background:var(--iv);color:var(--eb)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.pg{position:fixed;top:0;left:0;height:3px;width:0;background:var(--me);z-index:90}
+.demo-bar{font-size:.82rem;text-align:center;padding:8px 16px;background:#000;color:#bdb3a2}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i,0)*70ms)}
+.reveal.is-visible{opacity:1;transform:none}
+.tbc{display:inline-block;background:rgba(128,128,128,.18);border-radius:6px;padding:1px 8px;font-size:.82em}
+h1,h2,h3,.wm{font-family:'Fraunces',Georgia,serif;font-weight:700;line-height:1.02;letter-spacing:-.01em}
+.top{background:var(--eb);color:var(--iv)}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:14px;padding-top:20px;padding-bottom:20px}.wm{font-size:1.35rem;text-decoration:none;font-weight:400}.wm b{font-weight:700}
+.btn{display:inline-block;font:700 1rem 'Work Sans',sans-serif;background:var(--me);color:var(--eb);border:0;border-radius:6px;padding:13px 22px;text-decoration:none;cursor:pointer;transition:background .2s}.btn:hover{background:var(--sp)}
+.bar .btn{white-space:nowrap}.btn.l{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;padding-top:40px;padding-bottom:0}
+.hero h1{font-size:clamp(2.9rem,7vw,5.8rem)}.hero h1 i{font-weight:400;color:var(--me)}
+.hero p{max-width:48ch;margin:22px 0 28px;color:#d6ccbb;font-size:1.1rem}
+.ac{display:flex;gap:12px;flex-wrap:wrap}
+.meter{background:var(--iv);color:var(--eb);border-radius:26px 26px 0 0;padding:26px 26px 18px;position:relative;top:60px;box-shadow:0 30px 60px -30px #000;margin-top:-20px}
+.meter svg{width:100%;display:block}
+.mt{display:flex;justify-content:space-between;align-items:baseline;font-weight:700}
+.mt .nt{font:700 2.6rem/1 'Fraunces',serif}.mt .hz{font-variant-numeric:tabular-nums}
+.mt .ok{color:var(--vi);transition:color .3s}.mt .ok.z{color:#2f6b3a}
+.keys{display:flex;height:120px;background:var(--eb);padding:0 0 10px;position:relative;z-index:1}
+.keys a{flex:1;background:var(--iv);border-right:1px solid #cfc5b0;text-decoration:none;display:flex;align-items:flex-end;justify-content:center;padding-bottom:10px;font-size:.78rem;font-weight:600;color:var(--wn);transition:transform .12s,background .12s;transform-origin:top;position:relative}
+.keys a:hover,.keys a:focus-visible{transform:scaleY(.97);background:#fff}
+.keys a::after{content:'';position:absolute;top:0;right:-11px;width:20px;height:60%;background:var(--eb);border-radius:0 0 3px 3px;z-index:2}
+.keys a:nth-child(3)::after,.keys a:nth-child(7)::after,.keys a:last-child::after{display:none}
+.dien{padding-top:90px;padding-bottom:60px}
+h2{font-size:clamp(2.2rem,5vw,3.7rem)}.lead{max-width:58ch;margin-top:12px}
+.dg{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin-top:36px}
+.dg article{background:#fff;border-radius:16px;padding:24px;border-top:5px solid var(--me);grid-column:span 2}
+.dg article:nth-child(1){grid-column:span 3;background:var(--eb);color:var(--iv);border-color:var(--vi)}
+.dg article:nth-child(2){grid-column:span 3;background:var(--wn);color:var(--iv)}
+@media(min-width:881px){.dg article:nth-child(n+3):nth-child(-n+6){grid-column:span 3}}
+.dg article:nth-child(7){grid-column:span 6;display:flex;justify-content:space-between;gap:20px;align-items:center;flex-wrap:wrap}
+.dg h3{font-size:1.6rem;margin-bottom:8px}.dg .pr{font:700 3rem/1 'Fraunces',serif;color:var(--me);margin:8px 0}
+.aan{background:var(--wn);color:var(--iv);padding:90px 0;border-radius:40px 40px 0 0}
+.aan h2{color:var(--sp)}
+.fm{display:grid;grid-template-columns:1.2fr .8fr;gap:0;margin-top:36px;border-radius:22px;overflow:hidden}
+.fm .kl{background:var(--iv);color:var(--eb);padding:30px}.fm .kr{background:var(--eb);padding:30px;display:flex;flex-direction:column;gap:8px}
+label,.q{display:block;font-weight:700;font-size:.93rem;margin-top:14px}
+select,input:not([type=checkbox]){display:block;width:100%;min-width:0;font:400 16px 'Work Sans',sans-serif;padding:11px;border:2px solid #cfc5b0;border-radius:8px;margin-top:4px;background:#fff;color:var(--eb)}
+.chk{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}.chk label{margin:0;font-weight:600;display:flex;gap:8px;align-items:center;border:2px solid #cfc5b0;border-radius:8px;padding:8px 12px;cursor:pointer;background:#fff}
+.chk input{accent-color:var(--vi);width:18px;height:18px}
+.vr{font:700 1.15rem 'Fraunces',serif;color:var(--sp)}.big{font:700 clamp(2.6rem,6vw,3.6rem)/1 'Fraunces',serif;color:var(--me)}
+.kr p{color:#d6ccbb}.kr .ac{margin-top:auto;padding-top:14px}
+.reg{padding-top:90px;padding-bottom:90px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}.chips span{border:2px solid var(--eb);border-radius:999px;padding:7px 16px;font-weight:600}
+.chips span.b{background:var(--eb);color:var(--iv)}
+.ct{background:var(--eb);color:var(--iv);padding:70px 0}.ct .wrap{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap}
+footer.ft{padding:30px 0;font-size:.85rem;background:#000;color:#bdb3a2}
+@media(max-width:880px){.hero,.fm{grid-template-columns:1fr}.meter{top:40px}.dg{grid-template-columns:1fr 1fr}.dg article,.dg article:nth-child(n){grid-column:span 1}.dg article:nth-child(1),.dg article:nth-child(7){grid-column:span 2}}
+@media(max-width:520px){.dg{grid-template-columns:1fr}.dg article:nth-child(n){grid-column:span 1}.fm .kl,.fm .kr{padding:22px}.keys{height:90px}.keys a{font-size:0}.keys a::after{right:-8px;width:14px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+</style></head><body><div class="pg" id="pg"></div>
+<div class="demo-bar">Voorbeeldsite, gemaakt als voorstel. Niet de officiële website van Piano Atelier Lagarde.</div>
+<div class="top"><header class="wrap bar"><a class="wm" href="#top">Piano Atelier <b>Lagarde</b></a><a class="btn l" href="tel:+31640331374">06 403 313 74</a></header>
+<section class="wrap hero" id="top"><div><h1>Uw piano weer <i>zuiver.</i></h1><p>Stemmen, onderhoud, reparatie en restauratie bij u thuis, in Breda en heel West-Brabant. Een volledige stembeurt kost € 85, zonder voorrijkosten in de regio.</p>
+<div class="ac"><a class="btn" href="#aanvraag">Stembeurt aanvragen</a><a class="btn l" href="#diensten">Wat we doen</a></div></div>
+<div class="meter" aria-hidden="true"><div class="mt"><span class="nt">A</span><span class="hz" id="hz">436,2 Hz</span><span class="ok" id="ok">te laag</span></div>
+<svg viewBox="0 0 300 150"><path d="M30 140 A120 120 0 0 1 270 140" fill="none" stroke="#cfc5b0" stroke-width="2"/><g id="tk"></g><text x="150" y="40" text-anchor="middle" font-size="11" fill="#5A3B26" font-family="Work Sans">0 cent</text><line id="nd" x1="150" y1="140" x2="150" y2="35" stroke="#A8322D" stroke-width="3" stroke-linecap="round"/><circle cx="150" cy="140" r="7" fill="#17130F"/></svg></div></section>
+<nav class="keys" aria-label="Diensten"><a href="#diensten">Stemmen</a><a href="#diensten">Onderhoud</a><a href="#diensten">Reparatie</a><a href="#diensten">Snaren</a><a href="#diensten">Restauratie</a><a href="#diensten">Aanpassingen</a><a href="#diensten">Silent</a><a href="#regio">Regio</a></nav></div>
+<main>
+<section class="dien wrap" id="diensten"><h2 class="reveal">Alles voor uw piano, op één adres</h2><p class="lead reveal">Door temperatuurwisselingen en verschil in luchtvochtigheid ontstemt elke piano na verloop van tijd. Daarom: regelmatig stemmen, en bij problemen een vakman die ook kan repareren.</p>
+<div class="dg"><article class="reveal"><h3>Stemmen</h3><div class="pr">€ 85</div><p>Een volledige stembeurt, bij u thuis. Geen voorrijkosten in het werkgebied.</p></article>
+<article class="reveal"><h3>Onderhoud</h3><p>Zodat de piano blijft spelen zoals hij hoort. Wat een onderhoudsbeurt inhoudt en kost: <span class="tbc">nog in te vullen</span></p></article>
+<article class="reveal"><h3>Reparatie</h3><p>Alle gangbare reparaties aan akoestische piano's.</p></article>
+<article class="reveal"><h3>Snaren vervangen</h3><p>Een gesprongen snaar wordt vervangen.</p></article>
+<article class="reveal"><h3>Restauratie</h3><p>Complete restauratie van uw piano.</p></article>
+<article class="reveal"><h3>Aanpassingen</h3><p>Op maat, ook voor wie door ziekte of beperking anders speelt.</p></article>
+<article class="reveal"><div><h3>Silent piano</h3><p>Uw akoestische piano ombouwen, zodat u ook met koptelefoon kunt spelen.</p></div><a class="btn l" href="#aanvraag">Vraag ernaar</a></article></div></section>
+
+<section class="aan" id="aanvraag"><div class="wrap"><h2 class="reveal">Stembeurt of reparatie aanvragen</h2><p class="lead reveal">Vul in wat er speelt. Uw bericht komt compleet binnen, zodat er meteen een afspraak gemaakt kan worden.</p>
+<div class="fm reveal"><div class="kl"><label for="pl">Woonplaats</label><select id="pl"></select>
+<label for="in">Instrument</label><select id="in"><option>Piano</option><option>Vleugel</option><option>Silent piano</option></select>
+<label for="lt">Laatst gestemd</label><select id="lt"><option>Minder dan een jaar geleden</option><option>1 tot 2 jaar geleden</option><option>Langer dan 2 jaar geleden</option><option>Weet ik niet</option></select>
+<div class="q">Wat is er nodig?</div><div class="chk" id="wat"><label><input type="checkbox" value="stemmen" checked>Stemmen</label><label><input type="checkbox" value="toets blijft hangen">Toets blijft hangen</label><label><input type="checkbox" value="snaar kapot">Snaar kapot</label><label><input type="checkbox" value="silent systeem">Silent systeem</label><label><input type="checkbox" value="aanpassing voor de speler">Aanpassing voor de speler</label><label><input type="checkbox" value="restauratie">Restauratie</label></div>
+<div class="q">Voorkeursdagen</div><div class="chk" id="dgn"><label><input type="checkbox" value="ma">Ma</label><label><input type="checkbox" value="di">Di</label><label><input type="checkbox" value="wo">Wo</label><label><input type="checkbox" value="do">Do</label><label><input type="checkbox" value="vr">Vr</label><label><input type="checkbox" value="za">Za</label></div>
+<label for="nm">Uw naam</label><input id="nm" autocomplete="name"></div>
+<div class="kr"><span class="vr" id="vr">Breda: geen voorrijkosten</span><div class="big" id="pz">€ 85</div><p id="pt">Volledige stembeurt.</p><p style="font-size:.9rem">Prijzen voor reparatie, restauratie en aanpassingen volgen na overleg.</p>
+<div class="ac"><a class="btn" id="wa" href="#">WhatsApp</a><a class="btn l" id="ml" href="#">Mail</a></div></div></div></div></section>
+
+<section class="reg wrap" id="regio"><h2 class="reveal">Werkgebied</h2><p class="lead reveal">In deze plaatsen geen voorrijkosten.</p><div class="chips reveal" id="chips"></div></section>
+<section class="ct"><div class="wrap"><div><h2>Piano Atelier Lagarde</h2><p style="margin-top:12px"><a href="tel:+31640331374">06 403 313 74</a> · <a href="mailto:clagarde@xs4all.nl">clagarde@xs4all.nl</a><br>Adres en werktijden: <span class="tbc">nog in te vullen</span></p></div><a class="btn" href="#aanvraag">Stembeurt aanvragen</a></div></section></main>
+<footer class="ft"><div class="wrap">Voorbeeldsite door Javier Poveda. Dit is niet de officiële website van Piano Atelier Lagarde. Diensten, prijs en werkgebied komen van piano-atelier-lagarde.nl (december 2026).</div></footer>
+<script>
+var $=function(i){return document.getElementById(i)};
+var pg=$('pg');addEventListener('scroll',function(){var h=document.documentElement;pg.style.width=(h.scrollTop/Math.max(1,h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('is-visible');io.unobserve(e.target)}})},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(function(el,k){el.style.setProperty('--i',k%4);io.observe(el)});
+var PL=['Breda','Bavel','Ulvenhout','Prinsenbeek','Terheijden','Etten-Leur','Oosterhout','Roosendaal','Zevenbergen','Oudenbosch','St. Willebrord','Hoeven','Chaam','Baarle-Nassau','Dongen'],W='31640331374',E='clagarde@xs4all.nl';
+var o='',c='';PL.forEach(function(p,i){o+='<option>'+p+'</option>';c+='<span'+(i===0?' class="b"':'')+'>'+p+'</span>'});o+='<option value="anders">Andere plaats</option>';$('pl').innerHTML=o;$('chips').innerHTML=c;
+function vals(id){return [].slice.call(document.querySelectorAll('#'+id+' input:checked')).map(function(x){return x.value})}
+function upd(){var p=$('pl').value,w=vals('wat'),d=vals('dgn'),st=w.indexOf('stemmen')>=0,an=p==='anders';
+$('vr').textContent=an?'Buiten de lijst: voorrijkosten in overleg':p+': geen voorrijkosten';
+$('pz').textContent=st?'€ 85':'Op maat';$('pt').textContent=st?(w.length>1?'Stembeurt, plus '+w.filter(function(x){return x!=='stemmen'}).join(', ')+' (in overleg).':'Volledige stembeurt.'):(w.length?'Voor '+w.join(', ')+' volgt een prijs na overleg.':'Kies wat er nodig is.');
+var t='Goedendag,\n\nIk wil graag een afspraak voor mijn '+$('in').value.toLowerCase()+' in '+(an?'(plaats: ...)':p)+'.\nNodig: '+(w.join(', ')||'...')+'\nLaatst gestemd: '+$('lt').value.toLowerCase()+'\nVoorkeursdagen: '+(d.join(', ')||'geen voorkeur')+'\n\nMet vriendelijke groet,\n'+$('nm').value;
+$('wa').href='https://wa.me/'+W+'?text='+encodeURIComponent(t);$('ml').href='mailto:'+E+'?subject='+encodeURIComponent('Afspraak piano '+(an?'':p))+'&body='+encodeURIComponent(t)}
+['pl','in','lt','nm'].forEach(function(i){$(i).addEventListener('input',upd)});document.querySelectorAll('.chk input').forEach(function(x){x.addEventListener('change',upd)});upd();
+/* stemmeter */
+var tk='';for(var a=-50;a<=50;a+=10){var r=(a*1.2-90)*Math.PI/180,x1=150+Math.cos(r)*120,y1=140+Math.sin(r)*120,x2=150+Math.cos(r)*(a%50===0||a===0?100:108),y2=140+Math.sin(r)*(a%50===0||a===0?100:108);tk+='<line x1="'+x1.toFixed(1)+'" y1="'+y1.toFixed(1)+'" x2="'+x2.toFixed(1)+'" y2="'+y2.toFixed(1)+'" stroke="'+(a===0?'#A8322D':'#5A3B26')+'" stroke-width="'+(a===0?3:1.5)+'"/>'}$('tk').innerHTML=tk;
+var red=matchMedia('(prefers-reduced-motion: reduce)').matches,t0=null,nd=$('nd');
+function zet(cent){nd.setAttribute('transform','rotate('+(cent*1.2).toFixed(2)+' 150 140)');var hz=440*Math.pow(2,cent/1200);$('hz').textContent=hz.toFixed(1).replace('.',',')+' Hz';var z=Math.abs(cent)<1.5;$('ok').textContent=z?'zuiver':cent<0?'te laag':'te hoog';$('ok').className='ok'+(z?' z':'')}
+function loop(t){if(t0===null)t0=t;var s=(t-t0)/1000,cent=-30*Math.exp(-s*.55)*Math.cos(s*3.2);zet(cent);if(s<9)requestAnimationFrame(loop);else zet(0)}
+if(red)zet(0);else{var mo=new IntersectionObserver(function(e){if(e[0].isIntersecting){mo.disconnect();t0=null;requestAnimationFrame(loop)}},{threshold:.5});mo.observe($('nd').ownerSVGElement)}
+</script></body></html>
