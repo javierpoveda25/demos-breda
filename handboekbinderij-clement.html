@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Handboekbinderij Clement · Boekbinder in Breda</title><meta name="description" content="Voorbeeldsite: restauratie van boeken, fotoboeken, kleine oplagen en kunstenaarsboeken door boekbinder Katja Clement, Kalkoenstraat 10 in Breda. Workshops boekbinden voor beginners.">
+<!-- PLAN 11 dec 2026. Kleuren: linnen #EDE6D6, marmer-blauw #2E4A6B, ossenbloed #7A2630, kapitaalgoud #B8923A, inkt #1B1A1F, bordgrijs #8A9384.
+Type: EB Garamond (titels) + Karla. Moment: in de hero wordt een rug van katernen genaaid: de draad loopt steek voor steek door de katernen (stroke-dashoffset).
+Paneel: opdracht voorleggen (soort werk, staat van het boek, formaat, aantal, wanneer nodig) -> mail met foto's (vast nummer, dus geen WhatsApp). Workshopagenda met de echte data. Bento asymmetrisch voor het werk; rug-strook met bindwijzen. -->
+<style>@import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,500;0,700;1,500&family=Karla:wght@400;600;700&display=swap');
+:root{--acc:#7A2630;--li:#EDE6D6;--mb:#2E4A6B;--ob:#7A2630;--kg:#B8923A;--ik:#1B1A1F;--bg:#8A9384}
+html{overflow-x:hidden;scroll-behavior:smooth}
+*{box-sizing:border-box;margin:0;padding:0}
+body{overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit}img{max-width:100%}
+:focus-visible{outline:3px solid var(--acc,#06f);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.pg{position:fixed;top:0;left:0;height:3px;width:0;background:var(--acc,#06f);z-index:90}
+.demo-bar{font-size:.82rem;text-align:center;padding:8px 16px}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i,0)*70ms)}
+.reveal.is-visible{opacity:1;transform:none}
+.tbc{display:inline-block;background:rgba(128,128,128,.16);border-radius:6px;padding:1px 8px;font-size:.82em}
+footer.ft{padding:30px 0;font-size:.85rem;opacity:.75}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+
+body{font:400 17px/1.65 'Karla',system-ui,sans-serif;background:var(--li);color:var(--ik)}
+.demo-bar{background:var(--ik);color:#cfc6b4}
+h1,h2,h3,.wm{font-family:'EB Garamond',Georgia,serif;font-weight:700;line-height:1.02}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:14px;padding-top:22px;padding-bottom:22px;border-bottom:1px solid #cbbfa6}
+.wm{font-size:1.45rem;text-decoration:none;font-weight:500}.wm i{color:var(--ob)}
+.btn{display:inline-block;font:700 1rem 'Karla',sans-serif;background:var(--ob);color:#fff;border:0;border-radius:4px;padding:13px 22px;text-decoration:none;cursor:pointer;transition:background .2s,box-shadow .2s;box-shadow:4px 4px 0 var(--kg)}.btn:hover{background:#5f1d25;box-shadow:2px 2px 0 var(--kg)}
+.btn.o{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+.bar .btn{white-space:nowrap;padding:10px 16px}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;padding-top:60px;padding-bottom:70px}
+.hero h1{font-size:clamp(3rem,7vw,5.9rem)}.hero h1 i{font-weight:500;color:var(--mb)}
+.hero p{max-width:46ch;margin:22px 0 28px;font-size:1.1rem}
+.ac{display:flex;gap:14px;flex-wrap:wrap}
+.nai{background:var(--mb);border-radius:6px 26px 26px 6px;padding:28px;position:relative;box-shadow:12px 12px 0 var(--ob)}
+.nai svg{width:100%;display:block}.nai small{display:block;color:#d6dfea;margin-top:10px;font-size:.85rem}
+#dr{stroke-dasharray:var(--L);stroke-dashoffset:var(--L);animation:naai 5s cubic-bezier(.5,0,.3,1) .4s forwards}
+@keyframes naai{to{stroke-dashoffset:0}}
+.rug{background:var(--ik);color:var(--li);overflow:hidden;padding:16px 0;white-space:nowrap}
+.rug div{display:inline-flex;gap:46px;animation:mq 40s linear infinite;font:500 1.5rem 'EB Garamond',serif;font-style:italic}
+.rug span::after{content:'';display:inline-block;width:8px;height:8px;background:var(--kg);border-radius:50%;margin-left:46px;vertical-align:middle}
+@keyframes mq{to{transform:translateX(-50%)}}
+.werk{padding-top:90px;padding-bottom:90px}
+h2{font-size:clamp(2.3rem,5vw,3.8rem)}.lead{max-width:60ch;margin-top:12px}
+.bn{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:minmax(150px,auto);gap:14px;margin-top:36px}
+.bn article{background:#fff;padding:24px;border-radius:4px;grid-column:span 2;position:relative}
+.bn article:nth-child(1){grid-column:span 4;grid-row:span 2;background:var(--ob);color:#fff;display:flex;flex-direction:column;justify-content:flex-end}
+.bn article:nth-child(1) h3{font-size:2.6rem}
+.bn article:nth-child(2){background:var(--mb);color:#fff}
+.bn article:nth-child(5){grid-column:span 2;background:var(--bg);color:#fff}
+.bn article:nth-child(4){grid-column:span 2}
+.bn h3{font-size:1.65rem;margin-bottom:6px}
+.ag{background:#fff;padding:90px 0;border-top:6px double var(--ik)}
+.wl{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:34px}
+.wk{display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:start;border:2px solid var(--ik);padding:22px;border-radius:4px}
+.dt{background:var(--ik);color:var(--li);text-align:center;padding:10px 14px;border-radius:3px;min-width:84px}.dt b{display:block;font:700 2.4rem/1 'EB Garamond',serif}.dt span{font-size:.8rem}
+.wk h3{font-size:1.5rem}.wk p{font-size:.95rem;margin-top:4px}
+.aan{padding-top:90px;padding-bottom:90px}
+.fm{display:grid;grid-template-columns:1.2fr .8fr;margin-top:34px;border:2px solid var(--ik);border-radius:4px;overflow:hidden}
+.fm .l{background:#fff;padding:30px}.fm .r{background:var(--ik);color:var(--li);padding:30px;display:flex;flex-direction:column;gap:10px}
+label,.q{display:block;font-weight:700;font-size:.93rem;margin-top:14px}
+select,input:not([type=checkbox]):not([type=radio]){display:block;width:100%;min-width:0;font:400 16px 'Karla',sans-serif;padding:11px;border:2px solid #cbbfa6;border-radius:4px;margin-top:4px;background:#fff;color:var(--ik)}
+.opt{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}.opt label{margin:0;font-weight:600;display:flex;gap:8px;align-items:center;border:2px solid #cbbfa6;border-radius:4px;padding:8px 12px;cursor:pointer}
+.opt input{accent-color:var(--ob);width:18px;height:18px}.opt label:has(input:checked){border-color:var(--ob);background:#f6ecec}
+.r .h{font:700 2rem/1.05 'EB Garamond',serif;color:var(--kg)}.r p{color:#d8d0c0;font-size:.96rem}.r ul{margin:4px 0 0 18px;color:#d8d0c0;font-size:.95rem}.r .ac{margin-top:auto;padding-top:14px}
+.ct{background:var(--mb);color:#fff;padding:70px 0}.ct .wrap{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap}
+footer.ft{background:var(--ik);color:#cfc6b4}
+@media(max-width:880px){.hero,.fm{grid-template-columns:1fr}.bn{grid-template-columns:1fr 1fr}.bn article,.bn article:nth-child(n){grid-column:span 1;grid-row:auto}.bn article:nth-child(1){grid-column:span 2}.wl{grid-template-columns:1fr}}
+@media(max-width:520px){.bn{grid-template-columns:1fr}.bn article:nth-child(n){grid-column:span 1}.fm .l,.fm .r{padding:22px}.wk{grid-template-columns:1fr}.dt{justify-self:start}.bar .btn{font-size:.88rem;padding:9px 12px}.hero{padding-top:36px}}
+@media (prefers-reduced-motion:reduce){#dr{stroke-dashoffset:0}}
+</style></head><body><div class="pg" id="pg"></div>
+<div class="demo-bar">Voorbeeldsite, gemaakt als voorstel. Niet de officiële website van Handboekbinderij Clement.</div>
+<header class="wrap bar"><a class="wm" href="#top">Handboekbinderij <i>Clement</i></a><a class="btn o" href="tel:+31765203653">076 520 36 53</a></header>
+<main>
+<section class="wrap hero" id="top"><div><h1>Elk boek met de <i>hand</i> gebonden.</h1><p>Restauratie van oude en beschadigde boeken, fotoboeken, kleine oplagen en kunstenaarsboeken. Boekbinder Katja Clement werkt in haar atelier aan de Kalkoenstraat in Breda, op afspraak.</p>
+<div class="ac"><a class="btn" href="#opdracht">Boek of opdracht voorleggen</a><a class="btn o" href="#workshops">Workshops</a></div></div>
+<div class="nai" aria-hidden="true"><svg viewBox="0 0 400 260" id="sv"><g fill="#EDE6D6" stroke="#B8923A" stroke-width="1.2"><rect x="40" y="30" width="54" height="200" rx="4"/><rect x="104" y="30" width="54" height="200" rx="4"/><rect x="168" y="30" width="54" height="200" rx="4"/><rect x="232" y="30" width="54" height="200" rx="4"/><rect x="296" y="30" width="54" height="200" rx="4"/></g>
+<g fill="#1B1A1F" id="gt"></g><path id="dr" fill="none" stroke="#7A2630" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><small>Koptische steek: katern voor katern aan elkaar genaaid.</small></div></section>
+<div class="rug" aria-hidden="true"><div><span>Japans</span><span>Bradel</span><span>Koptisch</span><span>Frans</span><span>Karli Frigge</span><span>Leporello</span><span>Japans</span><span>Bradel</span><span>Koptisch</span><span>Frans</span><span>Karli Frigge</span><span>Leporello</span></div></div>
+<section class="werk wrap" id="werk"><h2 class="reveal">Wat er op de werktafel ligt</h2><p class="lead reveal">Een prijs is pas te geven als het boek is bekeken. Leg het daarom eerst voor, met een paar foto's.</p>
+<div class="bn"><article class="reveal"><h3>Restauratie</h3><p>Oude en beschadigde boeken worden hersteld: een losse rug, losse katernen, een kapotte band.</p></article>
+<article class="reveal"><h3>Fotoboeken</h3><p>Op maat, ook voor een bruiloft of een andere gelegenheid.</p></article>
+<article class="reveal"><h3>Kleine oplagen</h3><p>Een eigen uitgave, met de hand gebonden in een kleine oplage.</p></article>
+<article class="reveal"><h3>Kunstenaarsboeken</h3><p>Kunstenaarsboeken en boekobjecten in vrije vorm.</p></article>
+<article class="reveal"><h3>Eigen werk</h3><p>Zoals Monumenten Noord-Brabant en een fotoboek voor een tweeling.</p></article></div></section>
+<section class="ag" id="workshops"><div class="wrap"><h2 class="reveal">Workshops boekbinden</h2><p class="lead reveal">Zaterdagen van 10.00 tot 16.00 uur, geschikt voor beginners. Inschrijven via de Volksuniversiteit Breda. Prijs: <span class="tbc">nog in te vullen</span></p>
+<div class="wl"><div class="wk reveal"><div class="dt"><b>23</b><span>jan 2027</span></div><div><h3>Zwitserse binding met koptische steek</h3><p>Zaterdag 23 januari 2027, 10.00 tot 16.00 uur.</p></div></div>
+<div class="wk reveal"><div class="dt"><b>20</b><span>mrt 2027</span></div><div><h3>Karli Frigge binding</h3><p>Zaterdag 20 maart 2027, 10.00 tot 16.00 uur.</p></div></div></div></div></section>
+<section class="aan wrap" id="opdracht"><h2 class="reveal">Boek of opdracht voorleggen</h2><p class="lead reveal">Kies wat het is en in welke staat het boek is. Er staat dan meteen een complete mail klaar; voeg er zelf een paar foto's aan toe.</p>
+<div class="fm reveal"><div class="l"><label for="sw">Soort werk</label><select id="sw"><option>Restauratie van een boek</option><option>Fotoboek op maat</option><option>Kleine oplage binden</option><option>Kunstenaarsboek of boekobject</option><option>Iets anders</option></select>
+<div id="stb"><div class="q">Staat van het boek</div><div class="opt" id="st"><label><input type="checkbox" value="rug los" checked>Rug los</label><label><input type="checkbox" value="katernen los">Katernen los</label><label><input type="checkbox" value="band beschadigd">Band beschadigd</label><label><input type="checkbox" value="scheuren in bladzijden">Scheuren</label><label><input type="checkbox" value="vocht of schimmel">Vocht of schimmel</label></div></div>
+<label for="fo">Formaat</label><select id="fo"><option>Klein (tot A5)</option><option>Middel (tot A4)</option><option>Groot (groter dan A4)</option><option>Weet ik niet</option></select>
+<label for="aa">Aantal exemplaren</label><input id="aa" type="number" min="1" value="1" inputmode="numeric">
+<label for="wn">Wanneer nodig?</label><select id="wn"><option>Geen haast</option><option>Binnen een maand</option><option>Voor een vaste datum</option></select>
+<label for="nm">Uw naam</label><input id="nm" autocomplete="name"></div>
+<div class="r"><span class="h" id="sm">Restauratie van een boek</span><p id="sp"></p><p>Stuur bij de mail mee:</p><ul id="mee"></ul><p>Het atelier is alleen op afspraak te bezoeken.</p>
+<div class="ac"><a class="btn" id="ml" href="#">Mail klaarzetten</a><a class="btn o" href="tel:+31765203653" style="color:#EDE6D6">Bellen</a></div></div></div></section>
+<section class="ct"><div class="wrap"><div><h2>Handboekbinderij Clement</h2><p style="margin-top:12px">Kalkoenstraat 10, 4815 GK Breda · alleen op afspraak<br><a href="tel:+31765203653">076 520 36 53</a> · <a href="mailto:info@handboekbinderijclement.nl">info@handboekbinderijclement.nl</a></p></div><a class="btn" href="#opdracht" style="box-shadow:4px 4px 0 #EDE6D6">Boek voorleggen</a></div></section></main>
+<footer class="ft"><div class="wrap">Voorbeeldsite door Javier Poveda. Dit is niet de officiële website van Handboekbinderij Clement. Gegevens van handboekbinderijclement.nl (december 2026).</div></footer>
+<script>
+var $=function(i){return document.getElementById(i)};
+var pg=$('pg');addEventListener('scroll',function(){var h=document.documentElement;pg.style.width=(h.scrollTop/Math.max(1,h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('is-visible');io.unobserve(e.target)}})},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(function(el,k){el.style.setProperty('--i',k%4);io.observe(el)});
+function copyTxt(btn,txt,label){var d=function(){btn.textContent='Gekopieerd';setTimeout(function(){btn.textContent=label||'Kopieer'},1800)};if(navigator.clipboard){navigator.clipboard.writeText(txt).then(d,d)}else{var t=document.createElement('textarea');t.value=txt;document.body.appendChild(t);t.select();try{document.execCommand('copy')}catch(e){}document.body.removeChild(t);d()}}
+function nlNow(){var p=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Amsterdam',weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date()),o={};p.forEach(function(x){o[x.type]=x.value});var dm={Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6};return{d:dm[o.weekday],m:(+o.hour%24)*60+(+o.minute)}}
+function hm(s){var a=s.split(':');return(+a[0])*60+(+a[1])}
+/* H: {dag(0-6): ['09:00','18:00']} */
+function openState(H){var n=nlNow(),h=H[n.d];if(h&&n.m>=hm(h[0])&&n.m<hm(h[1]))return{open:true,txt:'Nu open tot '+h[1]};for(var k=0;k<8;k++){var dd=(n.d+k)%7,x=H[dd];if(x&&(k>0||n.m<hm(x[0]))){var nm=['zondag','maandag','dinsdag','woensdag','donderdag','vrijdag','zaterdag'][dd];return{open:false,txt:'Gesloten, open '+(k===0?'vandaag':k===1?'morgen':nm)+' om '+x[0]}}}return{open:false,txt:'Gesloten'}}
+
+var E='info@handboekbinderijclement.nl';
+/* naaidraad: koptische steek door 5 katernen, 4 stations */
+var ys=[60,105,155,200],xs=[67,131,195,259,323],d='',g='';xs.forEach(function(x){ys.forEach(function(y){g+='<circle cx="'+x+'" cy="'+y+'" r="3.2"/>'})});$('gt').innerHTML=g;
+ys.forEach(function(y,i){var dir=i%2?-1:1,row=dir>0?xs:xs.slice().reverse();row.forEach(function(x,j){if(i===0&&j===0){d+='M'+x+' '+y}else if(j===0){d+=' C '+(x+dir*-26)+' '+(y-18)+' '+(x+dir*-26)+' '+(y-28)+' '+x+' '+y}else{var px=row[j-1];d+=' Q '+((px+x)/2)+' '+(y-(j%2?16:-16))+' '+x+' '+y}})});
+var p=$('dr');p.setAttribute('d',d);var L=Math.ceil(p.getTotalLength());p.style.setProperty('--L',L);
+function vals(){return [].slice.call(document.querySelectorAll('#st input:checked')).map(function(x){return x.value})}
+function upd(){var s=$('sw').value,re=s.indexOf('Restauratie')===0,st=vals(),a=Math.max(1,parseInt($('aa').value,10)||1),w=$('wn').value;
+$('stb').style.display=re?'':'none';$('sm').textContent=s;
+$('sp').textContent=(re?(st.length?'Staat: '+st.join(', ')+'. ':''):'')+$('fo').value+', '+a+(a>1?' exemplaren':' exemplaar')+'. '+w+'.';
+var mee=re?['een foto van de voorkant en de rug','een foto van de beschadiging van dichtbij','de titel en het jaar van het boek, als u die weet']:s.indexOf('Fotoboek')===0?['het aantal foto\'s of pagina\'s','de gelegenheid en de datum','eventueel een voorbeeld dat u mooi vindt']:s.indexOf('Kleine')===0?['het aantal pagina\'s en het papier','of het al gedrukt is','een voorbeeld van de opmaak']:['een korte omschrijving of schets','foto\'s van wat u in gedachten heeft'];
+$('mee').innerHTML=mee.map(function(x){return '<li>'+x+'</li>'}).join('');
+var t='Goedendag Katja,\n\nIk wil graag iets voorleggen: '+s.toLowerCase()+'.\n'+(re&&st.length?'Staat van het boek: '+st.join(', ')+'\n':'')+'Formaat: '+$('fo').value.toLowerCase()+'\nAantal: '+a+'\nWanneer: '+w.toLowerCase()+'\n\nFoto\'s stuur ik mee in de bijlage.\n\nMet vriendelijke groet,\n'+$('nm').value;
+$('ml').href='mailto:'+E+'?subject='+encodeURIComponent(s)+'&body='+encodeURIComponent(t)}
+['sw','fo','aa','wn','nm'].forEach(function(i){$(i).addEventListener('input',upd)});document.querySelectorAll('#st input').forEach(function(x){x.addEventListener('change',upd)});upd();
+</script></body></html>
