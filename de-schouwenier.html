@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>De Schouwenier · Schoorsteenvegers in Breda</title><meta name="description" content="Voorbeeldsite: gediplomeerde schoorsteenvegers uit Breda. Schoorstenen en ventilatiekanalen vegen, kappen plaatsen, verstoppingen verhelpen, rooktest en certificaat voor de brandverzekering.">
+<!-- PLAN 12 dec 2026. Kleuren: roet #1E1C1B, baksteen #9C3B26, zink #8E9AA3, as #D9D4CC, vonk #E8873A, krijt #F4F1EA.
+Type: Zilla Slab (titels) + Work Sans. Moment: doorsnede van een schoorsteen in de hero; de veegbol zakt door het kanaal en het roet verdwijnt achter hem (SVG + clip). Diagonale snede tussen hero en diensten.
+Panelen: kantoor nu bereikbaar (ma-vr 8.45-12.00, live), veegafspraak aanvragen (toestel, kanalen, adres, abonnement, kap of verstopping) -> mail, 'zo herkent u ons' (oplichters gebruiken de naam), abonnement. Vast nummer: geen WhatsApp. -->
+<style>@import url('https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@500;700&family=Work+Sans:wght@400;600;700&display=swap');
+:root{--acc:#E8873A;--rt:#1E1C1B;--bk:#9C3B26;--zk:#8E9AA3;--as:#D9D4CC;--vk:#E8873A;--kr:#F4F1EA}
+html{overflow-x:hidden;scroll-behavior:smooth}
+*{box-sizing:border-box;margin:0;padding:0}
+body{overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit}img{max-width:100%}
+:focus-visible{outline:3px solid var(--acc,#06f);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.pg{position:fixed;top:0;left:0;height:3px;width:0;background:var(--acc,#06f);z-index:90}
+.demo-bar{font-size:.82rem;text-align:center;padding:8px 16px}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i,0)*70ms)}
+.reveal.is-visible{opacity:1;transform:none}
+.tbc{display:inline-block;background:rgba(128,128,128,.16);border-radius:6px;padding:1px 8px;font-size:.82em}
+footer.ft{padding:30px 0;font-size:.85rem;opacity:.75}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+
+body{font:400 17px/1.6 'Work Sans',system-ui,sans-serif;background:var(--kr);color:var(--rt)}
+.demo-bar{background:var(--vk);color:var(--rt);font-weight:600}
+h1,h2,h3,.wm{font-family:'Zilla Slab',Georgia,serif;line-height:1.02}
+.top{background:var(--rt);color:var(--kr)}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:14px;padding-top:20px;padding-bottom:20px}
+.wm{font-size:1.5rem;font-weight:700;text-decoration:none}.wm span{color:var(--vk)}
+.btn{display:inline-block;font:700 1rem 'Work Sans',sans-serif;background:var(--vk);color:var(--rt);border:0;border-radius:999px;padding:13px 24px;text-decoration:none;cursor:pointer;transition:transform .2s,background .2s}.btn:hover{background:#f39a52;transform:translateY(-2px)}
+.btn.o{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+.bar .btn{padding:10px 16px;white-space:nowrap}
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:30px;align-items:center;padding-top:40px;padding-bottom:120px}
+.hero h1{font-size:clamp(2.9rem,7vw,6rem);font-weight:700}.hero h1 em{font-style:normal;color:var(--vk)}
+.hero p{max-width:48ch;margin:20px 0 26px;color:#cfc9c0;font-size:1.1rem}
+.ac{display:flex;gap:12px;flex-wrap:wrap}
+.st{display:inline-flex;align-items:center;gap:10px;margin-top:22px;font-size:.95rem;color:#cfc9c0}.st i{width:10px;height:10px;border-radius:50%;background:var(--zk)}.st.on i{background:#6fcf7a;box-shadow:0 0 0 4px rgba(111,207,122,.25)}
+.dsn svg{width:100%;max-width:360px;display:block;margin:0 auto}
+#bol{animation:zak 4.6s cubic-bezier(.45,0,.3,1) .5s forwards}
+@keyframes zak{0%{transform:translateY(0)}100%{transform:translateY(250px)}}
+#schoon{animation:clr 4.6s cubic-bezier(.45,0,.3,1) .5s forwards}
+@keyframes clr{to{height:258px}}
+.rook{animation:rk 3.5s ease-in-out infinite;transform-origin:center}
+@keyframes rk{0%,100%{opacity:.35;transform:translateY(0)}50%{opacity:.7;transform:translateY(-8px)}}
+.snede{background:var(--kr);clip-path:polygon(0 70px,100% 0,100% 100%,0 100%);margin-top:-70px;padding-top:110px;padding-bottom:80px}
+h2{font-size:clamp(2.2rem,5vw,3.6rem)}.lead{max-width:60ch;margin-top:12px}
+.dn{display:grid;grid-template-columns:repeat(12,1fr);gap:14px;margin-top:34px}
+.dn article{grid-column:span 4;background:#fff;border-radius:14px;padding:24px;border:2px solid var(--as)}
+.dn article:nth-child(1){grid-column:span 7;background:var(--bk);color:#fff;border:0}
+.dn article:nth-child(1) h3{font-size:2.3rem}
+.dn article:nth-child(2){grid-column:span 5;background:var(--rt);color:var(--kr);border:0}
+.dn article:nth-child(5){background:var(--as)}
+.dn h3{font-size:1.5rem;margin-bottom:6px}.dn small{display:block;margin-top:8px;opacity:.8}
+.her{background:var(--rt);color:var(--kr);padding:80px 0}
+.her .wrap{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+.her h2{color:var(--vk)}
+.chk{list-style:none;margin-top:18px}.chk li{padding:14px 0 14px 40px;border-bottom:1px solid #3a3634;position:relative}
+.chk li::before{content:'';position:absolute;left:0;top:17px;width:22px;height:22px;border-radius:50%;background:var(--vk)}
+.chk li::after{content:'';position:absolute;left:8px;top:21px;width:6px;height:11px;border:solid var(--rt);border-width:0 3px 3px 0;transform:rotate(45deg)}
+.ab{background:var(--bk);border-radius:14px;padding:28px;transform:rotate(-1.2deg);box-shadow:10px 10px 0 var(--vk)}
+.ab h3{font-size:1.9rem}.ab ul{margin:12px 0 0 20px}.ab li{margin:6px 0}
+.aan{padding-top:90px;padding-bottom:90px}
+.fm{display:grid;grid-template-columns:1.25fr .75fr;margin-top:30px;border-radius:16px;overflow:hidden;border:2px solid var(--rt)}
+.fm .l{background:#fff;padding:30px}.fm .r{background:var(--rt);color:var(--kr);padding:30px;display:flex;flex-direction:column;gap:12px}
+label,.q{display:block;font-weight:700;font-size:.93rem;margin-top:14px}
+select,input:not([type=checkbox]):not([type=radio]),textarea{display:block;width:100%;min-width:0;font:400 16px 'Work Sans',sans-serif;padding:11px;border:2px solid var(--as);border-radius:10px;margin-top:4px;background:#fff;color:var(--rt)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.opt{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}.opt label{margin:0;font-weight:600;display:flex;gap:8px;align-items:center;border:2px solid var(--as);border-radius:999px;padding:8px 14px;cursor:pointer}
+.opt input{accent-color:var(--bk);width:18px;height:18px}.opt label:has(input:checked){border-color:var(--bk);background:#f8ebe7}
+.r .h{font:700 1.9rem/1.05 'Zilla Slab',serif;color:var(--vk)}.r p{color:#cfc9c0;font-size:.96rem}.r .ac{margin-top:auto}
+.ct{background:var(--vk);padding:60px 0}.ct .wrap{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap}
+.ct .btn{background:var(--rt);color:var(--kr)}
+footer.ft{background:var(--rt);color:#bdb6ab}
+@media(max-width:880px){.hero,.fm,.her .wrap{grid-template-columns:1fr}.dn article,.dn article:nth-child(n){grid-column:span 6}.dn article:nth-child(1){grid-column:span 12}.dsn svg{max-width:260px}}
+@media(max-width:520px){.dn article:nth-child(n){grid-column:span 12}.g2{grid-template-columns:1fr}.fm .l,.fm .r{padding:22px}.bar .btn{font-size:.88rem;padding:9px 12px}.wm{font-size:1.2rem}.hero{padding-top:20px}.ab{transform:none}}
+@media (prefers-reduced-motion:reduce){#bol{transform:translateY(250px)}#schoon{height:258px}}
+</style></head><body><div class="pg" id="pg"></div>
+<div class="demo-bar">Voorbeeldsite, gemaakt als voorstel. Niet de officiële website van De Schouwenier.</div>
+<div class="top"><header class="wrap bar"><a class="wm" href="#top">De <span>Schouwenier</span></a><a class="btn o" href="tel:+31765816912">076 581 69 12</a></header>
+<section class="wrap hero" id="top"><div><h1>Een schone schoorsteen, <em>elk stookseizoen</em>.</h1><p>Gediplomeerde schoorsteenvegers en servicebedrijf uit Breda. We vegen schoorstenen en ventilatiekanalen, plaatsen kappen en verhelpen verstoppingen. Na het vegen krijgt u een certificaat voor uw brandverzekering.</p>
+<div class="ac"><a class="btn" href="#afspraak">Veegafspraak aanvragen</a><a class="btn o" href="#herken">Zo herkent u ons</a></div>
+<div class="st" id="st"><i></i><span id="stt">Kantoor: ma t/m vr 8.45 tot 12.00 uur</span></div></div>
+<div class="dsn" aria-hidden="true"><svg viewBox="0 0 220 340"><defs><clipPath id="kn"><rect x="80" y="40" width="60" height="290"/></clipPath></defs>
+<g class="rook" fill="#8E9AA3"><circle cx="102" cy="18" r="9"/><circle cx="116" cy="10" r="7"/><circle cx="126" cy="20" r="6"/></g>
+<rect x="62" y="30" width="96" height="14" fill="#5d2416"/>
+<g fill="#9C3B26" stroke="#1E1C1B" stroke-width="2"><rect x="66" y="44" width="88" height="290"/></g>
+<g stroke="#6e2a1b" stroke-width="1.5">
+<path d="M66 74h14M140 74h14M66 104h14M140 104h14M66 134h14M140 134h14M66 164h14M140 164h14M66 194h14M140 194h14M66 224h14M140 224h14M66 254h14M140 254h14M66 284h14M140 284h14M66 314h14M140 314h14"/></g>
+<rect x="80" y="44" width="60" height="290" fill="#2a2523"/>
+<g clip-path="url(#kn)"><rect x="80" y="44" width="60" height="290" fill="#0d0c0c"/><g fill="#3b3531"><circle cx="90" cy="80" r="6"/><circle cx="128" cy="120" r="7"/><circle cx="95" cy="170" r="5"/><circle cx="125" cy="215" r="6"/><circle cx="92" cy="260" r="7"/><circle cx="128" cy="300" r="5"/></g>
+<rect id="schoon" x="80" y="44" width="60" height="0" fill="#D9D4CC"/></g>
+<g id="bol"><line x1="110" y1="-200" x2="110" y2="52" stroke="#8E9AA3" stroke-width="2"/><g stroke="#1E1C1B" stroke-width="2.4"><path d="M86 62l48 0M88 54l44 16M88 70l44-16M110 44v28"/></g><circle cx="110" cy="62" r="7" fill="#E8873A"/></g>
+<rect x="0" y="334" width="220" height="6" fill="#1E1C1B"/></svg></div></section></div>
+<main>
+<section class="snede"><div class="wrap"><h2 class="reveal">Wat we doen</h2><p class="lead reveal">Alles rond de schoorsteen en het rookkanaal, door gediplomeerde vegers.</p>
+<div class="dn"><article class="reveal"><h3>Schoorstenen en ventilatiekanalen vegen</h3><p>Roet en aanslag eruit, zodat het kanaal weer goed trekt. Na afloop ontvangt u een certificaat voor uw brandverzekering.</p><small>Mechanische ventilatie reinigen we niet.</small></article>
+<article class="reveal"><h3>Kappen plaatsen</h3><p>Diverse soorten schoorsteenkappen, passend bij uw kanaal.</p></article>
+<article class="reveal"><h3>Verstoppingen verhelpen</h3><p>Een nest, puin of aanslag die het kanaal afsluit.</p></article>
+<article class="reveal"><h3>Rooktest</h3><p>Controle of het kanaal dicht is en goed afvoert.</p></article>
+<article class="reveal"><h3>Prijs</h3><p>Tarieven: <span class="tbc">nog in te vullen</span>. Met een abonnement staat de prijs drie jaar vast.</p></article></div></div></section>
+<section class="her" id="herken"><div class="wrap"><div><h2 class="reveal">Zo herkent u ons</h2><p class="lead reveal">Andere bedrijven gebruiken de naam De Schouwenier om werk uit te voeren. Twijfelt u aan wie er voor de deur staat? Bel dan eerst het kantoor.</p>
+<ul class="chk reveal"><li>We kondigen een bezoek alleen aan per briefkaart of per e-mail.</li><li>We zijn gevestigd aan de Lijndonk 4 in Breda.</li><li>Het kantoor is bereikbaar op 076 581 69 12, maandag tot en met vrijdag van 8.45 tot 12.00 uur.</li><li>We zijn lid van de ASPB, de Algemene Schoorsteenvegers Patroons Bond.</li></ul></div>
+<div class="ab reveal"><h3>Abonnement</h3><p>Na het eerste bezoek kunt u een abonnement nemen. Dan hoeft u er niet meer aan te denken:</p><ul><li>Ongeveer een week van tevoren krijgt u schriftelijk bericht.</li><li>De prijs staat drie jaar vast.</li><li>Uitgevoerd door een lid van de ASPB.</li></ul></div></div></section>
+<section class="aan wrap" id="afspraak"><h2 class="reveal">Veegafspraak aanvragen</h2><p class="lead reveal">Vul in wat er geveegd of gedaan moet worden. Er staat dan een complete mail klaar, zodat het kantoor u met één telefoontje kan inplannen.</p>
+<div class="fm reveal"><div class="l"><label for="wt">Wat moet er gebeuren?</label><select id="wt"><option>Schoorsteen vegen</option><option>Ventilatiekanaal vegen</option><option>Kap plaatsen</option><option>Verstopping verhelpen</option><option>Rooktest</option></select>
+<div class="q">Waar is het kanaal voor?</div><div class="opt" id="tl"><label><input type="radio" name="tl" value="open haard" checked>Open haard</label><label><input type="radio" name="tl" value="houtkachel">Houtkachel</label><label><input type="radio" name="tl" value="pelletkachel">Pelletkachel</label><label><input type="radio" name="tl" value="cv-ketel of geiser">Cv of geiser</label><label><input type="radio" name="tl" value="weet ik niet">Weet ik niet</label></div>
+<div class="g2"><div><label for="ak">Aantal kanalen</label><input id="ak" type="number" min="1" value="1" inputmode="numeric"></div><div><label for="lv">Laatst geveegd</label><select id="lv"><option>Minder dan een jaar geleden</option><option>Een tot twee jaar geleden</option><option>Langer geleden</option><option>Nooit of onbekend</option></select></div></div>
+<label for="ad">Adres en postcode</label><input id="ad" autocomplete="street-address" placeholder="Straat, huisnummer, postcode">
+<div class="g2"><div><label for="nm">Naam</label><input id="nm" autocomplete="name"></div><div><label for="tf">Telefoon</label><input id="tf" type="tel" autocomplete="tel"></div></div>
+<div class="opt" style="margin-top:14px"><label><input type="checkbox" id="abo">Ik wil graag een abonnement</label></div></div>
+<div class="r"><span class="h" id="sm">Schoorsteen vegen</span><p id="sp"></p><p id="ad2">Het kantoor belt of mailt u terug om een datum te prikken. Er komt nooit onaangekondigd iemand langs.</p>
+<div class="ac"><a class="btn" id="ml" href="#">Mail klaarzetten</a></div><a href="tel:+31765816912" style="color:var(--as)">Of bel 076 581 69 12</a></div></div></section>
+<section class="ct"><div class="wrap"><div><h2>De Schouwenier</h2><p style="margin-top:10px">Lijndonk 4, 4825 BG Breda<br><a href="tel:+31765816912">076 581 69 12</a> · <a href="mailto:schoorsteenvegen@deschouwenier.nl">schoorsteenvegen@deschouwenier.nl</a><br>Kantoor: maandag t/m vrijdag 8.45 tot 12.00 uur</p></div><a class="btn" href="#afspraak">Afspraak aanvragen</a></div></section></main>
+<footer class="ft"><div class="wrap">Voorbeeldsite door Javier Poveda. Dit is niet de officiële website van De Schouwenier. Gegevens van deschouwenier.nl (december 2026).</div></footer>
+<script>
+var $=function(i){return document.getElementById(i)};
+var pg=$('pg');addEventListener('scroll',function(){var h=document.documentElement;pg.style.width=(h.scrollTop/Math.max(1,h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('is-visible');io.unobserve(e.target)}})},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(function(el,k){el.style.setProperty('--i',k%4);io.observe(el)});
+function copyTxt(btn,txt,label){var d=function(){btn.textContent='Gekopieerd';setTimeout(function(){btn.textContent=label||'Kopieer'},1800)};if(navigator.clipboard){navigator.clipboard.writeText(txt).then(d,d)}else{var t=document.createElement('textarea');t.value=txt;document.body.appendChild(t);t.select();try{document.execCommand('copy')}catch(e){}document.body.removeChild(t);d()}}
+function nlNow(){var p=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Amsterdam',weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date()),o={};p.forEach(function(x){o[x.type]=x.value});var dm={Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6};return{d:dm[o.weekday],m:(+o.hour%24)*60+(+o.minute)}}
+function hm(s){var a=s.split(':');return(+a[0])*60+(+a[1])}
+/* H: {dag(0-6): ['09:00','18:00']} */
+function openState(H){var n=nlNow(),h=H[n.d];if(h&&n.m>=hm(h[0])&&n.m<hm(h[1]))return{open:true,txt:'Nu open tot '+h[1]};for(var k=0;k<8;k++){var dd=(n.d+k)%7,x=H[dd];if(x&&(k>0||n.m<hm(x[0]))){var nm=['zondag','maandag','dinsdag','woensdag','donderdag','vrijdag','zaterdag'][dd];return{open:false,txt:'Gesloten, open '+(k===0?'vandaag':k===1?'morgen':nm)+' om '+x[0]}}}return{open:false,txt:'Gesloten'}}
+
+var H={1:['08:45','12:00'],2:['08:45','12:00'],3:['08:45','12:00'],4:['08:45','12:00'],5:['08:45','12:00']};
+var s=openState(H);$('stt').textContent='Kantoor: '+s.txt.charAt(0).toLowerCase()+s.txt.slice(1);if(s.open)$('st').classList.add('on');
+function upd(){var w=$('wt').value,t=document.querySelector('#tl input:checked').value,k=Math.max(1,+$('ak').value||1),l=$('lv').value;
+$('sm').textContent=w;$('sp').textContent=k+(k>1?' kanalen':' kanaal')+', voor '+t+'. Laatst geveegd: '+l.toLowerCase()+'.'+($('abo').checked?' Met abonnement.':'');
+var b='Beste De Schouwenier,\n\nIk wil graag een afspraak.\n\nWat: '+w+'\nKanaal voor: '+t+'\nAantal kanalen: '+k+'\nLaatst geveegd: '+l+'\nAdres: '+($('ad').value||'')+'\nAbonnement: '+($('abo').checked?'ja, graag':'nee / nog niet')+'\n\nNaam: '+($('nm').value||'')+'\nTelefoon: '+($('tf').value||'')+'\n\nMet vriendelijke groet';
+$('ml').href='mailto:schoorsteenvegen@deschouwenier.nl?subject='+encodeURIComponent('Aanvraag: '+w)+'&body='+encodeURIComponent(b)}
+document.querySelectorAll('#afspraak input,#afspraak select').forEach(function(e){e.addEventListener('input',upd);e.addEventListener('change',upd)});upd();
+</script></body></html>

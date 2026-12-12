@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>LIEFSLIEN · Tassen en kleding van leer, Breda</title><meta name="description" content="Voorbeeldsite: LIEFSLIEN, het leerlabel van Caroline Muskens in Breda. Tassen en kleding van leer, maatwerk, workshops en cursussen in het atelier aan het Hyacintplein.">
+<!-- PLAN 12 dec 2026. Kleuren: cognac #8B4A2B, naturel leer #D9B48F, inkt #1A1716, kalk #F2EDE4, stiksel geel #E3B341, salie #7F8F78.
+Type: DM Serif Display (titels) + Manrope. Moment: op een snijmat schuiven de patroondelen van een tas op hun plek, daarna loopt het zadelsteek-stiksel rond (transform + stroke-dashoffset).
+Panelen: workshopkiezer met de echte prijzen (groep of privé, aantal personen, totaal) -> WhatsApp (06-nummer); cursus groep/privé; maatwerk-aanvraag. Overlap: verhaal-kaart over de foto-tegel heen. -->
+<style>@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Manrope:wght@400;600;800&display=swap');
+:root{--acc:#8B4A2B;--cg:#8B4A2B;--nl:#D9B48F;--ik:#1A1716;--kl:#F2EDE4;--sg:#E3B341;--sa:#7F8F78}
+html{overflow-x:hidden;scroll-behavior:smooth}
+*{box-sizing:border-box;margin:0;padding:0}
+body{overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit}img{max-width:100%}
+:focus-visible{outline:3px solid var(--acc,#06f);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.pg{position:fixed;top:0;left:0;height:3px;width:0;background:var(--acc,#06f);z-index:90}
+.demo-bar{font-size:.82rem;text-align:center;padding:8px 16px}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i,0)*70ms)}
+.reveal.is-visible{opacity:1;transform:none}
+.tbc{display:inline-block;background:rgba(128,128,128,.16);border-radius:6px;padding:1px 8px;font-size:.82em}
+footer.ft{padding:30px 0;font-size:.85rem;opacity:.75}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+
+body{font:400 17px/1.6 'Manrope',system-ui,sans-serif;background:var(--kl);color:var(--ik)}
+.demo-bar{background:var(--ik);color:var(--nl)}
+h1,h2,h3,.wm{font-family:'DM Serif Display',Georgia,serif;font-weight:400;line-height:1}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:14px;padding-top:20px;padding-bottom:20px}
+.wm{font-size:1.7rem;text-decoration:none;letter-spacing:.02em}.wm i{color:var(--cg)}
+.btn{display:inline-block;font:800 .98rem 'Manrope',sans-serif;background:var(--cg);color:#fff;border:0;border-radius:6px;padding:13px 22px;text-decoration:none;cursor:pointer;transition:background .2s,transform .2s}.btn:hover{background:#723b21;transform:translateY(-2px)}
+.btn.o{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+.bar .btn{padding:10px 16px;white-space:nowrap}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;padding-top:44px;padding-bottom:80px}
+.hero h1{font-size:clamp(3rem,7.4vw,6.2rem)}.hero h1 i{color:var(--cg)}
+.hero p{max-width:46ch;margin:22px 0 28px;font-size:1.1rem}
+.ac{display:flex;gap:12px;flex-wrap:wrap}
+.mat{background:var(--sa);border-radius:10px;padding:18px;position:relative;background-image:linear-gradient(rgba(255,255,255,.14) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.14) 1px,transparent 1px);background-size:24px 24px}
+.mat svg{width:100%;display:block}.mat small{display:block;color:#eef1ea;font-size:.85rem;margin-top:6px}
+.pc{transition:none}
+#p1{animation:p1 1.4s cubic-bezier(.3,.7,.2,1) .3s both}@keyframes p1{from{transform:translate(-120px,40px) rotate(-14deg)}}
+#p2{animation:p2 1.4s cubic-bezier(.3,.7,.2,1) .6s both}@keyframes p2{from{transform:translate(130px,-30px) rotate(18deg)}}
+#p3{animation:p3 1.4s cubic-bezier(.3,.7,.2,1) .9s both}@keyframes p3{from{transform:translate(0,-90px) rotate(-8deg)}}
+.sk{stroke-dasharray:6 6;stroke-dashoffset:0;animation:none}
+#stik{stroke-dasharray:1200;stroke-dashoffset:1200;animation:stk 2.6s linear 2.2s forwards}@keyframes stk{to{stroke-dashoffset:0}}
+.tape{background:var(--ik);color:var(--kl);padding:18px 0;overflow:hidden;white-space:nowrap}
+.tape div{display:inline-flex;gap:40px;animation:mq 36s linear infinite;font:400 1.6rem 'DM Serif Display',serif;font-style:italic}
+.tape span::after{content:'';display:inline-block;width:22px;border-top:3px dashed var(--sg);margin-left:40px;vertical-align:middle}
+@keyframes mq{to{transform:translateX(-50%)}}
+.vh{padding-top:90px;padding-bottom:60px;display:grid;grid-template-columns:repeat(12,1fr);align-items:center}
+.vh .ft1{grid-column:1/8;grid-row:1;background:var(--cg);border-radius:10px;min-height:380px;padding:30px;color:var(--nl);display:flex;align-items:flex-end;font:400 clamp(2.4rem,5vw,4rem)/1 'DM Serif Display',serif}
+.vh .ft1 span{max-width:62%}
+.vh .kaart{grid-column:6/13;grid-row:1;background:#fff;border-radius:10px;padding:34px;box-shadow:0 20px 50px rgba(26,23,22,.14);z-index:1}
+h2{font-size:clamp(2.3rem,5vw,3.8rem)}.lead{max-width:60ch;margin-top:12px}
+.kaart h2{font-size:clamp(2rem,4vw,2.8rem)}.kaart p{margin-top:12px}
+.tl{list-style:none;margin-top:16px;border-left:3px dashed var(--sg);padding-left:18px}.tl li{margin:8px 0;font-size:.96rem}.tl b{color:var(--cg)}
+.ws{padding-top:60px;padding-bottom:90px}
+.kz{display:grid;grid-template-columns:1.2fr .8fr;gap:0;margin-top:30px;border-radius:12px;overflow:hidden;border:2px solid var(--ik)}
+.kz .l{background:#fff;padding:28px}.kz .r{background:var(--ik);color:var(--kl);padding:28px;display:flex;flex-direction:column;gap:10px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.cards label{border:2px solid #e2d6c6;border-radius:8px;padding:12px;cursor:pointer;display:block}
+.cards input{position:absolute;opacity:0}.cards label:has(input:checked){border-color:var(--cg);background:#f7ede6}.cards label:has(input:focus-visible){outline:3px solid var(--cg);outline-offset:2px}
+.cards b{display:block;font-size:1.05rem}.cards span{font-size:.85rem;color:#6b5f57}
+label.f,.q{display:block;font-weight:800;font-size:.93rem;margin-top:16px}
+select,input[type=number],input[type=text]{display:block;width:100%;min-width:0;font:400 16px 'Manrope',sans-serif;padding:11px;border:2px solid #e2d6c6;border-radius:8px;margin-top:4px;background:#fff;color:var(--ik)}
+.sw{display:flex;gap:8px;margin-top:6px}.sw label{flex:1;text-align:center;border:2px solid #e2d6c6;border-radius:8px;padding:10px;cursor:pointer;font-weight:600}.sw input{position:absolute;opacity:0}.sw label:has(input:checked){background:var(--cg);color:#fff;border-color:var(--cg)}.sw label:has(input:focus-visible){outline:3px solid var(--cg);outline-offset:2px}
+.r .pr{font:400 3.4rem/1 'DM Serif Display',serif;color:var(--sg)}.r p{color:#d7cfc6;font-size:.95rem}.r .ac{margin-top:auto}
+.cu{background:var(--nl);padding:80px 0}
+.cu .g{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:30px}
+.cu article{background:var(--kl);border-radius:10px;padding:28px;position:relative}
+.cu article .p{font:400 2.6rem/1 'DM Serif Display',serif;color:var(--cg);margin-top:10px}
+.cu article ul{margin:12px 0 0 18px}
+.ct{background:var(--cg);color:#fff;padding:64px 0}.ct .wrap{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap}
+.ct .btn{background:var(--kl);color:var(--ik)}
+footer.ft{background:var(--ik);color:#bfb4a8}
+@media(max-width:880px){.hero,.kz,.cu .g{grid-template-columns:1fr}.vh{display:block}.vh .ft1{min-height:200px;align-items:flex-start}.vh .ft1 span{max-width:none}.vh .kaart{margin:-60px 16px 0;position:relative}}
+@media(max-width:520px){.kz .l,.kz .r{padding:20px}.bar .btn{font-size:.88rem;padding:9px 12px}.wm{font-size:1.35rem}.hero{padding-top:24px}.vh .kaart{margin:-50px 0 0;padding:24px}.cards{grid-template-columns:1fr 1fr}}
+@media (prefers-reduced-motion:reduce){#stik{stroke-dashoffset:0}}
+</style></head><body><div class="pg" id="pg"></div>
+<div class="demo-bar">Voorbeeldsite, gemaakt als voorstel. Niet de officiële website van LIEFSLIEN.</div>
+<header class="wrap bar"><a class="wm" href="#top">LIEFS<i>LIEN</i></a><a class="btn o" href="https://wa.me/31633901339">WhatsApp</a></header>
+<main>
+<section class="wrap hero" id="top"><div><h1>Leer, <i>vrouwelijk</i> én stoer.</h1><p>Tassen en kleding van leer, praktisch en eigentijds. Ontworpen en gemaakt door Caroline Muskens in haar atelier in Breda. Ook op maat, en in workshops maak je er zelf een.</p>
+<div class="ac"><a class="btn" href="#workshops">Workshop kiezen</a><a class="btn o" href="#cursus">Cursus leer</a></div></div>
+<div class="mat" aria-hidden="true"><svg viewBox="0 0 400 300">
+<g id="p3" class="pc"><path d="M140 110 C140 40 260 40 260 110" fill="none" stroke="#5e2f19" stroke-width="16" stroke-linecap="round"/><path d="M140 110 C140 40 260 40 260 110" fill="none" stroke="#E3B341" stroke-width="1.6" stroke-dasharray="5 5"/></g>
+<g id="p1" class="pc"><path d="M90 110 H310 L292 268 Q290 278 280 278 H120 Q110 278 108 268 Z" fill="#8B4A2B"/></g>
+<g id="p2" class="pc"><path d="M90 110 H310 L304 150 H96 Z" fill="#D9B48F"/></g>
+<path id="stik" d="M100 122 H300 L284 264 H116 Z" fill="none" stroke="#E3B341" stroke-width="2.4" stroke-dasharray="1200"/>
+<circle cx="200" cy="132" r="7" fill="#1A1716"/><circle cx="200" cy="132" r="3" fill="#E3B341"/></svg><small>Patroondelen op de snijmat, daarna met de hand gestikt.</small></div></section>
+<div class="tape" aria-hidden="true"><div><span>Shoppers</span><span>Tasjes</span><span>Kleding</span><span>Babyslofjes</span><span>Slippers</span><span>Sloffen</span><span>Maatwerk</span><span>Shoppers</span><span>Tasjes</span><span>Kleding</span><span>Babyslofjes</span><span>Slippers</span><span>Sloffen</span><span>Maatwerk</span></div></div>
+<section class="wrap vh"><div class="ft1 reveal"><span>Sinds 2007 een eigen leerlabel</span></div>
+<div class="kaart reveal"><h2>Achter LIEFSLIEN</h2><p>Caroline Muskens begon het leerlabel in 2007. Ze werkt waar het kan met fair leer en hergebruikt veel leer. Haar tassen en kleding zijn te koop in conceptstores en op beurzen, en via de webshop.</p>
+<ul class="tl"><li>Opleiding tot ergotherapeut en mode aan de <b>Kunstacademie Arnhem</b></li><li>Eigen kinderkledingmerk <b>De Kinderkleermakerij</b></li><li>Tweejarige opleiding <b>leren tassen maken</b></li><li>Gastdocent bij <b>Sint Lucas</b> sinds 2017, docent bij <b>Het Pieck</b> in Drunen sinds 2018</li></ul></div></section>
+<section class="ws wrap" id="workshops"><h2 class="reveal">Kies je workshop</h2><p class="lead reveal">Alle workshops zijn op afspraak, in het atelier of soms op locatie. Kies wat je wilt maken en met hoeveel je komt; het bericht met je wens staat dan klaar.</p>
+<div class="kz reveal"><div class="l"><div class="cards" id="wk">
+<label><input type="radio" name="wk" value="TAS" checked><b>Tas</b><span>Shopper-formaat · 5 à 6 uur of 2 x 3 uur</span></label>
+<label><input type="radio" name="wk" value="TASJE"><b>Tasje</b><span>Klein tasje · 3 uur</span></label>
+<label><input type="radio" name="wk" value="BABYSLOFJE"><b>Babyslofjes</b><span>Van leer · 3 uur</span></label>
+<label><input type="radio" name="wk" value="SLIPPERS"><b>Slippers</b><span>Van leer · ca. 6 uur of 2 x 3 uur</span></label>
+<label><input type="radio" name="wk" value="SLOFFEN"><b>Sloffen</b><span>Met vacht · ca. 6 uur of 2 x 3 uur</span></label></div>
+<div class="q">Groep of privéles</div><div class="sw"><label><input type="radio" name="gp" value="groep" checked>Groep</label><label><input type="radio" name="gp" value="prive">Privéles</label></div>
+<div id="aw"><label class="f" for="pp">Aantal personen</label><input id="pp" type="number" min="1" max="6" value="2" inputmode="numeric"></div>
+<label class="f" for="nm">Je naam</label><input id="nm" type="text" autocomplete="name">
+<label class="f" for="dt">Voorkeur voor een datum of dag</label><input id="dt" type="text" placeholder="Bijvoorbeeld: een zaterdag in februari"></div>
+<div class="r"><span id="wn" style="font-weight:800">Tas</span><span class="pr" id="pr">€ 250</span><p id="pt"></p><p>Inclusief materiaal? <span class="tbc">nog in te vullen</span></p>
+<div class="ac"><a class="btn" id="wa" href="#" style="background:var(--sg);color:var(--ik)">Via WhatsApp aanvragen</a></div></div></div></section>
+<section class="cu" id="cursus"><div class="wrap"><h2 class="reveal">Cursus leer: tassen en kleding</h2><p class="lead reveal">Leer zelf patronen maken en leer verwerken, met een excursie naar een leerhandel. Mogelijk op dinsdag, donderdag en vrijdag, ochtend, middag of avond.</p>
+<div class="g"><article class="reveal"><h3>Groepscursus</h3><div class="p">€ 450</div><ul><li>10 dagdelen van 3 uur</li><li>1 excursie naar een leerhandel</li><li>Inclusief btw</li></ul></article>
+<article class="reveal"><h3>Privécursus</h3><div class="p">€ 450</div><ul><li>6 dagdelen van 3 uur</li><li>1 excursie naar een leerhandel</li><li>Inclusief btw</li></ul></article></div>
+<p class="reveal" style="margin-top:22px">Liever iets op maat laten maken? Een tas of kledingstuk naar jouw wens kan ook. <a href="https://wa.me/31633901339?text=Hoi%20Caroline%2C%20ik%20heb%20een%20vraag%20over%20maatwerk%3A%20" style="font-weight:800">Stuur je idee via WhatsApp</a>.</p></div></section>
+<section class="ct"><div class="wrap"><div><h2>Atelier LIEFSLIEN</h2><p style="margin-top:10px">Hyacintplein 8, 4818 GP Breda · op afspraak<br><a href="tel:+31633901339">06 339 01 339</a> · e-mail: <span class="tbc">nog in te vullen</span><br>Ook verkrijgbaar bij Carola van Benthum in Boxmeer</p></div><a class="btn" href="#workshops">Workshop kiezen</a></div></section></main>
+<footer class="ft"><div class="wrap">Voorbeeldsite door Javier Poveda. Dit is niet de officiële website van LIEFSLIEN. Gegevens van liefslien.nl (december 2026).</div></footer>
+<script>
+var $=function(i){return document.getElementById(i)};
+var pg=$('pg');addEventListener('scroll',function(){var h=document.documentElement;pg.style.width=(h.scrollTop/Math.max(1,h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('is-visible');io.unobserve(e.target)}})},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(function(el,k){el.style.setProperty('--i',k%4);io.observe(el)});
+function copyTxt(btn,txt,label){var d=function(){btn.textContent='Gekopieerd';setTimeout(function(){btn.textContent=label||'Kopieer'},1800)};if(navigator.clipboard){navigator.clipboard.writeText(txt).then(d,d)}else{var t=document.createElement('textarea');t.value=txt;document.body.appendChild(t);t.select();try{document.execCommand('copy')}catch(e){}document.body.removeChild(t);d()}}
+function nlNow(){var p=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Amsterdam',weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date()),o={};p.forEach(function(x){o[x.type]=x.value});var dm={Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6};return{d:dm[o.weekday],m:(+o.hour%24)*60+(+o.minute)}}
+function hm(s){var a=s.split(':');return(+a[0])*60+(+a[1])}
+/* H: {dag(0-6): ['09:00','18:00']} */
+function openState(H){var n=nlNow(),h=H[n.d];if(h&&n.m>=hm(h[0])&&n.m<hm(h[1]))return{open:true,txt:'Nu open tot '+h[1]};for(var k=0;k<8;k++){var dd=(n.d+k)%7,x=H[dd];if(x&&(k>0||n.m<hm(x[0]))){var nm=['zondag','maandag','dinsdag','woensdag','donderdag','vrijdag','zaterdag'][dd];return{open:false,txt:'Gesloten, open '+(k===0?'vandaag':k===1?'morgen':nm)+' om '+x[0]}}}return{open:false,txt:'Gesloten'}}
+
+var W={TAS:{n:'Tas',g:125,p:300,d:'5 à 6 uur op één dag, of 2 x 3 uur'},TASJE:{n:'Tasje',g:69,p:150,d:'3 uur'},BABYSLOFJE:{n:'Babyslofjes',g:69,p:150,d:'3 uur'},SLIPPERS:{n:'Slippers',g:150,p:300,d:'ongeveer 6 uur op één dag, of 2 x 3 uur'},SLOFFEN:{n:'Sloffen met vacht',g:125,p:300,d:'ongeveer 6 uur op één dag (3 tot 6 personen), of 2 x 3 uur (vanaf 3 personen)'}};
+function upd(){var k=document.querySelector('#wk input:checked').value,w=W[k],pv=document.querySelector('.sw input:checked').value==='prive',n=Math.min(6,Math.max(1,+$('pp').value||1));
+$('aw').style.display=pv?'none':'';var tot=pv?w.p:w.g*n;
+$('wn').textContent=w.n+(pv?', privéles':', '+n+(n>1?' personen':' persoon'));$('pr').textContent='€ '+tot;
+$('pt').textContent=pv?'Privéles voor een volwassene: € '+w.p+'. Duur: '+w.d+'.':'€ '+w.g+' per persoon. Duur: '+w.d+'.';
+var t='Hoi Caroline,\n\nIk wil graag de workshop '+w.n+' doen'+(pv?' als privéles':' met '+n+(n>1?' personen':' persoon'))+'.\nVoorkeur: '+($('dt').value||'nog open')+'\n\nGroet, '+($('nm').value||'');
+$('wa').href='https://wa.me/31633901339?text='+encodeURIComponent(t)}
+document.querySelectorAll('#workshops input').forEach(function(e){e.addEventListener('input',upd);e.addEventListener('change',upd)});upd();
+</script></body></html>
