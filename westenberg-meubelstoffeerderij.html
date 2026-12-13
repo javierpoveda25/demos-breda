@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Westenberg Meubelstoffeerderij · Breda</title><meta name="description" content="Voorbeeldsite: meubelstoffeerderij in Breda. Banken, stoelen en klassieke meubels opnieuw bekleden in stof of leer, met gratis halen en brengen en een leenbank.">
+<!-- PLAN 13 dec 2026. Kleuren: notenhout #2B211B, cognac #B0612C, jute #CFB68A, linnen #F4EEE3, mos #5B6A3D, naaigaren #E9DCC4.
+Type: DM Serif Display (titels) + Karla (tekst). Moment: een fauteuil die opnieuw bekleed wordt (nieuwe stof schuift eroverheen, stiksel tekent zich).
+Structuur: hero met stoel die over de jute band heen valt (bleed), asymmetrische bento, klassiek/modern doorsnede, stappen, offerte-assistent, werkgebied. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Karla:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--nh:#2B211B;--cg:#B0612C;--jt:#CFB68A;--ln:#F4EEE3;--ms:#5B6A3D;--gr:#E9DCC4;--acc:#B0612C}
+html{overflow-x:hidden;scroll-behavior:smooth}
+*{box-sizing:border-box;margin:0;padding:0}
+body{overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit}img{max-width:100%}
+:focus-visible{outline:3px solid var(--acc,#06f);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.pg{position:fixed;top:0;left:0;height:3px;width:0;background:var(--acc,#06f);z-index:90}
+.demo-bar{font-size:.82rem;text-align:center;padding:8px 16px}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i,0)*70ms)}
+.reveal.is-visible{opacity:1;transform:none}
+.tbc{display:inline-block;background:rgba(128,128,128,.16);border-radius:6px;padding:1px 8px;font-size:.82em}
+footer.ft{padding:30px 0;font-size:.85rem;opacity:.75}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+
+body{font-family:Karla,system-ui,sans-serif;background:var(--ln);color:var(--nh);line-height:1.6;font-size:17px}
+h1,h2,h3{font-family:"DM Serif Display",Georgia,serif;font-weight:400;line-height:1.05}
+h2{font-size:clamp(2rem,4.4vw,3.1rem)}
+.demo-bar{background:var(--nh);color:var(--gr)}
+.btn{display:inline-block;background:var(--cg);color:#fff;text-decoration:none;padding:13px 22px;border-radius:999px;font-weight:700;border:2px solid var(--cg);transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-2px);background:#97501f}
+.btn.o{background:transparent;color:var(--nh);border-color:var(--nh)}
+.bar .btn{white-space:nowrap}
+@media (max-width:420px){.bar .btn{padding:9px 14px;font-size:.92rem}.wm{font-size:1.25rem}}
+.bar{display:flex;justify-content:space-between;align-items:center;padding:18px 24px;gap:12px}
+.wm{font-family:"DM Serif Display",serif;font-size:1.45rem;text-decoration:none;line-height:1.1}.wm small{display:block;font-family:Karla;font-size:.72rem;letter-spacing:.04em;color:var(--cg);font-weight:700}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:30px;align-items:center;padding-top:30px;padding-bottom:0;position:relative}
+.hero h1{font-size:clamp(2.6rem,6.4vw,5rem)}
+.hero p{max-width:34ch;margin:18px 0 24px;font-size:1.1rem}
+.ac{display:flex;gap:12px;flex-wrap:wrap}
+.st{display:inline-flex;align-items:center;gap:9px;margin-top:22px;font-size:.92rem;background:#fff;padding:8px 14px;border-radius:999px}
+.st i{width:10px;height:10px;border-radius:50%;background:#aaa}.st.open i{background:var(--ms);box-shadow:0 0 0 4px rgba(91,106,61,.2)}
+.chair{position:relative;z-index:2;margin-bottom:-90px}
+.chair svg{width:100%;max-width:440px;display:block;margin:0 auto;filter:drop-shadow(0 18px 24px rgba(43,33,27,.25))}
+#nieuw{transform:translateX(-105%);transition:transform 1.6s cubic-bezier(.6,.05,.25,1) .5s}
+.go #nieuw{transform:none}
+.stik{stroke-dasharray:6 6;stroke-dashoffset:0}
+.stiklijn{stroke-dasharray:900;stroke-dashoffset:900;transition:stroke-dashoffset 1.8s ease 1.9s}
+.go .stiklijn{stroke-dashoffset:0}
+.jute{background-color:var(--jt);background-image:repeating-linear-gradient(90deg,rgba(43,33,27,.07) 0 2px,transparent 2px 7px),repeating-linear-gradient(0deg,rgba(43,33,27,.06) 0 2px,transparent 2px 7px);padding:130px 0 70px}
+.jute .lead{max-width:60ch;font-size:1.12rem}
+.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;margin-top:34px}
+.bento article{background:var(--ln);border-radius:20px;padding:24px;position:relative;overflow:hidden}
+.bento h3{font-size:1.6rem;margin-bottom:8px}
+.b1{grid-column:span 4;background:var(--nh)!important;color:var(--gr)}.b1 h3{font-size:2.2rem;color:#fff}
+.b2{grid-column:span 2}.b3{grid-column:span 2}.b4{grid-column:span 2;background:var(--ms)!important;color:#fff}.b5{grid-column:span 2}
+.b1 ul{columns:2;margin-top:12px;padding-left:18px}
+.ks{padding:90px 0}
+.ks .g{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:30px;border-radius:24px;overflow:hidden}
+.ks .g>div{padding:34px}
+.ks .kl{background:#fff}.ks .md{background:var(--gr)}
+.lagen{margin-top:16px;display:grid;gap:6px}
+.lagen span{display:block;padding:8px 14px;border-radius:8px;font-weight:600;font-size:.95rem;transform-origin:left;transform:scaleX(0);transition:transform .6s ease}
+.is-visible .lagen span{transform:none}
+.lagen span:nth-child(2){transition-delay:.12s}.lagen span:nth-child(3){transition-delay:.24s}.lagen span:nth-child(4){transition-delay:.36s}.lagen span:nth-child(5){transition-delay:.48s}
+.stp{background:var(--nh);color:var(--gr);padding:90px 0;clip-path:polygon(0 0,100% 50px,100% 100%,0 100%);margin-top:-50px;padding-top:130px}
+.stp h2{color:#fff}
+.stp ol{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:32px;counter-reset:s}
+.stp li{counter-increment:s;border-top:2px dashed var(--jt);padding-top:16px}
+.stp li:before{content:counter(s);font-family:"DM Serif Display";font-size:2.6rem;color:var(--cg);display:block;line-height:1}
+.stp b{color:#fff;display:block;margin:6px 0}
+.of{padding:90px 0}
+.of .box{display:grid;grid-template-columns:1.3fr .9fr;background:#fff;border-radius:26px;overflow:hidden;margin-top:28px;box-shadow:0 20px 50px rgba(43,33,27,.12)}
+.of form{padding:30px}
+.of .r{background:var(--cg);color:#fff;padding:30px;display:flex;flex-direction:column;gap:14px}
+.of .r .h{font-family:"DM Serif Display";font-size:1.7rem;line-height:1.1}
+.of .r pre{white-space:pre-wrap;font-family:Karla;font-size:.92rem;background:rgba(0,0,0,.14);padding:14px;border-radius:12px}
+.of .r .btn{background:#fff;color:var(--nh);border-color:#fff}
+.of .r .btn.o{background:transparent;color:#fff;border-color:#fff}
+fieldset{border:0;margin-bottom:16px}legend,label{font-weight:700;font-size:.92rem;display:block;margin-bottom:6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips input{position:absolute;opacity:0;pointer-events:none}
+.chips label{font-weight:600;border:2px solid var(--gr);border-radius:999px;padding:7px 14px;cursor:pointer;margin:0;transition:background .2s,border-color .2s}
+.chips input:checked+label{background:var(--nh);color:#fff;border-color:var(--nh)}
+.chips input:focus-visible+label{outline:3px solid var(--cg);outline-offset:2px}
+input[type=text],input[type=tel],input[type=number],select,textarea{width:100%;padding:11px 12px;border:2px solid var(--gr);border-radius:10px;font:inherit;background:var(--ln)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.wg{padding:0 0 90px}
+.wg .in{display:grid;grid-template-columns:1fr 1.2fr;gap:30px;align-items:center}
+.plaats{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.plaats span{background:#fff;border-radius:999px;padding:6px 14px;font-weight:600}
+.plaats span.br{background:var(--cg);color:#fff}
+.ct{background:var(--gr);padding:60px 0}
+.ct .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:flex-end}
+@media (max-width:860px){.hero,.of .box,.wg .in,.ks .g{grid-template-columns:1fr}.chair{margin-bottom:-70px}.bento{grid-template-columns:1fr 1fr}.b1{grid-column:span 2}.b2,.b3,.b4,.b5{grid-column:span 1}.stp ol{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.bento{grid-template-columns:1fr}.b1,.b2,.b3,.b4,.b5{grid-column:span 1}.b1 ul{columns:1}.stp ol{grid-template-columns:1fr}.g2{grid-template-columns:1fr}.of form,.of .r,.ks .g>div{padding:22px}}
+@media (prefers-reduced-motion:reduce){#nieuw{transform:none}.stiklijn{stroke-dashoffset:0}.lagen span{transform:none}}
+</style></head>
+<body><div class="pg" id="pg"></div>
+<div class="demo-bar">Voorbeeldsite, gemaakt als voorstel. Niet de officiële website van Westenberg Meubelstoffeerderij.</div>
+<header class="wrap bar"><a class="wm" href="#top">Westenberg<small>Meubelstoffeerderij · Breda</small></a><a class="btn o" href="tel:+31611185795">06 11 18 57 95</a></header>
+<section class="wrap hero" id="top"><div><h1>Uw bank weer als nieuw, zonder een dag zonder bank.</h1>
+<p>Banken, stoelen en klassieke meubels opnieuw bekleed in stof of leer. We halen gratis op, brengen terug en zetten zolang een leenbank neer.</p>
+<div class="ac"><a class="btn" href="#offerte">Offerte aanvragen</a><a class="btn o" href="#werkwijze">Hoe het werkt</a></div>
+<div class="st" id="st"><i></i><span id="stt">Ma t/m za 08.00 tot 22.00 uur bereikbaar</span></div></div>
+<div class="chair" id="chair" aria-hidden="true"><svg viewBox="0 0 400 360">
+<defs><pattern id="oud" width="14" height="14" patternUnits="userSpaceOnUse"><rect width="14" height="14" fill="#8d8478"/><path d="M0 7h14M7 0v14" stroke="#7a7166" stroke-width="2"/><circle cx="3" cy="3" r="1.6" fill="#a49b8f"/></pattern>
+<pattern id="stof" width="18" height="18" patternUnits="userSpaceOnUse"><rect width="18" height="18" fill="#B0612C"/><path d="M0 18L18 0" stroke="#c27744" stroke-width="3"/></pattern>
+<clipPath id="vorm"><path d="M70 70q0-40 40-40h180q40 0 40 40v120H70z"/><path d="M30 150q0-26 26-26h22q20 0 20 22v60h204v-60q0-22 20-22h22q26 0 26 26v120q0 20-20 20H50q-20 0-20-20z"/></clipPath></defs>
+<g clip-path="url(#vorm)"><rect width="400" height="320" fill="url(#oud)"/><path d="M120 80l30 40M260 60l-20 50M90 230l40-10" stroke="#5f574d" stroke-width="3"/>
+<g id="nieuw"><rect width="400" height="320" fill="url(#stof)"/></g></g>
+<path d="M98 200h204" stroke="#2B211B" stroke-width="3" opacity=".35"/>
+<path class="stiklijn" d="M84 66q0-24 26-24h180q26 0 26 24v120M44 156q0-18 18-18h18M320 138h18q18 0 18 18v110" fill="none" stroke="#E9DCC4" stroke-width="2.5" stroke-dasharray="6 6"/>
+<g fill="#2B211B"><rect x="56" y="290" width="16" height="44" rx="4"/><rect x="328" y="290" width="16" height="44" rx="4"/></g>
+<g transform="translate(330 40) rotate(30)"><rect x="-2" y="0" width="4" height="58" rx="2" fill="#9aa1a6"/><circle cx="0" cy="6" r="3" fill="#F4EEE3"/></g>
+</svg></div></section>
+<main>
+<section class="jute"><div class="wrap"><h2 class="reveal">Wat we opnieuw bekleden</h2>
+<p class="lead reveal">Modern of klassiek, in stof of leer. Het meeste werk is een bank of fauteuil, maar ook eetkamerstoelen, designmeubels en kussens voor boot en caravan.</p>
+<div class="bento">
+<article class="b1 reveal"><h3>Banken en fauteuils</h3><p>Complete herbekleding of een restyling, met nieuwe stof of nieuw leer naar keuze.</p><ul><li>Bankstellen</li><li>Fauteuils</li><li>Eetkamerstoelen</li><li>Design en vintage</li></ul></article>
+<article class="b2 reveal"><h3>Klassiek werk</h3><p>Traditioneel opgebouwd met veren, jute singels, paardenhaar en crin.</p></article>
+<article class="b3 reveal"><h3>Boot en caravan</h3><p>Nieuwe kussens op maat, ook als de vorm van het oude kussen afwijkt.</p></article>
+<article class="b4 reveal"><h3>Leenbank</h3><p>Zolang uw meubel in de werkplaats staat, zit u gewoon thuis op een leenbank of leenstoelen.</p></article>
+<article class="b5 reveal"><h3>Reparatie en maatwerk</h3><p>Een kapotte naad, een doorgezakte zitting of iets dat nergens te koop is.</p></article>
+</div></div></section>
+<section class="ks"><div class="wrap"><h2 class="reveal">Klassiek of modern, wat zit erin?</h2>
+<div class="g reveal"><div class="kl"><h3>Klassiek</h3><p>Opgebouwd zoals vroeger, laag voor laag:</p><div class="lagen"><span style="background:#e9dcc4">Jute singels</span><span style="background:#ddc9a3">Veren</span><span style="background:#cfb68a">Paardenhaar en crin</span><span style="background:#b0612c;color:#fff">Stof of leer</span></div></div>
+<div class="md"><h3>Modern</h3><p>Strakke lijnen en een vlakke zit:</p><div class="lagen"><span style="background:#f4eee3">Frame</span><span style="background:#e2d6c2">Vulling</span><span style="background:#5b6a3d;color:#fff">Stof of leer</span></div><p style="margin-top:14px;font-size:.95rem">Twijfelt u wat het beste past? Stuur een foto mee met de offerte-aanvraag.</p></div></div></div></section>
+<section class="stp" id="werkwijze"><div class="wrap"><h2 class="reveal">Hoe het werkt</h2><ol>
+<li class="reveal"><b>Offerte aanvragen</b>Gratis en vrijblijvend, met een paar foto's van het meubel.</li>
+<li class="reveal"><b>Akkoord</b>Gaat u akkoord, dan geldt de offerte als opdracht.</li>
+<li class="reveal"><b>Gratis ophalen</b>Geen voorrijkosten. Als u wilt zetten we een leenbank of leenstoelen neer.</li>
+<li class="reveal"><b>Terug naar huis</b>Uw meubel komt opnieuw bekleed terug op de afgesproken manier.</li></ol></div></section>
+<section class="of" id="offerte"><div class="wrap"><h2 class="reveal">Offerte in een paar klikken</h2><p class="reveal" style="max-width:56ch;margin-top:10px">Kies wat u wilt laten bekleden. Het bericht komt al compleet binnen, dus de werkplaats hoeft niet terug te bellen voor de basis.</p>
+<div class="box reveal"><form id="f" onsubmit="return false">
+<fieldset><legend>Wat wilt u laten bekleden?</legend><div class="chips" id="wat">
+<input type="radio" name="w" id="w1" value="Bank" checked><label for="w1">Bank</label>
+<input type="radio" name="w" id="w2" value="Fauteuil"><label for="w2">Fauteuil</label>
+<input type="radio" name="w" id="w3" value="Eetkamerstoelen"><label for="w3">Eetkamerstoelen</label>
+<input type="radio" name="w" id="w4" value="Design- of klassiek meubel"><label for="w4">Design of klassiek</label>
+<input type="radio" name="w" id="w5" value="Boot- of caravankussens"><label for="w5">Boot of caravan</label>
+<input type="radio" name="w" id="w6" value="Horecameubilair"><label for="w6">Horeca</label></div></fieldset>
+<div class="g2"><div><label for="n" id="nl">Aantal zitplaatsen</label><input type="number" id="n" min="1" value="3" inputmode="numeric"></div>
+<div><label for="mat">Bekleding</label><select id="mat"><option>Stof</option><option>Leer</option><option>Weet ik nog niet</option></select></div></div>
+<fieldset><legend>Extra</legend><div class="chips"><input type="checkbox" id="lb"><label for="lb">Leenbank of leenstoelen graag</label><input type="checkbox" id="rp"><label for="rp">Er is ook iets kapot</label></div></fieldset>
+<div class="g2"><div><label for="pc">Postcode en plaats</label><input type="text" id="pc" autocomplete="postal-code" placeholder="4817 BL Breda"></div><div><label for="nm">Naam</label><input type="text" id="nm" autocomplete="name"></div></div>
+<label for="op">Opmerking (optioneel)</label><textarea id="op" rows="2" placeholder="Bijvoorbeeld: kussens zijn doorgezakt, kleur liefst donkergroen"></textarea>
+</form>
+<div class="r"><span class="h">Uw aanvraag</span><pre id="pv"></pre><p style="font-size:.9rem">Voeg in de mail of WhatsApp twee of drie foto's toe: voorkant, zijkant en de stof van dichtbij.</p>
+<div class="ac"><a class="btn" id="ml" href="#">Mail klaarzetten</a><a class="btn o" id="wa" href="#" target="_blank" rel="noopener">Via WhatsApp</a></div></div></div></div></section>
+<section class="wg"><div class="wrap in"><div class="reveal"><h2>Werkplaats in Breda, werkgebied veel groter</h2><p style="margin-top:12px">De werkplaats zit aan de Takkebijsters in Breda. Ophalen en terugbrengen is gratis, zonder voorrijkosten, ook buiten de stad.</p></div>
+<div class="reveal"><div class="plaats"><span class="br">Breda</span><span>Tilburg</span><span>Waalwijk</span><span>Kaatsheuvel</span><span>Oisterwijk</span><span>Bergen op Zoom</span><span>Eindhoven</span><span>Schijndel</span><span>Gorinchem</span><span>Rotterdam</span><span>Den Haag</span></div><p style="margin-top:12px;font-size:.95rem">Uw plaats er niet bij? We werken in heel Nederland, vraag het gewoon even.</p></div></div></section>
+<section class="ct"><div class="wrap"><div><h2>Westenberg Meubelstoffeerderij</h2><p style="margin-top:10px">Takkebijsters 4C, 4817 BL Breda<br><a href="tel:+31762045554">076 20 45 554</a> · <a href="tel:+31611185795">06 11 18 57 95</a><br><a href="mailto:info@westenbergmeubelstoffeerderij.nl">info@westenbergmeubelstoffeerderij.nl</a><br>Maandag t/m zaterdag 08.00 tot 22.00 uur, zondag gesloten</p></div><a class="btn" href="#offerte">Offerte aanvragen</a></div></section></main>
+<footer class="ft"><div class="wrap">Voorbeeldsite door Javier Poveda. Dit is niet de officiële website van Westenberg Meubelstoffeerderij. Gegevens van westenbergmeubelstoffeerderij.nl (december 2026).</div></footer>
+<script>
+var $=function(i){return document.getElementById(i)};
+var pg=$('pg');addEventListener('scroll',function(){var h=document.documentElement;pg.style.width=(h.scrollTop/Math.max(1,h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('is-visible');io.unobserve(e.target)}})},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(function(el,k){el.style.setProperty('--i',k%4);io.observe(el)});
+function copyTxt(btn,txt,label){var d=function(){btn.textContent='Gekopieerd';setTimeout(function(){btn.textContent=label||'Kopieer'},1800)};if(navigator.clipboard){navigator.clipboard.writeText(txt).then(d,d)}else{var t=document.createElement('textarea');t.value=txt;document.body.appendChild(t);t.select();try{document.execCommand('copy')}catch(e){}document.body.removeChild(t);d()}}
+function nlNow(){var p=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Amsterdam',weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date()),o={};p.forEach(function(x){o[x.type]=x.value});var dm={Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6};return{d:dm[o.weekday],m:(+o.hour%24)*60+(+o.minute)}}
+function hm(s){var a=s.split(':');return(+a[0])*60+(+a[1])}
+/* H: {dag(0-6): ['09:00','18:00']} */
+function openState(H){var n=nlNow(),h=H[n.d];if(h&&n.m>=hm(h[0])&&n.m<hm(h[1]))return{open:true,txt:'Nu open tot '+h[1]};for(var k=0;k<8;k++){var dd=(n.d+k)%7,x=H[dd];if(x&&(k>0||n.m<hm(x[0]))){var nm=['zondag','maandag','dinsdag','woensdag','donderdag','vrijdag','zaterdag'][dd];return{open:false,txt:'Gesloten, open '+(k===0?'vandaag':k===1?'morgen':nm)+' om '+x[0]}}}return{open:false,txt:'Gesloten'}}
+
+setTimeout(function(){$('chair').classList.add('go')},150);
+var H={1:['08:00','22:00'],2:['08:00','22:00'],3:['08:00','22:00'],4:['08:00','22:00'],5:['08:00','22:00'],6:['08:00','22:00']};
+var s=openState(H);$('stt').textContent=s.open?'Nu bereikbaar, tot 22.00 uur':s.txt.replace('Gesloten','Nu gesloten');if(s.open)$('st').classList.add('open');
+function val(){var w=document.querySelector('input[name=w]:checked').value;
+$('nl').textContent=(w==='Bank'||w==='Fauteuil')?'Aantal zitplaatsen':'Aantal stuks';
+var t='Offerte-aanvraag\nMeubel: '+w+'\n'+$('nl').textContent+': '+($('n').value||'?')+'\nBekleding: '+$('mat').value;
+if($('lb').checked)t+='\nGraag een leenbank of leenstoelen';if($('rp').checked)t+='\nEr moet ook iets gerepareerd worden';
+t+='\nPostcode/plaats: '+($('pc').value||'(nog invullen)')+'\nNaam: '+($('nm').value||'(nog invullen)');if($('op').value)t+='\nOpmerking: '+$('op').value;
+t+='\n\nFoto\'s stuur ik mee.';$('pv').textContent=t;
+$('ml').href='mailto:info@westenbergmeubelstoffeerderij.nl?subject='+encodeURIComponent('Offerte-aanvraag: '+w)+'&body='+encodeURIComponent(t);
+$('wa').href='https://wa.me/31611185795?text='+encodeURIComponent(t)}
+$('f').addEventListener('input',val);$('f').addEventListener('change',val);val();
+</script></body></html>

@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Stomerij Kolibrie · De Burcht, Breda</title><meta name="description" content="Voorbeeldsite: stomerij en wasserij Kolibrie in winkelcentrum De Burcht, Breda. Kleding, gordijnen, dekbedden en bedtextiel, met gratis halen en bezorgen in de regio Breda.">
+<!-- PLAN 13 dec 2026. Kleuren: kolibriegroen #0E6B5A, nectar #C23A6A, stoom #F5F7F4, inkt #18222D, kalk #DDE3DD, citroen #E8C547.
+Type: Bricolage Grotesque (titels) + Instrument Sans (tekst). Moment: een kolibrie vliegt over een getekende route van uw deur naar De Burcht 3 (gratis halen en bezorgen).
+Structuur: hero split met route-kaart die uit beeld loopt, diagonale band met wat we reinigen, ophaal-aanvraag, acties met einddatum, zakelijk in stappen. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--kg:#0E6B5A;--nc:#C23A6A;--sm:#F5F7F4;--ik:#18222D;--kk:#DDE3DD;--ct:#E8C547;--acc:#C23A6A}
+html{overflow-x:hidden;scroll-behavior:smooth}
+*{box-sizing:border-box;margin:0;padding:0}
+body{overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit}img{max-width:100%}
+:focus-visible{outline:3px solid var(--acc,#06f);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.pg{position:fixed;top:0;left:0;height:3px;width:0;background:var(--acc,#06f);z-index:90}
+.demo-bar{font-size:.82rem;text-align:center;padding:8px 16px}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i,0)*70ms)}
+.reveal.is-visible{opacity:1;transform:none}
+.tbc{display:inline-block;background:rgba(128,128,128,.16);border-radius:6px;padding:1px 8px;font-size:.82em}
+footer.ft{padding:30px 0;font-size:.85rem;opacity:.75}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+
+body{font-family:"Instrument Sans",system-ui,sans-serif;background:var(--sm);color:var(--ik);line-height:1.6;font-size:17px}
+h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-weight:800;line-height:1.02;letter-spacing:-.02em}
+h2{font-size:clamp(2rem,4.6vw,3.2rem)}
+.demo-bar{background:var(--ik);color:var(--kk)}
+.btn{display:inline-block;background:var(--nc);color:#fff;text-decoration:none;padding:13px 22px;border-radius:14px;font-weight:600;border:2px solid var(--nc);transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.o{background:transparent;color:inherit;border-color:currentColor}
+.bar .btn{white-space:nowrap}
+.bar{display:flex;justify-content:space-between;align-items:center;padding:18px 24px;gap:12px}
+.wm{font-family:"Bricolage Grotesque";font-weight:800;font-size:1.5rem;text-decoration:none;color:var(--kg)}
+.hero{display:grid;grid-template-columns:1fr 1.1fr;gap:20px;align-items:center;padding-top:20px;padding-bottom:60px}
+.hero h1{font-size:clamp(2.6rem,6.6vw,5.2rem)}
+.hero p{max-width:36ch;margin:18px 0 24px;font-size:1.1rem}
+.ac{display:flex;gap:12px;flex-wrap:wrap}
+.st{display:inline-flex;align-items:center;gap:9px;margin-top:22px;font-size:.92rem;background:#fff;padding:8px 14px;border-radius:10px;border:1px solid var(--kk)}
+.st i{width:10px;height:10px;border-radius:50%;background:#aaa}.st.open i{background:var(--kg);box-shadow:0 0 0 4px rgba(14,107,90,.18)}
+.map{position:relative;background:var(--kg);border-radius:28px;padding:24px;overflow:hidden}
+.map svg{width:100%;display:block}
+#route{stroke-dasharray:6 9}
+#rt2{stroke-dasharray:1200;stroke-dashoffset:1200;transition:stroke-dashoffset 2.6s ease .4s}
+.go #rt2{stroke-dashoffset:0}
+.band{background:var(--ik);color:var(--kk);padding:120px 0 90px;clip-path:polygon(0 60px,100% 0,100% 100%,0 100%)}
+.band h2{color:#fff}
+.items{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:30px}
+.items div{border:1px solid rgba(221,227,221,.25);border-radius:18px;padding:20px;transition:background .3s}
+.items div:hover{background:rgba(255,255,255,.05)}
+.items h3{color:#fff;font-size:1.3rem;margin-bottom:6px}
+.items .big{grid-row:span 2;background:var(--nc);border-color:var(--nc);color:#fff}.items .big h3{font-size:1.9rem}
+.oh{padding:90px 0}
+.oh .box{display:grid;grid-template-columns:1.25fr .95fr;gap:0;border-radius:26px;overflow:hidden;background:#fff;box-shadow:0 20px 50px rgba(24,34,45,.1);margin-top:26px}
+.oh form{padding:30px}
+.oh .r{background:var(--kg);color:#fff;padding:30px;display:flex;flex-direction:column;gap:14px}
+.oh .r .h{font-family:"Bricolage Grotesque";font-weight:800;font-size:1.6rem}
+.oh .r pre{white-space:pre-wrap;font-family:"Instrument Sans";font-size:.92rem;background:rgba(0,0,0,.16);padding:14px;border-radius:12px}
+.oh .r .btn{background:#fff;color:var(--ik);border-color:#fff}
+.oh .r .btn.o{background:transparent;color:#fff;border-color:#fff}
+fieldset{border:0;margin-bottom:16px}legend,label{font-weight:600;font-size:.92rem;display:block;margin-bottom:6px}
+.cnt{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cnt div{display:flex;align-items:center;justify-content:space-between;background:var(--sm);border-radius:12px;padding:6px 8px 6px 12px;font-size:.95rem}
+.cnt button{width:32px;height:32px;border-radius:9px;border:0;background:var(--kk);font-size:1.1rem;cursor:pointer;color:var(--ik)}
+.cnt output{min-width:22px;text-align:center;font-weight:600}
+input[type=text],input[type=tel],select,textarea{width:100%;padding:11px 12px;border:2px solid var(--kk);border-radius:10px;font:inherit;background:var(--sm)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.chk{display:flex;gap:8px;align-items:center;font-weight:600;margin:4px 0 12px}
+.act{padding:0 0 90px}
+.act .in{display:grid;grid-template-columns:.9fr 1.1fr;gap:30px;align-items:start}
+.kaart{background:var(--ct);border-radius:22px;padding:26px;position:relative;transform:rotate(-1.5deg)}
+.kaart.af{background:var(--kk)}
+.kaart .lbl{display:inline-block;background:var(--ik);color:#fff;border-radius:8px;padding:3px 10px;font-size:.85rem;font-weight:600}
+.kaart h3{font-size:2.4rem;margin:10px 0 6px}
+.zk{background:#fff;padding:90px 0;border-top:1px solid var(--kk)}
+.zk ol{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:28px;counter-reset:z}
+.zk li{counter-increment:z;background:var(--sm);border-radius:18px;padding:20px}
+.zk li:before{content:counter(z);font-family:"Bricolage Grotesque";font-weight:800;font-size:2.2rem;color:var(--kg);display:block;line-height:1;margin-bottom:6px}
+.zk b{display:block}
+.ct{background:var(--kg);color:#fff;padding:60px 0}
+.ct .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:flex-end}
+.ct .btn{background:#fff;color:var(--ik);border-color:#fff}
+@media (max-width:860px){.hero,.oh .box,.act .in{grid-template-columns:1fr}.map{margin-right:-24px;border-radius:28px 0 0 28px;padding-right:0}.items{grid-template-columns:1fr 1fr}.items .big{grid-row:auto;grid-column:span 2}.zk ol{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.items{grid-template-columns:1fr}.items .big{grid-column:auto}.zk ol,.g2,.cnt{grid-template-columns:1fr}.oh form,.oh .r{padding:22px}.kaart{transform:none}}
+@media (prefers-reduced-motion:reduce){#rt2{stroke-dashoffset:0}}
+</style></head>
+<body><div class="pg" id="pg"></div>
+<div class="demo-bar">Voorbeeldsite, gemaakt als voorstel. Niet de officiële website van Kolibrie B.V.</div>
+<header class="wrap bar"><a class="wm" href="#top">Kolibrie</a><a class="btn o" href="tel:+31765653143">076 565 31 43</a></header>
+<section class="wrap hero" id="top"><div><h1>Wij halen het op. Schoon terug.</h1>
+<p>Stomerij en wasserij in winkelcentrum De Burcht. Kleding, gordijnen, dekbedden en bedtextiel, met gratis halen en bezorgen in de regio Breda.</p>
+<div class="ac"><a class="btn" href="#ophalen">Ophalen aanvragen</a><a class="btn o" href="#zakelijk">Voor bedrijven</a></div>
+<div class="st" id="st"><i></i><span id="stt">Ma t/m vr 8.00 tot 18.00, za 9.00 tot 17.00 uur</span></div></div>
+<div class="map" id="map" aria-hidden="true"><svg viewBox="0 0 560 360">
+<g stroke="#2a8270" stroke-width="10" fill="none" stroke-linecap="round"><path d="M-20 90H600M-20 250H600M120 -20V380M330 -20V380M470 -20V380"/></g>
+<g fill="#13806c"><rect x="150" y="110" width="150" height="110" rx="10"/><rect x="360" y="110" width="80" height="110" rx="10"/><rect x="20" y="110" width="70" height="110" rx="10"/><rect x="360" y="280" width="150" height="70" rx="10"/><rect x="150" y="280" width="150" height="70" rx="10"/></g>
+<path id="route" d="M60 300C60 250 120 250 180 250S330 250 330 180 400 90 470 90" fill="none" stroke="#F5F7F4" stroke-width="3" opacity=".4"/>
+<path id="rt2" d="M60 300C60 250 120 250 180 250S330 250 330 180 400 90 470 90" fill="none" stroke="#E8C547" stroke-width="4" stroke-linecap="round"/>
+<g transform="translate(60 300)"><circle r="16" fill="#F5F7F4"/><path d="M-8 4V-3L0-9 8-3V4Z" fill="#18222D"/></g>
+<g transform="translate(470 90)"><rect x="-44" y="16" width="88" height="34" rx="8" fill="#F5F7F4"/><text x="0" y="38" text-anchor="middle" font-family="Instrument Sans,sans-serif" font-size="13" font-weight="600" fill="#18222D">De Burcht 3</text><circle r="9" fill="#C23A6A"/></g>
+<g id="bird"><g transform="scale(1.1)"><path d="M0 0C-10-3-18 2-24 8 -14 6-8 7 0 4Z" fill="#C23A6A"/><ellipse cx="2" cy="0" rx="11" ry="6" fill="#0b4f43"/><circle cx="10" cy="-3" r="4.5" fill="#0b4f43"/><path d="M14-3L30-6 14-1Z" fill="#18222D"/><path class="wing" d="M0-3C-4-20 6-26 10-22 8-14 6-8 2-2Z" fill="#E8C547"/></g></g>
+</svg></div></section>
+<main>
+<section class="band"><div class="wrap"><h2 class="reveal">Wat we reinigen</h2><p class="reveal" style="max-width:58ch;margin-top:10px">Alles wordt in eigen huis gereinigd, met biologisch afbreekbare reinigingsvloeistof.</p>
+<div class="items">
+<div class="big reveal"><h3>Gordijnen en vitrage</h3><p>Voor thuis en voor bedrijven. Afhalen en terughangen gaat het makkelijkst met de gratis ophaaldienst.</p></div>
+<div class="reveal"><h3>Kleding</h3><p>Stomen en reinigen van dagelijkse kleding, kostuums en overalls.</p></div>
+<div class="reveal"><h3>Dekbedden en dekens</h3><p>Ook slaapzakken. Te groot voor de eigen wasmachine.</p></div>
+<div class="reveal"><h3>Bed- en tafellinnen</h3><p>Lakens, overtrekken, tafellakens. Vraag naar de speciale prijslijst.</p></div>
+<div class="reveal"><h3>Spoed</h3><p>Moet het snel? Spoedservice is mogelijk in De Burcht.</p></div>
+</div></div></section>
+<section class="oh" id="ophalen"><div class="wrap"><h2 class="reveal">Ophalen aanvragen</h2><p class="reveal" style="max-width:56ch;margin-top:10px">Geef op wat er mee moet. Dan weet de bezorger meteen hoeveel ruimte er nodig is en kan de afspraak in één keer.</p>
+<div class="box reveal"><form id="f" onsubmit="return false">
+<fieldset><legend>Wat geeft u mee?</legend><div class="cnt" id="cnt"></div></fieldset>
+<label class="chk"><input type="checkbox" id="sp"> Het is spoed</label>
+<div class="g2"><div><label for="dg">Voorkeursdag</label><select id="dg"><option>Maakt niet uit</option><option>Maandag</option><option>Dinsdag</option><option>Woensdag</option><option>Donderdag</option><option>Vrijdag</option><option>Zaterdag</option></select></div>
+<div><label for="pc">Adres en postcode</label><input type="text" id="pc" autocomplete="street-address" placeholder="Straat 1, 4834 AB Breda"></div></div>
+<div class="g2"><div><label for="nm">Naam</label><input type="text" id="nm" autocomplete="name"></div><div><label for="tf">Telefoon</label><input type="tel" id="tf" autocomplete="tel"></div></div>
+</form>
+<div class="r"><span class="h">Uw ophaalverzoek</span><pre id="pv"></pre><p style="font-size:.9rem">Gratis halen en bezorgen in de regio Breda. 's Avonds en in het weekend: 06 21 23 09 41.</p>
+<div class="ac"><a class="btn" id="ml" href="#">Mail klaarzetten</a><a class="btn o" href="tel:+31765653143">Bel de winkel</a></div></div></div></div></section>
+<section class="act"><div class="wrap in"><div class="reveal"><h2>Acties met een einddatum</h2><p style="margin-top:12px">Op deze site krijgt elke actie een begin- en einddatum met jaartal. Is hij voorbij, dan staat hij er niet meer als lopende actie. Zo vraagt niemand aan de balie naar korting die al is afgelopen.</p></div>
+<div class="reveal"><div class="kaart" id="kaart"><span class="lbl" id="kl">Afgelopen</span><h3>30% korting</h3><p>Op gordijnen, dekens, dekbedden en slaapzakken, in De Burcht. Liep van 17 februari t/m 31 mei.</p><p style="margin-top:8px;font-size:.9rem">Volgende actie: <span class="tbc">nog in te vullen</span></p></div></div></div></section>
+<section class="zk" id="zakelijk"><div class="wrap"><h2 class="reveal">Voor hotels, B&amp;B's en vakantieparken</h2><p class="reveal" style="max-width:60ch;margin-top:10px">Beddengoed, handdoeken, badjassen, gordijnen en tafellinnen: gewassen, gestreken, gevouwen en stuk voor stuk gecontroleerd.</p>
+<ol><li class="reveal"><b>Offerte</b>Vrijblijvend, via formulier, telefoon of mail.</li><li class="reveal"><b>Ophalen</b>Gratis, op een vast moment dat bij uw bedrijf past.</li><li class="reveal"><b>Reinigen</b>Wassen, strijken en vouwen, alles handmatig gecontroleerd.</li><li class="reveal"><b>Bezorgen</b>Gratis terug. Er hoeft niemand aanwezig te zijn.</li></ol>
+<p class="reveal" style="margin-top:22px">Zakelijk contact: Thierry Lips, <a href="tel:+31646336794">06 46 33 67 94</a></p></div></section>
+<section class="ct"><div class="wrap"><div><h2>Stomerij Kolibrie</h2><p style="margin-top:10px">Winkelcentrum De Burcht, De Burcht 3, 4834 HE Breda<br><a href="tel:+31765653143">076 565 31 43</a> · <a href="mailto:info.kolibriebv@gmail.com">info.kolibriebv@gmail.com</a><br>Maandag t/m vrijdag 8.00 tot 18.00, zaterdag 9.00 tot 17.00 uur<br>Servicepunten: <span class="tbc">nog in te vullen</span></p></div><a class="btn" href="#ophalen">Ophalen aanvragen</a></div></section></main>
+<footer class="ft"><div class="wrap">Voorbeeldsite door Javier Poveda. Dit is niet de officiële website van Kolibrie B.V. Gegevens van stomerijkolibrie.nl (december 2026).</div></footer>
+<script>
+var $=function(i){return document.getElementById(i)};
+var pg=$('pg');addEventListener('scroll',function(){var h=document.documentElement;pg.style.width=(h.scrollTop/Math.max(1,h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('is-visible');io.unobserve(e.target)}})},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(function(el,k){el.style.setProperty('--i',k%4);io.observe(el)});
+function copyTxt(btn,txt,label){var d=function(){btn.textContent='Gekopieerd';setTimeout(function(){btn.textContent=label||'Kopieer'},1800)};if(navigator.clipboard){navigator.clipboard.writeText(txt).then(d,d)}else{var t=document.createElement('textarea');t.value=txt;document.body.appendChild(t);t.select();try{document.execCommand('copy')}catch(e){}document.body.removeChild(t);d()}}
+function nlNow(){var p=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Amsterdam',weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date()),o={};p.forEach(function(x){o[x.type]=x.value});var dm={Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6};return{d:dm[o.weekday],m:(+o.hour%24)*60+(+o.minute)}}
+function hm(s){var a=s.split(':');return(+a[0])*60+(+a[1])}
+/* H: {dag(0-6): ['09:00','18:00']} */
+function openState(H){var n=nlNow(),h=H[n.d];if(h&&n.m>=hm(h[0])&&n.m<hm(h[1]))return{open:true,txt:'Nu open tot '+h[1]};for(var k=0;k<8;k++){var dd=(n.d+k)%7,x=H[dd];if(x&&(k>0||n.m<hm(x[0]))){var nm=['zondag','maandag','dinsdag','woensdag','donderdag','vrijdag','zaterdag'][dd];return{open:false,txt:'Gesloten, open '+(k===0?'vandaag':k===1?'morgen':nm)+' om '+x[0]}}}return{open:false,txt:'Gesloten'}}
+
+var H={1:['08:00','18:00'],2:['08:00','18:00'],3:['08:00','18:00'],4:['08:00','18:00'],5:['08:00','18:00'],6:['09:00','17:00']};
+var s=openState(H);$('stt').textContent=s.open?s.txt.replace('Nu open','Nu open in De Burcht'):s.txt;if(s.open)$('st').classList.add('open');
+var IT=['Kleding','Kostuums','Gordijnen / vitrage','Dekbedden / dekens','Bed- en tafellinnen','Overalls'],Q={};
+var c=$('cnt');IT.forEach(function(n,i){Q[n]=0;var d=document.createElement('div');d.innerHTML='<span>'+n+'</span><span><button type="button" aria-label="Minder '+n+'">−</button> <output id="q'+i+'">0</output> <button type="button" aria-label="Meer '+n+'">+</button></span>';var b=d.querySelectorAll('button');b[0].onclick=function(){Q[n]=Math.max(0,Q[n]-1);$('q'+i).textContent=Q[n];val()};b[1].onclick=function(){Q[n]++;$('q'+i).textContent=Q[n];val()};c.appendChild(d)});
+function val(){var l=IT.filter(function(n){return Q[n]>0}).map(function(n){return '- '+n+': '+Q[n]});
+var t='Ophaalverzoek\n'+(l.length?l.join('\n'):'- (nog niets gekozen)')+($('sp').checked?'\nSPOED':'')+'\nVoorkeursdag: '+$('dg').value+'\nAdres: '+($('pc').value||'(nog invullen)')+'\nNaam: '+($('nm').value||'(nog invullen)')+'\nTelefoon: '+($('tf').value||'(nog invullen)');
+$('pv').textContent=t;$('ml').href='mailto:info.kolibriebv@gmail.com?subject='+encodeURIComponent('Ophaalverzoek')+'&body='+encodeURIComponent(t)}
+$('f').addEventListener('input',val);$('f').addEventListener('change',val);val();
+/* kolibrie vliegt over de route */
+var p=$('rt2'),bird=$('bird'),L=p.getTotalLength(),rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function place(f){var a=p.getPointAtLength(f*L),b=p.getPointAtLength(Math.min(L,f*L+2));var ang=Math.atan2(b.y-a.y,b.x-a.x)*180/Math.PI;bird.setAttribute('transform','translate('+a.x+' '+(a.y-14)+') rotate('+ang+')')}
+if(rm){place(1)}else{place(0);setTimeout(function(){$('map').classList.add('go');var t0=null;function step(ts){if(!t0)t0=ts;var f=Math.min(1,(ts-t0)/2600);f=f<.5?2*f*f:1-Math.pow(-2*f+2,2)/2;place(f);if(f<1)requestAnimationFrame(step)}requestAnimationFrame(step)},400)}
+</script></body></html>
