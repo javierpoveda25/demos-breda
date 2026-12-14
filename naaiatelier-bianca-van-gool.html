@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Naaiatelier Bianca van Gool · Prinsenbeek</title><meta name="description" content="Voorbeeldsite: Naaiatelier Bianca van Gool in Prinsenbeek. Gordijnen, vouwgordijnen, kussens, wiegen bekleden, stofferen en naailes in kleine groepen.">
+<!-- PLAN 14 dec 2026. Kleuren: linnen #EFE7DA, indigo #22306B, poederroze #E6B7A9, mosterd #C9962B, naaldzwart #1B1B1F, salie #8FA08A.
+Type: DM Serif Display (titels) + Work Sans (tekst). Moment: een naald die met een stiksteek onder de titel door naait.
+Structuur: hero met stofstaal die uit beeld hangt, bento van opdrachten (asymmetrisch), lesrooster met echte tarieven en plekkenkeuze, opdracht-aanvraag met maten. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Work+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--ln:#EFE7DA;--in:#22306B;--pr:#E6B7A9;--ms:#C9962B;--nz:#1B1B1F;--sl:#8FA08A;--acc:#22306B}
+html{overflow-x:hidden;scroll-behavior:smooth}
+*{box-sizing:border-box;margin:0;padding:0}
+body{overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit}img{max-width:100%}
+:focus-visible{outline:3px solid var(--acc,#06f);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.pg{position:fixed;top:0;left:0;height:3px;width:0;background:var(--acc,#06f);z-index:90}
+.demo-bar{font-size:.82rem;text-align:center;padding:8px 16px}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i,0)*70ms)}
+.reveal.is-visible{opacity:1;transform:none}
+.tbc{display:inline-block;background:rgba(128,128,128,.16);border-radius:6px;padding:1px 8px;font-size:.82em}
+footer.ft{padding:30px 0;font-size:.85rem;opacity:.75}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+
+body{font-family:"Work Sans",system-ui,sans-serif;background:var(--ln);color:var(--nz);line-height:1.6;font-size:17px}
+h1,h2,h3{font-family:"DM Serif Display",Georgia,serif;font-weight:400;line-height:1.02}
+h2{font-size:clamp(2.1rem,4.6vw,3.3rem)}
+.demo-bar{background:var(--nz);color:var(--ln)}
+.btn{display:inline-block;background:var(--in);color:#fff;text-decoration:none;padding:13px 22px;border-radius:6px;font-weight:600;border:2px solid var(--in);transition:transform .2s;font:inherit;font-weight:600;cursor:pointer}
+.btn:hover{transform:translateY(-2px)}
+.btn.o{background:transparent;color:inherit;border-color:currentColor}
+.bar{display:flex;justify-content:space-between;align-items:center;padding:18px 24px;gap:12px}
+.bar .btn{white-space:nowrap}
+.wm{font-family:"DM Serif Display";font-size:1.45rem;text-decoration:none;color:var(--in)}
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:30px;align-items:center;padding-top:30px;padding-bottom:80px}
+.hero h1{font-size:clamp(2.8rem,7vw,5.6rem)}
+.stitch{display:block;width:100%;max-width:560px;height:40px;margin:6px 0 10px}
+#th{fill:none;stroke:var(--pr);stroke-width:4;stroke-dasharray:14 10;stroke-linecap:round}
+#cv{fill:none;stroke:var(--ln);stroke-width:6}
+.hero p{max-width:40ch;margin:4px 0 26px;font-size:1.1rem}
+.ac{display:flex;gap:12px;flex-wrap:wrap}
+.staal{position:relative;margin-right:-24px;background:var(--in);border-radius:24px 0 0 24px;padding:34px;color:#fff;min-height:380px;overflow:hidden}
+.staal:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(45deg,rgba(255,255,255,.06) 0 6px,transparent 6px 14px)}
+.staal *{position:relative}
+.staal .y{font-family:"DM Serif Display";font-size:5rem;line-height:1;color:var(--pr)}
+.staal dl{margin-top:20px;display:grid;gap:10px}
+.staal dt{font-size:.85rem;opacity:.75}.staal dd{font-size:1.1rem}
+.bento{padding:30px 0 100px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:minmax(150px,auto);gap:14px;margin-top:30px}
+.grid div{background:#fff;border-radius:18px;padding:22px;transition:transform .25s}
+.grid div:hover{transform:translateY(-3px)}
+.grid h3{font-size:1.6rem;margin-bottom:6px}
+.grid .a{grid-column:span 2;grid-row:span 2;background:var(--pr)}
+.grid .a h3{font-size:2.4rem}
+.grid .b{background:var(--sl);color:#fff}
+.grid .c{grid-column:span 2;background:var(--ms)}
+.grid .n{grid-column:span 2;background:transparent;border:2px dashed #b9ad98}
+.les{background:var(--nz);color:var(--ln);padding:100px 0;clip-path:polygon(0 50px,100% 0,100% calc(100% - 50px),0 100%)}
+.les h2{color:#fff}
+.les .in{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;margin-top:28px}
+.slots{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.slots label{display:block;border:2px solid #3b3b44;border-radius:14px;padding:16px;cursor:pointer;transition:border-color .2s,background .2s}
+.slots input{position:absolute;opacity:0}
+.slots b{display:block;font-family:"DM Serif Display";font-weight:400;font-size:1.5rem;color:#fff}
+.slots label:has(input:checked){border-color:var(--pr);background:rgba(230,183,169,.1)}
+.slots label:has(input:focus-visible){outline:3px solid var(--pr);outline-offset:2px}
+.calc{background:var(--ln);color:var(--nz);border-radius:20px;padding:26px}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 14px}
+.seg label{margin:0}
+.seg input{position:absolute;opacity:0}
+.seg span{display:inline-block;padding:8px 14px;border-radius:6px;border:2px solid #cfc3ad;cursor:pointer}
+.seg input:checked+span{background:var(--in);border-color:var(--in);color:#fff}
+.seg input:focus-visible+span{outline:3px solid var(--ms);outline-offset:2px}
+.calc .pr{font-family:"DM Serif Display";font-size:3.2rem;line-height:1}
+.calc small{display:block;color:#5d574c;margin-top:6px}
+legend,label{font-weight:600;font-size:.92rem;display:block;margin-bottom:6px}fieldset{border:0}
+.op{padding:110px 0}
+.op .box{display:grid;grid-template-columns:1.15fr .85fr;gap:0;background:#fff;border-radius:24px;overflow:hidden;margin-top:26px;box-shadow:0 20px 50px rgba(34,48,107,.1)}
+.op form{padding:30px}
+.op .r{background:var(--in);color:#fff;padding:30px;display:flex;flex-direction:column;gap:14px}
+.op .r pre{white-space:pre-wrap;font-family:"Work Sans";font-size:.92rem;background:rgba(0,0,0,.2);padding:14px;border-radius:12px}
+.op .r .btn{background:#fff;color:var(--nz);border-color:#fff}
+.op .r .btn.o{background:transparent;color:#fff;border-color:#fff}
+input[type=text],input[type=number],select,textarea{width:100%;padding:11px 12px;border:2px solid #ddd2bf;border-radius:8px;font:inherit;background:var(--ln)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.nb{font-size:.9rem;color:#5d574c}
+.ct{background:var(--pr);padding:60px 0}
+.ct .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:flex-end}
+@media (max-width:860px){.hero,.les .in,.op .box{grid-template-columns:1fr}.grid{grid-template-columns:1fr 1fr}.grid .a{grid-row:auto}.staal{min-height:0}}
+@media (max-width:520px){.grid{grid-template-columns:1fr}.grid .a,.grid .c,.grid .n{grid-column:auto}.slots,.g2{grid-template-columns:1fr}.op form,.op .r{padding:22px}.bar .btn{padding:10px 14px}.staal .y{font-size:3.6rem}}
+@media (prefers-reduced-motion:reduce){#cv{display:none}}
+</style></head>
+<body><div class="pg" id="pg"></div>
+<div class="demo-bar">Voorbeeldsite, gemaakt als voorstel. Niet de officiële website van Naaiatelier Bianca van Gool.</div>
+<header class="wrap bar"><a class="wm" href="#top">Bianca van Gool</a><a class="btn o" href="tel:+31653133118">06 53 13 31 18</a></header>
+<main>
+<section class="wrap hero" id="top"><div><h1>Op maat genaaid in Prinsenbeek.</h1>
+<svg class="stitch" viewBox="0 0 560 40" aria-hidden="true"><path id="th" d="M4 24C120 6 240 36 360 20S520 14 556 22"/><path id="cv" d="M4 24C120 6 240 36 360 20S520 14 556 22"/><g id="nd"><path d="M-18 0H14L20 0 14 2H-18Z" fill="#1B1B1F"/><ellipse cx="-12" cy="1" rx="3" ry="1.2" fill="#EFE7DA"/></g></svg>
+<p>Gordijnen en vouwgordijnen, kussens, wiegen en kleine meubels bekleden, babykamers aankleden. En naailes in kleine groepen, in het atelier aan de Pasquelaan.</p>
+<div class="ac"><a class="btn" href="#opdracht">Opdracht voorleggen</a><a class="btn o" href="#naailes">Naailes kiezen</a></div></div>
+<aside class="staal reveal"><div class="y">1996</div><div>afgestudeerd als couturier</div>
+<dl><div><dt>Eigen atelier</dt><dd>sinds 2004</dd></div><div><dt>Geleerd bij</dt><dd>het naaiatelier van Kids Factory: baby- en kinderkamers, wiegen bekleden</dd></div><div><dt>Werktijden</dt><dd>maandag t/m zaterdag, op afspraak</dd></div></dl></aside></section>
+
+<section class="bento wrap"><h2 class="reveal">Waar u bij mij voor komt</h2>
+<div class="grid">
+<div class="a reveal"><h3>Gordijnen en vouwgordijnen</h3><p>Nieuw gemaakt of vermaakt, ook rolgordijnen. Met de maten van uw raam in de aanvraag hieronder kan het meteen concreet worden.</p></div>
+<div class="b reveal"><h3>Wiegen bekleden</h3><p>Ook oude wiegen opnieuw bekleed.</p></div>
+<div class="reveal"><h3>Kussens</h3><p>Kussens en kussenhoezen.</p></div>
+<div class="c reveal"><h3>Baby- en kinderkamers</h3><p>De aankleding van baby- en kinderkamers.</p></div>
+<div class="reveal"><h3>Stofferen</h3><p>Kleine meubels bekleden.</p></div>
+<div class="reveal"><h3>Luifels en spandoeken</h3><p>Ook parasols en patchworkwanden.</p></div>
+<div class="n reveal"><h3>Productiewerk</h3><p>Freelance naaiwerk, productiewerk en labelen voor bedrijven.</p></div>
+</div></section>
+
+<section class="les" id="naailes"><div class="wrap"><h2 class="reveal">Naailes, max. 5 per groep</h2>
+<p class="reveal" style="max-width:56ch;margin-top:10px">Lessen van 2 uur met koffie of thee. Ervaring is niet nodig. Kleding, verstellen, gordijnen, kleine meubels bekleden of woonaccessoires: u werkt aan uw eigen project.</p>
+<div class="in"><fieldset class="reveal"><legend style="color:#fff">Kies uw les</legend><div class="slots" id="sl">
+<label><input type="radio" name="d" value="maandag 19.30-21.30" checked><b>Maandag</b>19.30 tot 21.30</label>
+<label><input type="radio" name="d" value="dinsdag 18.30-20.30 (tienerles)"><b>Dinsdag</b>18.30 tot 20.30, tienerles</label>
+<label><input type="radio" name="d" value="donderdag 19.30-21.30"><b>Donderdag</b>19.30 tot 21.30</label>
+<label><input type="radio" name="d" value="vrijdag 9.30-11.30"><b>Vrijdag</b>9.30 tot 11.30</label></div>
+<p class="nb" style="color:#cfc6b6;margin-top:14px">Geen les in schoolvakanties en op feestdagen. Bij minder dan 3 aanmeldingen gaat een les niet door.</p></fieldset>
+<div class="calc reveal" id="cl"><fieldset><legend>Aantal lessen</legend><div class="seg">
+<label><input type="radio" name="k" value="1" checked><span>Proefles</span></label><label><input type="radio" name="k" value="5"><span>5 lessen</span></label><label><input type="radio" name="k" value="10"><span>10 lessen</span></label></div></fieldset>
+<fieldset><legend>Naaimachine</legend><div class="seg"><label><input type="radio" name="m" value="eigen" checked><span>Eigen machine</span></label><label><input type="radio" name="m" value="leen"><span>Leenmachine</span></label></div></fieldset>
+<div class="pr" id="prs"></div><small id="prn"></small>
+<a class="btn" id="lm" href="#" style="margin-top:16px">Aanmelden per mail</a>
+<small>Tarieven volgens biancavangool.nl (pagina bijgewerkt in januari 2025). Ook privéles: € 60 per uur.</small></div></div></div></section>
+
+<section class="op wrap" id="opdracht"><h2 class="reveal">Opdracht voorleggen</h2>
+<p class="reveal" style="max-width:56ch;margin-top:10px">Met maten en een foto heeft Bianca meteen wat nodig is voor een offerte.</p>
+<div class="box reveal"><form id="f" onsubmit="return false">
+<div class="g2"><div><label for="ws">Wat wilt u laten maken?</label><select id="ws"><option>Gordijnen</option><option>Vouwgordijnen</option><option>Rolgordijn</option><option>Kussens of kussenhoezen</option><option>Wieg bekleden</option><option>Klein meubel stofferen</option><option>Babykamer aankleden</option><option>Luifel, spandoek of parasol</option><option>Productiewerk of labelen</option></select></div><div><label for="aa">Aantal</label><input type="number" id="aa" min="1" value="1"></div></div>
+<div class="g2"><div><label for="br">Breedte (cm)</label><input type="number" id="br" placeholder="bijv. 180"></div><div><label for="ho">Hoogte (cm)</label><input type="number" id="ho" placeholder="bijv. 240"></div></div>
+<div class="g2"><div><label for="st">Stof</label><select id="st"><option>Ik heb zelf stof</option><option>Graag advies over stof</option></select></div><div><label for="kl">Wanneer nodig?</label><input type="text" id="kl" placeholder="bijv. eind januari"></div></div>
+<div class="g2"><div><label for="nm">Naam</label><input type="text" id="nm"></div><div><label for="tf">Telefoon</label><input type="text" id="tf"></div></div>
+<p class="nb">Een foto van het raam, de wieg of het meubel kunt u meesturen via WhatsApp of als bijlage.</p></form>
+<div class="r"><b style="font-family:'DM Serif Display';font-weight:400;font-size:1.6rem">Uw bericht</b><pre id="pv"></pre><a class="btn" id="wa" href="#" target="_blank" rel="noopener">Via WhatsApp met foto</a><a class="btn o" id="ml" href="#">Per e-mail</a></div></div></section>
+
+<section class="ct"><div class="wrap"><div><h2>Naaiatelier Bianca van Gool</h2><p style="margin-top:10px">Pasquelaan 1B (atelier 2B), 4841 GP Prinsenbeek<br><a href="tel:+31653133118">06 53 13 31 18</a> · <a href="mailto:info@biancavangool.nl">info@biancavangool.nl</a><br>Maandag t/m zaterdag op afspraak</p></div><a class="btn" href="#opdracht">Opdracht voorleggen</a></div></section></main>
+<footer class="ft"><div class="wrap">Voorbeeldsite door Javier Poveda. Dit is niet de officiële website van Naaiatelier Bianca van Gool. Gegevens van biancavangool.nl (december 2026).</div></footer>
+<script>
+var $=function(i){return document.getElementById(i)};
+var pg=$('pg');addEventListener('scroll',function(){var h=document.documentElement;pg.style.width=(h.scrollTop/Math.max(1,h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('is-visible');io.unobserve(e.target)}})},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(function(el,k){el.style.setProperty('--i',k%4);io.observe(el)});
+function copyTxt(btn,txt,label){var d=function(){btn.textContent='Gekopieerd';setTimeout(function(){btn.textContent=label||'Kopieer'},1800)};if(navigator.clipboard){navigator.clipboard.writeText(txt).then(d,d)}else{var t=document.createElement('textarea');t.value=txt;document.body.appendChild(t);t.select();try{document.execCommand('copy')}catch(e){}document.body.removeChild(t);d()}}
+function nlNow(){var p=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Amsterdam',weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date()),o={};p.forEach(function(x){o[x.type]=x.value});var dm={Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6};return{d:dm[o.weekday],m:(+o.hour%24)*60+(+o.minute)}}
+function hm(s){var a=s.split(':');return(+a[0])*60+(+a[1])}
+/* H: {dag(0-6): ['09:00','18:00']} */
+function openState(H){var n=nlNow(),h=H[n.d];if(h&&n.m>=hm(h[0])&&n.m<hm(h[1]))return{open:true,txt:'Nu open tot '+h[1]};for(var k=0;k<8;k++){var dd=(n.d+k)%7,x=H[dd];if(x&&(k>0||n.m<hm(x[0]))){var nm=['zondag','maandag','dinsdag','woensdag','donderdag','vrijdag','zaterdag'][dd];return{open:false,txt:'Gesloten, open '+(k===0?'vandaag':k===1?'morgen':nm)+' om '+x[0]}}}return{open:false,txt:'Gesloten'}}
+
+var M='info@biancavangool.nl',W='31653133118';
+var T={eigen:{1:'20,00',5:'80,00',10:'150,00'},leen:{1:'22,50',5:'92,50',10:'175,00'}};
+function c(){var k=document.querySelector('input[name=k]:checked').value,m=document.querySelector('input[name=m]:checked').value,d=document.querySelector('input[name=d]:checked').value;
+$('prs').textContent='€ '+T[m][k];$('prn').textContent=(k==1?'losse les of proefles':k+' lessen'+(k==10?' (er mag er één overgeslagen worden)':''))+', '+(m=='leen'?'met leenmachine':'met eigen machine')+'. Vooraf betalen, een week van tevoren.';
+$('lm').href='mailto:'+M+'?subject='+encodeURIComponent('Aanmelding naailes')+'&body='+encodeURIComponent('Ik wil me aanmelden voor naailes.\nLes: '+d+'\nPakket: '+(k==1?'proefles':k+' lessen')+'\nMachine: '+m+'\nNaam: \nTelefoon: ')}
+document.querySelectorAll('input[name=k],input[name=m],input[name=d]').forEach(function(x){x.addEventListener('change',c)});c();
+function v(){var t='Opdracht: '+$('ws').value+' ('+($('aa').value||1)+'x)\nMaten: '+($('br').value||'?')+' x '+($('ho').value||'?')+' cm\nStof: '+$('st').value+'\nNodig: '+($('kl').value||'(nog invullen)')+'\nNaam: '+($('nm').value||'(nog invullen)')+'\nTelefoon: '+($('tf').value||'(nog invullen)');
+$('pv').textContent=t;$('ml').href='mailto:'+M+'?subject='+encodeURIComponent('Opdracht: '+$('ws').value)+'&body='+encodeURIComponent(t);$('wa').href='https://wa.me/'+W+'?text='+encodeURIComponent(t)}
+$('f').addEventListener('input',v);$('f').addEventListener('change',v);v();
+/* naald naait de steek */
+var p=$('th'),cv=$('cv'),nd=$('nd'),L=p.getTotalLength(),rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+cv.style.strokeDasharray=L;cv.style.strokeDashoffset=0;
+function place(f){var a=p.getPointAtLength(f*L),b=p.getPointAtLength(Math.min(L,f*L+2));nd.setAttribute('transform','translate('+a.x+' '+a.y+') rotate('+Math.atan2(b.y-a.y,b.x-a.x)*180/Math.PI+')');cv.style.strokeDashoffset=-f*L}
+if(rm){place(1);nd.style.display='none'}else{place(0);var t0=null;setTimeout(function(){requestAnimationFrame(function s(ts){if(!t0)t0=ts;var f=Math.min(1,(ts-t0)/2400);place(1-Math.pow(1-f,3));if(f<1)requestAnimationFrame(s)})},500)}
+</script></body></html>

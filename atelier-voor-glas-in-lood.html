@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Atelier voor Glas in Lood · Spinveld, Breda</title><meta name="description" content="Voorbeeldsite: Atelier voor Glas in Lood van Marloes van Klaarwater, Spinveld 19 in Breda. Reparatie, restauratie, nieuw ontwerp, dubbel glas en workshops.">
+<!-- PLAN 14 dec 2026. Kleuren: lood #3A3F44, kathedraalblauw #1F4E79, robijn #9E2A2B, amber #D9A441, opaal #F2EFE8, flessengroen #4F7A5A.
+Type: Fraunces (titels) + Karla (tekst). Moment: een raam waarvan eerst het lood getrokken wordt en daarna de vlakken één voor één inkleuren.
+Structuur: hero met raam dat uit beeld loopt, schuine band met de drie manieren van dubbel glas, aanvraag met afmetingen en schade, workshop-planner met echte prijs. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,800&family=Karla:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--ld:#3A3F44;--kb:#1F4E79;--rb:#9E2A2B;--am:#D9A441;--op:#F2EFE8;--fg:#4F7A5A;--acc:#9E2A2B}
+html{overflow-x:hidden;scroll-behavior:smooth}
+*{box-sizing:border-box;margin:0;padding:0}
+body{overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit}img{max-width:100%}
+:focus-visible{outline:3px solid var(--acc,#06f);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.pg{position:fixed;top:0;left:0;height:3px;width:0;background:var(--acc,#06f);z-index:90}
+.demo-bar{font-size:.82rem;text-align:center;padding:8px 16px}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i,0)*70ms)}
+.reveal.is-visible{opacity:1;transform:none}
+.tbc{display:inline-block;background:rgba(128,128,128,.16);border-radius:6px;padding:1px 8px;font-size:.82em}
+footer.ft{padding:30px 0;font-size:.85rem;opacity:.75}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+
+body{font-family:Karla,system-ui,sans-serif;background:var(--op);color:#1f2326;line-height:1.6;font-size:17px}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:800;line-height:1.04;letter-spacing:-.015em}
+h2{font-size:clamp(2rem,4.4vw,3.1rem)}
+.demo-bar{background:var(--ld);color:#e7e3da}
+.btn{display:inline-block;background:var(--rb);color:#fff;text-decoration:none;padding:13px 22px;border-radius:999px;font-weight:600;border:2px solid var(--rb);transition:transform .2s;cursor:pointer;font:inherit;font-weight:600}
+.btn:hover{transform:translateY(-2px)}
+.btn.o{background:transparent;color:inherit;border-color:currentColor}
+.bar{display:flex;justify-content:space-between;align-items:center;padding:18px 24px;gap:12px}
+.bar .btn{white-space:nowrap}
+.wm{font-family:Fraunces;font-weight:800;font-size:1.3rem;text-decoration:none;color:var(--kb);line-height:1.1}
+.wm small{display:block;font-family:Karla;font-weight:400;font-size:.8rem;color:var(--ld)}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center;padding-top:20px;padding-bottom:70px}
+.hero h1{font-size:clamp(2.6rem,6.4vw,5rem)}
+.hero p{max-width:38ch;margin:18px 0 26px;font-size:1.1rem}
+.ac{display:flex;gap:12px;flex-wrap:wrap}
+.win{position:relative;margin-right:-24px}
+.win svg{width:100%;display:block;filter:drop-shadow(0 30px 40px rgba(31,78,121,.25))}
+.lead{fill:none;stroke:var(--ld);stroke-width:7;stroke-linejoin:round;stroke-linecap:round;stroke-dasharray:var(--l);stroke-dashoffset:var(--l);transition:stroke-dashoffset 1.8s ease}
+.pane{opacity:0;transition:opacity .6s ease}
+.go .lead{stroke-dashoffset:0}.go .pane{opacity:.92}
+.band{background:var(--kb);color:#e9eef4;padding:130px 0 100px;clip-path:polygon(0 0,100% 70px,100% 100%,0 100%)}
+.band h2{color:#fff;max-width:18ch}
+.three{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:16px;margin-top:34px}
+.three article{border:1px solid rgba(255,255,255,.22);border-radius:22px;padding:24px;position:relative}
+.three article:first-child{background:var(--am);color:#1f2326;border-color:var(--am);transform:translateY(-26px)}
+.three h3{font-size:1.45rem;margin-bottom:8px}
+.three .mm{font-family:Fraunces;font-size:2.3rem;font-weight:800;display:block;line-height:1;margin-bottom:8px}
+.aan{padding:100px 0}
+.aan .box{display:grid;grid-template-columns:1.2fr .9fr;border-radius:26px;overflow:hidden;background:#fff;box-shadow:0 22px 50px rgba(58,63,68,.12);margin-top:26px}
+.aan form{padding:30px}
+.aan .r{background:var(--ld);color:#fff;padding:30px;display:flex;flex-direction:column;gap:14px}
+.aan .r .h{font-family:Fraunces;font-weight:800;font-size:1.6rem}
+.aan .r pre{white-space:pre-wrap;font-family:Karla;font-size:.92rem;background:rgba(0,0,0,.22);padding:14px;border-radius:12px}
+.aan .r .btn{background:#fff;color:#1f2326;border-color:#fff}
+.aan .r .btn.o{background:transparent;color:#fff;border-color:#fff}
+fieldset{border:0;margin-bottom:16px}legend,label{font-weight:600;font-size:.92rem;display:block;margin-bottom:6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{margin:0;font-weight:400}
+.chips input{position:absolute;opacity:0}
+.chips span{display:inline-block;padding:8px 14px;border-radius:999px;border:2px solid #ddd6c8;cursor:pointer;transition:background .2s,border-color .2s}
+.chips input:checked+span{background:var(--kb);border-color:var(--kb);color:#fff}
+.chips input:focus-visible+span{outline:3px solid var(--rb);outline-offset:2px}
+input[type=text],input[type=number],select,textarea{width:100%;padding:11px 12px;border:2px solid #ddd6c8;border-radius:10px;font:inherit;background:var(--op)}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:12px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.opp{font-size:.9rem;color:#5b5f63;margin-top:-4px}
+.ws{padding:0 0 100px}
+.ws .in{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:center}
+.ws .card{background:var(--fg);color:#fff;border-radius:26px;padding:30px;transform:rotate(1.2deg)}
+.ws .card .pr{font-family:Fraunces;font-size:3.4rem;font-weight:800;line-height:1}
+.stp{display:flex;align-items:center;gap:12px;margin:16px 0}
+.stp button{width:40px;height:40px;border-radius:12px;border:0;background:rgba(255,255,255,.2);color:#fff;font-size:1.3rem;cursor:pointer}
+.stp output{font-family:Fraunces;font-size:1.8rem;min-width:30px;text-align:center}
+.ws ul{list-style:none;margin-top:14px}.ws li{padding:8px 0;border-top:1px solid #ddd6c8}
+.mk{background:#fff;padding:90px 0}
+.mk .in{display:grid;grid-template-columns:.8fr 1.2fr;gap:30px}
+.mk blockquote{font-family:Fraunces;font-size:1.5rem;line-height:1.35;border-left:6px solid var(--am);padding-left:20px}
+.ct{background:var(--rb);color:#fff;padding:60px 0}
+.ct .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:flex-end}
+.ct .btn{background:#fff;color:#1f2326;border-color:#fff}
+@media (max-width:860px){.hero,.aan .box,.ws .in,.mk .in{grid-template-columns:1fr}.three{grid-template-columns:1fr}.three article:first-child{transform:none}.win{max-width:520px}}
+@media (max-width:520px){.g3,.g2{grid-template-columns:1fr}.aan form,.aan .r{padding:22px}.ws .card{transform:none}.bar .btn{padding:10px 14px}.wm small{display:none}}
+@media (prefers-reduced-motion:reduce){.lead{stroke-dashoffset:0}.pane{opacity:.92}}
+</style></head>
+<body><div class="pg" id="pg"></div>
+<div class="demo-bar">Voorbeeldsite, gemaakt als voorstel. Niet de officiële website van Atelier voor Glas in Lood.</div>
+<header class="wrap bar"><a class="wm" href="#top">Atelier voor Glas in Lood<small>Spinveld 19, Breda</small></a><a class="btn o" href="tel:+31637353184">06 37 35 31 84</a></header>
+<main>
+<section class="wrap hero" id="top"><div><h1>Oud glas, opnieuw in lood gezet.</h1>
+<p>Reparatie, restauratie en nieuw ontwerp van glas in lood, voor woningen in Breda en omgeving en voor kerken. Marloes van Klaarwater zet het vakwerk van het atelier voort.</p>
+<div class="ac"><a class="btn" href="#aanvraag">Raam laten bekijken</a><a class="btn o" href="#workshop">Workshop plannen</a></div></div>
+<div class="win" id="win" aria-hidden="true"><svg viewBox="0 0 420 520">
+<path d="M20 520V180C20 90 110 20 210 20S400 90 400 180V520Z" fill="#e8e2d4"/>
+<g class="panes">
+<path class="pane" d="M30 180C30 100 110 32 210 32V180Z" fill="#1F4E79"/>
+<path class="pane" d="M210 32C310 32 390 100 390 180H210Z" fill="#4F7A5A"/>
+<circle class="pane" cx="210" cy="180" r="62" fill="#D9A441"/>
+<path class="pane" d="M30 180H148V320H30Z" fill="#9E2A2B"/>
+<path class="pane" d="M272 180H390V320H272Z" fill="#1F4E79"/>
+<path class="pane" d="M148 242H272V320H148Z" fill="#c9d6c4"/>
+<path class="pane" d="M30 320H210V510H30Z" fill="#d7c9a6"/>
+<path class="pane" d="M210 320H390V510H210Z" fill="#9E2A2B"/>
+<path class="pane" d="M120 400L210 350 300 400 210 450Z" fill="#D9A441"/>
+</g>
+<path class="lead" d="M20 520V180C20 90 110 20 210 20S400 90 400 180V520Z"/>
+<path class="lead" d="M20 180H400M210 20V118M210 242V510M148 180V320M272 180V320M20 320H400M120 400L210 350 300 400 210 450ZM20 510H400"/>
+<circle class="lead" cx="210" cy="180" r="62"/>
+</svg></div></section>
+
+<section class="band"><div class="wrap"><h2 class="reveal">Glas in lood en toch warm binnen.</h2>
+<p class="reveal" style="max-width:56ch;margin-top:12px">Drie manieren om uw glas in lood te houden en beter te isoleren. Bij elk project hoort een gratis en vrijblijvende opname aan huis.</p>
+<div class="three">
+<article class="reveal"><span class="mm">± 18 mm</span><h3>In de spouw</h3><p>Het glas in lood komt los in een dubbelglas-ruit: 5 mm buiten, 9 mm spouw, 4 mm binnen. Past met opdeklatten in de bestaande kozijnen. Het plaatsen doet een glaszetter, die direct met u afstemt.</p></article>
+<article class="reveal"><h3>Los aan de binnenkant</h3><p>U laat gewoon dubbel glas zetten en het glas in lood komt binnen als decoratief paneel.</p></article>
+<article class="reveal"><h3>Voorzetglas</h3><p>Is het glas in lood nog goed? Dan komt er aan de binnenkant een bijna onzichtbare voorzetruit, enkel of dubbel. Beter voor geluid en warmte.</p></article>
+</div></div></section>
+
+<section class="aan wrap" id="aanvraag"><h2 class="reveal">Wat is er met uw raam?</h2>
+<p class="reveal" style="max-width:56ch;margin-top:10px">Vul in wat u ziet. Het bericht staat rechts klaar, met afmetingen en schade, zodat er meteen een eerste inschatting kan komen.</p>
+<div class="box reveal"><form id="f" onsubmit="return false">
+<fieldset><legend>Waar gaat het om?</legend><div class="chips" id="soort">
+<label><input type="radio" name="s" value="Reparatie" checked><span>Reparatie</span></label>
+<label><input type="radio" name="s" value="Restauratie"><span>Restauratie</span></label>
+<label><input type="radio" name="s" value="Nieuw ontwerp"><span>Nieuw ontwerp</span></label>
+<label><input type="radio" name="s" value="Dubbel glas"><span>Dubbel glas</span></label>
+<label><input type="radio" name="s" value="Voorzetglas"><span>Voorzetglas</span></label></div></fieldset>
+<fieldset><legend>Wat ziet u?</legend><div class="chips" id="sch">
+<label><input type="checkbox" value="gebarsten of gebroken glas"><span>Gebarsten glas</span></label>
+<label><input type="checkbox" value="lood los of gescheurd"><span>Lood los</span></label>
+<label><input type="checkbox" value="paneel staat bol"><span>Staat bol</span></label>
+<label><input type="checkbox" value="tocht of lekkage"><span>Tocht of lekt</span></label>
+<label><input type="checkbox" value="verf of beschildering verdwenen"><span>Beschildering weg</span></label></div></fieldset>
+<div class="g3"><div><label for="pa">Aantal panelen</label><input type="number" id="pa" min="1" value="1"></div><div><label for="br">Breedte (cm)</label><input type="number" id="br" min="1" placeholder="bijv. 60"></div><div><label for="ho">Hoogte (cm)</label><input type="number" id="ho" min="1" placeholder="bijv. 40"></div></div>
+<div class="g2"><div><label for="pl">Waar zit het?</label><select id="pl"><option>Voordeur</option><option>Bovenlicht</option><option>Trapraam</option><option>Binnendeur</option><option>Kerk of gebouw</option><option>Los paneel</option></select></div><div><label for="wo">Woonplaats</label><input type="text" id="wo" placeholder="bijv. Breda"></div></div>
+<p class="opp">Foto's zeggen het meest: stuur ze mee via WhatsApp of als bijlage bij de mail.</p>
+<div class="g2" style="margin-top:12px"><div><label for="nm">Naam</label><input type="text" id="nm"></div><div><label for="tf">Telefoon</label><input type="text" id="tf"></div></div>
+</form>
+<div class="r"><div class="h">Uw bericht</div><pre id="pv"></pre><a class="btn" id="wa" href="#" target="_blank" rel="noopener">Via WhatsApp met foto's</a><a class="btn o" id="ml" href="#">Per e-mail</a></div></div></section>
+
+<section class="ws wrap" id="workshop"><div class="in">
+<div class="reveal"><h2>Zelf glas snijden en solderen.</h2><p style="margin-top:12px">In één dagdeel leert u het speciale gereedschap, glas snijden en het zetten en solderen van loodprofiel. U neemt een klein werkstuk mee naar huis. In de vervolgworkshop zet u uw eigen glas in lood opnieuw in lood of maakt u uw eigen ontwerp.</p>
+<ul><li>Op verzoek, geen vaste data</li><li>Maximaal 4 personen in het atelier aan het Spinveld</li><li>Grotere groep? Dan op een locatie naar keuze</li><li>Prijs vervolgworkshop: <span class="tbc">nog in te vullen</span></li></ul></div>
+<div class="card reveal"><div>Basisworkshop, per persoon</div><div class="pr">€ 75</div><div>inclusief materialen, koffie en thee, minimaal twee personen</div>
+<div class="stp"><button type="button" id="mn" aria-label="Minder personen">−</button><output id="np">2</output><button type="button" id="pl2" aria-label="Meer personen">+</button><span>personen</span></div>
+<div id="tot" style="font-family:Fraunces;font-size:1.5rem"></div>
+<a class="btn" id="wsl" href="#" style="margin-top:16px;background:#fff;color:#1f2326;border-color:#fff">Workshop aanvragen</a></div></div></section>
+
+<section class="mk"><div class="wrap in"><div class="reveal"><h2>Het atelier</h2></div>
+<div class="reveal"><blockquote>Na jaren ervaring in de glas-in-loodbranche nam Marloes van Klaarwater het atelier over van de oprichter, Martin.</blockquote>
+<p style="margin-top:16px">Ze werkt voor particulieren in Breda en omgeving en voor kerken in Utrecht. Schetsen en tekeningen voor een nieuw ontwerp gaan tegen een bescheiden uurtarief. Portfolio en foto's van projecten: <span class="tbc">nog in te vullen</span></p></div></div></section>
+
+<section class="ct"><div class="wrap"><div><h2>Atelier voor Glas in Lood</h2><p style="margin-top:10px">Spinveld 19, 4815 HR Breda<br><a href="tel:+31637353184">06 37 35 31 84</a> (ook WhatsApp) · <a href="mailto:info@ateliervoorglasinlood.nl">info@ateliervoorglasinlood.nl</a><br>Openingstijden: <span class="tbc">nog in te vullen</span>, bezoek op afspraak</p></div><a class="btn" href="#aanvraag">Raam laten bekijken</a></div></section></main>
+<footer class="ft"><div class="wrap">Voorbeeldsite door Javier Poveda. Dit is niet de officiële website van Atelier voor Glas in Lood. Gegevens van atelier-voor-glas-in-lood.nl (december 2026).</div></footer>
+<script>
+var $=function(i){return document.getElementById(i)};
+var pg=$('pg');addEventListener('scroll',function(){var h=document.documentElement;pg.style.width=(h.scrollTop/Math.max(1,h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('is-visible');io.unobserve(e.target)}})},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(function(el,k){el.style.setProperty('--i',k%4);io.observe(el)});
+function copyTxt(btn,txt,label){var d=function(){btn.textContent='Gekopieerd';setTimeout(function(){btn.textContent=label||'Kopieer'},1800)};if(navigator.clipboard){navigator.clipboard.writeText(txt).then(d,d)}else{var t=document.createElement('textarea');t.value=txt;document.body.appendChild(t);t.select();try{document.execCommand('copy')}catch(e){}document.body.removeChild(t);d()}}
+function nlNow(){var p=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Amsterdam',weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date()),o={};p.forEach(function(x){o[x.type]=x.value});var dm={Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6};return{d:dm[o.weekday],m:(+o.hour%24)*60+(+o.minute)}}
+function hm(s){var a=s.split(':');return(+a[0])*60+(+a[1])}
+/* H: {dag(0-6): ['09:00','18:00']} */
+function openState(H){var n=nlNow(),h=H[n.d];if(h&&n.m>=hm(h[0])&&n.m<hm(h[1]))return{open:true,txt:'Nu open tot '+h[1]};for(var k=0;k<8;k++){var dd=(n.d+k)%7,x=H[dd];if(x&&(k>0||n.m<hm(x[0]))){var nm=['zondag','maandag','dinsdag','woensdag','donderdag','vrijdag','zaterdag'][dd];return{open:false,txt:'Gesloten, open '+(k===0?'vandaag':k===1?'morgen':nm)+' om '+x[0]}}}return{open:false,txt:'Gesloten'}}
+
+var M='info@ateliervoorglasinlood.nl',W='31637353184';
+function v(){var s=document.querySelector('#soort input:checked').value;var d=[].slice.call(document.querySelectorAll('#sch input:checked')).map(function(x){return x.value});
+var t='Aanvraag: '+s+'\nPlaats: '+$('pl').value+'\nAantal panelen: '+($('pa').value||'?')+'\nAfmeting per paneel: '+($('br').value||'?')+' x '+($('ho').value||'?')+' cm\nWat ik zie: '+(d.length?d.join(', '):'(niets aangevinkt)')+'\nWoonplaats: '+($('wo').value||'(nog invullen)')+'\nNaam: '+($('nm').value||'(nog invullen)')+'\nTelefoon: '+($('tf').value||'(nog invullen)')+'\nFoto\'s stuur ik mee.';
+$('pv').textContent=t;$('ml').href='mailto:'+M+'?subject='+encodeURIComponent('Aanvraag '+s.toLowerCase())+'&body='+encodeURIComponent(t);$('wa').href='https://wa.me/'+W+'?text='+encodeURIComponent(t)}
+$('f').addEventListener('input',v);$('f').addEventListener('change',v);v();
+var n=2;function w(){$('np').textContent=n;$('tot').textContent='Totaal € '+(75*n)+',-';$('wsl').href='mailto:'+M+'?subject='+encodeURIComponent('Basisworkshop glas in lood')+'&body='+encodeURIComponent('Wij willen graag de basisworkshop doen met '+n+' personen ('+(n>4?'op een eigen locatie':'in het atelier')+').\nVoorkeursdata: \nNaam: \nTelefoon: ')}
+$('mn').onclick=function(){n=Math.max(2,n-1);w()};$('pl2').onclick=function(){n=Math.min(20,n+1);w()};w();
+/* raam: lood trekken, dan vlakken inkleuren */
+document.querySelectorAll('.lead').forEach(function(p){var L=Math.ceil(p.getTotalLength());p.style.setProperty('--l',L)});
+var ps=document.querySelectorAll('.pane');ps.forEach(function(p,i){p.style.transitionDelay=(1.5+i*.18)+'s'});
+setTimeout(function(){$('win').classList.add('go')},300);
+</script></body></html>

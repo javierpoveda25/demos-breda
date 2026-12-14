@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Fietsen Breda · Tilburgseweg 1, sinds 1934</title><meta name="description" content="Voorbeeldsite: Fietsen Breda aan de Tilburgseweg, sinds 1934. Stadsfietsen, e-bikes, moederfietsen en transportfietsen, reparatie en onderhoud met haal- en brengservice.">
+<!-- PLAN 14 dec 2026. Kleuren: Brabants bordeaux #8C1C2B, creme #F4EFE6, staalblauw #2C4A63, kettingolie #23262A, zand #D8CBB3, wielgroen #5B8C5A.
+Type: Archivo (titels, breed en vet) + Source Sans 3 (tekst). Moment: een wiel waarvan de spaken één voor één getrokken worden en dat daarna het beeld in rolt.
+Structuur: hero met groot wiel dat uit beeld valt, merkenband (marquee), reparatie-aanvraag met de echte vanaf-prijzen en haal- en brengkosten, open/gesloten inclusief kerstsluiting, 9,2 van 5sterrenspecialist. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bd:#8C1C2B;--cr:#F4EFE6;--sb:#2C4A63;--ko:#23262A;--zd:#D8CBB3;--wg:#5B8C5A;--acc:#8C1C2B}
+html{overflow-x:hidden;scroll-behavior:smooth}
+*{box-sizing:border-box;margin:0;padding:0}
+body{overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit}img{max-width:100%}
+:focus-visible{outline:3px solid var(--acc,#06f);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.pg{position:fixed;top:0;left:0;height:3px;width:0;background:var(--acc,#06f);z-index:90}
+.demo-bar{font-size:.82rem;text-align:center;padding:8px 16px}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i,0)*70ms)}
+.reveal.is-visible{opacity:1;transform:none}
+.tbc{display:inline-block;background:rgba(128,128,128,.16);border-radius:6px;padding:1px 8px;font-size:.82em}
+footer.ft{padding:30px 0;font-size:.85rem;opacity:.75}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+
+body{font-family:"Source Sans 3",system-ui,sans-serif;background:var(--cr);color:var(--ko);line-height:1.6;font-size:17px}
+h1,h2,h3{font-family:Archivo,Impact,sans-serif;font-weight:800;font-stretch:112%;line-height:.98;letter-spacing:-.02em}
+h2{font-size:clamp(2rem,4.4vw,3.1rem)}
+.demo-bar{background:var(--ko);color:var(--zd)}
+.btn{display:inline-block;background:var(--bd);color:#fff;text-decoration:none;padding:13px 22px;border-radius:4px;font-weight:600;border:2px solid var(--bd);transition:transform .2s;font:inherit;font-weight:600;cursor:pointer}
+.btn:hover{transform:translateY(-2px)}
+.btn.o{background:transparent;color:inherit;border-color:currentColor}
+.bar{display:flex;justify-content:space-between;align-items:center;padding:18px 24px;gap:12px}
+.bar .btn{white-space:nowrap}
+.wm{font-family:Archivo;font-weight:800;font-stretch:112%;font-size:1.4rem;text-decoration:none;color:var(--bd)}
+.wm span{color:var(--sb)}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:20px;align-items:center;padding-top:20px;padding-bottom:50px;position:relative}
+.hero h1{font-size:clamp(2.7rem,6.8vw,5.4rem)}
+.hero p{max-width:38ch;margin:18px 0 24px;font-size:1.12rem}
+.ac{display:flex;gap:12px;flex-wrap:wrap}
+.st{display:inline-flex;align-items:center;gap:9px;margin-top:22px;font-size:.95rem;background:#fff;padding:8px 14px;border-radius:6px;border:1px solid var(--zd)}
+.st i{width:10px;height:10px;border-radius:50%;background:#aaa;flex:none}.st.open i{background:var(--wg);box-shadow:0 0 0 4px rgba(91,140,90,.2)}
+.wheel{margin-right:-120px;transform:translateX(60%) rotate(200deg);transition:transform 1.6s cubic-bezier(.2,.7,.2,1)}
+.wheel.roll{transform:none}
+.wheel svg{width:100%;display:block}
+.sp{stroke:var(--sb);stroke-width:2.2;opacity:0;transition:opacity .12s}
+.sp.on{opacity:1}
+.mq{background:var(--bd);color:#fff;overflow:hidden;padding:18px 0;transform:rotate(-1.5deg);margin:10px -20px 0}
+.mq div{display:flex;gap:48px;white-space:nowrap;width:max-content;animation:mq 26s linear infinite;font-family:Archivo;font-weight:800;font-stretch:112%;font-size:1.6rem}
+@keyframes mq{to{transform:translateX(-50%)}}
+.rep{padding:100px 0}
+.rep .box{display:grid;grid-template-columns:1.2fr .8fr;margin-top:26px;background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 20px 46px rgba(35,38,42,.1)}
+.rep form{padding:30px}
+.rep .r{background:var(--sb);color:#fff;padding:30px;display:flex;flex-direction:column;gap:12px}
+.rep .r .tot{font-family:Archivo;font-weight:800;font-stretch:112%;font-size:3rem;line-height:1}
+.rep .r pre{white-space:pre-wrap;font-family:"Source Sans 3";font-size:.92rem;background:rgba(0,0,0,.2);padding:14px;border-radius:8px}
+.rep .r .btn{background:#fff;color:var(--ko);border-color:#fff}
+.rep .r .btn.o{background:transparent;color:#fff;border-color:#fff}
+legend,label{font-weight:600;font-size:.92rem;display:block;margin-bottom:6px}fieldset{border:0;margin-bottom:16px}
+.typ{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+main{overflow-x:clip}
+.lst b{white-space:nowrap}
+.typ label{margin:0}
+.typ input,.lst input{position:absolute;opacity:0}
+.typ span{display:block;border:2px solid var(--zd);border-radius:6px;padding:12px;cursor:pointer;font-weight:400}
+.typ b{display:block;font-family:Archivo;font-stretch:112%;font-size:1.3rem}
+.typ input:checked+span{border-color:var(--bd);background:rgba(140,28,43,.06)}
+.lst{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.lst label{margin:0;font-weight:400}
+.lst span{display:flex;justify-content:space-between;gap:8px;border:1px solid var(--zd);border-radius:6px;padding:9px 12px;cursor:pointer}
+.lst input:checked+span{background:var(--ko);color:#fff;border-color:var(--ko)}
+.typ input:focus-visible+span,.lst input:focus-visible+span{outline:3px solid var(--bd);outline-offset:2px}
+input[type=text],input[type=number],select{width:100%;padding:11px 12px;border:2px solid var(--zd);border-radius:6px;font:inherit;background:var(--cr)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.nb{font-size:.88rem;color:#5e5a52}
+.tijd{background:var(--ko);color:var(--cr);padding:100px 0;clip-path:polygon(0 0,100% 40px,100% 100%,0 100%)}
+.tijd h2{color:#fff}
+.tijd .in{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:26px}
+.tijd table{width:100%;border-collapse:collapse}.tijd td{padding:10px 0;border-bottom:1px solid #3a3e44}
+.tijd td:last-child{text-align:right}
+.tijd tr.nu td{color:var(--zd);font-weight:600}
+.kerst{background:var(--bd);border-radius:10px;padding:24px}
+.kerst h3{font-size:1.6rem;margin-bottom:10px;color:#fff}
+.sc{padding:90px 0}
+.sc .in{display:grid;grid-template-columns:.7fr 1.3fr;gap:30px;align-items:center}
+.sc .n{font-family:Archivo;font-weight:800;font-stretch:112%;font-size:clamp(5rem,14vw,9rem);color:var(--bd);line-height:.9}
+.ct{background:var(--sb);color:#fff;padding:60px 0}
+.ct .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:flex-end}
+.ct .btn{background:#fff;color:var(--ko);border-color:#fff}
+@media (max-width:860px){.typ{grid-template-columns:1fr 1fr}.hero,.rep .box,.tijd .in,.sc .in{grid-template-columns:1fr}.wheel{margin:0 -24px 0 30%;max-width:420px}}
+@media (max-width:520px){.typ,.lst,.g2{grid-template-columns:1fr}.rep form,.rep .r{padding:22px}.bar .btn{padding:10px 14px}.wheel{margin-left:20%}}
+@media (prefers-reduced-motion:reduce){.wheel{transform:none}.sp{opacity:1}.mq div{animation:none}}
+</style></head>
+<body><div class="pg" id="pg"></div>
+<div class="demo-bar">Voorbeeldsite, gemaakt als voorstel. Niet de officiële website van Fietsen Breda.</div>
+<header class="wrap bar"><a class="wm" href="#top">Fietsen <span>Breda</span></a><a class="btn o" href="tel:+31765876414">076 587 64 14</a></header>
+<main>
+<section class="wrap hero" id="top"><div><h1>Sinds 1934 aan de Tilburgseweg.</h1>
+<p>Stadsfietsen, e-bikes, moederfietsen, sport-hybrides en transportfietsen. Met reparatie en onderhoud, en een haal- en brengservice als u zelf niet kunt komen.</p>
+<div class="ac"><a class="btn" href="#reparatie">Reparatie aanvragen</a><a class="btn o" href="#tijden">Openingstijden</a></div>
+<div class="st" id="st"><i></i><span id="stt">Di t/m vr 9.00 tot 18.00, za 10.00 tot 17.00 uur</span></div></div>
+<div class="wheel" id="wh" aria-hidden="true"><svg viewBox="-210 -210 420 420"><circle r="196" fill="none" stroke="#23262A" stroke-width="22"/><circle r="182" fill="none" stroke="#8C1C2B" stroke-width="7"/><g id="sps"></g><circle r="18" fill="#2C4A63"/><circle r="6" fill="#F4EFE6"/></svg></div></section>
+<div class="mq" aria-label="Merken: Burgers, Pointer, Brennabor, Norta, Brinckers, Bikkel en Avalon"><div aria-hidden="true"><span>Burgers</span><span>Pointer</span><span>Brennabor</span><span>Norta</span><span>Brinckers</span><span>Bikkel</span><span>Avalon</span><span>Burgers</span><span>Pointer</span><span>Brennabor</span><span>Norta</span><span>Brinckers</span><span>Bikkel</span><span>Avalon</span></div></div>
+
+<section class="rep wrap" id="reparatie"><h2 class="reveal">Wat moet er aan uw fiets gebeuren?</h2>
+<p class="reveal" style="max-width:58ch;margin-top:10px">Kies wat u nodig heeft en zie meteen de vanaf-prijs. Uw aanvraag gaat naar de winkel; de afspraak wordt telefonisch bevestigd.</p>
+<div class="box reveal"><form id="f" onsubmit="return false">
+<fieldset><legend>Onderhoudsbeurt</legend><div class="typ">
+<label><input type="radio" name="t" value="0"><span><b>Geen</b>alleen reparatie</span></label>
+<label><input type="radio" name="t" value="55" checked><span><b>€ 55</b>stads- of kinderfiets, gesloten kettingkast</span></label>
+<label><input type="radio" name="t" value="65"><span><b>€ 65</b>ATB, hybride, sport met derailleur</span></label>
+<label><input type="radio" name="t" value="75"><span><b>€ 75</b>e-bike</span></label></div></fieldset>
+<fieldset><legend>Reparaties</legend><div class="lst" id="ls"></div></fieldset>
+<fieldset><legend>Haal- en brengservice</legend><div class="g2"><div><select id="hb"><option value="0">Nee, ik breng hem zelf</option><option value="1">Alleen ophalen</option><option value="2">Ophalen en terugbrengen</option></select></div><div><input type="number" id="km" min="0" placeholder="Afstand in km (indien bekend)" aria-label="Afstand in kilometers"></div></div>
+<p class="nb">€ 15 per rit tot 10 km (max. 6 fietsen per rit), daarboven € 0,40 per km.</p></fieldset>
+<div class="g2"><div><label for="nm">Naam</label><input type="text" id="nm"></div><div><label for="tf">Telefoon</label><input type="text" id="tf"></div></div>
+<div class="g2"><div><label for="mk">Merk en type fiets</label><input type="text" id="mk" placeholder="bijv. Norta e-bike"></div><div><label for="pc">Postcode (bij ophalen)</label><input type="text" id="pc"></div></div></form>
+<div class="r"><div>Vanaf</div><div class="tot" id="tot">€ 55</div><pre id="pv"></pre><a class="btn" id="ml" href="#">Aanvraag mailen</a><a class="btn o" href="tel:+31765876414">Of bel 076 587 64 14</a><p class="nb" style="color:#cfd8e0">Vanaf-prijzen volgens fietsenbreda.nl (december 2026); onderdelen kunnen meer kosten.</p></div></div></section>
+
+<section class="tijd" id="tijden"><div class="wrap"><h2 class="reveal">Wanneer we open zijn</h2>
+<div class="in"><table class="reveal" id="tb"><tr data-d="1"><td>Maandag</td><td>gesloten</td></tr><tr data-d="2"><td>Dinsdag</td><td>9.00 tot 18.00</td></tr><tr data-d="3"><td>Woensdag</td><td>9.00 tot 18.00</td></tr><tr data-d="4"><td>Donderdag</td><td>9.00 tot 18.00</td></tr><tr data-d="5"><td>Vrijdag</td><td>9.00 tot 18.00</td></tr><tr data-d="6"><td>Zaterdag</td><td>10.00 tot 17.00</td></tr><tr data-d="0"><td>Zondag</td><td>gesloten</td></tr></table>
+<div class="kerst reveal"><h3>Rond de feestdagen</h3><p>Donderdag 24 december open tot 16.00 uur.<br>Vrijdag 25 december t/m maandag 4 januari gesloten.<br>Vanaf dinsdag 5 januari 2027 weer de normale tijden.</p></div></div></div></section>
+
+<section class="sc wrap"><div class="in"><div class="n reveal">9,2</div><div class="reveal"><h2>uit 1240 klantbeoordelingen</h2><p style="margin-top:10px">Gemeten door 5sterrenspecialist. Na aankoop: een gratis onderhoudsbeurt, proefritten, inruil en thuisbezorging binnen 10 km. Ook fiets leasen, fiscfree fietsplan en sleutelservice.</p></div></div></section>
+
+<section class="ct"><div class="wrap"><div><h2>Fietsen Breda</h2><p style="margin-top:10px">Tilburgseweg 1, 4817 BA Breda<br><a href="tel:+31765876414">076 587 64 14</a> · <a href="mailto:info@fietsenbreda.nl">info@fietsenbreda.nl</a><br>Di t/m vr 9.00 tot 18.00, za 10.00 tot 17.00 uur</p></div><a class="btn" href="#reparatie">Reparatie aanvragen</a></div></section></main>
+<footer class="ft"><div class="wrap">Voorbeeldsite door Javier Poveda. Dit is niet de officiële website van Fietsen Breda. Gegevens van fietsenbreda.nl (december 2026).</div></footer>
+<script>
+var $=function(i){return document.getElementById(i)};
+var pg=$('pg');addEventListener('scroll',function(){var h=document.documentElement;pg.style.width=(h.scrollTop/Math.max(1,h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('is-visible');io.unobserve(e.target)}})},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(function(el,k){el.style.setProperty('--i',k%4);io.observe(el)});
+function copyTxt(btn,txt,label){var d=function(){btn.textContent='Gekopieerd';setTimeout(function(){btn.textContent=label||'Kopieer'},1800)};if(navigator.clipboard){navigator.clipboard.writeText(txt).then(d,d)}else{var t=document.createElement('textarea');t.value=txt;document.body.appendChild(t);t.select();try{document.execCommand('copy')}catch(e){}document.body.removeChild(t);d()}}
+function nlNow(){var p=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Amsterdam',weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date()),o={};p.forEach(function(x){o[x.type]=x.value});var dm={Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6};return{d:dm[o.weekday],m:(+o.hour%24)*60+(+o.minute)}}
+function hm(s){var a=s.split(':');return(+a[0])*60+(+a[1])}
+/* H: {dag(0-6): ['09:00','18:00']} */
+function openState(H){var n=nlNow(),h=H[n.d];if(h&&n.m>=hm(h[0])&&n.m<hm(h[1]))return{open:true,txt:'Nu open tot '+h[1]};for(var k=0;k<8;k++){var dd=(n.d+k)%7,x=H[dd];if(x&&(k>0||n.m<hm(x[0]))){var nm=['zondag','maandag','dinsdag','woensdag','donderdag','vrijdag','zaterdag'][dd];return{open:false,txt:'Gesloten, open '+(k===0?'vandaag':k===1?'morgen':nm)+' om '+x[0]}}}return{open:false,txt:'Gesloten'}}
+
+var M='info@fietsenbreda.nl';
+/* openingstijden met kerstsluiting */
+var H={2:['09:00','18:00'],3:['09:00','18:00'],4:['09:00','18:00'],5:['09:00','18:00'],6:['10:00','17:00']};
+var dt=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Amsterdam',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+var s;if(dt>='2026-12-25'&&dt<='2027-01-04'){s={open:false,txt:'Gesloten tot en met 4 januari, dinsdag 5 januari weer open'}}else if(dt==='2026-12-24'){H[4]=['09:00','16:00'];s=openState(H)}else{s=openState(H)}
+$('stt').textContent=s.txt;if(s.open)$('st').classList.add('open');
+var nd=nlNow().d;document.querySelectorAll('#tb tr').forEach(function(r){if(+r.dataset.d===nd)r.className='nu'});
+/* reparaties */
+var R=[['Binnenband voor of achter',25.90],['Binnen- en buitenband',55.95],['Ketting vervangen, spannen, smeren',47.00],['Bestaande ketting monteren, spannen',22.50],['Rem- of versnellingskabel',25.00],['Derailleurkabel',25.00],['Wiel vervangen of richten',25.00],['Ringslot vervangen (excl. slot)',22.50],['Hydraulische rem V of A',22.50],['Lamp met batterijen',10.00],['Dynamolamp voor of achter',7.50]];
+var ls=$('ls');R.forEach(function(x,i){var l=document.createElement('label');l.innerHTML='<input type="checkbox" value="'+i+'"><span>'+x[0]+'<b>€ '+x[1].toFixed(2).replace('.',',')+'</b></span>';ls.appendChild(l)});
+function eur(n){return '€ '+n.toFixed(2).replace('.',',').replace(',00','')}
+function v(){var t=+document.querySelector('input[name=t]:checked').value,sum=t,l=[];if(t)l.push('Onderhoudsbeurt ('+eur(t)+')');
+document.querySelectorAll('#ls input:checked').forEach(function(c){var x=R[+c.value];sum+=x[1];l.push(x[0]+' ('+eur(x[1])+')')});
+var rit=+$('hb').value,km=+$('km').value||0,hb=0;if(rit){var per=15+(km>10?(km-10)*.4:0);hb=rit*per;sum+=hb;l.push((rit==2?'Ophalen en terugbrengen':'Ophalen')+' ('+eur(hb)+(km?'':', bij max. 10 km')+')')}
+$('tot').textContent=eur(sum);
+var tx='Reparatie-aanvraag\n'+(l.length?l.map(function(a){return '- '+a}).join('\n'):'- (nog niets gekozen)')+'\nTotaal vanaf: '+eur(sum)+'\nFiets: '+($('mk').value||'(nog invullen)')+(rit?'\nPostcode: '+($('pc').value||'(nog invullen)'):'')+'\nNaam: '+($('nm').value||'(nog invullen)')+'\nTelefoon: '+($('tf').value||'(nog invullen)')+'\nGraag telefonisch een afspraak bevestigen.';
+$('pv').textContent=tx;$('ml').href='mailto:'+M+'?subject='+encodeURIComponent('Reparatie-aanvraag')+'&body='+encodeURIComponent(tx)}
+$('f').addEventListener('input',v);$('f').addEventListener('change',v);v();
+/* wiel: spaken trekken, dan inrollen */
+var g=$('sps'),N=32,sps=[];for(var i=0;i<N;i++){var a=i/N*Math.PI*2,b=a+(i%2?0.35:-0.35);var ln=document.createElementNS('http://www.w3.org/2000/svg','line');ln.setAttribute('x1',Math.cos(b)*16);ln.setAttribute('y1',Math.sin(b)*16);ln.setAttribute('x2',Math.cos(a)*180);ln.setAttribute('y2',Math.sin(a)*180);ln.setAttribute('class','sp');g.appendChild(ln);sps.push(ln)}
+var rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(rm){sps.forEach(function(x){x.classList.add('on')})}else{sps.forEach(function(x,i){setTimeout(function(){x.classList.add('on')},200+i*35)});setTimeout(function(){$('wh').classList.add('roll')},250)}
+</script></body></html>
