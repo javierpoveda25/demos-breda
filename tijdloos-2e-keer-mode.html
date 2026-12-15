@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Tijdloos 2e keer Mode · Haagweg 143 Breda</title><meta name="description" content="Voorbeeldsite: Tijdloos 2e keer Mode, tweedehands merkkleding voor dames en heren aan de Haagweg in Breda. Woensdag t/m zaterdag 13.00-17.00.">
+<!-- PLAN 15 dec 2026. Kleuren: aubergine #2E1A2B, labelroze #F2C6C2, munt #CFE3D6, papier #FAF7F4, messing #B88A3E, inkt #1C1418.
+Type: Bodoni Moda (titels, modehuis) + Manrope (tekst). Moment: een prijskaartje aan een touwtje dat inslingert en uitzwaait.
+Structuur: aubergine hero met kaartje dat over de rand hangt, merkenband (marquee), asymmetrische bento, inbreng-planner (seizoen, stuks, dag) die een WhatsApp of mail klaarzet, bezoekblok met live open/gesloten. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;1,6..96,500&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--au:#2E1A2B;--lr:#F2C6C2;--mu:#CFE3D6;--pa:#FAF7F4;--me:#B88A3E;--ik:#1C1418;--acc:#B88A3E}
+html{overflow-x:hidden;scroll-behavior:smooth}
+*{box-sizing:border-box;margin:0;padding:0}
+body{overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit}img{max-width:100%}
+:focus-visible{outline:3px solid var(--acc,#06f);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.pg{position:fixed;top:0;left:0;height:3px;width:0;background:var(--acc,#06f);z-index:90}
+.demo-bar{font-size:.82rem;text-align:center;padding:8px 16px}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i,0)*70ms)}
+.reveal.is-visible{opacity:1;transform:none}
+.tbc{display:inline-block;background:rgba(128,128,128,.16);border-radius:6px;padding:1px 8px;font-size:.82em}
+footer.ft{padding:30px 0;font-size:.85rem;opacity:.75}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+
+
+body{font-family:Manrope,system-ui,sans-serif;background:var(--pa);color:var(--ik);line-height:1.6;font-size:17px}
+h1,h2,h3{font-family:"Bodoni Moda",Didot,Georgia,serif;font-weight:500;line-height:1}
+h2{font-size:clamp(2.2rem,5vw,3.6rem)}
+em{font-style:italic}
+.demo-bar{background:var(--ik);color:var(--pa)}
+.btn{display:inline-block;background:var(--lr);color:var(--ik);text-decoration:none;padding:13px 22px;border-radius:999px;font:inherit;font-weight:700;border:2px solid var(--lr);cursor:pointer;transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.o{background:transparent;color:inherit;border-color:currentColor}
+.btn.d{background:var(--au);border-color:var(--au);color:var(--pa)}
+.top{background:var(--au);color:var(--pa)}
+.bar{display:flex;justify-content:space-between;align-items:center;padding:18px 24px;gap:12px;max-width:1120px;margin:0 auto}
+.wm{font-family:"Bodoni Moda";font-size:1.6rem;text-decoration:none;line-height:1}
+.wm small{display:block;font-family:Manrope;font-size:.72rem;letter-spacing:.06em;opacity:.75}
+.st{display:inline-flex;align-items:center;gap:8px;font-size:.9rem;font-weight:600}
+.st i{width:10px;height:10px;border-radius:50%;background:#c46;display:inline-block}
+.st.open i{background:#5fbf8a;box-shadow:0 0 0 4px rgba(95,191,138,.25)}
+.hero{display:grid;grid-template-columns:1.2fr .8fr;gap:24px;align-items:start;padding:40px 24px 0;max-width:1120px;margin:0 auto;position:relative}
+.hero h1{font-size:clamp(3rem,8.4vw,6.6rem);letter-spacing:-.01em}
+.hero p{max-width:38ch;margin:22px 0 28px;font-size:1.12rem;opacity:.92}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap;padding-bottom:90px}
+.tagw{position:relative;height:100%;min-height:380px}
+.tag{position:absolute;left:50%;top:-40px;width:230px;margin-left:-115px;transform-origin:115px 0;z-index:3}
+.tag svg{width:230px;height:auto;display:block;filter:drop-shadow(0 18px 24px rgba(0,0,0,.35))}
+/* hero loopt door in de band */
+.band{background:var(--lr);color:var(--au);overflow:hidden;padding:18px 0;transform:rotate(-1.6deg);margin:-26px 0 0;position:relative;z-index:2;width:100%}
+.trk{display:flex;gap:44px;width:max-content;animation:mq 38s linear infinite;font-family:"Bodoni Moda";font-style:italic;font-size:1.5rem;white-space:nowrap}
+.trk span:nth-child(odd){opacity:.85}
+@keyframes mq{to{transform:translateX(-50%)}}
+section{padding:96px 0}
+.kick{font-weight:700;color:var(--me);margin-bottom:10px;font-size:.95rem}
+.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;margin-top:40px}
+.bx{border-radius:22px;padding:28px;position:relative;overflow:hidden}
+.bx h3{font-size:1.9rem;margin-bottom:10px}
+.b1{grid-column:span 4;background:var(--au);color:var(--pa);min-height:280px}
+.b1 .brands{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.b1 .brands span{border:1px solid rgba(250,247,244,.35);border-radius:999px;padding:4px 12px;font-size:.85rem}
+.b2{grid-column:span 2;background:var(--mu)}
+.b3{grid-column:span 2;background:#fff;border:1px solid #e7dfd8}
+.b4{grid-column:span 4;background:var(--lr);display:flex;gap:24px;align-items:center}
+.b4 .cup{flex:0 0 90px}
+.b2 ul{list-style:none;margin-top:10px}.b2 li{padding:6px 0;border-bottom:1px dashed rgba(28,20,24,.25)}
+/* inbreng */
+.inb{background:var(--au);color:var(--pa);border-radius:34px;margin:0 16px;padding:80px 0;clip-path:polygon(0 3%,100% 0,100% 97%,0 100%)}
+.ig{display:grid;grid-template-columns:.9fr 1.1fr;gap:44px;margin-top:34px}
+.rules{list-style:none}
+.rules li{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid rgba(250,247,244,.16)}
+.rules b{color:var(--lr);flex:0 0 120px}
+.sz{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:22px 0}
+.sz div{border:1px solid rgba(250,247,244,.3);border-radius:16px;padding:14px}
+.sz div.now{background:var(--mu);color:var(--ik);border-color:var(--mu)}
+.sz small{display:block;opacity:.75}
+form.f{background:var(--pa);color:var(--ik);border-radius:24px;padding:26px}
+.f label{display:block;font-weight:600;font-size:.92rem;margin:12px 0 6px}
+.f input[type=text],.f input[type=number],.f select{width:100%;padding:11px 12px;border:1.5px solid #d8cfc8;border-radius:10px;font:inherit;background:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{margin:0;font-weight:500}
+.chips input{position:absolute;opacity:0}
+.chips span{display:inline-block;padding:8px 14px;border:1.5px solid #d8cfc8;border-radius:999px;cursor:pointer;font-size:.92rem;background:#fff}
+.chips input:checked+span{background:var(--au);color:var(--pa);border-color:var(--au)}
+.chips input:focus-visible+span{outline:3px solid var(--me);outline-offset:2px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+pre.pv{white-space:pre-wrap;font:inherit;font-size:.9rem;background:#f1ebe5;border-radius:12px;padding:14px;margin:16px 0}
+.acts{display:flex;gap:10px;flex-wrap:wrap}
+.ck{display:flex;gap:10px;align-items:flex-start;margin-top:14px;font-size:.9rem}
+.ck input{margin-top:5px;accent-color:#2E1A2B}
+/* bezoek */
+.vis{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.hours{border-radius:24px;background:#fff;border:1px solid #e7dfd8;padding:26px}
+.hours table{width:100%;border-collapse:collapse}
+.hours td{padding:8px 0;border-bottom:1px solid #efe8e2}
+.hours tr.today td{font-weight:700;color:var(--au)}
+.big{font-family:"Bodoni Moda";font-size:clamp(2rem,4vw,3rem);line-height:1.05}
+.soc{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+footer.ft{background:var(--ik);color:var(--pa);opacity:1}
+@media (max-width:860px){.hero{grid-template-columns:1fr}.tagw{min-height:260px;order:-1}.tag{top:-30px;width:180px;margin-left:-90px;transform-origin:90px 0}.tag svg{width:180px}.hero .cta{padding-bottom:70px}
+.bento{grid-template-columns:1fr}.b1,.b2,.b3,.b4{grid-column:auto}.b4{flex-direction:column;align-items:flex-start}.ig,.vis{grid-template-columns:1fr}.inb{margin:0;border-radius:0}}
+@media (max-width:420px){.row2,.sz{grid-template-columns:1fr}.bar .btn{display:none}.bx{padding:22px}}
+</style></head><body>
+<div class="pg" id="pg"></div>
+<div class="demo-bar">Voorbeeldsite, gemaakt als voorstel. Niet de officiële website van Tijdloos 2e keer Mode.</div>
+<div class="top">
+<header class="bar"><a class="wm" href="#">Tijdloos<small>2e keer Mode · Breda</small></a><span class="st" id="st"><i></i><span>…</span></span><a class="btn" href="#inbreng">Kleding inbrengen</a></header>
+<div class="hero">
+<div>
+<h1>Eerste klas in <em>tweedehands.</em></h1>
+<p>Merkkleding voor dames en heren, kwaliteitsschoenen en accessoires. Kijk rustig rond aan de Haagweg, met een kop koffie of thee erbij.</p>
+<div class="cta"><a class="btn" href="#bezoek">Openingstijden en route</a><a class="btn o" href="#inbreng">Zelf kleding inbrengen</a></div>
+</div>
+<div class="tagw" aria-hidden="true"><div class="tag" id="tag">
+<svg viewBox="0 0 230 330"><path d="M115 0 L115 70" stroke="#B88A3E" stroke-width="2.5" fill="none"/>
+<path d="M60 120 L115 72 L170 120 L170 312 Q170 322 160 322 L70 322 Q60 322 60 312 Z" fill="#FAF7F4"/>
+<circle cx="115" cy="98" r="9" fill="#2E1A2B" stroke="#B88A3E" stroke-width="3"/>
+<text x="115" y="170" text-anchor="middle" font-family="Bodoni Moda,Georgia,serif" font-size="30" font-style="italic" fill="#2E1A2B">Tijdloos</text>
+<line x1="80" y1="188" x2="150" y2="188" stroke="#F2C6C2" stroke-width="3"/>
+<text x="115" y="222" text-anchor="middle" font-family="Manrope,sans-serif" font-size="13" fill="#1C1418">2e keer Mode</text>
+<text x="115" y="262" text-anchor="middle" font-family="Manrope,sans-serif" font-size="12" fill="#1C1418" opacity=".7">Haagweg 143</text>
+<text x="115" y="282" text-anchor="middle" font-family="Manrope,sans-serif" font-size="12" fill="#1C1418" opacity=".7">wo t/m za · 13-17</text>
+</svg></div></div>
+</div>
+<div class="band" aria-label="Merken die u bij Tijdloos kunt vinden"><div class="trk" id="trk"></div></div>
+</div>
+
+<section id="aanbod"><div class="wrap">
+<p class="kick reveal">Wat er in de rekken hangt</p>
+<h2 class="reveal">Van sportief tot <em>gala.</em></h2>
+<div class="bento">
+<div class="bx b1 reveal"><h3>Merkkleding, dames en heren</h3><p>Een greep uit de merken die Tijdloos noemt. Wat er vandaag hangt, wisselt per week: kom kijken of stuur een bericht.</p><div class="brands" id="br1"></div></div>
+<div class="bx b2 reveal"><h3>Schoenen</h3><p>Kwaliteitsschoenen, onder meer van:</p><ul><li>Gabor</li><li>Paul Green</li><li>Via Vai</li></ul></div>
+<div class="bx b3 reveal"><h3>Tassen en accessoires</h3><p>Ook tassen en accessoires, en die kunt u net als kleding inbrengen.</p><p style="margin-top:12px"><span class="tbc">Actuele collectie: nog in te vullen (foto's van Instagram)</span></p></div>
+<div class="bx b4 reveal"><svg class="cup" viewBox="0 0 90 90" aria-hidden="true"><path d="M18 34h44v22a20 20 0 0 1-20 20h-4a20 20 0 0 1-20-20z" fill="#2E1A2B"/><path d="M62 40h6a9 9 0 0 1 0 18h-6" fill="none" stroke="#2E1A2B" stroke-width="5"/><path d="M32 12c-4 6 4 9 0 16M44 8c-4 6 4 9 0 16" stroke="#B88A3E" stroke-width="3" fill="none" stroke-linecap="round"/></svg><div><h3>Rustig rondkijken</h3><p>"Wij nodigen u dan ook van harte uit om een kijkje te komen nemen in onze gezellige winkel." Met een kop koffie of thee, op uw gemak.</p></div></div>
+</div>
+</div></section>
+
+<section class="inb" id="inbreng"><div class="wrap">
+<p class="kick reveal" style="color:var(--lr)">Kleding inbrengen</p>
+<h2 class="reveal">Uw kast opruimen, <em>netjes geregeld.</em></h2>
+<div class="ig">
+<div class="reveal">
+<p>Inleveren gaat op afspraak. Met dit formulier weet Caroline vooraf wat u brengt en welk seizoen het is, zodat de afspraak meteen goed staat.</p>
+<ul class="rules" style="margin-top:18px">
+<li><b>Alle soorten</b><span>Van sportief, casual en feestelijk tot gala en bruidsmode. Ook tassen en schoenen.</span></li>
+<li><b>Schoon en heel</b><span>En van deze tijd, of tijdloos.</span></li>
+<li><b>Op tijd</b><span>Maak tijdig een afspraak voor het inleveren.</span></li>
+</ul>
+<div class="sz" id="sz">
+<div data-s="vz"><b>Voorjaar en zomer</b><small>inname vanaf maart/april</small></div>
+<div data-s="hw"><b>Herfst en winter</b><small>inname vanaf september/oktober</small></div>
+</div>
+<p style="font-size:.9rem;opacity:.8">Vergoeding en voorwaarden: <span class="tbc">nog in te vullen</span> (staan nu op een aparte pagina).</p>
+</div>
+<form class="f reveal" id="f" onsubmit="return false">
+<label>Wat brengt u mee?</label>
+<div class="chips">
+<label><input type="checkbox" name="w" value="dameskleding" checked><span>Dameskleding</span></label>
+<label><input type="checkbox" name="w" value="herenkleding"><span>Herenkleding</span></label>
+<label><input type="checkbox" name="w" value="schoenen"><span>Schoenen</span></label>
+<label><input type="checkbox" name="w" value="tassen"><span>Tassen</span></label>
+<label><input type="checkbox" name="w" value="gala of bruidsmode"><span>Gala of bruidsmode</span></label>
+</div>
+<div class="row2">
+<div><label for="sn">Seizoen</label><select id="sn"><option value="voorjaar/zomer">Voorjaar/zomer</option><option value="herfst/winter">Herfst/winter</option></select></div>
+<div><label for="aa">Ongeveer hoeveel stuks</label><input type="number" id="aa" min="1" max="99" value="10"></div>
+</div>
+<label>Voorkeursdag</label>
+<div class="chips" id="dg">
+<label><input type="radio" name="d" value="woensdag" checked><span>wo</span></label>
+<label><input type="radio" name="d" value="donderdag"><span>do</span></label>
+<label><input type="radio" name="d" value="vrijdag"><span>vr</span></label>
+<label><input type="radio" name="d" value="zaterdag"><span>za</span></label>
+</div>
+<div class="row2">
+<div><label for="nm">Naam</label><input type="text" id="nm" autocomplete="name"></div>
+<div><label for="tf">Telefoon</label><input type="text" id="tf" autocomplete="tel" inputmode="tel"></div>
+</div>
+<label class="ck"><input type="checkbox" id="ok"><span>Alles is schoon en heel, en van deze tijd of tijdloos.</span></label>
+<pre class="pv" id="pv" aria-live="polite"></pre>
+<div class="acts"><a class="btn d" id="wa" href="#" target="_blank" rel="noopener">Via WhatsApp</a><a class="btn o" id="ml" href="#">Per e-mail</a></div>
+</form>
+</div>
+</div></section>
+
+<section id="bezoek"><div class="wrap vis">
+<div class="reveal">
+<p class="kick">Bezoek de winkel</p>
+<p class="big">Haagweg 143<br>4812 XB Breda</p>
+<p style="margin-top:14px"><span class="st" id="st2" style="color:var(--au)"><i></i><span>…</span></span></p>
+<div class="soc"><a class="btn d" href="tel:+31681805773">06 81805773</a><a class="btn o" href="mailto:caroline@tijdloosmode.nl">caroline@tijdloosmode.nl</a></div>
+<div class="soc"><a class="btn o" href="https://www.instagram.com/tijdloos_2de_keer_mode" target="_blank" rel="noopener">Instagram</a><a class="btn o" href="https://www.facebook.com/tijdloosmode/" target="_blank" rel="noopener">Facebook</a><a class="btn o" href="https://www.google.com/maps/search/?api=1&query=Haagweg+143+4812+XB+Breda" target="_blank" rel="noopener">Route</a></div>
+</div>
+<div class="hours reveal"><table id="ht"></table><p style="font-size:.85rem;margin-top:12px;opacity:.75">Afwijkende tijden rond de feestdagen: <span class="tbc">nog in te vullen</span></p></div>
+</div></section>
+
+<footer class="ft"><div class="wrap">Voorbeeldsite door Javier Poveda. Dit is niet de officiële website van Tijdloos 2e keer Mode. Gegevens van tijdloosmode.nl (december 2026). KvK 65682459.</div></footer>
+<script>
+
+var $=function(i){return document.getElementById(i)};
+var pg=$('pg');addEventListener('scroll',function(){var h=document.documentElement;pg.style.width=(h.scrollTop/Math.max(1,h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('is-visible');io.unobserve(e.target)}})},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(function(el,k){el.style.setProperty('--i',k%4);io.observe(el)});
+function copyTxt(btn,txt,label){var d=function(){btn.textContent='Gekopieerd';setTimeout(function(){btn.textContent=label||'Kopieer'},1800)};if(navigator.clipboard){navigator.clipboard.writeText(txt).then(d,d)}else{var t=document.createElement('textarea');t.value=txt;document.body.appendChild(t);t.select();try{document.execCommand('copy')}catch(e){}document.body.removeChild(t);d()}}
+function nlNow(){var p=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Amsterdam',weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date()),o={};p.forEach(function(x){o[x.type]=x.value});var dm={Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6};return{d:dm[o.weekday],m:(+o.hour%24)*60+(+o.minute)}}
+function hm(s){var a=s.split(':');return(+a[0])*60+(+a[1])}
+/* H: {dag(0-6): ['09:00','18:00']} */
+function openState(H){var n=nlNow(),h=H[n.d];if(h&&n.m>=hm(h[0])&&n.m<hm(h[1]))return{open:true,txt:'Nu open tot '+h[1]};for(var k=0;k<8;k++){var dd=(n.d+k)%7,x=H[dd];if(x&&(k>0||n.m<hm(x[0]))){var nm=['zondag','maandag','dinsdag','woensdag','donderdag','vrijdag','zaterdag'][dd];return{open:false,txt:'Gesloten, open '+(k===0?'vandaag':k===1?'morgen':nm)+' om '+x[0]}}}return{open:false,txt:'Gesloten'}}
+
+
+var H={3:['13:00','17:00'],4:['13:00','17:00'],5:['13:00','17:00'],6:['13:00','17:00']};
+function st(){var s=openState(H);['st','st2'].forEach(function(i){var e=$(i);e.classList.toggle('open',s.open);e.lastChild.textContent=s.txt})}st();setInterval(st,60000);
+var dn=['zondag','maandag','dinsdag','woensdag','donderdag','vrijdag','zaterdag'],td=nlNow().d,ht='';
+[1,2,3,4,5,6,0].forEach(function(d){ht+='<tr'+(d===td?' class="today"':'')+'><td>'+dn[d]+'</td><td style="text-align:right">'+(H[d]?H[d][0].replace(':','.')+' - '+H[d][1].replace(':','.'):'gesloten')+'</td></tr>'});$('ht').innerHTML=ht;
+var B=['Ralph Lauren','Hugo Boss','Paul & Shark','Ikks','D&G','Gsus','Replay','Diesel','Mexx','Esprit','Versace','DKNY','G-Star','Josephine & Co','Tommy Hilfiger','King Louie','God save the queen','Liu-Jo','Expresso','Airfield','Elisa Cavaletti','Claudia Sträter'];
+function esc(t){return t.replace(/&/g,'&amp;')}
+var tk='';B.concat(B).forEach(function(b){tk+='<span>'+esc(b)+'</span>'});$('trk').innerHTML=tk;
+$('br1').innerHTML=B.slice(0,12).map(function(b){return '<span>'+esc(b)+'</span>'}).join('');
+/* seizoen: maand in NL */
+var mo=+new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Amsterdam',month:'numeric'}).format(new Date());
+var cur=(mo>=3&&mo<=8)?'vz':'hw';document.querySelector('#sz [data-s='+cur+']').classList.add('now');$('sn').value=cur==='vz'?'voorjaar/zomer':'herfst/winter';
+var M='caroline@tijdloosmode.nl',W='31681805773';
+function v(){var w=[].slice.call(document.querySelectorAll('input[name=w]:checked')).map(function(x){return x.value}).join(', ')||'(nog kiezen)';
+var t='Hallo Caroline, ik wil graag een afspraak maken om kleding in te brengen.\nWat: '+w+'\nSeizoen: '+$('sn').value+'\nAantal: ongeveer '+($('aa').value||'?')+' stuks\nVoorkeursdag: '+document.querySelector('input[name=d]:checked').value+'\nSchoon en heel: '+($('ok').checked?'ja':'nog controleren')+'\nNaam: '+($('nm').value||'(nog invullen)')+'\nTelefoon: '+($('tf').value||'(nog invullen)');
+$('pv').textContent=t;$('wa').href='https://wa.me/'+W+'?text='+encodeURIComponent(t);$('ml').href='mailto:'+M+'?subject='+encodeURIComponent('Afspraak kleding inbrengen')+'&body='+encodeURIComponent(t)}
+$('f').addEventListener('input',v);$('f').addEventListener('change',v);v();
+/* het prijskaartje slingert in */
+var tag=$('tag'),rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!rm){var t0=null;tag.style.transform='rotate(-38deg)';requestAnimationFrame(function sw(ts){if(!t0)t0=ts;var s=(ts-t0)/1000,a=-38*Math.exp(-1.1*s)*Math.cos(4.2*s);tag.style.transform='rotate('+a.toFixed(2)+'deg)';if(s<5)requestAnimationFrame(sw);else tag.style.transform='none'})}
+</script></body></html>
