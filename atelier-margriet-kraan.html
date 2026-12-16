@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Atelier Margriet Kraan · vilt en edelsmeden in Breda</title><meta name="description" content="Voorbeeldsite: Atelier Margriet Kraan, edelsmid en viltkunstenaar in Breda Zuid (Ginneken). Viltworkshops, sieraden en objecten van wol en edelmetaal.">
+<!-- PLAN 16 dec 2026. Kleuren: wolwit #F3EEE4, mos #5F6B45, heidepaars #6E4C6B, goud #C49A3E, berkenschors #DCCDB1, veen #2F2620.
+Type: Young Serif (titels) + Karla (tekst). Moment: losse wolvezels die zich als lijnen tekenen en samenkomen in een gouden ring (wol en edelmetaal in één beeld).
+Structuur: lichte hero met de ring rechts over de rand, agenda als tijdlijn met echte data (verlopen data worden vanzelf grijs, 'vol' blijft zichtbaar), aanvraag privé- of groepsworkshop die soort, aantal personen en maand meestuurt, blok over sieradenopdrachten die tijdelijk dicht zijn, annuleringsregels, contact. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Karla:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--ww:#F3EEE4;--mo:#5F6B45;--hp:#6E4C6B;--gd:#C49A3E;--bk:#DCCDB1;--vn:#2F2620;--acc:#6E4C6B}
+html{overflow-x:hidden;scroll-behavior:smooth}
+*{box-sizing:border-box;margin:0;padding:0}
+body{overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit}img{max-width:100%}
+:focus-visible{outline:3px solid var(--acc,#06f);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.pg{position:fixed;top:0;left:0;height:3px;width:0;background:var(--acc,#06f);z-index:90}
+.demo-bar{font-size:.82rem;text-align:center;padding:8px 16px}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i,0)*70ms)}
+.reveal.is-visible{opacity:1;transform:none}
+.tbc{display:inline-block;background:rgba(128,128,128,.16);border-radius:6px;padding:1px 8px;font-size:.82em}
+footer.ft{padding:30px 0;font-size:.85rem;opacity:.75}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+
+body{font-family:Karla,system-ui,sans-serif;background:var(--ww);color:var(--vn);line-height:1.65;font-size:17px}
+h1,h2,h3{font-family:"Young Serif",Georgia,serif;font-weight:400;line-height:1.04;letter-spacing:-.01em}
+h2{font-size:clamp(2rem,4.4vw,3.2rem)}
+.demo-bar{background:var(--mo);color:var(--ww)}
+.btn{display:inline-block;background:var(--hp);color:#fff;text-decoration:none;padding:13px 22px;border-radius:14px 4px 14px 4px;font-weight:600;font-size:1rem;border:2px solid var(--hp);cursor:pointer;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.o{background:transparent;color:inherit;border-color:currentColor}
+.btn.g{background:var(--gd);border-color:var(--gd);color:var(--vn)}
+.bar{display:flex;justify-content:space-between;align-items:center;padding:20px 24px;gap:12px;max-width:1160px;margin:0 auto}
+.wm{font-family:"Young Serif";font-size:1.3rem;text-decoration:none;line-height:1.05}
+.wm small{display:block;font-family:Karla;font-size:.85rem;opacity:.7}
+.hero{max-width:1160px;margin:0 auto;padding:20px 24px 90px;display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:center;position:relative}
+.hero h1{font-size:clamp(2.6rem,6.4vw,5.2rem)}
+.hero h1 span{color:var(--hp)}
+.hero p{max-width:42ch;margin:22px 0 28px;font-size:1.13rem}
+.hero{overflow-x:clip}.ring{width:112%;max-width:640px;height:auto;margin-right:-12%;display:block}
+.ring .f{fill:none;stroke-linecap:round;stroke-width:2.4}
+.ring .g{fill:none;stroke:var(--gd);stroke-width:14;stroke-linecap:round;opacity:0;transition:opacity 1.2s ease .2s}
+.ring.go .g{opacity:1}
+/* agenda */
+.ag{background:var(--mo);color:var(--ww);clip-path:polygon(0 0,100% 50px,100% 100%,0 100%);padding:130px 0 100px}
+.ag .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:50px}
+.tl{list-style:none;position:relative;padding-left:28px}
+.tl:before{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:rgba(243,238,228,.35)}
+.tl li{position:relative;padding:0 0 26px}
+.tl li:before{content:"";position:absolute;left:-28px;top:7px;width:16px;height:16px;border-radius:50%;background:var(--gd);border:3px solid var(--mo)}
+.tl .d{font-family:"Young Serif";font-size:1.35rem}
+.tl .m{opacity:.85;font-size:.95rem}
+.st{display:inline-block;font-size:.8rem;font-weight:600;border-radius:999px;padding:2px 10px;margin-left:6px;vertical-align:middle;background:var(--ww);color:var(--mo)}
+.st.vol{background:var(--hp);color:#fff}
+.tl li.past{opacity:.45}
+.tl li.past:before{background:var(--bk)}
+.tl li.bre .d:after{content:" · Breda";color:var(--gd)}
+/* werk */
+section{padding:96px 0}
+.lbl{color:var(--hp);font-weight:600;margin-bottom:8px}
+.werk{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:16px;margin-top:34px}
+.wk{border-radius:26px;padding:28px;min-height:220px;position:relative;overflow:hidden}
+.wk h3{font-size:1.5rem;margin-bottom:8px;position:relative}
+.wk p{position:relative}
+.w1{background:var(--bk);grid-row:span 2}
+.w2{background:var(--hp);color:#fff;transform:translateY(-30px)}
+.w3{background:#fff}
+.w4{background:var(--vn);color:var(--ww);grid-column:span 2}
+.w1 svg{position:absolute;right:-40px;bottom:-40px;width:80%;opacity:.5}
+/* aanvraag */
+.aan{display:grid;grid-template-columns:.8fr 1.2fr;gap:44px;align-items:start}
+.side{position:sticky;top:24px}
+.rules{margin-top:22px;background:#fff;border-radius:20px;padding:22px;font-size:.95rem;border-left:5px solid var(--gd)}
+.rules b{font-family:"Young Serif";font-weight:400;font-size:1.2rem;display:block;margin-bottom:6px}
+.rules li{margin:4px 0 4px 18px}
+form.f{background:#fff;border-radius:26px;padding:28px;box-shadow:0 22px 50px -32px rgba(47,38,32,.5)}
+.f label{display:block;font-weight:600;font-size:.95rem;margin:14px 0 6px}
+.f input[type=text],.f textarea,.f select{width:100%;padding:11px 12px;border:1.5px solid var(--bk);border-radius:12px;font:inherit;font-size:1rem;background:var(--ww)}
+.f textarea{min-height:76px;resize:vertical}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{margin:0;font-weight:400}
+.chips input{position:absolute;opacity:0}
+.chips span{display:inline-block;padding:8px 14px;border:1.5px solid var(--bk);border-radius:999px;cursor:pointer;font-size:.95rem;background:var(--ww)}
+.chips input:checked+span{background:var(--mo);color:var(--ww);border-color:var(--mo)}
+.chips input:focus-visible+span{outline:3px solid var(--hp);outline-offset:2px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cnt{display:flex;align-items:center;gap:12px}
+.cnt button{width:42px;height:42px;border-radius:50%;border:1.5px solid var(--bk);background:var(--ww);font-size:1.3rem;cursor:pointer;color:var(--vn)}
+.cnt output{font-family:"Young Serif";font-size:1.6rem;min-width:2ch;text-align:center}
+.nt{font-size:.9rem;color:var(--hp);margin-top:6px;min-height:1.4em}
+pre.pv{white-space:pre-wrap;font:inherit;font-size:.93rem;background:var(--ww);border-left:4px solid var(--gd);border-radius:8px;padding:14px;margin:18px 0}
+.acts{display:flex;gap:10px;flex-wrap:wrap}
+/* opdrachten dicht */
+.dicht{background:var(--hp);color:#fff;border-radius:32px;padding:52px;display:grid;grid-template-columns:auto 1fr;gap:34px;align-items:center}
+.dicht svg{width:110px}
+.dicht blockquote{font-family:"Young Serif";font-size:clamp(1.4rem,2.8vw,2rem);line-height:1.25}
+.ct{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px}
+.ct a{display:block;background:#fff;border-radius:18px;padding:22px;text-decoration:none;transition:transform .2s;word-break:break-word}
+.ct a:hover{transform:translateY(-3px)}
+.ct b{display:block;font-family:"Young Serif";font-weight:400;font-size:1.25rem;color:var(--mo)}
+@media(max-width:860px){.hero,.ag .wrap,.aan{grid-template-columns:1fr}.ring{width:100%;margin:0 auto}.side{position:static}.werk{grid-template-columns:1fr 1fr}.w1{grid-row:auto;grid-column:span 2}.w2{transform:none}.ct{grid-template-columns:1fr}.dicht{grid-template-columns:1fr;padding:34px 24px}}
+@media(max-width:520px){.werk{grid-template-columns:1fr}.w1,.w4{grid-column:span 1}.row2{grid-template-columns:1fr}body{font-size:16px}form.f{padding:20px}.hero{padding-bottom:60px}.w1 svg{width:38%;opacity:.25;right:-20px;bottom:-20px}}
+</style></head><body>
+<div class="pg" id="pg"></div>
+<div class="demo-bar">Voorbeeldsite, gemaakt als voorstel. Niet de officiële website van Atelier Margriet Kraan.</div>
+<header class="bar"><a class="wm" href="#">Atelier Margriet Kraan<small>edelsmid en viltkunstenaar · Breda Zuid (Ginneken)</small></a><a class="btn o" href="#agenda">Agenda</a></header>
+<div class="hero">
+<div>
+<h1>Wol en <span>edelmetaal</span>, met de hand gemaakt.</h1>
+<p>Sieraden en objecten van wol, goud en zilver, en viltworkshops rond de seizoenen. In mijn atelier in Breda Zuid, of op locatie.</p>
+<div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn" href="#workshop">Workshop aanvragen</a><a class="btn o" href="#agenda">Bekijk de agenda</a></div>
+</div>
+<svg class="ring" id="ring" viewBox="0 0 600 460" aria-hidden="true"></svg>
+</div>
+
+<section class="ag" id="agenda"><div class="wrap">
+<div class="reveal">
+<p class="lbl" style="color:var(--bk)">Agenda</p>
+<h2>Workshops en markten.</h2>
+<p style="margin-top:16px;max-width:36ch">Data die voorbij zijn worden vanzelf lichter. Workshops in de planning: laat weten dat je interesse hebt, dan hoor je het als de inschrijving opent.</p>
+<p style="margin-top:14px;font-size:.9rem;opacity:.8">Tijden en prijzen per workshop: <span class="tbc" style="background:rgba(255,255,255,.18)">nog in te vullen</span></p>
+</div>
+<ul class="tl reveal" id="tl"></ul>
+</div></section>
+
+<section><div class="wrap">
+<p class="lbl reveal">Werk</p>
+<h2 class="reveal">Uit het atelier.</h2>
+<div class="werk">
+<div class="wk w1 reveal"><h3>Vilt</h3><p>Moeder Natuur, Klein Volkje en Natuurwezens: figuren en objecten van gevilte wol.</p>
+<svg viewBox="0 0 200 200"><g fill="none" stroke="#6E4C6B" stroke-width="3" stroke-linecap="round"><path d="M100 30c-30 0-46 30-40 60 4 22-12 40-12 70h104c0-30-16-48-12-70 6-30-10-60-40-60z"/><circle cx="100" cy="62" r="20"/></g></svg></div>
+<div class="wk w2 reveal"><h3>Sieraden</h3><p>Ringen en objecten in goud en zilver.</p></div>
+<div class="wk w3 reveal"><h3>Webshop</h3><p>Vilt en sieraden online. Link: <span class="tbc">nog in te vullen</span></p></div>
+<div class="wk w4 reveal"><h3>Privé of met een groep</h3><p>Een workshop alleen, met z'n tweeën, in een kleine of een grotere groep. Bij een sieradenworkshop maximaal 6 deelnemers.</p></div>
+</div>
+</div></section>
+
+<section id="workshop" style="padding-top:20px"><div class="wrap aan">
+<div class="side reveal">
+<p class="lbl">Workshop aanvragen</p>
+<h2>Wat wil je maken, en met wie?</h2>
+<p style="margin-top:16px">Je bericht komt meteen compleet binnen, zodat Margriet een voorstel kan doen.</p>
+<div class="rules"><b>Voorwaarden sieradenworkshop</b><ul><li>Meestal vraag ik een aanbetaling; het geheel betaal je een week van tevoren.</li><li>Annuleren tussen een week en 48 uur vooraf: € 35.</li><li>Daarna geen teruggave, tenzij iemand anders je plek inneemt.</li></ul></div>
+</div>
+<form class="f reveal" id="f" onsubmit="return false">
+<label>Soort workshop</label>
+<div class="chips" id="sw">
+<label><input type="radio" name="s" value="vilt (seizoensworkshop)" checked><span>Vilt</span></label>
+<label><input type="radio" name="s" value="sieraden (ring of hanger)"><span>Sieraden</span></label>
+</div>
+<label>Vorm</label>
+<div class="chips">
+<label><input type="radio" name="v" value="privé" data-n="1" checked><span>Privé, 1 persoon</span></label>
+<label><input type="radio" name="v" value="privé met z'n tweeën" data-n="2"><span>Met z'n tweeën</span></label>
+<label><input type="radio" name="v" value="kleine groep" data-n="4"><span>Kleine groep</span></label>
+<label><input type="radio" name="v" value="grotere groep" data-n="8"><span>Grotere groep</span></label>
+</div>
+<label>Aantal personen</label>
+<div class="cnt"><button type="button" id="mn" aria-label="Minder">−</button><output id="n">1</output><button type="button" id="pl" aria-label="Meer">+</button></div>
+<div class="nt" id="nt"></div>
+<div class="row2">
+<div><label for="mt">Voorkeur maand</label><select id="mt"></select></div>
+<div><label for="gl">Gelegenheid (optioneel)</label><input type="text" id="gl" placeholder="bijv. verjaardag, teamuitje"></div>
+</div>
+<label for="om">Vraag of idee</label><textarea id="om" placeholder="Wat zou je graag maken?"></textarea>
+<div class="row2">
+<div><label for="nm">Naam</label><input type="text" id="nm" autocomplete="name"></div>
+<div><label for="tf">Telefoon</label><input type="text" id="tf" autocomplete="tel" inputmode="tel"></div>
+</div>
+<pre class="pv" id="pv" aria-live="polite"></pre>
+<div class="acts"><a class="btn" id="ml" href="#">Per e-mail</a><a class="btn o" id="wa" href="#" target="_blank" rel="noopener">Via WhatsApp</a></div>
+</form>
+</div></section>
+
+<section style="padding-top:10px"><div class="wrap">
+<div class="dicht reveal">
+<svg viewBox="0 0 110 110" aria-hidden="true"><circle cx="55" cy="60" r="34" fill="none" stroke="#C49A3E" stroke-width="10"/><path d="M42 24l13-14 13 14-13 8z" fill="#DCCDB1"/></svg>
+<div><blockquote>"Op dit moment neem ik géén sieraden opdrachten aan."</blockquote><p style="margin-top:12px">Zodra de opdrachten weer opengaan, staat het hier en in de nieuwsbrief. <a href="mailto:info@margrietkraan.nl?subject=Graag%20bericht%20als%20sieradenopdrachten%20weer%20open%20zijn" style="color:#fff;font-weight:600">Laat het me weten</a></p></div>
+</div>
+<div class="ct">
+<a class="reveal" href="mailto:info@margrietkraan.nl"><b>E-mail</b>info@margrietkraan.nl</a>
+<a class="reveal" href="tel:+31620030009"><b>Bellen</b>06 200 300 09</a>
+<a class="reveal" href="https://www.instagram.com/atelier_margriet_kraan/" target="_blank" rel="noopener"><b>Instagram</b>@atelier_margriet_kraan</a>
+</div>
+</div></section>
+
+<footer class="ft"><div class="wrap">Voorbeeldsite door Javier Poveda. Dit is niet de officiële website van Atelier Margriet Kraan. Gegevens van margrietkraan.nl (december 2026). KvK 20133461.</div></footer>
+<script>
+var $=function(i){return document.getElementById(i)};
+var pg=$('pg');addEventListener('scroll',function(){var h=document.documentElement;pg.style.width=(h.scrollTop/Math.max(1,h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('is-visible');io.unobserve(e.target)}})},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(function(el,k){el.style.setProperty('--i',k%4);io.observe(el)});
+function copyTxt(btn,txt,label){var d=function(){btn.textContent='Gekopieerd';setTimeout(function(){btn.textContent=label||'Kopieer'},1800)};if(navigator.clipboard){navigator.clipboard.writeText(txt).then(d,d)}else{var t=document.createElement('textarea');t.value=txt;document.body.appendChild(t);t.select();try{document.execCommand('copy')}catch(e){}document.body.removeChild(t);d()}}
+function nlNow(){var p=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Amsterdam',weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date()),o={};p.forEach(function(x){o[x.type]=x.value});var dm={Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6};return{d:dm[o.weekday],m:(+o.hour%24)*60+(+o.minute)}}
+function hm(s){var a=s.split(':');return(+a[0])*60+(+a[1])}
+/* H: {dag(0-6): ['09:00','18:00']} */
+function openState(H){var n=nlNow(),h=H[n.d];if(h&&n.m>=hm(h[0])&&n.m<hm(h[1]))return{open:true,txt:'Nu open tot '+h[1]};for(var k=0;k<8;k++){var dd=(n.d+k)%7,x=H[dd];if(x&&(k>0||n.m<hm(x[0]))){var nm=['zondag','maandag','dinsdag','woensdag','donderdag','vrijdag','zaterdag'][dd];return{open:false,txt:'Gesloten, open '+(k===0?'vandaag':k===1?'morgen':nm)+' om '+x[0]}}}return{open:false,txt:'Gesloten'}}
+
+var M='info@margrietkraan.nl',W='31620030009';
+/* agenda: echte data van margrietkraan.nl/agenda */
+var A=[['2026-11-22','ROEF de eekhoorn','10-16 uur · Driebergen',''],['2026-11-28','Adventmarkt','Vrije School Driebergen',''],['2026-12-13','LichtWezen','10-16 uur · Breda','vol'],['2027-01-31','Brigid / Maria Lichtmis','Breda','in de planning'],['2027-03-06','Kruidenvrouw / Druïde','Hoorn','in de planning'],['2027-03-07','Bosnimf / Aardwezen','Hoorn','in de planning'],['2027-03-21','Ostara / Lente','Driebergen','in de planning']];
+var mn=['jan','feb','mrt','apr','mei','jun','jul','aug','sep','okt','nov','dec'],today=new Date(new Date().toDateString());
+A.forEach(function(a){var d=new Date(a[0]+'T00:00:00'),li=document.createElement('li');if(d<today)li.className='past';
+li.innerHTML='<div class="d">'+d.getDate()+' '+mn[d.getMonth()]+' '+d.getFullYear()+' · '+a[1]+(a[3]?'<span class="st'+(a[3]=='vol'?' vol':'')+'">'+a[3]+'</span>':'')+(d<today?'<span class="st">geweest</span>':'')+'</div><div class="m">'+a[2]+'</div>';$('tl').appendChild(li)});
+/* maanden */
+var nm=['januari','februari','maart','april','mei','juni','juli','augustus','september','oktober','november','december'],cur=new Date();
+var o=document.createElement('option');o.textContent='maakt niet uit';$('mt').appendChild(o);
+for(var i=1;i<=6;i++){var dd=new Date(cur.getFullYear(),cur.getMonth()+i,1);o=document.createElement('option');o.textContent=nm[dd.getMonth()]+' '+dd.getFullYear();$('mt').appendChild(o)}
+var n=1;function r(x){return document.querySelector('input[name='+x+']:checked')}
+function v(){var s=r('s').value;var t='Hallo Margriet, ik wil graag een workshop aanvragen.\nSoort: '+s+'\nVorm: '+r('v').value+'\nAantal personen: '+n+'\nVoorkeur maand: '+$('mt').value+($('gl').value?'\nGelegenheid: '+$('gl').value:'')+($('om').value?'\nIdee: '+$('om').value:'')+'\nNaam: '+($('nm').value||'(nog invullen)')+'\nTelefoon: '+($('tf').value||'(nog invullen)');
+$('n').textContent=n;$('nt').textContent=(s.indexOf('sieraden')==0&&n>6)?'Een sieradenworkshop is voor maximaal 6 deelnemers.':'';
+$('pv').textContent=t;$('ml').href='mailto:'+M+'?subject='+encodeURIComponent('Workshop aanvraag: '+s.split(' ')[0]+', '+n+' pers.')+'&body='+encodeURIComponent(t);$('wa').href='https://wa.me/'+W+'?text='+encodeURIComponent(t)}
+document.querySelectorAll('input[name=v]').forEach(function(x){x.addEventListener('change',function(){n=+x.dataset.n;v()})});
+$('mn').onclick=function(){n=Math.max(1,n-1);v()};$('pl').onclick=function(){n=Math.min(30,n+1);v()};
+$('f').addEventListener('input',v);$('f').addEventListener('change',v);v();
+/* wolvezels die samenkomen in een ring */
+var R=$('ring'),ns='http://www.w3.org/2000/svg',cols=['#5F6B45','#6E4C6B','#DCCDB1','#8a7a5c','#6E4C6B','#5F6B45'],cx=330,cy=230,rr=130,ps=[];
+function rnd(a){return Math.sin(a*12.9898)*43758.5453%1}
+for(var i=0;i<26;i++){var a0=i/26*Math.PI*2,sx=cx+Math.cos(a0)*(260+60*Math.abs(rnd(i+1))),sy=cy+Math.sin(a0)*(200+40*Math.abs(rnd(i+7))),ex=cx+Math.cos(a0+.9)*rr,ey=cy+Math.sin(a0+.9)*rr,mx=cx+Math.cos(a0+.45)*(rr+70),my=cy+Math.sin(a0+.45)*(rr+70);
+var p=document.createElementNS(ns,'path');p.setAttribute('class','f');p.setAttribute('stroke',cols[i%6]);p.setAttribute('d','M'+sx.toFixed(1)+' '+sy.toFixed(1)+' Q'+mx.toFixed(1)+' '+my.toFixed(1)+' '+ex.toFixed(1)+' '+ey.toFixed(1)+' A'+rr+' '+rr+' 0 0 1 '+(cx+Math.cos(a0+1.6)*rr).toFixed(1)+' '+(cy+Math.sin(a0+1.6)*rr).toFixed(1));R.appendChild(p);ps.push(p)}
+var g=document.createElementNS(ns,'circle');g.setAttribute('class','g');g.setAttribute('cx',cx);g.setAttribute('cy',cy);g.setAttribute('r',rr);R.appendChild(g);
+var rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(rm){R.classList.add('go')}else{ps.forEach(function(p,k){var L=p.getTotalLength();p.style.strokeDasharray=L;p.style.strokeDashoffset=L;p.style.transition='stroke-dashoffset 2.2s cubic-bezier(.3,.6,.2,1) '+(k*45)+'ms'});requestAnimationFrame(function(){requestAnimationFrame(function(){ps.forEach(function(p){p.style.strokeDashoffset=0})})});setTimeout(function(){R.classList.add('go')},2300)}
+</script>
+</body></html>
