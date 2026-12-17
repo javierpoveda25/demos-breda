@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Echt Brood · desembakkerij aan de Boschstraat, Breda</title><meta name="description" content="Voorbeeldsite: Echt Brood, desembakkerij aan de Boschstraat 30 in Breda. Zuurdesem met bloem, water en zeezout, 24 uur koude rijs, gebakken in de steenoven.">
+<!-- PLAN 17 dec 2026. Kleuren: korst #6E4120, meel #F4EFE6, desem #DCC7A3, steenoven #2F2B28, zeezout #4F7584, gloed #C9572A.
+Type: Alegreya (titels, warm en ambachtelijk) + Schibsted Grotesk (tekst). Moment: een klok die in de hero van 0 naar 48 uur loopt terwijl de vier stappen (desem, koude rijs, met de hand vormen, steenoven) oplichten en het brood eronder een snede krijgt.
+Structuur: hero met 48-uursklok rechts en een open/gesloten-regel, schuine meelstrook met kerstbanner (verdwijnt na 21 dec), schap met filterbare broden en prijzen (bestellen via hun eigen webwinkel), bento met open bakkerij / workshop / IJsproject, workshop-wachtlijst die datum, aantal en ervaring meestuurt, adres en contact. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,500;0,800;1,500&family=Schibsted+Grotesk:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--kr:#6E4120;--me:#F4EFE6;--de:#DCC7A3;--so:#2F2B28;--zz:#4F7584;--gl:#C9572A;--acc:#C9572A}
+html{overflow-x:hidden;scroll-behavior:smooth}
+*{box-sizing:border-box;margin:0;padding:0}
+body{overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit}img{max-width:100%}
+:focus-visible{outline:3px solid var(--acc,#06f);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.pg{position:fixed;top:0;left:0;height:3px;width:0;background:var(--acc,#06f);z-index:90}
+.demo-bar{font-size:.82rem;text-align:center;padding:8px 16px}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i,0)*70ms)}
+.reveal.is-visible{opacity:1;transform:none}
+.tbc{display:inline-block;background:rgba(128,128,128,.16);border-radius:6px;padding:1px 8px;font-size:.82em}
+footer.ft{padding:30px 0;font-size:.85rem;opacity:.75}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+
+body{font-family:"Schibsted Grotesk",system-ui,sans-serif;background:var(--me);color:var(--so);line-height:1.6;font-size:17px}
+h1,h2,h3{font-family:Alegreya,Georgia,serif;font-weight:800;line-height:1.02;letter-spacing:-.01em}
+h2{font-size:clamp(2.1rem,4.6vw,3.5rem)}
+.demo-bar{background:var(--so);color:var(--me)}
+.btn{display:inline-block;background:var(--gl);color:#fff;text-decoration:none;padding:13px 22px;border-radius:12px;font-weight:600;font-size:1rem;border:2px solid var(--gl);cursor:pointer;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.o{background:transparent;color:inherit;border-color:currentColor}
+.bar{display:flex;justify-content:space-between;align-items:center;padding:18px 24px;gap:12px;max-width:1160px;margin:0 auto}
+.wm{font-family:Alegreya;font-weight:800;font-size:1.55rem;text-decoration:none;line-height:1}
+.wm small{display:block;font-family:"Schibsted Grotesk";font-weight:400;font-size:.8rem;opacity:.7}
+.st{display:inline-flex;align-items:center;gap:8px;font-size:.92rem;font-weight:600}
+.st i{width:10px;height:10px;border-radius:50%;background:#999}
+.st.on i{background:#3d8b4f;box-shadow:0 0 0 4px rgba(61,139,79,.18)}
+.hero{max-width:1160px;margin:0 auto;padding:30px 24px 70px;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(2.8rem,7.2vw,6rem)}
+.hero h1 em{font-style:italic;font-weight:500;color:var(--kr)}
+.hero p{max-width:44ch;margin:22px 0 28px;font-size:1.12rem}
+.clock{position:relative;background:var(--so);color:var(--me);border-radius:28px;padding:26px 26px 22px;transform:rotate(1.2deg)}
+.clock svg{width:100%;height:auto;display:block}
+.clock .trk{fill:none;stroke:rgba(244,239,230,.12);stroke-width:14}
+.clock .arc{fill:none;stroke:var(--gl);stroke-width:14;stroke-linecap:round}
+.clock .nr{font-family:Alegreya;font-weight:800;font-size:58px;fill:var(--me)}
+.clock .un{font-size:15px;fill:var(--de)}
+.steps{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.steps li{font-size:.88rem;padding:8px 10px;border-radius:10px;background:rgba(244,239,230,.06);opacity:.45;transition:opacity .4s,background .4s}
+.steps li.on{opacity:1;background:rgba(201,87,42,.22)}
+.steps b{display:block;font-family:Alegreya;font-size:1.05rem}
+.clock .loaf{position:absolute;left:-78px;bottom:-58px;width:130px}
+.loaf .cut{fill:none;stroke:var(--me);stroke-width:5;stroke-linecap:round;stroke-dasharray:120;stroke-dashoffset:120;transition:stroke-dashoffset 1.2s ease}
+.loaf.cutdone .cut{stroke-dashoffset:0}
+/* meelstrook */
+.strip{background:var(--kr);color:var(--me);clip-path:polygon(0 0,100% 18%,100% 100%,0 100%);padding:70px 0 40px;margin-top:-20px}
+.strip .wrap{display:flex;gap:24px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.strip p{font-family:Alegreya;font-size:clamp(1.3rem,2.6vw,1.9rem);font-style:italic;max-width:30ch}
+.xm{background:var(--me);color:var(--so);border-radius:16px;padding:16px 18px;max-width:360px;font-size:.95rem}
+.xm b{font-family:Alegreya;font-size:1.15rem;display:block}
+section{padding:96px 0}
+.lbl{color:var(--gl);font-weight:600;margin-bottom:8px}
+/* schap */
+.sh{display:grid;grid-template-columns:.75fr 1.25fr;gap:44px;align-items:start}
+.sh .side{position:sticky;top:24px}
+.fl{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0}
+.fl button{font:inherit;font-size:.95rem;padding:8px 14px;border-radius:999px;border:1.5px solid var(--de);background:#fff;cursor:pointer}
+.fl button[aria-pressed=true]{background:var(--so);color:var(--me);border-color:var(--so)}
+.list{background:#fff;border-radius:24px;padding:10px 26px;box-shadow:0 22px 50px -34px rgba(47,43,40,.55)}
+.it{display:flex;justify-content:space-between;gap:14px;padding:13px 0;border-bottom:1px dashed var(--de)}
+.it:last-child{border-bottom:0}
+.it span{font-weight:600}
+.it small{display:block;font-weight:400;font-size:.85rem;color:#7a7068}
+.it em{font-style:normal;font-family:Alegreya;font-weight:800;font-size:1.2rem;color:var(--kr);white-space:nowrap}
+.it.hide{display:none}
+.nt{font-size:.86rem;opacity:.75;margin-top:12px}
+/* bento */
+.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;margin-top:36px}
+.bx{border-radius:24px;padding:28px;position:relative;overflow:hidden}
+.bx h3{font-size:1.55rem;margin-bottom:8px}
+.b1{grid-column:span 3;grid-row:span 2;background:var(--so);color:var(--me)}
+.b2{grid-column:span 3;background:var(--de)}
+.b3{grid-column:span 3;background:var(--zz);color:#fff}
+.b1 ol{margin:18px 0 0 20px}
+.b1 li{margin:6px 0}
+.b1 svg{position:absolute;right:-26px;bottom:-30px;width:46%;opacity:.16}
+/* workshop */
+.ws{display:grid;grid-template-columns:.85fr 1.15fr;gap:44px;align-items:start}
+.pz{display:flex;align-items:baseline;gap:10px;margin:18px 0}
+.pz b{font-family:Alegreya;font-size:3.2rem;line-height:1;color:var(--kr)}
+.ws ul{margin:10px 0 0 20px}
+form.f{background:#fff;border-radius:24px;padding:28px;box-shadow:0 20px 50px -32px rgba(47,43,40,.5);border-top:6px solid var(--gl)}
+.f label{display:block;font-weight:600;font-size:.95rem;margin:14px 0 6px}
+.f input[type=text],.f input[type=email],.f textarea,.f select{width:100%;padding:11px 12px;border:1.5px solid var(--de);border-radius:12px;font:inherit;font-size:1rem;background:var(--me)}
+.f textarea{min-height:70px;resize:vertical}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{margin:0;font-weight:400}
+.chips input{position:absolute;opacity:0}
+.chips span{display:inline-block;padding:8px 14px;border:1.5px solid var(--de);border-radius:999px;cursor:pointer;font-size:.95rem;background:var(--me)}
+.chips input:checked+span{background:var(--kr);color:#fff;border-color:var(--kr)}
+.chips input:focus-visible+span{outline:3px solid var(--gl);outline-offset:2px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+pre.pv{white-space:pre-wrap;font:inherit;font-size:.93rem;background:var(--me);border-left:4px solid var(--gl);border-radius:8px;padding:14px;margin:18px 0}
+/* bezoek */
+.vz{display:grid;grid-template-columns:1.1fr .9fr;gap:0;border-radius:30px;overflow:hidden;background:#fff}
+.vz .l{padding:46px;background:var(--zz);color:#fff}
+.vz .r{padding:46px}
+.hrs{list-style:none;margin-top:16px}
+.hrs li{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.2)}
+.hrs li.td{font-weight:600}
+.ct a{display:block;text-decoration:none;padding:14px 0;border-bottom:1px solid var(--de)}
+.ct b{display:block;font-family:Alegreya;font-size:1.25rem;color:var(--gl)}
+footer.ft{background:var(--so);color:var(--me)}
+@media(max-width:860px){.hero,.sh,.ws,.vz{grid-template-columns:1fr}.sh .side{position:static}.bento{grid-template-columns:1fr}.b1,.b2,.b3{grid-column:auto;grid-row:auto}.clock .loaf{left:auto;right:-10px;bottom:-46px;width:110px}.clock{transform:none}.vz .l,.vz .r{padding:30px 24px}}
+@media(max-width:520px){.row2{grid-template-columns:1fr}.steps{grid-template-columns:1fr}body{font-size:16px}form.f{padding:20px}.list{padding:6px 18px}.bar .st{display:none}.strip{clip-path:polygon(0 0,100% 8%,100% 100%,0 100%)}}
+</style></head><body>
+<div class="pg" id="pg"></div>
+<div class="demo-bar">Voorbeeldsite, gemaakt als voorstel. Niet de officiële website van Echt Brood.</div>
+<header class="bar"><a class="wm" href="#">Echt Brood<small>desembakkerij · Boschstraat 30, Breda</small></a><span class="st" id="st"><i></i><span id="stt">Openingstijden</span></span></header>
+<div class="hero">
+<div>
+<h1>Bloem, water, zeezout. <em>En tijd.</em></h1>
+<p>Brood zoals vroeger: met eigen zuurdesem, 24 uur koud gerezen, met de hand gevormd en gebakken in de steenoven. In een open bakkerij, dus u kijkt gewoon mee.</p>
+<div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn" href="https://www.echt-brood.com/online-ordering" target="_blank" rel="noopener">Bestel online</a><a class="btn o" href="#schap">Wat ligt er in het schap</a></div>
+</div>
+<div class="clock" aria-label="Van desem tot brood: ongeveer 48 uur">
+<svg viewBox="0 0 300 200" aria-hidden="true"><path class="trk" d="M40 170 A110 110 0 1 1 260 170"/><path class="arc" id="arc" d="M40 170 A110 110 0 1 1 260 170"/><text class="nr" x="150" y="128" text-anchor="middle" id="uur">0</text><text class="un" x="150" y="154" text-anchor="middle">uur tot het brood</text></svg>
+<ul class="steps" id="steps">
+<li><b>Desem</b>rust 24 uur</li>
+<li><b>Koude rijs</b>24 uur</li>
+<li><b>Vormen</b>met de hand</li>
+<li><b>Steenoven</b>krokante korst</li>
+</ul>
+<svg class="loaf" id="loaf" viewBox="0 0 160 110" aria-hidden="true"><ellipse cx="80" cy="62" rx="74" ry="42" fill="#6E4120"/><ellipse cx="80" cy="56" rx="66" ry="34" fill="#9a6337"/><path class="cut" d="M34 66 Q80 22 128 52"/></svg>
+</div>
+</div>
+
+<div class="strip"><div class="wrap">
+<p>"Een desembakkerij in Breda, die brood bakt zoals vroeger."</p>
+<div class="xm" id="xm"><b>Kerstbestellijst 2026</b>Kerstbrood bestellen kan tot 21 december. <a href="https://www.echt-brood.com/online-ordering" target="_blank" rel="noopener">Naar de bestellijst</a></div>
+</div></div>
+
+<section id="schap"><div class="wrap sh">
+<div class="side reveal">
+<p class="lbl">In het schap</p>
+<h2>Kies, bestel, haal op.</h2>
+<p style="margin-top:16px">Het hele assortiment met prijzen op één plek. Bestellen gaat via de eigen webwinkel; ophalen aan de Boschstraat.</p>
+<div class="fl" id="fl" role="group" aria-label="Filter">
+<button type="button" data-c="all" aria-pressed="true">Alles</button>
+<button type="button" data-c="b" aria-pressed="false">Brood</button>
+<button type="button" data-c="v" aria-pressed="false">Croissants en meer</button>
+<button type="button" data-c="p" aria-pressed="false">Patisserie</button>
+</div>
+<a class="btn" href="https://www.echt-brood.com/online-ordering" target="_blank" rel="noopener">Naar de webwinkel</a>
+</div>
+<div class="reveal">
+<div class="list" id="list">
+<div class="it" data-c="b"><span>Boule Blanche<small>klein / groot</small></span><em>€ 4,00 / 7,20</em></div>
+<div class="it" data-c="b"><span>Volkoren<small>klein / groot</small></span><em>€ 4,00 / 7,50</em></div>
+<div class="it" data-c="b"><span>Meergranen<small>klein / groot</small></span><em>€ 4,00 / 7,20</em></div>
+<div class="it" data-c="b"><span>Haverbrood<small>klein / groot</small></span><em>€ 4,00 / 7,70</em></div>
+<div class="it" data-c="b"><span>Speltbrood<small>klein / groot</small></span><em>€ 4,00 / 7,70</em></div>
+<div class="it" data-c="b"><span>Pain de seigle</span><em>€ 6,50</em></div>
+<div class="it" data-c="b"><span>Rogge rozijn noot brood</span><em>€ 5,50</em></div>
+<div class="it" data-c="v"><span>Croissant<small>ook chocolade € 2,60, kaas € 2,80, amandel € 3,25</small></span><em>€ 2,10</em></div>
+<div class="it" data-c="v"><span>Baguette</span><em>€ 2,80</em></div>
+<div class="it" data-c="v"><span>Ciabatta olijf<small>320 g</small></span><em>€ 3,30</em></div>
+<div class="it" data-c="v"><span>Vega saucijzenbroodje</span><em>€ 3,50</em></div>
+<div class="it" data-c="p"><span>Kardemombroodje</span><em>€ 3,50</em></div>
+<div class="it" data-c="p"><span>Scones<small>per 4</small></span><em>€ 6,50</em></div>
+<div class="it" data-c="p"><span>Banana bread</span><em>€ 6,25</em></div>
+<div class="it" data-c="p"><span>Kokosmakronen<small>per 5</small></span><em>€ 5,00</em></div>
+</div>
+<p class="nt">Prijzen zoals ze in december 2026 in de webwinkel op echt-brood.com staan.</p>
+</div>
+</div></section>
+
+<section style="padding-top:20px"><div class="wrap">
+<p class="lbl reveal">De bakkerij</p>
+<h2 class="reveal">Niets erbij, alleen geduld.</h2>
+<div class="bento">
+<div class="bx b1 reveal"><h3>Zo ontstaat een Echt Brood</h3>
+<ol><li>De eigen zuurdesem rust 24 uur.</li><li>Het deeg rijst nog eens 24 uur, koud.</li><li>Elk brood wordt met de hand gevormd.</li><li>Gebakken in de steenoven, met een luchtige kruim en krokante korst.</li></ol>
+<p style="margin-top:16px;opacity:.8">100% natuurlijk, in een open bakkerij.</p>
+<svg viewBox="0 0 200 200"><g fill="none" stroke="#F4EFE6" stroke-width="6"><path d="M20 150 Q100 40 180 150 Z"/><path d="M60 120 Q100 80 140 110"/></g></svg></div>
+<div class="bx b2 reveal"><h3>Workshop zuurdesem</h3><p>Twee avonden, eigen desem mee naar huis. <a href="#workshop">Zet u op de wachtlijst</a>.</p></div>
+<div class="bx b3 reveal"><h3>IJsproject</h3><p>IJs gemaakt van restjes uit de bakkerij, met smaken als vanille, chocolate chip cookie en kokos.</p></div>
+</div>
+</div></section>
+
+<section id="workshop" style="padding-top:10px"><div class="wrap ws">
+<div class="reveal">
+<p class="lbl">Workshop zuurdesem</p>
+<h2>Leer het van de bakker.</h2>
+<div class="pz"><b>€ 189</b><span>per persoon, twee avonden</span></div>
+<p>Op de eerste avond maakt u het deeg, op de tweede bakt u het na ongeveer 24 uur rijzen. Inbegrepen:</p>
+<ul><li>lesmateriaal, ingrediënten en recepten</li><li>een glazen pot met zuurdesem</li><li>koffie, thee, hapjes en een drankje na afloop</li></ul>
+<p style="margin-top:14px">Volgende data: <span class="tbc">nog in te vullen</span></p>
+</div>
+<form class="f reveal" id="f" onsubmit="return false">
+<label>Met hoeveel personen?</label>
+<div class="chips">
+<label><input type="radio" name="n" value="1" checked><span>1</span></label>
+<label><input type="radio" name="n" value="2"><span>2</span></label>
+<label><input type="radio" name="n" value="3 of meer (groep)"><span>3 of meer</span></label>
+</div>
+<label>Ervaring met zuurdesem</label>
+<div class="chips">
+<label><input type="radio" name="e" value="nog nooit gedaan" checked><span>Nog nooit</span></label>
+<label><input type="radio" name="e" value="een paar keer geprobeerd"><span>Een paar keer</span></label>
+<label><input type="radio" name="e" value="bak al regelmatig"><span>Regelmatig</span></label>
+</div>
+<label for="vk">Voorkeur</label>
+<select id="vk"><option>Maakt niet uit</option><option>Doordeweekse avonden</option><option>In het weekend</option><option>Als cadeau (cadeaubon)</option></select>
+<div class="row2">
+<div><label for="nm">Naam</label><input type="text" id="nm" autocomplete="name"></div>
+<div><label for="tf">Telefoon of e-mail</label><input type="text" id="tf"></div>
+</div>
+<pre class="pv" id="pv" aria-live="polite"></pre>
+<a class="btn" id="ml" href="#">Zet me op de wachtlijst</a>
+</form>
+</div></section>
+
+<section style="padding-top:10px"><div class="wrap">
+<div class="vz reveal">
+<div class="l"><h2 style="font-size:clamp(1.8rem,3.6vw,2.6rem)">Boschstraat 30</h2><p style="margin-top:8px">4811 GH Breda</p>
+<ul class="hrs" id="hrs"><li data-d="1"><span>Maandag</span><span>gesloten</span></li><li data-d="2"><span>Dinsdag</span><span>08:00 - 17:00</span></li><li data-d="3"><span>Woensdag</span><span>08:00 - 17:00</span></li><li data-d="4"><span>Donderdag</span><span>08:00 - 17:00</span></li><li data-d="5"><span>Vrijdag</span><span>08:00 - 17:00</span></li><li data-d="6"><span>Zaterdag</span><span>08:00 - 17:00</span></li><li data-d="0"><span>Zondag</span><span>09:00 - 14:00</span></li></ul>
+</div>
+<div class="r ct">
+<a href="tel:+31765034859"><b>Bellen</b>076 503 48 59</a>
+<a href="mailto:info@echt-brood.nl"><b>E-mail</b>info@echt-brood.nl</a>
+<a href="https://www.instagram.com/echt_brood/" target="_blank" rel="noopener"><b>Instagram</b>@echt_brood</a>
+<a href="https://maps.google.com/?q=Boschstraat+30+Breda" target="_blank" rel="noopener"><b>Route</b>Boschstraat 30, Breda</a>
+</div>
+</div>
+</div></section>
+
+<footer class="ft"><div class="wrap">Voorbeeldsite door Javier Poveda. Dit is niet de officiële website van Echt Brood. Gegevens en prijzen van echt-brood.com (december 2026).</div></footer>
+<script>
+var $=function(i){return document.getElementById(i)};
+var pg=$('pg');addEventListener('scroll',function(){var h=document.documentElement;pg.style.width=(h.scrollTop/Math.max(1,h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('is-visible');io.unobserve(e.target)}})},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(function(el,k){el.style.setProperty('--i',k%4);io.observe(el)});
+function copyTxt(btn,txt,label){var d=function(){btn.textContent='Gekopieerd';setTimeout(function(){btn.textContent=label||'Kopieer'},1800)};if(navigator.clipboard){navigator.clipboard.writeText(txt).then(d,d)}else{var t=document.createElement('textarea');t.value=txt;document.body.appendChild(t);t.select();try{document.execCommand('copy')}catch(e){}document.body.removeChild(t);d()}}
+function nlNow(){var p=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Amsterdam',weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date()),o={};p.forEach(function(x){o[x.type]=x.value});var dm={Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6};return{d:dm[o.weekday],m:(+o.hour%24)*60+(+o.minute)}}
+function hm(s){var a=s.split(':');return(+a[0])*60+(+a[1])}
+/* H: {dag(0-6): ['09:00','18:00']} */
+function openState(H){var n=nlNow(),h=H[n.d];if(h&&n.m>=hm(h[0])&&n.m<hm(h[1]))return{open:true,txt:'Nu open tot '+h[1]};for(var k=0;k<8;k++){var dd=(n.d+k)%7,x=H[dd];if(x&&(k>0||n.m<hm(x[0]))){var nm=['zondag','maandag','dinsdag','woensdag','donderdag','vrijdag','zaterdag'][dd];return{open:false,txt:'Gesloten, open '+(k===0?'vandaag':k===1?'morgen':nm)+' om '+x[0]}}}return{open:false,txt:'Gesloten'}}
+
+var H={0:['09:00','14:00'],2:['08:00','17:00'],3:['08:00','17:00'],4:['08:00','17:00'],5:['08:00','17:00'],6:['08:00','17:00']};
+var s=openState(H);$('st').classList.toggle('on',s.open);$('stt').textContent=s.txt;
+var dd=nlNow().d;document.querySelectorAll('#hrs li').forEach(function(l){if(+l.dataset.d===dd)l.classList.add('td')});
+/* kerstbanner alleen tot en met 21 december */
+var nw=new Date();if(nw.getMonth()!==11||nw.getDate()>21){$('xm').style.display='none'}
+/* filter */
+var bs=document.querySelectorAll('#fl button');bs.forEach(function(b){b.addEventListener('click',function(){bs.forEach(function(x){x.setAttribute('aria-pressed',x===b)});var c=b.dataset.c;document.querySelectorAll('#list .it').forEach(function(i){i.classList.toggle('hide',c!=='all'&&i.dataset.c!==c)})})});
+/* wachtlijst */
+var M='info@echt-brood.nl';
+function r(n){return document.querySelector('input[name='+n+']:checked').value}
+function v(){var t='Hallo Echt Brood,\nIk wil graag op de wachtlijst voor de workshop zuurdesem.\nAantal personen: '+r('n')+'\nErvaring: '+r('e')+'\nVoorkeur: '+$('vk').value+'\nNaam: '+($('nm').value||'(nog invullen)')+'\nBereikbaar op: '+($('tf').value||'(nog invullen)');
+$('pv').textContent=t;$('ml').href='mailto:'+M+'?subject='+encodeURIComponent('Wachtlijst workshop zuurdesem ('+r('n')+' pers.)')+'&body='+encodeURIComponent(t)}
+$('f').addEventListener('input',v);$('f').addEventListener('change',v);v();
+/* 48-uursklok */
+var arc=$('arc'),L=arc.getTotalLength(),li=document.querySelectorAll('#steps li'),rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+arc.style.strokeDasharray=L;
+function draw(p){arc.style.strokeDashoffset=L*(1-p);$('uur').textContent=Math.round(48*p);li.forEach(function(x,k){x.classList.toggle('on',p>=k*.25+.02)});if(p>=1)$('loaf').classList.add('cutdone')}
+if(rm){draw(1)}else{draw(0);var t0=null,dur=3600;function step(ts){if(!t0)t0=ts;var p=Math.min(1,(ts-t0)/dur),e=1-Math.pow(1-p,2.4);draw(e);if(p<1)requestAnimationFrame(step)}setTimeout(function(){requestAnimationFrame(step)},500)}
+</script>
+</body></html>

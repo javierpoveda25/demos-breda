@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Banketbakkerij-Tearoom H. van Haaren · Veemarktstraat, Breda</title><meta name="description" content="Voorbeeldsite: Banketbakkerij-Tearoom H. van Haaren, Veemarktstraat 27 in Breda. Gebak, taarten, Bredaos koekske en een tearoom met terras.">
+<!-- PLAN 17 dec 2026. Kleuren: chocolade #3B231A, marsepein #F3D9D0, room #FBF6EE, bessenrood #9E2337, pistache #A3B48C, goudrand #C29A4E.
+Type: Yeseva One (titels, banketbakkersletter) + Mulish (tekst). Moment: een spuitzaklijn die over de hero kronkelt en bij elk jaartal (1937, 1950, 1987, 2013) een toefje zet.
+Structuur: hero met geschiedenislijn die over de rand loopt, overlappende kaart 'bestellen voor morgen' met live aftellen tot 17:00, bento Bredaose lekkernijen met echte prijzen (bestellen in de eigen webwinkel), taart-op-maat-aanvraag die gelegenheid, personen, datum, thema en allergieën meestuurt, tearoom-blok met terras, adres en contact. Vaste lijn: geen WhatsApp. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Yeseva+One&family=Mulish:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--ch:#3B231A;--mp:#F3D9D0;--rm:#FBF6EE;--br:#9E2337;--ps:#A3B48C;--gd:#C29A4E;--acc:#9E2337}
+html{overflow-x:hidden;scroll-behavior:smooth}
+*{box-sizing:border-box;margin:0;padding:0}
+body{overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit}img{max-width:100%}
+:focus-visible{outline:3px solid var(--acc,#06f);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.pg{position:fixed;top:0;left:0;height:3px;width:0;background:var(--acc,#06f);z-index:90}
+.demo-bar{font-size:.82rem;text-align:center;padding:8px 16px}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i,0)*70ms)}
+.reveal.is-visible{opacity:1;transform:none}
+.tbc{display:inline-block;background:rgba(128,128,128,.16);border-radius:6px;padding:1px 8px;font-size:.82em}
+footer.ft{padding:30px 0;font-size:.85rem;opacity:.75}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+
+body{font-family:Mulish,system-ui,sans-serif;background:var(--rm);color:var(--ch);line-height:1.6;font-size:17px}
+h1,h2,h3{font-family:"Yeseva One",Georgia,serif;font-weight:400;line-height:1.05}
+h2{font-size:clamp(2rem,4.4vw,3.3rem)}
+.demo-bar{background:var(--ch);color:var(--rm)}
+.btn{display:inline-block;background:var(--br);color:#fff;text-decoration:none;padding:13px 22px;border-radius:999px;font-weight:700;font-size:1rem;border:2px solid var(--br);cursor:pointer;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.o{background:transparent;color:inherit;border-color:currentColor}
+.bar{display:flex;justify-content:space-between;align-items:center;padding:18px 24px;gap:12px;max-width:1160px;margin:0 auto}
+.wm{font-family:"Yeseva One";font-size:1.35rem;text-decoration:none;line-height:1.05}
+.wm small{display:block;font-family:Mulish;font-size:.8rem;opacity:.7}
+.hd{background:var(--mp);position:relative;overflow:hidden;padding-bottom:calc(14vw + 90px)}
+.hero{max-width:1160px;margin:0 auto;padding:30px 24px 0}
+.hero h1{font-size:clamp(2.7rem,7vw,5.6rem);max-width:13ch}
+.hero p{max-width:46ch;margin:22px 0 28px;font-size:1.12rem}
+.pipe{position:absolute;left:0;right:0;bottom:44px;width:100%;height:auto}
+.pipe path{fill:none;stroke:var(--br);stroke-width:5;stroke-linecap:round}
+.pipe .dot{fill:var(--rm);stroke:var(--br);stroke-width:4;opacity:0;transition:opacity .4s}
+.pipe .dot.on{opacity:1}
+.pipe text{font-family:"Yeseva One";font-size:30px;fill:var(--ch);opacity:0;transition:opacity .4s}
+.pipe text.on{opacity:1}
+/* bestelkaart overlapt de hero */
+.ov{max-width:1160px;margin:-30px auto 0;padding:0 24px;position:relative;z-index:2;display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.cd{background:#fff;border-radius:26px;padding:28px;box-shadow:0 26px 60px -36px rgba(59,35,26,.6)}
+.cd.dk{background:var(--ch);color:var(--rm);transform:translateY(26px)}
+.cd b.big{font-family:"Yeseva One";font-weight:400;font-size:2.3rem;display:block;line-height:1.1;color:var(--br)}
+.cd.dk b.big{color:var(--gd)}
+.cd small{opacity:.75}
+section{padding:96px 0}
+.lbl{color:var(--br);font-weight:700;margin-bottom:8px}
+/* lekkernijen */
+.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;margin-top:36px}
+.bx{border-radius:24px;padding:24px;background:#fff;display:flex;flex-direction:column;justify-content:space-between;min-height:150px;text-decoration:none;transition:transform .2s}
+.bx:hover{transform:translateY(-3px)}
+.bx h3{font-size:1.35rem}
+.bx em{font-style:normal;font-family:"Yeseva One";font-size:1.5rem;color:var(--br)}
+.k1{grid-column:span 3;grid-row:span 2;background:var(--br);color:var(--rm);position:relative;overflow:hidden}
+.k1 em{color:var(--gd);font-size:2.4rem}
+.k1 svg{position:absolute;right:-30px;top:-30px;width:55%;opacity:.25}
+.k2{grid-column:span 3;background:var(--ps)}
+.k3,.k4,.k5{grid-column:span 1}
+.k3{grid-column:span 2}.k4{grid-column:span 1;background:var(--mp)}
+.k5{grid-column:span 6;min-height:110px;background:var(--ch);color:var(--rm)}.k5 em{color:var(--gd)}
+.nt{font-size:.86rem;opacity:.75;margin-top:14px}
+/* taart op maat */
+.tm{display:grid;grid-template-columns:.8fr 1.2fr;gap:44px;align-items:start}
+.tm .side{position:sticky;top:24px}
+form.f{background:#fff;border-radius:26px;padding:28px;box-shadow:0 20px 50px -32px rgba(59,35,26,.5);border:2px dashed var(--mp)}
+.f label{display:block;font-weight:700;font-size:.95rem;margin:14px 0 6px}
+.f input[type=text],.f input[type=date],.f textarea,.f select{width:100%;padding:11px 12px;border:1.5px solid #e6d3c9;border-radius:12px;font:inherit;font-size:1rem;background:var(--rm)}
+.f textarea{min-height:70px;resize:vertical}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{margin:0;font-weight:400}
+.chips input{position:absolute;opacity:0}
+.chips span{display:inline-block;padding:8px 14px;border:1.5px solid #e6d3c9;border-radius:999px;cursor:pointer;font-size:.95rem;background:var(--rm)}
+.chips input:checked+span{background:var(--ch);color:var(--rm);border-color:var(--ch)}
+.chips input:focus-visible+span{outline:3px solid var(--br);outline-offset:2px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+pre.pv{white-space:pre-wrap;font:inherit;font-size:.93rem;background:var(--rm);border-left:4px solid var(--br);border-radius:8px;padding:14px;margin:18px 0}
+.acts{display:flex;gap:10px;flex-wrap:wrap}
+/* tearoom */
+.tr{background:var(--ch);color:var(--rm);border-radius:34px;padding:56px;display:grid;grid-template-columns:1.1fr .9fr;gap:36px;clip-path:polygon(0 4%,100% 0,100% 100%,0 100%)}
+.tr blockquote{font-family:"Yeseva One";font-size:clamp(1.5rem,3vw,2.2rem);line-height:1.2}
+.hrs{list-style:none}
+.hrs li{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid rgba(251,246,238,.18)}
+.hrs li.td{color:var(--gd);font-weight:700}
+.ct{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px}
+.ct a{display:block;background:#fff;border-radius:18px;padding:22px;text-decoration:none;transition:transform .2s}
+.ct a:hover{transform:translateY(-3px)}
+.ct b{display:block;font-family:"Yeseva One";font-weight:400;font-size:1.25rem;color:var(--br)}
+footer.ft{background:var(--ch);color:var(--rm)}
+@media(max-width:860px){.ov,.tm,.tr{grid-template-columns:1fr}.cd.dk{transform:none}.tm .side{position:static}.bento{grid-template-columns:1fr 1fr}.k1,.k2,.k5{grid-column:span 2}.k1{grid-row:auto}.k3,.k4{grid-column:span 1}.ct{grid-template-columns:1fr}.tr{padding:34px 24px}}
+@media(max-width:520px){.row2{grid-template-columns:1fr}body{font-size:16px}form.f{padding:20px}.pipe text{font-size:44px}.k3,.k4{grid-column:span 2}}
+</style></head><body>
+<div class="pg" id="pg"></div>
+<div class="demo-bar">Voorbeeldsite, gemaakt als voorstel. Niet de officiële website van Banketbakkerij-Tearoom H. van Haaren.</div>
+<div class="hd">
+<header class="bar"><a class="wm" href="#">H. van Haaren<small>Banketbakkerij-Tearoom · Breda</small></a><a class="btn" href="tel:+31765213749">Bellen</a></header>
+<div class="hero">
+<h1>Al sinds 1937 een bakkerij aan de Veemarktstraat.</h1>
+<p>Gebak, taarten, macarons en het Bredaos koekske, gemaakt in de bakkerij achter de winkel. Proeven kan in de tearoom, bij mooi weer op het zonnige terras.</p>
+<div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn" href="#maat">Taart op maat aanvragen</a><a class="btn o" href="https://www.banketbakkerijhvanhaaren.nl/" target="_blank" rel="noopener">Naar de webwinkel</a></div>
+</div>
+<svg class="pipe" id="pipe" viewBox="0 0 1200 170" aria-hidden="true">
+<path id="pp" d="M-10 120 C80 60 140 150 220 110 S360 40 440 100 S600 150 680 90 S840 40 920 100 S1080 140 1210 80"/>
+</svg>
+</div>
+
+<div class="ov">
+<div class="cd reveal"><small>Bestellen voor morgen</small><b class="big" id="cnt">tot 17:00</b><p id="cntt">Bestellingen voor morgen kunnen vandaag tot uiterlijk 17:00 uur geplaatst worden.</p></div>
+<div class="cd dk reveal"><small>Bezorgen</small><b class="big">09:00 - 11:00</b><p>Laat u bezorgen? De bezorger komt tussen 9 en 11 uur. Betalen met iDEAL.</p></div>
+</div>
+
+<section><div class="wrap">
+<p class="lbl reveal">Bredaose lekkernijen</p>
+<h2 class="reveal">Breda om cadeau te doen.</h2>
+<div class="bento">
+<a class="bx k1 reveal" href="https://www.banketbakkerijhvanhaaren.nl/assortiment/bredaose-lekkernijen" target="_blank" rel="noopener"><h3 style="font-size:2rem">Bredaos koekske</h3><em>€ 8,95</em>
+<svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="80" fill="none" stroke="#FBF6EE" stroke-width="8" stroke-dasharray="14 10"/><circle cx="100" cy="100" r="50" fill="none" stroke="#FBF6EE" stroke-width="5"/></svg></a>
+<a class="bx k2 reveal" href="https://www.banketbakkerijhvanhaaren.nl/assortiment/bredaose-lekkernijen" target="_blank" rel="noopener"><h3>Breda pakket</h3><em>€ 25</em></a>
+<a class="bx k3 reveal" href="https://www.banketbakkerijhvanhaaren.nl/assortiment/bredaose-lekkernijen" target="_blank" rel="noopener"><h3>Breda reep<br><small style="font-family:Mulish;font-size:.9rem">melk, puur of wit</small></h3><em>€ 8,95</em></a>
+<a class="bx k4 reveal" href="https://www.banketbakkerijhvanhaaren.nl/assortiment/bredaose-lekkernijen" target="_blank" rel="noopener"><h3>Bredaos kikske</h3><em>€ 6,95</em></a>
+<a class="bx k5 reveal" href="https://www.banketbakkerijhvanhaaren.nl/assortiment/bredaose-lekkernijen" target="_blank" rel="noopener"><h3>Breda vaantje</h3><em>€ 11,95</em></a>
+</div>
+<p class="nt">Prijzen inclusief btw, zoals ze in december 2026 in de webwinkel op banketbakkerijhvanhaaren.nl staan. Ook: gebak, taarten, macarons, hartig, allergeenvrij, vegan en biologisch, fototaarten en NAC.</p>
+</div></section>
+
+<section id="maat" style="padding-top:20px"><div class="wrap tm">
+<div class="side reveal">
+<p class="lbl">Taart op maat</p>
+<h2>Geheel naar wens, voor iedere gelegenheid.</h2>
+<p style="margin-top:16px">Vertel in één keer wat u zoekt. Dan heeft de bakkerij alles bij de hand en hoeft niemand terug te bellen voor de details.</p>
+</div>
+<form class="f reveal" id="f" onsubmit="return false">
+<label>Gelegenheid</label>
+<div class="chips">
+<label><input type="radio" name="g" value="verjaardag" checked><span>Verjaardag</span></label>
+<label><input type="radio" name="g" value="bruiloft of jubileum"><span>Bruiloft of jubileum</span></label>
+<label><input type="radio" name="g" value="zakelijk"><span>Zakelijk</span></label>
+<label><input type="radio" name="g" value="anders"><span>Anders</span></label>
+</div>
+<div class="row2">
+<div><label for="pp2">Aantal personen</label><input type="text" id="pp2" inputmode="numeric" placeholder="bijv. 12"></div>
+<div><label for="dt">Voor welke datum?</label><input type="date" id="dt"></div>
+</div>
+<label>Soort taart</label>
+<div class="chips">
+<label><input type="radio" name="s" value="themataart" checked><span>Themataart</span></label>
+<label><input type="radio" name="s" value="fototaart"><span>Fototaart</span></label>
+<label><input type="radio" name="s" value="taart uit het assortiment"><span>Uit het assortiment</span></label>
+</div>
+<label for="th">Thema, tekst of idee</label><textarea id="th" placeholder="bijv. voetbal, tekst 'Gefeliciteerd Sanne', kleuren..."></textarea>
+<label>Dieetwensen</label>
+<div class="chips">
+<label><input type="checkbox" name="a" value="glutenvrij"><span>Glutenvrij</span></label>
+<label><input type="checkbox" name="a" value="lactosevrij"><span>Lactosevrij</span></label>
+<label><input type="checkbox" name="a" value="vegan"><span>Vegan</span></label>
+<label><input type="checkbox" name="a" value="notenallergie"><span>Noten</span></label>
+</div>
+<label>Ophalen of bezorgen</label>
+<div class="chips">
+<label><input type="radio" name="o" value="ophalen in de winkel" checked><span>Ophalen</span></label>
+<label><input type="radio" name="o" value="laten bezorgen"><span>Bezorgen</span></label>
+</div>
+<div class="row2">
+<div><label for="nm">Naam</label><input type="text" id="nm" autocomplete="name"></div>
+<div><label for="tf">Telefoon</label><input type="text" id="tf" autocomplete="tel" inputmode="tel"></div>
+</div>
+<pre class="pv" id="pv" aria-live="polite"></pre>
+<div class="acts"><a class="btn" id="ml" href="#">Verstuur per e-mail</a><a class="btn o" href="tel:+31765213749">Liever bellen</a></div>
+</form>
+</div></section>
+
+<section style="padding-top:10px"><div class="wrap">
+<div class="tr reveal">
+<div><p class="lbl" style="color:var(--gd)">Tearoom</p><blockquote>Allerhande lekkernijen uit de bakkerij erachter, en bij mooi weer een zonnig terras.</blockquote>
+<p style="margin-top:20px;opacity:.85">In 1950 namen meneer en mevrouw Van Haaren de bakkerij over. Sinds 14 oktober 2013 zijn Corné en Natasja van Mook de eigenaren; Corné begon er in 1987 als leerling van 16.</p></div>
+<ul class="hrs" id="hrs"><li data-d="1"><span>Maandag</span><span>09:00 - 18:00</span></li><li data-d="2"><span>Dinsdag</span><span>09:00 - 18:00</span></li><li data-d="3"><span>Woensdag</span><span>09:00 - 18:00</span></li><li data-d="4"><span>Donderdag</span><span>09:00 - 18:00</span></li><li data-d="5"><span>Vrijdag</span><span>09:00 - 18:00</span></li><li data-d="6"><span>Zaterdag</span><span>08:30 - 17:30</span></li><li data-d="0"><span>Zondag</span><span>gesloten</span></li></ul>
+</div>
+<div class="ct">
+<a class="reveal" href="tel:+31765213749"><b>Bellen</b>076 521 37 49</a>
+<a class="reveal" href="mailto:banket@hvanhaaren.nl"><b>E-mail</b>banket@hvanhaaren.nl</a>
+<a class="reveal" href="https://maps.google.com/?q=Veemarktstraat+27+Breda" target="_blank" rel="noopener"><b>Route</b>Veemarktstraat 27, 4811 ZC Breda</a>
+</div>
+</div></section>
+
+<footer class="ft"><div class="wrap">Voorbeeldsite door Javier Poveda. Dit is niet de officiële website van Banketbakkerij-Tearoom H. van Haaren. Gegevens en prijzen van banketbakkerijhvanhaaren.nl (december 2026).</div></footer>
+<script>
+var $=function(i){return document.getElementById(i)};
+var pg=$('pg');addEventListener('scroll',function(){var h=document.documentElement;pg.style.width=(h.scrollTop/Math.max(1,h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('is-visible');io.unobserve(e.target)}})},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(function(el,k){el.style.setProperty('--i',k%4);io.observe(el)});
+function copyTxt(btn,txt,label){var d=function(){btn.textContent='Gekopieerd';setTimeout(function(){btn.textContent=label||'Kopieer'},1800)};if(navigator.clipboard){navigator.clipboard.writeText(txt).then(d,d)}else{var t=document.createElement('textarea');t.value=txt;document.body.appendChild(t);t.select();try{document.execCommand('copy')}catch(e){}document.body.removeChild(t);d()}}
+function nlNow(){var p=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Amsterdam',weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date()),o={};p.forEach(function(x){o[x.type]=x.value});var dm={Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6};return{d:dm[o.weekday],m:(+o.hour%24)*60+(+o.minute)}}
+function hm(s){var a=s.split(':');return(+a[0])*60+(+a[1])}
+/* H: {dag(0-6): ['09:00','18:00']} */
+function openState(H){var n=nlNow(),h=H[n.d];if(h&&n.m>=hm(h[0])&&n.m<hm(h[1]))return{open:true,txt:'Nu open tot '+h[1]};for(var k=0;k<8;k++){var dd=(n.d+k)%7,x=H[dd];if(x&&(k>0||n.m<hm(x[0]))){var nm=['zondag','maandag','dinsdag','woensdag','donderdag','vrijdag','zaterdag'][dd];return{open:false,txt:'Gesloten, open '+(k===0?'vandaag':k===1?'morgen':nm)+' om '+x[0]}}}return{open:false,txt:'Gesloten'}}
+
+var dd=nlNow().d;document.querySelectorAll('#hrs li').forEach(function(l){if(+l.dataset.d===dd)l.classList.add('td')});
+/* aftellen tot 17:00 */
+function cnt(){var n=nlNow(),left=17*60-n.m;if(n.d!==0&&left>0){var h=Math.floor(left/60),m=left%60;$('cnt').textContent='nog '+(h?h+' u ':'')+m+' min';$('cntt').textContent='Vandaag tot 17:00 besteld, morgen klaar. Online, per telefoon of in de winkel.'}else{$('cnt').textContent='tot 17:00';$('cntt').textContent='Bestellingen voor morgen kunnen tot uiterlijk 17:00 uur geplaatst worden. Belt u even voor de eerstvolgende mogelijkheid.'}}
+cnt();setInterval(cnt,30000);
+/* aanvraag */
+var M='banket@hvanhaaren.nl';
+function r(n){return document.querySelector('input[name='+n+']:checked').value}
+function v(){var a=[].map.call(document.querySelectorAll('input[name=a]:checked'),function(x){return x.value});var d=$('dt').value?new Date($('dt').value+'T12:00').toLocaleDateString('nl-NL',{weekday:'long',day:'numeric',month:'long'}):'(nog invullen)';
+var t='Hallo,\nIk wil graag een taart bestellen.\nGelegenheid: '+r('g')+'\nSoort: '+r('s')+'\nAantal personen: '+($('pp2').value||'(nog invullen)')+'\nDatum: '+d+($('th').value?'\nThema / tekst: '+$('th').value:'')+'\nDieetwensen: '+(a.length?a.join(', '):'geen')+'\nOphalen of bezorgen: '+r('o')+'\nNaam: '+($('nm').value||'(nog invullen)')+'\nTelefoon: '+($('tf').value||'(nog invullen)');
+$('pv').textContent=t;$('ml').href='mailto:'+M+'?subject='+encodeURIComponent('Taart op maat: '+r('g')+', '+d)+'&body='+encodeURIComponent(t)}
+$('f').addEventListener('input',v);$('f').addEventListener('change',v);v();
+/* spuitzaklijn met jaartallen */
+var pp=$('pp'),L=pp.getTotalLength(),sv=$('pipe'),ns='http://www.w3.org/2000/svg',Y=[[.14,'1937'],[.38,'1950'],[.62,'1987'],[.86,'2013']],mk=[];
+Y.forEach(function(y){var pt=pp.getPointAtLength(L*y[0]),c=document.createElementNS(ns,'circle');c.setAttribute('cx',pt.x);c.setAttribute('cy',pt.y);c.setAttribute('r',9);c.setAttribute('class','dot');var t=document.createElementNS(ns,'text');t.setAttribute('x',pt.x);t.setAttribute('y',pt.y-20);t.setAttribute('text-anchor','middle');t.textContent=y[1];sv.appendChild(c);sv.appendChild(t);mk.push([y[0],c,t])});
+pp.style.strokeDasharray=L;
+function draw(p){pp.style.strokeDashoffset=L*(1-p);mk.forEach(function(m){var on=p>=m[0];m[1].classList.toggle('on',on);m[2].classList.toggle('on',on)})}
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){draw(1)}else{draw(0);var t0=null,dur=3400;function step(ts){if(!t0)t0=ts;var p=Math.min(1,(ts-t0)/dur);draw(1-Math.pow(1-p,2));if(p<1)requestAnimationFrame(step)}setTimeout(function(){requestAnimationFrame(step)},500)}
+</script>
+</body></html>
