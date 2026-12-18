@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Vishandel van Nunen · sinds 1938 aan de Haagweg, Breda</title><meta name="description" content="Voorbeeldsite: Vishandel van Nunen, Haagweg 159 in Breda. Verse vis, gebakken vis, garnalen, maaltijden en visschotels, sinds 1938.">
+<!-- PLAN 18 dec 2026. Kleuren: diepzee #10304A, schuim #EEF4F2, zalm #E9775A, kibbeling #E2A73E, wier #2F6656, krijt #1B2226.
+Type: Young Serif (titels, ouderwetse winkelpui) + Instrument Sans (tekst). Moment: in de hero rijdt de viskar van Tinus (1938) over een golflijn die zich tekent, tot aan de winkeldeur aan de Haagweg (1950).
+Structuur: krijtbord-header met open/gesloten (maandag pas om 11:00), hero met kar-animatie, schuine golfstrook met kerstmelding (verdwijnt na 26 dec), assortiment in tabs zonder verzonnen prijzen, bestellijst voor schotels met de echte prijzen p.p. en minimum (vervangt de PDF), tijdlijn 1938-2019 in een bleed-band, team + bezoek. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Instrument+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--dz:#10304A;--sc:#EEF4F2;--za:#E9775A;--ki:#E2A73E;--wi:#2F6656;--kr:#1B2226;--acc:#E9775A}
+html{overflow-x:hidden;scroll-behavior:smooth}
+*{box-sizing:border-box;margin:0;padding:0}
+body{overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit}img{max-width:100%}
+:focus-visible{outline:3px solid var(--acc,#06f);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.pg{position:fixed;top:0;left:0;height:3px;width:0;background:var(--acc,#06f);z-index:90}
+.demo-bar{font-size:.82rem;text-align:center;padding:8px 16px}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i,0)*70ms)}
+.reveal.is-visible{opacity:1;transform:none}
+.tbc{display:inline-block;background:rgba(128,128,128,.16);border-radius:6px;padding:1px 8px;font-size:.82em}
+footer.ft{padding:30px 0;font-size:.85rem;opacity:.75}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+
+body{font-family:"Instrument Sans",system-ui,sans-serif;background:var(--sc);color:var(--kr);line-height:1.6;font-size:17px}
+h1,h2,h3{font-family:"Young Serif",Georgia,serif;font-weight:400;line-height:1.05;letter-spacing:-.01em}
+h2{font-size:clamp(2rem,4.4vw,3.3rem)}
+.demo-bar{background:var(--kr);color:var(--sc)}
+.btn{display:inline-block;background:var(--za);color:#fff;text-decoration:none;padding:13px 22px;border-radius:999px;font-weight:700;font-size:1rem;border:2px solid var(--za);cursor:pointer;transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.o{background:transparent;color:inherit;border-color:currentColor}
+.bar{display:flex;justify-content:space-between;align-items:center;padding:18px 24px;gap:12px;max-width:1160px;margin:0 auto}
+.wm{font-family:"Young Serif";font-size:1.5rem;text-decoration:none;line-height:1;color:var(--dz)}
+.wm small{display:block;font-family:"Instrument Sans";font-size:.8rem;opacity:.7;margin-top:4px}
+.bord{background:var(--kr);color:#f4f1ea;border-radius:10px;padding:8px 14px;font-size:.9rem;border:3px solid #6b4f34;display:flex;align-items:center;gap:8px}
+.bord i{width:10px;height:10px;border-radius:50%;background:#999;flex:none}
+.bord.on i{background:#58c27a;box-shadow:0 0 0 4px rgba(88,194,122,.2)}
+.hero{background:var(--dz);color:var(--sc);position:relative;overflow:hidden}
+.hero .in{max-width:1160px;margin:0 auto;padding:56px 24px 0;display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:end}
+.hero h1{font-size:clamp(2.8rem,7vw,5.6rem)}
+.hero h1 span{color:var(--ki)}
+.hero p{max-width:42ch;margin:20px 0 28px;font-size:1.12rem;opacity:.9}
+.hero .acts{display:flex;gap:12px;flex-wrap:wrap;padding-bottom:56px}
+.ride{width:100%;height:auto;display:block}
+.ride .wave{fill:none;stroke:var(--ki);stroke-width:3;stroke-dasharray:900;stroke-dashoffset:900;transition:stroke-dashoffset 2.6s ease}
+.ride.go .wave{stroke-dashoffset:0}
+.ride #kar{transition:transform 2.6s cubic-bezier(.45,.05,.3,1);transform:translate(0,0)}
+.ride.go #kar{transform:translate(262px,-2px)}
+.ride .yr{font-family:"Young Serif";font-size:20px;fill:var(--sc)}
+.ride .door{opacity:0;transition:opacity .8s 2.3s}
+.ride.go .door{opacity:1}
+/* golfstrook */
+.strip{background:var(--za);color:#fff;clip-path:polygon(0 18%,100% 0,100% 100%,0 100%);padding:64px 0 34px;margin-top:-30px;position:relative}
+.strip .wrap{display:flex;gap:24px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.strip p{font-family:"Young Serif";font-size:clamp(1.3rem,2.6vw,1.9rem);max-width:28ch}
+.xm{background:#fff;color:var(--kr);border-radius:18px;padding:16px 18px;max-width:380px;font-size:.95rem}
+.xm b{font-family:"Young Serif";font-weight:400;font-size:1.15rem;display:block}
+section{padding:96px 0}
+.lbl{color:var(--wi);font-weight:700;margin-bottom:8px}
+/* assortiment */
+.as{display:grid;grid-template-columns:.8fr 1.2fr;gap:46px;align-items:start}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0}
+.tabs button{font:inherit;font-size:.95rem;padding:8px 15px;border-radius:999px;border:1.5px solid var(--dz);background:transparent;color:var(--dz);cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--dz);color:var(--sc)}
+.vit{background:#fff;border-radius:26px;padding:30px;box-shadow:0 24px 50px -36px rgba(16,48,74,.6);position:relative;min-height:290px}
+.vit h3{font-size:1.7rem;color:var(--dz)}
+.vit ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.vit li{background:var(--sc);border-radius:12px;padding:11px 14px;font-weight:600}
+.vit li.mr{background:transparent;border:1.5px dashed #b8c9c4;font-weight:400}
+.vit .ic{position:absolute;right:22px;top:20px;width:74px;opacity:.9}
+.nt{font-size:.86rem;opacity:.75;margin-top:12px}
+/* bestellijst */
+.bl{background:var(--wi);color:#fff;border-radius:34px;padding:56px 46px;display:grid;grid-template-columns:.9fr 1.1fr;gap:40px;margin:0 -12px}
+.bl h2{color:#fff}
+.sch{list-style:none;margin-top:20px}
+.sch li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.2)}
+.sch em{font-style:normal;font-family:"Young Serif";color:var(--ki);white-space:nowrap}
+.sch small{display:block;opacity:.75;font-size:.82rem}
+form.f{background:#fff;color:var(--kr);border-radius:24px;padding:28px;box-shadow:0 20px 50px -30px rgba(0,0,0,.5)}
+.f label{display:block;font-weight:600;font-size:.95rem;margin:14px 0 6px}
+.f label:first-child{margin-top:0}
+.f input,.f select,.f textarea{width:100%;padding:11px 12px;border:1.5px solid #c9d6d2;border-radius:12px;font:inherit;font-size:1rem;background:var(--sc);color:var(--kr)}
+.f textarea{min-height:64px;resize:vertical}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tot{display:flex;justify-content:space-between;align-items:baseline;margin:18px 0 4px;padding-top:14px;border-top:2px dashed #c9d6d2}
+.tot b{font-family:"Young Serif";font-weight:400;font-size:2rem;color:var(--dz)}
+.warn{font-size:.85rem;color:#a24a2f;min-height:1.2em}
+pre.pv{white-space:pre-wrap;font:inherit;font-size:.92rem;background:var(--sc);border-left:4px solid var(--za);border-radius:8px;padding:14px;margin:16px 0}
+.f .acts{display:flex;gap:10px;flex-wrap:wrap}
+.f .btn.o{color:var(--dz)}
+/* tijdlijn */
+.tl{background:var(--kr);color:#f4f1ea;padding:96px 0;margin-top:96px}
+.tl ol{list-style:none;display:grid;grid-template-columns:repeat(6,1fr);gap:0;margin-top:44px;position:relative}
+.tl ol:before{content:"";position:absolute;left:0;right:0;top:15px;height:2px;background:linear-gradient(90deg,var(--ki),var(--za))}
+.tl li{padding:0 14px 0 0;position:relative}
+.tl li:before{content:"";display:block;width:14px;height:14px;border-radius:50%;background:var(--ki);border:4px solid var(--kr);margin:8px 0 18px}
+.tl b{font-family:"Young Serif";font-weight:400;font-size:1.9rem;display:block;color:var(--ki)}
+.tl p{font-size:.95rem;opacity:.85}
+/* bezoek */
+.vz{display:grid;grid-template-columns:1.15fr .85fr;gap:26px;align-items:stretch}
+.card{background:#fff;border-radius:28px;padding:38px}
+.card.d{background:var(--dz);color:var(--sc);transform:translateY(-60px)}
+.hrs{list-style:none;margin-top:14px}
+.hrs li{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid rgba(238,244,242,.18)}
+.hrs li.td{font-weight:700;color:var(--ki)}
+.ct a{display:block;text-decoration:none;padding:13px 0;border-bottom:1px solid #d7e2de}
+.ct b{display:block;font-family:"Young Serif";font-weight:400;font-size:1.25rem;color:var(--za)}
+.team{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.team span{background:var(--sc);border-radius:999px;padding:7px 14px;font-weight:600}
+footer.ft{background:var(--kr);color:#f4f1ea}
+@media(max-width:860px){.hero .in,.as,.bl,.vz{grid-template-columns:1fr}.bl{padding:36px 22px;margin:0}.tl ol{grid-template-columns:1fr 1fr;row-gap:26px}.tl ol:before{display:none}.card.d{transform:none}.hero .acts{padding-bottom:10px}}
+@media(max-width:520px){.row2,.vit ul{grid-template-columns:1fr}body{font-size:16px}form.f{padding:20px}.card{padding:26px}.bord .t{display:none}.strip{clip-path:polygon(0 8%,100% 0,100% 100%,0 100%)}.vit .ic{display:none}.tl ol{grid-template-columns:1fr}}
+</style></head><body>
+<div class="pg" id="pg"></div>
+<div class="demo-bar">Voorbeeldsite, gemaakt als voorstel. Niet de officiële website van Vishandel van Nunen.</div>
+<header class="bar"><a class="wm" href="#">Vishandel van Nunen<small>Haagweg 159, Breda · sinds 1938</small></a><div class="bord" id="st"><i></i><span id="stt">Openingstijden</span></div></header>
+
+<div class="hero"><div class="in">
+<div>
+<h1>Verse vis van de Haagweg, <span>sinds 1938.</span></h1>
+<p>Kibbeling en lekkerbekjes uit de pan, verse zalm, kabeljauw en tong, Hollandse garnalen, huisgemaakte salades en visschotels voor als er iets te vieren is.</p>
+<div class="acts"><a class="btn" href="#bestel">Schotel bestellen</a><a class="btn o" href="tel:+31765210145">Bel 076 521 0145</a></div>
+</div>
+<svg class="ride" id="ride" viewBox="0 0 460 230" aria-label="Van viskar in 1938 tot de winkel aan de Haagweg in 1950">
+<path class="wave" d="M10 196 C60 176 90 214 140 196 S220 178 270 196 S350 214 450 192"/>
+<text class="yr" x="14" y="160">1938</text>
+<g class="door"><rect x="360" y="88" width="84" height="104" rx="6" fill="#EEF4F2"/><rect x="368" y="98" width="68" height="20" rx="3" fill="#E9775A"/><rect x="386" y="128" width="34" height="64" rx="3" fill="#10304A"/><text class="yr" x="368" y="80">1950</text></g>
+<g id="kar"><rect x="16" y="150" width="64" height="30" rx="5" fill="#E2A73E"/><path d="M24 158h48M24 166h48" stroke="#10304A" stroke-width="2"/><circle cx="30" cy="190" r="10" fill="none" stroke="#EEF4F2" stroke-width="4"/><circle cx="72" cy="190" r="10" fill="none" stroke="#EEF4F2" stroke-width="4"/><path d="M80 166 L98 160" stroke="#EEF4F2" stroke-width="4" stroke-linecap="round"/><path d="M40 150 q8 -12 18 0" fill="#E9775A"/></g>
+</svg>
+</div></div>
+
+<div class="strip"><div class="wrap">
+<p>Begonnen met een viskar en vijftig gulden. Nu de visspeciaalzaak van Breda-Noord.</p>
+<div class="xm" id="xm"><b>Gourmet of fondue met de feestdagen?</b>Stel hieronder uw schotel samen en geef de afhaaldag door. Uiterste besteldatum: <span class="tbc">nog in te vullen</span></div>
+</div></div>
+
+<section id="assortiment"><div class="wrap as">
+<div class="reveal">
+<p class="lbl">Assortiment</p>
+<h2>Wat er in de toonbank ligt.</h2>
+<p style="margin-top:16px">Het aanbod wisselt bijna dagelijks met het seizoen. Vraag in de winkel wat er vandaag vers binnen is.</p>
+<div class="tabs" role="tablist" id="tabs">
+<button role="tab" aria-selected="true" data-k="0">Gebakken vis</button><button role="tab" aria-selected="false" data-k="1">Verse vis</button><button role="tab" aria-selected="false" data-k="2">Garnalen</button><button role="tab" aria-selected="false" data-k="3">Maaltijden</button><button role="tab" aria-selected="false" data-k="4">Schotels</button>
+</div>
+</div>
+<div class="vit reveal" role="tabpanel" aria-live="polite">
+<svg class="ic" viewBox="0 0 80 40" aria-hidden="true"><path d="M4 20 Q26 0 54 20 Q26 40 4 20Z" fill="#E9775A"/><path d="M54 20 L76 6 L72 20 L76 34Z" fill="#E2A73E"/><circle cx="18" cy="17" r="3" fill="#10304A"/></svg>
+<h3 id="vt">Gebakken vis</h3>
+<ul id="vl"></ul>
+<p class="nt">Prijzen staan in de winkel en op het bord. Hier tonen we alleen wat er op de huidige website staat.</p>
+</div>
+</div></section>
+
+<section id="bestel" style="padding-top:0"><div class="wrap">
+<div class="bl">
+<div class="reveal">
+<p class="lbl" style="color:var(--ki)">Bestellijst</p>
+<h2>Een schotel voor de feestdagen, zonder PDF.</h2>
+<p style="margin-top:14px">Kies een schotel, het aantal personen en de afhaaldag. U ziet meteen de prijs en het bericht gaat in één keer naar de winkel. Nick, Davey of Sarina belt of mailt terug om te bevestigen.</p>
+<ul class="sch">
+<li><span>Hors d'oeuvre met vlees/vis<small>vanaf 3 personen</small></span><em>€ 19,95 p.p.</em></li>
+<li><span>Fruits de Mer<small>vanaf 2 personen</small></span><em>€ 43,95 p.p.</em></li>
+<li><span>Zalm Festijn<small>vanaf 3 personen</small></span><em>€ 22,50 p.p.</em></li>
+<li><span>Gourmet- of fondueschotel<small>vanaf 2 personen</small></span><em>€ 18,75 p.p.</em></li>
+<li><span>Sushi/tapas schaal<small>vanaf 2 personen</small></span><em>€ 25,50 p.p.</em></li>
+<li><span>Haringschaal<small>vanaf 10 stuks</small></span><em>vanaf € 27,50</em></li>
+</ul>
+</div>
+<form class="f reveal" id="bf" onsubmit="return false">
+<label for="sc">Schotel</label>
+<select id="sc"></select>
+<div class="row2">
+<div><label for="pp" id="ppl">Aantal personen</label><input type="number" id="pp" min="1" value="4"></div>
+<div><label for="dt">Afhalen op</label><input type="date" id="dt"></div>
+</div>
+<div class="row2">
+<div><label for="nm">Naam</label><input id="nm" autocomplete="name"></div>
+<div><label for="tl">Telefoon</label><input id="tl" type="tel" autocomplete="tel"></div>
+</div>
+<label for="op">Opmerking (allergie, zonder schaaldieren, enz.)</label>
+<textarea id="op"></textarea>
+<div class="tot"><span>Indicatie</span><b id="tot">€ 0,00</b></div>
+<p class="warn" id="wn"></p>
+<pre class="pv" id="pv"></pre>
+<div class="acts"><a class="btn" id="ml" href="#">Mail de bestelling</a><button type="button" class="btn o" id="cp">Kopieer</button></div>
+<p class="nt">De winkel leest e-mail niet altijd dezelfde dag. Haast? Bel 076 521 0145.</p>
+</form>
+</div>
+</div></section>
+
+<div class="tl"><div class="wrap">
+<p class="lbl" style="color:var(--ki)">Sinds 1938</p>
+<h2 class="reveal">Van viskar tot winkel aan de Haagweg.</h2>
+<ol>
+<li class="reveal"><b>1938</b><p>Tinus van Nunen begint met een viskar en een startkapitaal van 50 gulden.</p></li>
+<li class="reveal"><b>Na de oorlog</b><p>Tinus trouwt met Rika. Hij gaat langs de deuren, zij verkoopt vis vanuit huis.</p></li>
+<li class="reveal"><b>1950</b><p>De eerste winkel, op de plek waar u nog steeds binnenloopt.</p></li>
+<li class="reveal"><b>1983</b><p>Zoon John neemt de zaak over. In 1987 volgt een grote verbouwing.</p></li>
+<li class="reveal"><b>2007</b><p>Opnieuw verbouwd, met een breder en moderner assortiment.</p></li>
+<li class="reveal"><b>2019</b><p>Nick neemt de zaak over, samen met Davey en Sarina achter de toonbank.</p></li>
+</ol>
+</div></div>
+
+<section id="bezoek"><div class="wrap vz">
+<div class="card reveal">
+<p class="lbl">Langskomen of bellen</p>
+<h2>Haagweg 159</h2>
+<div class="ct" style="margin-top:14px">
+<a href="https://www.google.com/maps/search/?api=1&query=Haagweg+159+4812+XC+Breda" target="_blank" rel="noopener"><b>Adres</b>Haagweg 159, 4812 XC Breda</a>
+<a href="tel:+31765210145"><b>Telefoon</b>076 521 0145 · voor bestellingen het snelst</a>
+<a href="mailto:info@vishandelvannunen.nl"><b>E-mail</b>info@vishandelvannunen.nl</a>
+<a href="https://www.instagram.com/vishandel_van_nunen/" target="_blank" rel="noopener"><b>Instagram</b>@vishandel_van_nunen</a>
+<a href="https://www.facebook.com/vannunen/" target="_blank" rel="noopener"><b>Facebook</b>facebook.com/vannunen</a>
+</div>
+<div class="team"><span>Nick</span><span>Davey</span><span>Sarina</span></div>
+</div>
+<div class="card d reveal">
+<p class="lbl" style="color:var(--ki)">Openingstijden</p>
+<h3 style="font-size:1.8rem" id="st2">Openingstijden</h3>
+<ul class="hrs" id="hrs"></ul>
+</div>
+</div></section>
+
+<footer class="ft"><div class="wrap">Vishandel van Nunen · Haagweg 159, 4812 XC Breda · 076 521 0145. Voorbeeldsite: inhoud overgenomen van vishandelvannunen.nl (december 2026).</div></footer>
+<script>
+var $=function(i){return document.getElementById(i)};
+var pg=$('pg');addEventListener('scroll',function(){var h=document.documentElement;pg.style.width=(h.scrollTop/Math.max(1,h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('is-visible');io.unobserve(e.target)}})},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(function(el,k){el.style.setProperty('--i',k%4);io.observe(el)});
+function copyTxt(btn,txt,label){var d=function(){btn.textContent='Gekopieerd';setTimeout(function(){btn.textContent=label||'Kopieer'},1800)};if(navigator.clipboard){navigator.clipboard.writeText(txt).then(d,d)}else{var t=document.createElement('textarea');t.value=txt;document.body.appendChild(t);t.select();try{document.execCommand('copy')}catch(e){}document.body.removeChild(t);d()}}
+function nlNow(){var p=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Amsterdam',weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date()),o={};p.forEach(function(x){o[x.type]=x.value});var dm={Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6};return{d:dm[o.weekday],m:(+o.hour%24)*60+(+o.minute)}}
+function hm(s){var a=s.split(':');return(+a[0])*60+(+a[1])}
+/* H: {dag(0-6): ['09:00','18:00']} */
+function openState(H){var n=nlNow(),h=H[n.d];if(h&&n.m>=hm(h[0])&&n.m<hm(h[1]))return{open:true,txt:'Nu open tot '+h[1]};for(var k=0;k<8;k++){var dd=(n.d+k)%7,x=H[dd];if(x&&(k>0||n.m<hm(x[0]))){var nm=['zondag','maandag','dinsdag','woensdag','donderdag','vrijdag','zaterdag'][dd];return{open:false,txt:'Gesloten, open '+(k===0?'vandaag':k===1?'morgen':nm)+' om '+x[0]}}}return{open:false,txt:'Gesloten'}}
+
+var H={1:['11:00','18:00'],2:['09:00','18:00'],3:['09:00','18:00'],4:['09:00','18:00'],5:['09:00','18:00'],6:['09:00','17:00']};
+var s=openState(H);$('st').classList.toggle('on',s.open);$('stt').textContent=s.txt;$('st2').textContent=s.txt;
+var dn=['zondag','maandag','dinsdag','woensdag','donderdag','vrijdag','zaterdag'],td=nlNow().d,hh='';
+[1,2,3,4,5,6,0].forEach(function(d){hh+='<li'+(d===td?' class="td"':'')+'><span>'+dn[d]+'</span><span>'+(H[d]?H[d][0]+' - '+H[d][1]:'gesloten')+'</span></li>'});$('hrs').innerHTML=hh;
+/* kerstmelding alleen tot en met 26 december */
+var now=new Date();if(!(now.getMonth()===11&&now.getDate()<=26)&&!(now.getMonth()===10&&now.getDate()>=20)){$('xm').style.display='none'}
+/* rit */
+var ride=$('ride');if(matchMedia('(prefers-reduced-motion:reduce)').matches){ride.classList.add('go')}else{var ro=new IntersectionObserver(function(e){if(e[0].isIntersecting){setTimeout(function(){ride.classList.add('go')},300);ro.disconnect()}});ro.observe(ride)}
+/* assortiment */
+var A=[['Gebakken vis',['Kibbeling','Lekkerbekken','Scholfilet','Inktvisringen','Visfriet']],['Verse vis',['Zalmfilet','Kabeljauw','Tongfilet','Scholfilet','Makreel','Tonijn']],['Garnalen',["Hollandse garnalen","Gamba's",'Roze garnalen','Black Tiger garnalen','Argentijnse garnalen']],['Maaltijden',['Huisgemaakte salades','Verse ovenfriet','Visbami','Wraps','Sushi',"Vispizza's"]],['Schotels',['Fruits de Mer','Hors d\'oeuvre','Zalm Festijn','Gourmetschotel','Fondueschotel','Luxe hapjesschaal','Haringschaal']]];
+function show(k){$('vt').textContent=A[k][0];$('vl').innerHTML=A[k][1].map(function(x){return'<li>'+x+'</li>'}).join('')+'<li class="mr">en meer, vraag ernaar</li>';document.querySelectorAll('#tabs button').forEach(function(b){b.setAttribute('aria-selected',b.dataset.k==k)})}
+document.querySelectorAll('#tabs button').forEach(function(b){b.onclick=function(){show(+b.dataset.k)}});show(0);
+/* bestellijst */
+var S=[["Hors d'oeuvre met vlees/vis",19.95,3,'p'],['Fruits de Mer',43.95,2,'p'],['Zalm Festijn',22.50,3,'p'],['Gourmetschotel',18.75,2,'p'],['Fondueschotel',18.75,2,'p'],['Sushi/tapas schaal',25.50,2,'p'],['Haringschaal',27.50,10,'h']];
+$('sc').innerHTML=S.map(function(x,i){return'<option value="'+i+'"'+(i===3?' selected':'')+'>'+x[0]+'</option>'}).join('');
+var d0=new Date();d0.setDate(d0.getDate()+2);$('dt').value=d0.toISOString().slice(0,10);
+function eur(v){return'€ '+v.toFixed(2).replace('.',',')}
+function upd(){var x=S[+$('sc').value],n=+$('pp').value||0,w='',t;
+$('ppl').textContent=x[3]==='h'?'Aantal haringen':'Aantal personen';
+if(n<x[2])w='Minimaal '+x[2]+(x[3]==='h'?' stuks':' personen')+' voor deze schotel.';
+if(x[3]==='h'){t='vanaf '+eur(x[1])}else{t=eur(x[1]*Math.max(n,0))}
+$('tot').textContent=t;$('wn').textContent=w;
+var dt=$('dt').value?new Date($('dt').value+'T12:00').toLocaleDateString('nl-NL',{weekday:'long',day:'numeric',month:'long'}):'(nog kiezen)';
+var b='Bestelling schotel\n\nSchotel: '+x[0]+'\n'+(x[3]==='h'?'Aantal haringen: ':'Personen: ')+n+'\nAfhalen op: '+dt+'\nIndicatie: '+t+'\nNaam: '+($('nm').value||'')+'\nTelefoon: '+($('tl').value||'')+($('op').value?'\nOpmerking: '+$('op').value:'');
+$('pv').textContent=b;$('ml').href='mailto:info@vishandelvannunen.nl?subject='+encodeURIComponent('Bestelling '+x[0]+' ('+dt+')')+'&body='+encodeURIComponent(b)}
+['sc','pp','dt','nm','tl','op'].forEach(function(i){$(i).addEventListener('input',upd)});upd();
+$('cp').onclick=function(){copyTxt($('cp'),$('pv').textContent)};
+</script>
+</body></html>
