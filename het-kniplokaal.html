@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Het Kniplokaal · kapsalon aan de Hoolstraat in Teteringen</title><meta name="description" content="Voorbeeldsite: Het Kniplokaal, Hoolstraat 38 in Teteringen. Knippen, kleuren, balayage en wenkbrauwen, met afspraakplanner en echte prijzen.">
+<!-- PLAN 19 dec 2026. Thema: 'lokaal' = klaslokaal. Kleuren: schriftpapier #F6F3EA, inktblauw #22346B, kantlijnrood #D2475B, potloodgeel #F1C04A, gum-roze #F2B8BF, grafiet #23232A.
+Type: Gloock (titels, schoolboek-serif) + Figtree (tekst). Moment: in de hero knipt een schaar langs een stippellijn dwars over het schriftblad; de afgeknipte strook met de openingstijden schuift opzij.
+Structuur: kopbalk met live open/dicht (di en do tot 21:00), hero op gelinieerd papier met kantlijn (bleed), prijslijst als rooster met tabs (echte prijzen, '€245..00' rechtgezet), afspraakplanner donker en breed (behandelingen + duur + indicatie + stylist + dag/dagdeel -> WhatsApp of mail, aanbetaling 50% bij balayage/foilage/babylights), team als scheef geplakte klassenfoto-kaartjes zonder verzonnen foto's, kadobon-strook, bezoek. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--pa:#F6F3EA;--ink:#22346B;--rd:#D2475B;--ye:#F1C04A;--gu:#F2B8BF;--gr:#23232A;--acc:#D2475B}
+html{overflow-x:hidden;scroll-behavior:smooth}
+*{box-sizing:border-box;margin:0;padding:0}
+body{overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit}img{max-width:100%}
+:focus-visible{outline:3px solid var(--acc,#06f);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.pg{position:fixed;top:0;left:0;height:3px;width:0;background:var(--acc,#06f);z-index:90}
+.demo-bar{font-size:.82rem;text-align:center;padding:8px 16px}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i,0)*70ms)}
+.reveal.is-visible{opacity:1;transform:none}
+.tbc{display:inline-block;background:rgba(128,128,128,.16);border-radius:6px;padding:1px 8px;font-size:.82em}
+footer.ft{padding:30px 0;font-size:.85rem;opacity:.75}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+
+body{font-family:Figtree,system-ui,sans-serif;background:var(--pa);color:var(--gr);line-height:1.6;font-size:17px}
+h1,h2,h3{font-family:Gloock,Georgia,serif;font-weight:400;line-height:1.04;color:var(--ink)}
+h2{font-size:clamp(2rem,4.6vw,3.4rem)}
+.demo-bar{background:var(--ink);color:var(--pa)}
+.btn{display:inline-block;background:var(--rd);color:#fff;text-decoration:none;padding:13px 22px;border-radius:12px;font-weight:700;font-size:1rem;border:2px solid var(--rd);cursor:pointer;transition:transform .2s,box-shadow .2s;font-family:inherit}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--ink)}
+.btn.o{background:transparent;color:var(--ink);border-color:var(--ink)}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 24px;max-width:1160px;margin:0 auto}
+.wm{font-family:Gloock;font-size:1.55rem;color:var(--ink);text-decoration:none;line-height:1}
+.wm small{display:block;font-family:Figtree;font-size:.8rem;color:var(--gr);opacity:.7;margin-top:4px}
+.st{display:flex;align-items:center;gap:8px;font-size:.9rem;font-weight:600;background:#fff;border:2px solid var(--ink);border-radius:999px;padding:6px 14px}
+.dot{width:10px;height:10px;border-radius:50%;background:#999}.dot.on{background:#2E9B5F;box-shadow:0 0 0 4px rgba(46,155,95,.2)}
+nav.mn{display:flex;gap:18px;font-size:.95rem}nav.mn a{text-decoration:none;font-weight:500}nav.mn a:hover{color:var(--rd)}
+/* hero: gelinieerd schriftpapier */
+.hero{position:relative;overflow:hidden;background:repeating-linear-gradient(to bottom,transparent 0 33px,rgba(34,52,107,.16) 33px 34px),var(--pa);padding:70px 0 90px;border-bottom:2px solid var(--ink)}
+.hero:before{content:"";position:absolute;top:0;bottom:0;left:max(24px,calc(50% - 520px));width:2px;background:var(--rd);opacity:.7}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.25fr .9fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(2.8rem,7.4vw,6rem);padding-left:28px}
+.hero p.lead{font-size:1.15rem;max-width:34ch;margin:22px 0 28px 28px}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin-left:28px}
+.strip{position:relative;background:var(--ye);border:2px solid var(--ink);border-radius:6px;padding:22px 24px;transform:rotate(-2deg);box-shadow:8px 8px 0 var(--ink);transition:transform 1s cubic-bezier(.2,.8,.2,1)}
+.strip.cut{transform:rotate(3deg) translate(14px,10px)}
+.strip h3{font-size:1.5rem;margin-bottom:8px}
+.strip table{width:100%;border-collapse:collapse;font-size:.95rem}
+.strip td{padding:3px 0;border-bottom:1px dashed rgba(35,35,42,.3)}.strip td:last-child{text-align:right;font-weight:600}
+.strip tr.td td{color:var(--rd);font-weight:700}
+.cutline{position:absolute;left:0;right:0;bottom:18px;height:40px;pointer-events:none}
+.cutline svg{width:100%;height:40px;overflow:visible}
+.cutline path{fill:none;stroke:var(--ink);stroke-width:2;stroke-dasharray:9 7;opacity:.6}
+#sc{transition:none}
+/* prijzen */
+.sec{padding:90px 0}
+.kick{font-size:.95rem;font-weight:700;color:var(--rd);margin-bottom:10px}
+.pr{display:grid;grid-template-columns:260px 1fr;gap:34px;margin-top:34px;align-items:start}
+.tabs{display:flex;flex-direction:column;gap:6px}
+.tabs button{text-align:left;font:inherit;font-weight:600;background:none;border:2px solid transparent;border-radius:10px;padding:10px 14px;cursor:pointer;color:var(--gr)}
+.tabs button[aria-selected=true]{background:#fff;border-color:var(--ink);color:var(--ink);box-shadow:4px 4px 0 var(--gu)}
+.card{background:#fff;border:2px solid var(--ink);border-radius:16px;padding:26px 28px;box-shadow:10px 10px 0 var(--gu)}
+.pl{list-style:none}
+.pl li{display:grid;grid-template-columns:1fr auto auto;gap:16px;padding:12px 0;border-bottom:1px solid rgba(34,52,107,.14);align-items:baseline}
+.pl li span.d{font-size:.85rem;opacity:.65;white-space:nowrap}.pl li b{white-space:nowrap;color:var(--ink)}
+.note{font-size:.9rem;margin-top:16px;opacity:.85}
+/* planner */
+.pln{background:var(--ink);color:var(--pa);clip-path:polygon(0 4%,100% 0,100% 96%,0 100%);padding:130px 0}
+.pln h2{color:var(--pa)}.pln .kick{color:var(--ye)}
+.pg2{display:grid;grid-template-columns:1.1fr .9fr;gap:34px;margin-top:34px}
+.pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px;max-height:430px;overflow:auto;padding-right:6px}
+.pick label{display:flex;gap:10px;align-items:flex-start;background:rgba(246,243,234,.07);border:1px solid rgba(246,243,234,.2);border-radius:10px;padding:10px 12px;cursor:pointer;font-size:.92rem}
+.pick input{margin-top:4px;accent-color:var(--ye)}
+.pick label:has(input:checked){background:var(--ye);color:var(--gr);border-color:var(--ye)}
+.pick small{display:block;opacity:.75}
+.fld{display:grid;gap:12px;margin-top:4px}
+.fld label{font-size:.9rem;font-weight:600;display:grid;gap:5px}
+.fld select,.fld input,.fld textarea{font:inherit;padding:10px 12px;border-radius:10px;border:2px solid transparent;background:var(--pa);color:var(--gr);width:100%}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.sum{background:var(--pa);color:var(--gr);border-radius:16px;padding:22px;margin-top:16px}
+.sum .big{font-family:Gloock;font-size:2.1rem;color:var(--ink);line-height:1}
+.sum .warn{color:var(--rd);font-weight:600;font-size:.92rem;margin-top:8px}
+.sum pre{white-space:pre-wrap;font-family:inherit;font-size:.86rem;background:#fff;border-radius:10px;padding:12px;margin:12px 0;max-height:180px;overflow:auto}
+.acts{display:flex;gap:10px;flex-wrap:wrap}
+/* team */
+.team{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:40px}
+.tc{background:#fff;border:2px solid var(--ink);border-radius:8px;padding:18px 18px 22px;transform:rotate(var(--r));transition:transform .3s}
+.tc:hover{transform:rotate(0) translateY(-4px)}
+.tc .mono{height:120px;border-radius:4px;display:grid;place-items:center;font-family:Gloock;font-size:3.4rem;color:var(--ink);margin-bottom:14px}
+.tc h3{font-size:1.45rem}.tc .rl{font-size:.85rem;font-weight:700;color:var(--rd);margin:2px 0 8px}
+.tc p{font-size:.93rem}
+.tape{position:relative}.tape:before{content:"";position:absolute;top:-12px;left:50%;width:70px;height:22px;background:rgba(241,192,74,.75);transform:translateX(-50%) rotate(-4deg)}
+/* kadobon */
+.kb{background:var(--gu);border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);padding:60px 0}
+.kb .wrap{display:grid;grid-template-columns:1fr auto;gap:30px;align-items:center}
+.amts{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.amts button{font:inherit;font-weight:700;border:2px solid var(--ink);background:#fff;border-radius:10px;padding:8px 16px;cursor:pointer}
+.amts button[aria-pressed=true]{background:var(--ink);color:#fff}
+.bon{width:300px;aspect-ratio:1.7;background:var(--pa);border:2px solid var(--ink);border-radius:12px;padding:20px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:8px 8px 0 var(--ink);transform:rotate(3deg);background-image:repeating-linear-gradient(to bottom,transparent 0 21px,rgba(34,52,107,.14) 21px 22px)}
+.bon .v{font-family:Gloock;font-size:2.6rem;color:var(--rd);line-height:1}
+/* bezoek */
+.vis{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:34px}
+.uren{list-style:none}.uren li{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px dashed rgba(34,52,107,.25)}
+.uren li.now{color:var(--rd);font-weight:700}
+footer.ft{background:var(--ink);color:var(--pa);opacity:1}
+@media (max-width:900px){.hero .wrap,.pr,.pg2,.vis,.kb .wrap{grid-template-columns:1fr}.team{grid-template-columns:1fr 1fr}.tabs{flex-direction:row;flex-wrap:wrap}nav.mn{display:none}.bon{width:min(300px,100%)}.cutline{display:none}}
+@media (max-width:520px){.team{grid-template-columns:1fr}.row2{grid-template-columns:1fr}.hero h1,.hero p.lead,.hero .cta{padding-left:14px;margin-left:14px}.hero h1{margin-left:0}.pl li{grid-template-columns:1fr auto}.pl li span.d{grid-column:1}.card{padding:20px}.st span.t{display:none}}
+</style></head><body>
+<div class="pg" id="pg"></div>
+<div class="demo-bar">Voorbeeldsite, gemaakt als voorstel. Niet de officiële website van Het Kniplokaal.</div>
+<header><div class="bar"><a class="wm" href="#">Het Kniplokaal<small>Hoolstraat 38 · Teteringen</small></a>
+<nav class="mn"><a href="#prijzen">Prijzen</a><a href="#afspraak">Afspraak</a><a href="#team">Team</a><a href="#bezoek">Bezoek</a></nav>
+<div class="st" aria-live="polite"><span class="dot" id="dot"></span><span id="stt">…</span></div></div></header>
+
+<section class="hero"><div class="wrap">
+<div><h1 class="reveal">Les één: eerlijk advies.</h1>
+<p class="lead reveal">Een salon in de authentieke dorpsstraat van Teteringen, waar de persoonlijke benadering centraal staat. Met koffie of verse thee, en op dinsdag en donderdag tot 21:00.</p>
+<div class="cta reveal"><a class="btn" href="#afspraak">Plan je afspraak</a><a class="btn o" href="#prijzen">Bekijk de prijzen</a></div></div>
+<div class="strip reveal" id="strip"><h3>Lesrooster</h3><table id="rooster"></table></div>
+</div>
+<div class="cutline" aria-hidden="true"><svg viewBox="0 0 1000 40" preserveAspectRatio="none"><path d="M0 20 L1000 20"/><g id="sc"><g transform="translate(-22,-14)"><circle cx="8" cy="6" r="6" fill="none" stroke="#D2475B" stroke-width="3"/><circle cx="8" cy="22" r="6" fill="none" stroke="#D2475B" stroke-width="3"/><path d="M13 9 L40 20 M13 19 L40 8" stroke="#22346B" stroke-width="3" fill="none" id="bl"/></g></g></svg></div>
+</section>
+
+<section class="sec" id="prijzen"><div class="wrap">
+<div class="kick reveal">Prijslijst</div><h2 class="reveal">Alles op één blad, zonder zoeken.</h2>
+<div class="pr"><div class="tabs reveal" role="tablist" id="tabs"></div>
+<div class="card reveal"><ul class="pl" id="pl"></ul><p class="note" id="pn"></p></div></div>
+</div></section>
+
+<section class="pln" id="afspraak"><div class="wrap">
+<div class="kick reveal">Afspraak plannen</div><h2 class="reveal">Kies wat je wilt, wij zien meteen hoeveel tijd het kost.</h2>
+<div class="pg2">
+<div class="reveal"><div class="pick" id="pick"></div></div>
+<div class="reveal"><div class="fld">
+<div class="row2"><label>Voorkeursdag<select id="dag"><option>maandag</option><option>dinsdag</option><option>woensdag</option><option>donderdag</option><option>vrijdag</option></select></label>
+<label>Dagdeel<select id="dd"><option>ochtend</option><option>middag</option><option>avond</option></select></label></div>
+<div class="row2"><label>Stylist<select id="sty"><option>Geen voorkeur</option><option>Marloes</option><option>Priscilla</option><option>Tess</option><option>Luna</option></select></label>
+<label>Naam<input id="nm" autocomplete="name"></label></div>
+<label>Opmerking (bijv. foto van gewenste kleur volgt via WhatsApp)<input id="op"></label></div>
+<div class="sum"><div style="font-size:.9rem;opacity:.75">Indicatie</div><div class="big" id="tot">€ 0,00</div><div id="dur" style="margin-top:6px;font-weight:600"></div><div class="warn" id="wn"></div>
+<pre id="pv"></pre><div class="acts"><a class="btn" id="wa" href="#" target="_blank" rel="noopener">Stuur via WhatsApp</a><a class="btn o" id="ml" href="#">Per e-mail</a></div></div>
+</div></div></div></section>
+
+<section class="sec" id="team"><div class="wrap">
+<div class="kick reveal">Het team</div><h2 class="reveal">De klas van Marloes.</h2>
+<div class="team">
+<div class="tc tape reveal" style="--r:-2deg"><div class="mono" style="background:var(--ye)">M</div><h3>Marloes</h3><div class="rl">Eigenaresse</div><p>Ambitieuze, ondernemende Teteringse die de salon in haar eigen dorp begon.</p></div>
+<div class="tc tape reveal" style="--r:1.5deg"><div class="mono" style="background:var(--gu)">P</div><h3>Priscilla</h3><div class="rl">Topstyliste</div><p>Thuis in krullen en wenkbrauwen. Vrolijk, energiek en een goede luisteraar.</p></div>
+<div class="tc tape reveal" style="--r:-1deg"><div class="mono" style="background:#CFD8F0">T</div><h3>Tess</h3><div class="rl">Allround hairstylist</div><p>Specialist in de grotere kleurbehandelingen: balayage en highlights.</p></div>
+<div class="tc tape reveal" style="--r:2deg"><div class="mono" style="background:#DDEBD8">L</div><h3>Luna</h3><div class="rl">Junior stylist</div><p>Bijna klaar met haar opleiding, met de focus op kleurtechnieken.</p></div>
+</div><p class="note">Foto's van het team: <span class="tbc">nog in te vullen</span></p>
+</div></section>
+
+<section class="kb"><div class="wrap">
+<div><div class="kick reveal" style="color:var(--ink)">Kadobon</div><h2 class="reveal">Cadeau voor iemand die toe is aan een frisse start.</h2>
+<p class="reveal">Het Kniplokaal kadobon in luxe verpakking, vanaf € 10.</p>
+<div class="amts reveal" id="amts"></div>
+<a class="btn reveal" id="kbw" href="#" target="_blank" rel="noopener">Bestel via WhatsApp</a></div>
+<div class="bon reveal" aria-hidden="true"><div style="font-weight:700;color:var(--ink)">Het Kniplokaal</div><div class="v" id="bv">€ 25</div><div style="font-size:.85rem">Hoolstraat 38, Teteringen</div></div>
+</div></section>
+
+<section class="sec" id="bezoek"><div class="wrap">
+<div class="kick reveal">Bezoek</div><h2 class="reveal">Midden in het dorp.</h2>
+<div class="vis"><div class="card reveal"><h3 style="font-size:1.5rem;margin-bottom:10px">Openingstijden</h3><ul class="uren" id="uren"></ul></div>
+<div class="card reveal"><h3 style="font-size:1.5rem;margin-bottom:10px">Contact</h3>
+<p>Hoolstraat 38<br>4847 AC Teteringen</p><p style="margin-top:12px"><a href="tel:+31682695821">06 82 69 58 21</a><br><a href="mailto:info@hetkniplokaal.nl">info@hetkniplokaal.nl</a><br><a href="https://www.instagram.com/kniplokaal/" target="_blank" rel="noopener">@kniplokaal op Instagram</a></p>
+<p style="margin-top:16px"><a class="btn o" href="https://www.google.com/maps/search/?api=1&query=Hoolstraat+38+4847+AC+Teteringen" target="_blank" rel="noopener">Route plannen</a></p></div></div>
+</div></section>
+<footer class="ft"><div class="wrap">Het Kniplokaal · Hoolstraat 38, 4847 AC Teteringen · 06 82 69 58 21. Voorbeeldsite: inhoud en prijzen overgenomen van hetkniplokaal.nl (december 2026); prijzen onder voorbehoud.</div></footer>
+<script>
+var $=function(i){return document.getElementById(i)};
+var pg=$('pg');addEventListener('scroll',function(){var h=document.documentElement;pg.style.width=(h.scrollTop/Math.max(1,h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('is-visible');io.unobserve(e.target)}})},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(function(el,k){el.style.setProperty('--i',k%4);io.observe(el)});
+function copyTxt(btn,txt,label){var d=function(){btn.textContent='Gekopieerd';setTimeout(function(){btn.textContent=label||'Kopieer'},1800)};if(navigator.clipboard){navigator.clipboard.writeText(txt).then(d,d)}else{var t=document.createElement('textarea');t.value=txt;document.body.appendChild(t);t.select();try{document.execCommand('copy')}catch(e){}document.body.removeChild(t);d()}}
+function nlNow(){var p=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Amsterdam',weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date()),o={};p.forEach(function(x){o[x.type]=x.value});var dm={Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6};return{d:dm[o.weekday],m:(+o.hour%24)*60+(+o.minute)}}
+function hm(s){var a=s.split(':');return(+a[0])*60+(+a[1])}
+/* H: {dag(0-6): ['09:00','18:00']} */
+function openState(H){var n=nlNow(),h=H[n.d];if(h&&n.m>=hm(h[0])&&n.m<hm(h[1]))return{open:true,txt:'Nu open tot '+h[1]};for(var k=0;k<8;k++){var dd=(n.d+k)%7,x=H[dd];if(x&&(k>0||n.m<hm(x[0]))){var nm=['zondag','maandag','dinsdag','woensdag','donderdag','vrijdag','zaterdag'][dd];return{open:false,txt:'Gesloten, open '+(k===0?'vandaag':k===1?'morgen':nm)+' om '+x[0]}}}return{open:false,txt:'Gesloten'}}
+
+var H={1:['09:00','18:00'],2:['09:00','21:00'],3:['09:00','18:00'],4:['09:00','21:00'],5:['09:00','18:00']};
+var s=openState(H);$('stt').innerHTML='<span class="t">'+s.txt+'</span>';if(!s.open)$('stt').textContent=s.txt;$('dot').classList.toggle('on',s.open);
+var DN=['zondag','maandag','dinsdag','woensdag','donderdag','vrijdag','zaterdag'],nd=nlNow().d;
+var ro='',ul='';[1,2,3,4,5,6,0].forEach(function(d){var h=H[d],t=h?h[0]+' – '+h[1]:'gesloten';ro+='<tr'+(d===nd?' class="td"':'')+'><td>'+DN[d].slice(0,2)+'</td><td>'+t+'</td></tr>';ul+='<li'+(d===nd?' class="now"':'')+'><span>'+DN[d]+'</span><span>'+t+'</span></li>'});
+$('rooster').innerHTML=ro;$('uren').innerHTML=ul;
+/* prijzen: [naam, minuten|null, prijs, vanaf] */
+var P=[['Dames knippen',[['Wassen, knippen en stylen',45,54.95],['Wassen, knippen en föhnen kort',50,64.95],['Wassen, knippen en föhnen half lang',60,76.95],['Wassen, knippen en föhnen lang',75,88.95],['Pony knippen',15,16.95]]],
+['Föhnen',[['Wasmassage & föhnen kort',30,39.50],['Wasmassage & föhnen half lang',45,52.50],['Wasmassage & föhnen lang',60,69.50]]],
+['Wenkbrauwen',[['Wenkbrauwen verven',15,19.50],['Wenkbrauwen epileren',15,19.50],['Wenkbrauwen epileren & verven',30,33.50]]],
+['Heren knippen',[['Wassen, knippen, drogen basis',30,43.95],['Wassen, knippen, drogen technisch',45,54.95],['Contouren opscheren',15,24.50],['Tondeuse',15,24.50],['Baard',15,16.50],['Kleuring',20,23.50,1]]],
+['Kinderen',[['0-3 jaar knippen',15,24.95],['4-11 jaar knippen',30,34.95]]],
+['Kleuren',[['Basiskleur',null,51.50,1],['Basiskleur met highlights',null,67.50,1],['Balayage inclusief toner',null,185,1,'dp'],['Foilage inclusief toner',null,245,1,'dp'],['Toner',null,35,1],['Toeslag extra kleurproduct',null,8.95,1]]],
+['High/lowlights',[['Face',15,29.50],['Scalp',30,55.50],['Half',45,76.50],['Totaal',60,99.50],['Totaal extra',90,139.50],['Babylights',120,199.50,0,'dp']]],
+['Olaplex',[['Herstelbehandeling',30,42.95],['Toevoegingsbehandeling',null,22,1]]]];
+function eur(v){return'€ '+v.toFixed(2).replace('.',',')}
+var NOTE=['','','','','Vanaf 12 jaar geldt het volwassenentarief.','Bij balayage en foilage vragen we 50% aanbetaling. Kleurgarantie: 7 dagen, alleen in combinatie met onze verzorgingsproducten.','Bij babylights vragen we 50% aanbetaling.',''];
+$('tabs').innerHTML=P.map(function(c,i){return'<button role="tab" data-k="'+i+'">'+c[0]+'</button>'}).join('');
+function show(k){$('pl').innerHTML=P[k][1].map(function(x){return'<li><span>'+x[0]+'</span><span class="d">'+(x[1]?x[1]+' min':'duur in overleg')+'</span><b>'+(x[3]?'v.a. ':'')+eur(x[2])+'</b></li>'}).join('');$('pn').textContent=NOTE[k]||'Alle prijzen onder voorbehoud.';document.querySelectorAll('#tabs button').forEach(function(b){b.setAttribute('aria-selected',b.dataset.k==k)})}
+document.querySelectorAll('#tabs button').forEach(function(b){b.onclick=function(){show(+b.dataset.k)}});show(0);
+/* planner */
+var flat=[];P.forEach(function(c){c[1].forEach(function(x){flat.push([c[0]].concat(x))})});
+$('pick').innerHTML=flat.map(function(x,i){return'<label><input type="checkbox" value="'+i+'"'+(i===0?' checked':'')+'><span>'+x[1]+'<small>'+x[0]+' · '+(x[4]?'v.a. ':'')+eur(x[3])+(x[2]?' · '+x[2]+' min':'')+'</small></span></label>'}).join('');
+var WA='31682695821';
+function upd(){var sel=[].slice.call(document.querySelectorAll('#pick input:checked')).map(function(c){return flat[+c.value]});
+var t=0,m=0,va=false,ov=false,dp=false;sel.forEach(function(x){t+=x[3];if(x[2])m+=x[2];else ov=true;if(x[4])va=true;if(x[5])dp=true});
+$('tot').textContent=(va?'v.a. ':'')+eur(t);
+$('dur').textContent=sel.length?('Tijd: ongeveer '+(m>=60?Math.floor(m/60)+' uur '+(m%60?m%60+' min':''):m+' min')+(ov?' + kleurtijd in overleg':'')):'Kies een of meer behandelingen.';
+var dag=$('dag').value,dd=$('dd').value,w=[];
+if(dd==='avond'&&dag!=='dinsdag'&&dag!=='donderdag')w.push('Avondafspraken kan alleen op dinsdag en donderdag (tot 21:00).');
+if(dp)w.push('Voor deze kleurbehandeling vragen we 50% aanbetaling.');
+$('wn').textContent=w.join(' ');
+var b='Hoi Het Kniplokaal, ik wil graag een afspraak maken.\n\nBehandeling(en):\n'+(sel.length?sel.map(function(x){return'- '+x[1]+' ('+x[0]+')'}).join('\n'):'- nog kiezen')+'\n\nVoorkeur: '+dag+' '+dd+'\nStylist: '+$('sty').value+'\nIndicatie: '+$('tot').textContent+'\nNaam: '+($('nm').value||'')+($('op').value?'\nOpmerking: '+$('op').value:'');
+$('pv').textContent=b;$('wa').href='https://wa.me/'+WA+'?text='+encodeURIComponent(b);
+$('ml').href='mailto:info@hetkniplokaal.nl?subject='+encodeURIComponent('Afspraak '+dag+' '+dd)+'&body='+encodeURIComponent(b)}
+document.querySelectorAll('#pick input').forEach(function(c){c.addEventListener('change',upd)});['dag','dd','sty','nm','op'].forEach(function(i){$(i).addEventListener('input',upd)});upd();
+/* kadobon */
+var A=[10,25,50,75];$('amts').innerHTML=A.map(function(a){return'<button aria-pressed="'+(a===25)+'" data-a="'+a+'">€ '+a+'</button>'}).join('');
+function kb(a){$('bv').textContent='€ '+a;$('kbw').href='https://wa.me/'+WA+'?text='+encodeURIComponent('Hoi Het Kniplokaal, ik wil graag een kadobon van € '+a+' in luxe verpakking. Wanneer kan ik hem ophalen?');document.querySelectorAll('#amts button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.a==a)})}
+document.querySelectorAll('#amts button').forEach(function(b){b.onclick=function(){kb(+b.dataset.a)}});kb(25);
+/* knipmoment: schaar loopt over de stippellijn, strook schuift opzij */
+(function(){var sc=$('sc'),bl=$('bl'),strip=$('strip');var rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(rm){sc.setAttribute('transform','translate(965,20)');strip.classList.add('cut');return}
+var t0=null,D=2600;function f(ts){if(!t0)t0=ts;var p=Math.min(1,(ts-t0)/D),e=1-Math.pow(1-p,2.2),x=e*965;sc.setAttribute('transform','translate('+x+',20)');
+var o=Math.sin(ts/70)*4;bl.setAttribute('d','M13 '+(9+o*.3)+' L40 20 M13 '+(19-o*.3)+' L40 8');
+if(p>.55)strip.classList.add('cut');if(p<1)requestAnimationFrame(f)}setTimeout(function(){requestAnimationFrame(f)},500)})();
+</script>
+</body></html>
