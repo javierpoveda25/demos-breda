@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>El y Ella · dames- en herenkapsalon aan de Markt in Prinsenbeek</title>
+<meta name="description" content="Voorbeeldsite: El y Ella, kapsalon aan de Markt 17 in Prinsenbeek sinds 2015. Live open of gesloten, de volledige prijslijst en een afspraakaanvraag.">
+<!-- PLAN 20 dec 2026. Thema: hun eigen slogan 'de kapsalon die voor iedereen de zon laat schijnen' = een dag van zonsopgang tot avond. Kleuren: pruim #3A1E3B, zonnegoud #F2B33D, avondoranje #E5683B, hemelblauw #BCD8E6, zandwit #FFF6EA, inkt #20141F.
+Type: Bricolage Grotesque (titels) + Inter Tight (tekst). Moment: de zon komt op achter de titel; haar stand op de boog volgt de echte tijd in Prinsenbeek en de stralen draaien langzaam (gesloten = maan).
+Structuur: kopbalk met live open/dicht, hero met zonneboog (bleed onder), weekbalk als zonnebaan (di tot 20:00), prijslijst met drie tabbladen (dames/heren/kinderen, echte prijzen) in een scheve kaart die over de hero valt, afspraakaanvraag (vast nummer: geen WhatsApp) die een complete mail maakt, spaarpunten + merken, bezoek aan de Markt. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Inter+Tight:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--pr:#3A1E3B;--go:#F2B33D;--or:#E5683B;--hb:#BCD8E6;--zw:#FFF6EA;--ink:#20141F;--acc:#E5683B}
+html{overflow-x:hidden;scroll-behavior:smooth}
+*{box-sizing:border-box;margin:0;padding:0}
+body{overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit}img{max-width:100%}
+:focus-visible{outline:3px solid var(--acc,#06f);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.pg{position:fixed;top:0;left:0;height:3px;width:0;background:var(--acc,#06f);z-index:90}
+.demo-bar{font-size:.82rem;text-align:center;padding:8px 16px}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i,0)*70ms)}
+.reveal.is-visible{opacity:1;transform:none}
+.tbc{display:inline-block;background:rgba(128,128,128,.16);border-radius:6px;padding:1px 8px;font-size:.82em}
+footer.ft{padding:30px 0;font-size:.85rem;opacity:.75}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+
+body{font-family:"Inter Tight",system-ui,sans-serif;background:var(--zw);color:var(--ink);line-height:1.6;font-size:17px}
+h1,h2,h3{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;line-height:1;letter-spacing:-.02em}
+h2{font-size:clamp(2.1rem,5vw,3.8rem);color:var(--pr)}
+.demo-bar{background:var(--ink);color:var(--zw)}
+.btn{display:inline-block;background:var(--or);color:#fff;text-decoration:none;padding:13px 24px;border-radius:14px;font:inherit;font-weight:700;border:2px solid var(--or);cursor:pointer;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(229,104,59,.35)}
+.btn.o{background:transparent;color:var(--pr);border-color:var(--pr)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:16px 24px;max-width:1160px;margin:0 auto}
+.wm{font-family:"Bricolage Grotesque";font-weight:800;font-size:1.7rem;color:var(--pr);text-decoration:none;line-height:1}
+.wm small{display:block;font-family:"Inter Tight";font-weight:500;font-size:.8rem;color:var(--ink);opacity:.7;margin-top:4px;letter-spacing:0}
+.st{display:flex;align-items:center;gap:8px;font-size:.9rem;font-weight:700;background:#fff;border-radius:999px;padding:7px 15px;box-shadow:0 4px 14px rgba(58,30,59,.1)}
+.dot{width:10px;height:10px;border-radius:50%;background:#aaa}.dot.on{background:#2F9E61;box-shadow:0 0 0 4px rgba(47,158,97,.2)}
+/* hero */
+.hero{position:relative;overflow:hidden;background:linear-gradient(180deg,var(--hb) 0%,#F7E6CF 78%,var(--zw) 100%);padding:60px 0 170px;transition:background 1s}
+.hero.night{background:linear-gradient(180deg,#2A1A33 0%,#4A2B48 78%,var(--zw) 100%)}
+.hero.night h1,.hero.night .lead{color:var(--zw)}
+.sky{position:absolute;inset:0;pointer-events:none}
+.sky svg{position:absolute;left:50%;bottom:-2px;width:max(1200px,110vw);transform:translateX(-50%)}
+.arc{fill:none;stroke:rgba(58,30,59,.22);stroke-width:2;stroke-dasharray:3 9}
+#sun .core{fill:var(--go)}#sun .rays{stroke:var(--go);stroke-width:6;stroke-linecap:round;transform-box:fill-box;transform-origin:center;animation:spin 40s linear infinite}
+#sun.moon .core{fill:#F4EBD7}#sun.moon .rays{opacity:0}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hill{fill:var(--zw)}
+.hero .wrap{position:relative;z-index:1;text-align:center}
+.hero h1{font-size:clamp(2.8rem,8.4vw,7rem);color:var(--pr);max-width:13ch;margin:0 auto}
+.hero .lead{font-size:1.18rem;max-width:40ch;margin:22px auto 28px;color:var(--ink)}
+.hero .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.hero.night .btn.o{color:var(--zw);border-color:var(--zw)}
+/* week */
+.week{position:relative;z-index:2;margin-top:-110px}
+.wk{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;background:#fff;border-radius:22px;padding:18px;box-shadow:0 24px 50px rgba(58,30,59,.13)}
+.wd{border-radius:14px;padding:12px 8px;text-align:center;font-size:.9rem;background:#FBF1E2}
+.wd b{display:block;font-family:"Bricolage Grotesque";font-size:1.15rem;color:var(--pr)}
+.wd .bar{height:6px;border-radius:3px;background:linear-gradient(90deg,var(--go),var(--or));margin:8px auto 0}
+.wd.cl{background:#F3EDF3;color:#7b6a7a}.wd.cl .bar{background:none}
+.wd.td{outline:3px solid var(--or)}
+/* prijzen */
+.sec{padding:100px 0}
+.kick{font-weight:700;color:var(--or);margin-bottom:10px}
+.pgrid{display:grid;grid-template-columns:.85fr 1.15fr;gap:46px;align-items:start}
+.tabs{display:flex;gap:8px;margin:22px 0 0;flex-wrap:wrap}
+.tabs button{font:inherit;font-weight:700;border:2px solid var(--pr);background:transparent;color:var(--pr);border-radius:999px;padding:9px 18px;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--pr);color:var(--zw)}
+.card{background:#fff;border-radius:26px;padding:28px 30px;box-shadow:14px 14px 0 var(--go);transform:rotate(1deg)}
+.card h3{font-size:1.2rem;color:var(--or);margin:18px 0 2px}.card h3:first-child{margin-top:0}
+.pl{list-style:none}
+.pl li{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px solid rgba(58,30,59,.12)}
+.pl li small{display:block;opacity:.65;font-size:.84rem}
+.pl li b{white-space:nowrap;color:var(--pr)}
+/* afspraak */
+.afs{background:var(--pr);color:var(--zw);clip-path:polygon(0 0,100% 5%,100% 100%,0 96%);padding:140px 0 130px}
+.afs h2{color:var(--zw)}.afs .kick{color:var(--go)}
+.ag{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:30px}
+.afs label{display:block;font-size:.88rem;margin:14px 0 5px;color:#EBD9E9}
+.afs input,.afs select,.afs textarea{font:inherit;width:100%;padding:11px 13px;border-radius:12px;border:1.5px solid rgba(255,246,234,.3);background:#4A2A4B;color:var(--zw)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{margin:0;display:inline-flex;align-items:center;gap:6px;border:1.5px solid rgba(255,246,234,.35);border-radius:999px;padding:7px 13px;cursor:pointer;color:var(--zw);font-size:.92rem}
+.chips input{width:auto;accent-color:var(--go)}
+.chips label:has(input:checked){background:var(--go);color:var(--ink);border-color:var(--go)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pv{background:var(--zw);color:var(--ink);border-radius:22px;padding:24px;white-space:pre-wrap;font-size:.95rem;min-height:220px}
+.hint{font-size:.88rem;color:var(--go);margin-top:10px;min-height:1.4em}
+/* sparen + bezoek */
+.bento{display:grid;grid-template-columns:1.3fr 1fr;grid-template-rows:auto auto;gap:18px}
+.bx{border-radius:24px;padding:30px}
+.b1{background:var(--go);grid-row:1/3}
+.b1 h3{font-size:clamp(1.8rem,3.6vw,2.6rem);color:var(--pr)}
+.b2{background:var(--hb)}.b3{background:#fff;border:2px solid var(--pr)}
+.brands{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}.brands span{background:#fff;border-radius:10px;padding:6px 12px;font-weight:700}
+.vis{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.vis a.ph{font-family:"Bricolage Grotesque";font-weight:800;font-size:clamp(1.8rem,4vw,2.8rem);color:var(--or);text-decoration:none;display:block}
+footer.ft{border-top:1px solid rgba(58,30,59,.15)}
+@media (max-width:860px){
+ .pgrid,.ag,.bento,.vis{grid-template-columns:1fr}.b1{grid-row:auto}
+ .wk{grid-template-columns:repeat(4,1fr)}
+ .card{transform:none}
+}
+@media (max-width:480px){.wk{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}.top .st{font-size:.75rem;padding:6px 10px;max-width:46vw;line-height:1.25}.wm{font-size:1.4rem}}
+</style></head><body>
+<div class="pg" id="pg"></div>
+<div class="demo-bar">Voorbeeldontwerp voor El y Ella. Prijzen en tijden komen van elyella.nl.</div>
+<header class="top">
+ <a class="wm" href="#">El y Ella<small>dames- &amp; herenkapsalon · Prinsenbeek</small></a>
+ <div class="st"><i class="dot" id="dot"></i><span id="stt">…</span></div>
+</header>
+<section class="hero" id="hero">
+ <div class="sky" aria-hidden="true">
+  <svg viewBox="0 0 1200 420" id="skysvg">
+   <path class="arc" d="M120 400 A480 330 0 0 1 1080 400"/>
+   <g id="sun" transform="translate(120 400)"><g class="rays"><path d="M0 -78V-98M0 78V98M-78 0H-98M78 0H98M-55 -55L-69 -69M55 55L69 69M-55 55L-69 69M55 -55L69 -69"/></g><circle class="core" r="54"/></g>
+   <path class="hill" d="M0 420 L0 360 Q300 300 600 345 T1200 330 L1200 420Z"/>
+  </svg>
+ </div>
+ <div class="wrap">
+  <h1>De kapsalon die voor iedereen de zon laat schijnen.</h1>
+  <p class="lead">Sinds 2015 aan de Markt in Prinsenbeek. Knippen, kleuren, highlights en opsteken, voor dames, heren en kinderen.</p>
+  <div class="cta"><a class="btn" href="#afspraak">Afspraak aanvragen</a><a class="btn o" href="tel:0765324233">076 532 42 33</a></div>
+ </div>
+</section>
+<div class="wrap week">
+ <div class="wk reveal" id="wk"></div>
+</div>
+
+<section class="sec" id="prijzen">
+ <div class="wrap pgrid">
+  <div>
+   <p class="kick reveal">Prijslijst</p>
+   <h2 class="reveal">Weet vooraf wat het kost.</h2>
+   <p class="reveal" style="margin-top:16px;max-width:36ch">De volledige lijst, zonder doorklikken. 'v.a.' betekent vanaf: lengte en hoeveelheid haar bepalen de prijs.</p>
+   <div class="tabs reveal" role="tablist">
+    <button role="tab" aria-selected="true" data-t="d">Dames</button><button role="tab" aria-selected="false" data-t="h">Heren</button><button role="tab" aria-selected="false" data-t="k">Kinderen</button>
+   </div>
+  </div>
+  <div class="card reveal" id="card" role="tabpanel"></div>
+ </div>
+</section>
+
+<section class="afs" id="afspraak">
+ <div class="wrap">
+  <p class="kick reveal">Afspraak aanvragen</p>
+  <h2 class="reveal">Vertel wat u wilt, wij plannen het in.</h2>
+  <div class="ag">
+   <form id="f" onsubmit="return false">
+    <label>Voor wie</label>
+    <div class="chips" id="wie"><label><input type="radio" name="w" value="Dames" checked>Dames</label><label><input type="radio" name="w" value="Heren">Heren</label><label><input type="radio" name="w" value="Kind">Kind</label></div>
+    <label for="beh">Behandeling</label><select id="beh"></select>
+    <div class="two">
+     <div><label for="dag">Dag</label><select id="dag"><option>Dinsdag</option><option>Woensdag</option><option>Donderdag</option><option>Vrijdag</option><option>Zaterdag</option></select></div>
+     <div><label for="dd">Dagdeel</label><select id="dd"></select></div>
+    </div>
+    <div class="two">
+     <div><label for="nm">Naam</label><input id="nm" autocomplete="name"></div>
+     <div><label for="tf">Telefoon</label><input id="tf" type="tel" autocomplete="tel"></div>
+    </div>
+    <label for="op">Opmerking (bijv. huidige kleur, lengte)</label><textarea id="op" rows="2"></textarea>
+    <p class="hint" id="hint"></p>
+   </form>
+   <div>
+    <div class="pv" id="pv" aria-live="polite"></div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px"><a class="btn" id="ml" href="#">Verstuur per e-mail</a><a class="btn o" href="tel:0765324233" style="color:var(--zw);border-color:var(--zw)">Of bel de salon</a></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="sec">
+ <div class="wrap bento">
+  <div class="bx b1 reveal"><p class="kick" style="color:var(--pr)">Klantenkaart</p><h3>Sparen bij elke behandeling.</h3><p style="margin-top:14px;max-width:34ch">Met elke behandeling spaart u punten, die u inwisselt voor korting of een cadeau.</p><p style="margin-top:12px"><span class="tbc">Puntenwaarde en voorwaarden: nog in te vullen</span></p></div>
+  <div class="bx b2 reveal"><b>Waar wij mee werken</b><div class="brands"><span>Yunsey</span><span>L'Oréal</span><span>Schwarzkopf</span></div></div>
+  <div class="bx b3 reveal"><b>Het team</b><p style="margin-top:6px">Kappers die de trends bijhouden. <span class="tbc">Namen en foto's: nog in te vullen</span></p></div>
+ </div>
+</section>
+
+<section class="sec" style="padding-top:0">
+ <div class="wrap vis">
+  <div>
+   <p class="kick reveal">Bezoek</p>
+   <h2 class="reveal">Midden op de Markt.</h2>
+   <p class="reveal" style="margin-top:14px">Markt 17, 4841 AA Prinsenbeek</p>
+   <p class="reveal" style="margin-top:18px"><a class="btn o" href="https://www.google.com/maps/dir/?api=1&destination=Markt+17+4841+AA+Prinsenbeek">Route plannen</a></p>
+  </div>
+  <div class="reveal">
+   <a class="ph" href="tel:0765324233">076 532 42 33</a>
+   <a href="mailto:info@elyella.nl" style="font-weight:700">info@elyella.nl</a>
+   <p style="margin-top:12px"><a href="https://www.facebook.com/elyellakapsalon">Facebook</a></p>
+  </div>
+ </div>
+</section>
+<footer class="ft"><div class="wrap">© 2026 El y Ella Kapsalon · Markt 17, Prinsenbeek · Voorbeeldontwerp</div></footer>
+<script>
+var $=function(i){return document.getElementById(i)};
+var pg=$('pg');addEventListener('scroll',function(){var h=document.documentElement;pg.style.width=(h.scrollTop/Math.max(1,h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('is-visible');io.unobserve(e.target)}})},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(function(el,k){el.style.setProperty('--i',k%4);io.observe(el)});
+function copyTxt(btn,txt,label){var d=function(){btn.textContent='Gekopieerd';setTimeout(function(){btn.textContent=label||'Kopieer'},1800)};if(navigator.clipboard){navigator.clipboard.writeText(txt).then(d,d)}else{var t=document.createElement('textarea');t.value=txt;document.body.appendChild(t);t.select();try{document.execCommand('copy')}catch(e){}document.body.removeChild(t);d()}}
+function nlNow(){var p=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Amsterdam',weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date()),o={};p.forEach(function(x){o[x.type]=x.value});var dm={Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6};return{d:dm[o.weekday],m:(+o.hour%24)*60+(+o.minute)}}
+function hm(s){var a=s.split(':');return(+a[0])*60+(+a[1])}
+/* H: {dag(0-6): ['09:00','18:00']} */
+function openState(H){var n=nlNow(),h=H[n.d];if(h&&n.m>=hm(h[0])&&n.m<hm(h[1]))return{open:true,txt:'Nu open tot '+h[1]};for(var k=0;k<8;k++){var dd=(n.d+k)%7,x=H[dd];if(x&&(k>0||n.m<hm(x[0]))){var nm=['zondag','maandag','dinsdag','woensdag','donderdag','vrijdag','zaterdag'][dd];return{open:false,txt:'Gesloten, open '+(k===0?'vandaag':k===1?'morgen':nm)+' om '+x[0]}}}return{open:false,txt:'Gesloten'}}
+
+var H={2:['09:00','20:00'],3:['09:00','17:00'],4:['09:00','17:00'],5:['09:00','17:00'],6:['08:30','14:00']};
+var st=openState(H);$('dot').className='dot'+(st.open?' on':'');$('stt').innerHTML='<span class="t2">'+st.txt+'</span>';
+var N=nlNow(),DN=['zo','ma','di','wo','do','vr','za'],ord=[1,2,3,4,5,6,0];
+$('wk').innerHTML=ord.map(function(d){var h=H[d];return '<div class="wd'+(h?'':' cl')+(d===N.d?' td':'')+'"><b>'+DN[d]+'</b>'+(h?h[0]+' – '+h[1]+'<div class="bar" style="width:'+Math.round((hm(h[1])-hm(h[0]))/660*100)+'%"></div>':'gesloten')+'</div>'}).join('');
+/* zon */
+(function(){var sun=$('sun'),hero=$('hero'),h=H[N.d],f;
+ if(h&&N.m>=hm(h[0])&&N.m<hm(h[1])){f=(N.m-hm(h[0]))/(hm(h[1])-hm(h[0]))}else{sun.classList.add('moon');hero.classList.add('night');f=.78}
+ function pos(t){var a=Math.PI*(1-t),x=600+480*Math.cos(a),y=400-330*Math.sin(a);sun.setAttribute('transform','translate('+x.toFixed(1)+' '+y.toFixed(1)+')')}
+ if(matchMedia('(prefers-reduced-motion:reduce)').matches){pos(f);return}
+ var t0=null;function s(ts){if(!t0)t0=ts;var k=Math.min(1,(ts-t0)/2600);k=1-Math.pow(1-k,3);pos(f*k);if(k<1)requestAnimationFrame(s)}pos(0);setTimeout(function(){requestAnimationFrame(s)},300)})();
+/* prijzen (elyella.nl) */
+var P={d:[['Knippen',[['Knippen Basic','wassen, knippen, drogen zonder styling','€ 43,95'],['Toeslag lang haar','','€ 3,95'],['Knippen & Stylen','wassen, knippen, föhnen of styling met borstel','€ 47,95'],['Luxe Verzorgingspakket','wassen, knippen, intensief haarmasker, stevig model föhnen','€ 68,95']]],
+ ['Styling',[['Pony knippen','','€ 12,95'],['Watergolf','','€ 30,95'],['Föhnen kort','','€ 30,00'],['Föhnen lang (krullen)','','€ 42,50'],['Opsteken (droog haar)','','€ 48,50'],['Opsteken, wassen en drogen','','€ 60,00'],['Bruidskapsel','','v.a. € 85,00']]],
+ ['Behandelingen',[['Keratine behandeling','','v.a. € 90,00'],['Botox behandeling','','€ 60,00']]],
+ ['Kleuren',[['Uitgroei','','v.a. € 42,50'],['Contour verf (20cc)','','€ 32,50'],['Toner','','€ 25,00'],['Olaplex / Kerabond','','€ 14,95']]],
+ ['Highlights',[['Highlights','','v.a. € 45,00'],['Highlights volledig','','v.a. € 90,00']]],
+ ['Permanent',[['Permanent (deel)','','€ 85,50'],['Permanent (volledig)','','€ 95,50']]]],
+ h:[['Heren',[['Wassen, knippen en drogen','','€ 31,95']]]],
+ k:[['Kinderen',[['Knippen','1 t/m 4 jaar','€ 20,50'],['Knippen','5 t/m 16 jaar','€ 27,50'],['Wassen','','€ 6,95'],['Haarmasker','','€ 8,50'],['Pony knippen','','€ 12,95']]]]};
+function show(t){$('card').innerHTML=P[t].map(function(g){return '<h3>'+g[0]+'</h3><ul class="pl">'+g[1].map(function(r){return '<li><span>'+r[0]+(r[1]?'<small>'+r[1]+'</small>':'')+'</span><b>'+r[2]+'</b></li>'}).join('')+'</ul>'}).join('')}
+document.querySelectorAll('.tabs button').forEach(function(b){b.onclick=function(){document.querySelectorAll('.tabs button').forEach(function(x){x.setAttribute('aria-selected',x===b)});show(b.dataset.t)}});show('d');
+/* afspraak */
+var M={Dames:'d',Heren:'h',Kind:'k'};
+function fillBeh(){var w=document.querySelector('[name=w]:checked').value,o=[];P[M[w]].forEach(function(g){g[1].forEach(function(r){if(!/^Toeslag/.test(r[0]))o.push(r[0]+(r[1]?' ('+r[1]+')':'')+' · '+r[2])})});$('beh').innerHTML=o.map(function(x){return '<option>'+x+'</option>'}).join('')}
+function fillDd(){var d=$('dag').value,o=['Ochtend','Middag'];if(d==='Dinsdag')o.push('Avond (tot 20:00)');if(d==='Zaterdag')o=['Ochtend (vanaf 08:30)','Vroege middag (tot 14:00)'];$('dd').innerHTML=o.map(function(x){return '<option>'+x+'</option>'}).join('');
+ $('hint').textContent=d==='Dinsdag'?'Op dinsdag zijn we open tot 20:00, handig na het werk.':d==='Zaterdag'?'Zaterdag zijn we open van 08:30 tot 14:00.':'Liever \'s avonds? Dat kan op dinsdag.'}
+function upd(){var t='Hallo El y Ella,\n\nIk wil graag een afspraak maken.\nVoor: '+document.querySelector('[name=w]:checked').value+'\nBehandeling: '+$('beh').value+'\nVoorkeur: '+$('dag').value+', '+$('dd').value+'\nNaam: '+($('nm').value||'...')+'\nTelefoon: '+($('tf').value||'...')+($('op').value?'\nOpmerking: '+$('op').value:'')+'\n\nGraag hoor ik welke tijd past.';
+ $('pv').textContent=t;$('ml').href='mailto:info@elyella.nl?subject='+encodeURIComponent('Afspraak aanvragen')+'&body='+encodeURIComponent(t)}
+document.querySelectorAll('[name=w]').forEach(function(r){r.onchange=function(){fillBeh();upd()}});
+$('dag').onchange=function(){fillDd();upd()};['beh','dd','nm','tf','op'].forEach(function(i){$(i).addEventListener('input',upd)});
+fillBeh();fillDd();upd();
+</script>
+</body></html>

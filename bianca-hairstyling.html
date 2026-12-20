@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Bianca Hairstyling · kapster aan huis in Ulvenhout, Breda, Bavel en Galder</title>
+<meta name="description" content="Voorbeeldsite: Bianca Hairstyling, kapster aan huis uit Ulvenhout. Ruim 35 jaar ervaring, echte prijzen en een afspraakaanvraag voor het hele gezin.">
+<!-- PLAN 20 dec 2026. Thema: 'aan huis' = de route langs de voordeuren rond het Mastbos. Kleuren: dennengroen #23433A, mos #8EA266, zandpad #EADCC2, kastanje #8B4A2C, zeepwit #FBF8F1, nachtinkt #18211D.
+Type: Young Serif (titels) + Onest (tekst). Moment: in de hero tekent een stippelroute zich tussen vier huisjes (Ulvenhout, Bavel, Galder, Breda) en een schaartje rijdt mee.
+Structuur: kopbalk met bel/app, hero groen met route (bleed naar rechts), 'hoe het werkt' als drie overlappende kaartjes, prijzen als zandkleurig prijsbord met echte bedragen (v.a. gemarkeerd), gezinsplanner (per persoon behandeling kiezen -> indicatie totaal -> WhatsApp/mail met adres en dagdeel), werkgebied, over Bianca, contact. Geen openingstijden (staan niet op haar site), geen foto's of reviews verzonnen. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Onest:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--dg:#23433A;--mo:#8EA266;--za:#EADCC2;--ka:#8B4A2C;--zw:#FBF8F1;--ni:#18211D;--acc:#8B4A2C}
+html{overflow-x:hidden;scroll-behavior:smooth}
+*{box-sizing:border-box;margin:0;padding:0}
+body{overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit}img{max-width:100%}
+:focus-visible{outline:3px solid var(--acc,#06f);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.pg{position:fixed;top:0;left:0;height:3px;width:0;background:var(--acc,#06f);z-index:90}
+.demo-bar{font-size:.82rem;text-align:center;padding:8px 16px}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i,0)*70ms)}
+.reveal.is-visible{opacity:1;transform:none}
+.tbc{display:inline-block;background:rgba(128,128,128,.16);border-radius:6px;padding:1px 8px;font-size:.82em}
+footer.ft{padding:30px 0;font-size:.85rem;opacity:.75}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+
+body{font-family:Onest,system-ui,sans-serif;background:var(--zw);color:var(--ni);line-height:1.6;font-size:17px}
+h1,h2,h3{font-family:"Young Serif",Georgia,serif;font-weight:400;line-height:1.06}
+h2{font-size:clamp(2rem,4.4vw,3.3rem);color:var(--dg)}
+.demo-bar{background:var(--ni);color:var(--za)}
+.btn{display:inline-block;background:var(--ka);color:#fff;text-decoration:none;padding:13px 22px;border-radius:999px;font-weight:700;border:2px solid var(--ka);cursor:pointer;font:inherit;font-weight:700;transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-2px);background:#733b22}
+.btn.o{background:transparent;border-color:currentColor;color:inherit}
+.top{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:16px 24px;max-width:1160px;margin:0 auto}
+.wm{font-family:"Young Serif";font-size:1.45rem;color:var(--dg);text-decoration:none;line-height:1}
+.wm small{display:block;font-family:Onest;font-size:.8rem;color:var(--ni);opacity:.7;margin-top:5px}
+nav.mn{display:flex;gap:20px;font-size:.95rem}nav.mn a{text-decoration:none;font-weight:500}nav.mn a:hover{color:var(--ka)}
+.tl{font-weight:700;text-decoration:none;color:var(--ka);white-space:nowrap}
+/* hero */
+.hero{background:var(--dg);color:var(--zw);position:relative;overflow:hidden;padding:72px 0 0}
+.hero .wrap{display:grid;grid-template-columns:1fr 1.05fr;gap:30px;align-items:end}
+.hero h1{font-size:clamp(2.7rem,6.6vw,5.4rem)}
+.hero p.lead{font-size:1.15rem;max-width:36ch;margin:20px 0 26px;color:var(--za)}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:70px}
+.hero .btn.o{color:var(--zw)}
+.map{position:relative;margin-right:calc(-1*max(24px,(100vw - 1120px)/2 + 24px));align-self:stretch;min-height:380px}
+.map svg{width:100%;height:100%;display:block}
+.rt{fill:none;stroke:var(--za);stroke-width:3;stroke-linecap:round;stroke-dasharray:4 10}
+.rtc{fill:none;stroke:var(--dg);stroke-width:6}
+.hs rect,.hs path{fill:var(--zw)}.hs .rf{fill:var(--ka)}.hs text{fill:var(--za);font:600 15px Onest,sans-serif}
+.tree{fill:var(--mo);opacity:.55}
+#car circle{fill:var(--ka)}#car path{stroke:#fff;stroke-width:2;fill:none}
+.badge{position:absolute;right:6%;bottom:22px;background:var(--za);color:var(--ni);border-radius:16px;padding:14px 18px;box-shadow:0 14px 30px rgba(0,0,0,.25);max-width:240px;transform:rotate(-2deg)}
+.badge b{font-family:"Young Serif";font-size:2.2rem;color:var(--ka);display:block;line-height:1}
+/* stappen */
+.sec{padding:96px 0}
+.kick{font-weight:700;color:var(--ka);margin-bottom:10px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:40px}
+.stp{background:#fff;border:1.5px solid rgba(35,67,58,.18);border-radius:22px;padding:28px;box-shadow:0 16px 34px rgba(24,33,29,.07)}
+.stp:nth-child(2){transform:translate(-14px,34px);background:var(--za);z-index:1}
+.stp:nth-child(3){transform:translate(-28px,0)}
+.stp h3{font-size:1.45rem;color:var(--dg);margin-bottom:8px}
+/* prijzen */
+.prz{background:var(--za);position:relative}
+.prz:before{content:"";position:absolute;left:0;right:0;top:-60px;height:60px;background:var(--za);clip-path:polygon(0 100%,100% 0,100% 100%)}
+.pgrid{display:grid;grid-template-columns:.8fr 1.2fr;gap:44px;align-items:start}
+.board{background:var(--zw);border-radius:24px;padding:26px 30px;box-shadow:12px 12px 0 var(--dg)}
+.board h3{font-size:1.3rem;color:var(--ka);margin:18px 0 4px}.board h3:first-child{margin-top:0}
+.board ul{list-style:none}
+.board li{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px dashed rgba(24,33,29,.22)}
+.board li b{white-space:nowrap;color:var(--dg)}
+.va{font-size:.78rem;font-weight:700;color:var(--ka);margin-right:4px}
+/* planner */
+.pln{background:var(--ni);color:var(--zw)}
+.pln h2{color:var(--zw)}.pln .kick{color:var(--mo)}
+.pl2{display:grid;grid-template-columns:1.15fr .85fr;gap:34px;margin-top:34px;align-items:start}
+.ppl{display:flex;flex-direction:column;gap:12px}
+.pr{display:grid;grid-template-columns:1fr 1.6fr auto;gap:10px;align-items:center;background:rgba(251,248,241,.06);border:1px solid rgba(251,248,241,.16);border-radius:16px;padding:12px}
+.pln input,.pln select,.pln textarea{font:inherit;font-size:.98rem;width:100%;padding:11px 12px;border-radius:10px;border:1.5px solid rgba(251,248,241,.28);background:#22302A;color:var(--zw)}
+.pln label{font-size:.88rem;color:var(--za);display:block;margin:12px 0 5px}
+.x{background:none;border:1.5px solid rgba(251,248,241,.3);color:var(--zw);border-radius:50%;width:38px;height:38px;cursor:pointer;font-size:1.1rem}
+.add{background:none;border:1.5px dashed var(--mo);color:var(--mo);border-radius:14px;padding:12px;font:inherit;font-weight:700;cursor:pointer}
+.sum{background:var(--zw);color:var(--ni);border-radius:22px;padding:26px;position:sticky;top:20px}
+.sum .tot{font-family:"Young Serif";font-size:3rem;color:var(--ka);line-height:1}
+.sum ul{list-style:none;margin:14px 0;font-size:.95rem}.sum li{display:flex;justify-content:space-between;gap:10px;padding:4px 0;border-bottom:1px solid #eee}
+.sum .note{font-size:.85rem;opacity:.75;margin:10px 0 16px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.acts{display:flex;gap:10px;flex-wrap:wrap}
+/* gebied + over */
+.area{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+.places{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.places span{border:2px solid var(--dg);border-radius:999px;padding:8px 18px;font-weight:700;color:var(--dg)}
+.places span:first-child{background:var(--dg);color:var(--zw)}
+.about{background:#fff;border-radius:26px;padding:34px;border-left:10px solid var(--mo);box-shadow:0 20px 40px rgba(24,33,29,.08)}
+.ct{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:30px}
+.ct a,.ct div{display:block;background:#fff;border-radius:18px;padding:22px;text-decoration:none;border:1.5px solid rgba(35,67,58,.15)}
+.ct b{display:block;font-family:"Young Serif";font-size:1.25rem;color:var(--dg);margin-top:4px;word-break:break-word}
+footer.ft{background:var(--dg);color:var(--za);opacity:1}
+@media (max-width:860px){
+ nav.mn{display:none}
+ .hero .wrap,.pgrid,.pl2,.area{grid-template-columns:1fr}
+ .map{margin-right:-24px;min-height:300px}
+ .hero .cta{margin-bottom:10px}
+ .steps{grid-template-columns:1fr;gap:14px}.stp:nth-child(n){transform:none}
+ .ct{grid-template-columns:1fr}
+ .pr{grid-template-columns:1fr auto}.pr select{grid-column:1/2}.pr .x{grid-row:1/3;grid-column:2}
+ .sum{position:static}
+ .map{min-height:0}.badge{position:relative;right:auto;bottom:auto;display:inline-block;margin:0 0 28px 0}
+}
+@media (max-width:420px){.two{grid-template-columns:1fr}.top .tl{display:none}}
+</style></head><body>
+<div class="pg" id="pg"></div>
+<div class="demo-bar">Voorbeeldontwerp voor Bianca Hairstyling. Prijzen en gegevens komen van biancahairstyling.nl.</div>
+<header class="top">
+ <a class="wm" href="#">Bianca Hairstyling<small>kapster aan huis · Ulvenhout</small></a>
+ <nav class="mn"><a href="#prijzen">Prijzen</a><a href="#afspraak">Afspraak</a><a href="#gebied">Werkgebied</a><a href="#contact">Contact</a></nav>
+ <a class="tl" href="tel:0641279374">06 41 27 93 74</a>
+</header>
+<section class="hero">
+ <div class="wrap">
+  <div>
+   <h1>De kapper komt gewoon bij u thuis.</h1>
+   <p class="lead">Bianca van der Loop knipt, kleurt en föhnt aan huis in Ulvenhout, Breda, Bavel en Galder. Ruim 35 jaar ervaring, voor het hele gezin.</p>
+   <div class="cta"><a class="btn" href="#afspraak">Afspraak aanvragen</a><a class="btn o" href="https://wa.me/31641279374">App Bianca</a></div>
+  </div>
+  <div class="map" aria-hidden="true">
+   <svg viewBox="0 0 600 400" preserveAspectRatio="xMidYMax meet">
+    <g class="tree"><circle cx="70" cy="90" r="26"/><circle cx="110" cy="70" r="20"/><circle cx="470" cy="300" r="24"/><circle cx="520" cy="320" r="18"/><circle cx="300" cy="60" r="22"/><circle cx="560" cy="120" r="20"/><circle cx="210" cy="340" r="20"/></g>
+    <path id="route" class="rt" d="M120 300 C 200 250, 210 170, 300 180 S 430 250, 470 170 S 520 70, 420 60 S 200 20, 160 120"/>
+    <g class="hs" transform="translate(100 272)"><path class="rf" d="M-6 6 L20 -18 L46 6Z"/><rect x="0" y="6" width="40" height="28" rx="2"/><text x="-10" y="58">Ulvenhout</text></g>
+    <g class="hs" transform="translate(282 150)"><path class="rf" d="M-6 6 L20 -18 L46 6Z"/><rect x="0" y="6" width="40" height="28" rx="2"/><text x="-2" y="58">Bavel</text></g>
+    <g class="hs" transform="translate(452 140)"><path class="rf" d="M-6 6 L20 -18 L46 6Z"/><rect x="0" y="6" width="40" height="28" rx="2"/><text x="0" y="58">Galder</text></g>
+    <g class="hs" transform="translate(140 92)"><path class="rf" d="M-6 6 L20 -18 L46 6Z"/><rect x="0" y="6" width="40" height="28" rx="2"/><text x="0" y="58">Breda</text></g>
+    <g id="car"><circle r="15"/><path d="M-6 -5 L6 5 M-6 5 L6 -5"/><circle cx="-7" cy="-7" r="3" fill="none" stroke="#fff" stroke-width="2"/><circle cx="-7" cy="7" r="3" fill="none" stroke="#fff" stroke-width="2"/></g>
+   </svg>
+   <div class="badge"><b>35+ jaar</b>ervaring als gediplomeerd kapster</div>
+  </div>
+ </div>
+</section>
+
+<section class="sec">
+ <div class="wrap">
+  <p class="kick reveal">Zo werkt het</p>
+  <h2 class="reveal">Geen wachtkamer, geen reistijd.</h2>
+  <div class="steps">
+   <div class="stp reveal"><h3>U vraagt aan</h3><p>Kies per gezinslid wat er moet gebeuren en een dagdeel dat u uitkomt. Bianca ziet meteen wat ze moet meenemen.</p></div>
+   <div class="stp reveal"><h3>Bianca bevestigt</h3><p>Ze belt of appt terug met een tijd die in haar route past.</p></div>
+   <div class="stp reveal"><h3>Knippen aan de keukentafel</h3><p>In uw eigen huis, met de hele familie na elkaar. Ook fijn als de deur uit lastig is.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="sec prz" id="prijzen">
+ <div class="wrap pgrid">
+  <div>
+   <p class="kick reveal">Prijzen</p>
+   <h2 class="reveal">Eerlijke prijzen, aan huis.</h2>
+   <p class="reveal" style="margin-top:16px;max-width:34ch">Bedragen zoals op de huidige site. Bij <span class="va">v.a.</span> hangt de prijs af van lengte en hoeveelheid haar.</p>
+   <p class="reveal" style="margin-top:12px"><span class="tbc">Voorrijkosten: nog in te vullen</span></p>
+  </div>
+  <div class="board reveal">
+   <h3>Knippen</h3>
+   <ul><li>Kinderen t/m 11 jaar<b>€ 21</b></li><li>Heren / dames<b>€ 24</b></li><li>Knippen en drogen<b><span class="va">v.a.</span>€ 31</b></li><li>Knippen en föhnen<b><span class="va">v.a.</span>€ 36</b></li></ul>
+   <h3>Föhnen</h3>
+   <ul><li>Kort haar<b>€ 25</b></li><li>Lang haar<b>€ 31</b></li></ul>
+   <h3>Kleuren</h3>
+   <ul><li>Kort haar<b><span class="va">v.a.</span>€ 36</b></li><li>Lang haar<b><span class="va">v.a.</span>€ 45</b></li><li>Toner / nakleuring<b><span class="va">v.a.</span>€ 25</b></li><li>Highlights / lowlights bij kleuring<b><span class="va">v.a.</span>€ 20</b></li></ul>
+   <h3>Combinaties</h3>
+   <ul><li>Kleuren, knippen en drogen<b><span class="va">v.a.</span>€ 62</b></li><li>Kleuren, knippen en föhnen<b><span class="va">v.a.</span>€ 66</b></li></ul>
+  </div>
+ </div>
+</section>
+
+<section class="sec pln" id="afspraak">
+ <div class="wrap">
+  <p class="kick reveal">Afspraak aanvragen</p>
+  <h2 class="reveal">Het hele gezin in één bezoek.</h2>
+  <div class="pl2">
+   <div>
+    <div class="ppl" id="ppl"></div>
+    <button class="add" id="add" type="button" style="margin-top:12px">+ Nog iemand</button>
+    <div class="two">
+     <div><label for="pl">Woonplaats</label><select id="pl"><option>Ulvenhout</option><option>Breda</option><option>Bavel</option><option>Galder</option></select></div>
+     <div><label for="ad">Straat en huisnummer</label><input id="ad" autocomplete="street-address"></div>
+    </div>
+    <div class="two">
+     <div><label for="dg">Voorkeursdag</label><select id="dg"><option>Maakt niet uit</option><option>Maandag</option><option>Dinsdag</option><option>Woensdag</option><option>Donderdag</option><option>Vrijdag</option><option>Zaterdag</option></select></div>
+     <div><label for="dd">Dagdeel</label><select id="dd"><option>Maakt niet uit</option><option>Ochtend</option><option>Middag</option></select></div>
+    </div>
+    <div class="two">
+     <div><label for="nm">Uw naam</label><input id="nm" autocomplete="name"></div>
+     <div><label for="tf">Telefoon</label><input id="tf" type="tel" autocomplete="tel"></div>
+    </div>
+    <label for="op">Opmerking (bijv. eerdere kleur, krullen, rolstoel)</label><textarea id="op" rows="2"></textarea>
+   </div>
+   <aside class="sum" aria-live="polite">
+    <div style="font-weight:700">Indicatie totaal</div>
+    <div class="tot" id="tot">€ 0</div>
+    <ul id="lst"></ul>
+    <p class="note">Indicatie op basis van de prijslijst. Bij v.a.-prijzen kan het iets meer worden; Bianca bevestigt de tijd en het bedrag.</p>
+    <div class="acts"><a class="btn" id="wa" href="#">Verstuur via WhatsApp</a><a class="btn o" id="ml" href="#" style="color:var(--dg)">Per e-mail</a></div>
+   </aside>
+  </div>
+ </div>
+</section>
+
+<section class="sec" id="gebied">
+ <div class="wrap area">
+  <div>
+   <p class="kick reveal">Werkgebied</p>
+   <h2 class="reveal">Rond het Mastbos, en in Breda.</h2>
+   <div class="places reveal"><span>Ulvenhout</span><span>Breda</span><span>Bavel</span><span>Galder</span></div>
+   <p class="reveal" style="margin-top:18px">Woont u net daarbuiten? Vraag het gerust even.</p>
+  </div>
+  <div class="about reveal">
+   <h3 style="font-size:1.8rem;color:var(--dg);margin-bottom:10px">Over Bianca</h3>
+   <p>Bianca van der Loop woont zelf in Ulvenhout en heeft ruim 35 jaar ervaring als kapster, met de vereiste diploma's op zak. Ze knipt aan huis voor kinderen, dames en heren, en kleurt en föhnt ook.</p>
+   <p style="margin-top:12px"><span class="tbc">Foto van Bianca: nog in te vullen</span></p>
+  </div>
+ </div>
+</section>
+
+<section class="sec" id="contact" style="padding-top:0">
+ <div class="wrap">
+  <h2 class="reveal">Even bellen of appen?</h2>
+  <div class="ct">
+   <a class="reveal" href="tel:0641279374">Bellen of WhatsApp<b>06 41 27 93 74</b></a>
+   <a class="reveal" href="mailto:info@biancahairstyling.nl">E-mail<b>info@biancahairstyling.nl</b></a>
+   <div class="reveal">Vanuit<b>Gareelstraat 13, 4851 TG Ulvenhout</b></div>
+  </div>
+ </div>
+</section>
+<footer class="ft"><div class="wrap">© 2026 Bianca Hairstyling · Ulvenhout · Voorbeeldontwerp</div></footer>
+<script>
+var $=function(i){return document.getElementById(i)};
+var pg=$('pg');addEventListener('scroll',function(){var h=document.documentElement;pg.style.width=(h.scrollTop/Math.max(1,h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('is-visible');io.unobserve(e.target)}})},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(function(el,k){el.style.setProperty('--i',k%4);io.observe(el)});
+function copyTxt(btn,txt,label){var d=function(){btn.textContent='Gekopieerd';setTimeout(function(){btn.textContent=label||'Kopieer'},1800)};if(navigator.clipboard){navigator.clipboard.writeText(txt).then(d,d)}else{var t=document.createElement('textarea');t.value=txt;document.body.appendChild(t);t.select();try{document.execCommand('copy')}catch(e){}document.body.removeChild(t);d()}}
+function nlNow(){var p=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Amsterdam',weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date()),o={};p.forEach(function(x){o[x.type]=x.value});var dm={Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6};return{d:dm[o.weekday],m:(+o.hour%24)*60+(+o.minute)}}
+function hm(s){var a=s.split(':');return(+a[0])*60+(+a[1])}
+/* H: {dag(0-6): ['09:00','18:00']} */
+function openState(H){var n=nlNow(),h=H[n.d];if(h&&n.m>=hm(h[0])&&n.m<hm(h[1]))return{open:true,txt:'Nu open tot '+h[1]};for(var k=0;k<8;k++){var dd=(n.d+k)%7,x=H[dd];if(x&&(k>0||n.m<hm(x[0]))){var nm=['zondag','maandag','dinsdag','woensdag','donderdag','vrijdag','zaterdag'][dd];return{open:false,txt:'Gesloten, open '+(k===0?'vandaag':k===1?'morgen':nm)+' om '+x[0]}}}return{open:false,txt:'Gesloten'}}
+
+var T=[['Kind knippen (t/m 11 jaar)',21,0],['Knippen heren/dames',24,0],['Knippen en drogen',31,1],['Knippen en föhnen',36,1],['Föhnen kort haar',25,0],['Föhnen lang haar',31,0],['Kleuren kort haar',36,1],['Kleuren lang haar',45,1],['Toner / nakleuring',25,1],['Kleuren, knippen en drogen',62,1],['Kleuren, knippen en föhnen',66,1]];
+var ppl=$('ppl'),n=0;
+function row(){n++;var d=document.createElement('div');d.className='pr';var id='p'+n;
+ d.innerHTML='<input aria-label="Naam of wie" placeholder="Wie? (bijv. Sem, 7 jaar)"><select aria-label="Behandeling">'+T.map(function(t,i){return '<option value="'+i+'">'+t[0]+' · '+(t[2]?'v.a. ':'')+'€'+t[1]+'</option>'}).join('')+'</select><button class="x" type="button" aria-label="Verwijder">×</button>';
+ d.querySelector('.x').onclick=function(){if(ppl.children.length>1){d.remove();upd()}};
+ d.querySelectorAll('input,select').forEach(function(e){e.addEventListener('input',upd)});
+ ppl.appendChild(d);upd()}
+$('add').onclick=row;
+function msg(){var L=[],s=0,va=false;[].forEach.call(ppl.children,function(r,k){var t=T[r.querySelector('select').value],w=r.querySelector('input').value.trim()||('Persoon '+(k+1));s+=t[1];if(t[2])va=true;L.push([w,t[0],t[1],t[2]])});return{L:L,s:s,va:va}}
+function upd(){var m=msg();$('tot').textContent=(m.va?'v.a. ':'')+'€ '+m.s;$('lst').innerHTML=m.L.map(function(x){return '<li><span>'+x[0].replace(/</g,'')+': '+x[1]+'</span><b>'+(x[3]?'v.a. ':'')+'€'+x[2]+'</b></li>'}).join('');
+ var t='Hallo Bianca, ik wil graag een afspraak aan huis.\n'+m.L.map(function(x){return '- '+x[0]+': '+x[1]}).join('\n')+'\nIndicatie: '+(m.va?'v.a. ':'')+'€'+m.s+'\nAdres: '+($('ad').value||'...')+', '+$('pl').value+'\nVoorkeur: '+$('dg').value+', '+$('dd').value+'\nNaam: '+($('nm').value||'...')+' · tel: '+($('tf').value||'...')+($('op').value?'\nOpmerking: '+$('op').value:'');
+ $('wa').href='https://wa.me/31641279374?text='+encodeURIComponent(t);
+ $('ml').href='mailto:info@biancahairstyling.nl?subject='+encodeURIComponent('Afspraak aan huis')+'&body='+encodeURIComponent(t)}
+['pl','ad','dg','dd','nm','tf','op'].forEach(function(i){$(i).addEventListener('input',upd)});
+row();row();ppl.children[0].querySelector("select").value=1;upd();
+/* route moment */
+(function(){var p=$('route'),c=$('car'),L=p.getTotalLength();p.style.strokeDasharray='4 10';
+ var mask=p.cloneNode();mask.removeAttribute('id');mask.setAttribute('class','rtc');mask.style.strokeDasharray=L;mask.style.strokeDashoffset=0;p.parentNode.insertBefore(mask,p.nextSibling);
+ var red=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ function at(f){var pt=p.getPointAtLength(L*f);c.setAttribute('transform','translate('+pt.x+' '+pt.y+')');mask.style.strokeDashoffset=-L*f}
+ if(red){at(1);return}var t0=null;function step(ts){if(!t0)t0=ts;var f=Math.min(1,(ts-t0)/3200);f=1-Math.pow(1-f,3);at(f);if(f<1)requestAnimationFrame(step)}at(0);setTimeout(function(){requestAnimationFrame(step)},400)})();
+</script>
+</body></html>
