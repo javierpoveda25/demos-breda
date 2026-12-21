@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Beauty By Wendy · schoonheidssalon in Prinsenbeek</title>
+<meta name="description" content="Voorbeeldsite: Beauty By Wendy, schoonheidssalon van Wendy Sleven aan de Begijnenakker in Prinsenbeek. Behandelingen met echte prijzen, 15% combinatiekorting en een afspraakaanvraag.">
+<!-- PLAN 21 dec 2026. Thema: het huidritme. Wendy adviseert 'om de 6 à 8 weken een behandeling'; de site draait om die cyclus.
+Kleuren: eucalyptus #24433B, mistsalie #DCE3D5, blushklei #E7B9A6, honingbos #E3A847, porselein #F7F6F1, inkt #1B2421.
+Type: Gloock (titels, zachte serif) + Figtree (tekst). Moment: een ring van 8 weken tekent zich in de hero; de boog 6-8 weken licht op in honing.
+Structuur: kop met live open/dicht (di en do ook 's avonds), hero met ring (bleed rechts), weekstrook die over de hero valt, behandelkiezer met echte prijzen en automatische 15% combinatiekorting -> aanvraag via WhatsApp (06) of mail, 'wanneer is mijn volgende behandeling'-planner, Wendy (25 jaar) met diagonale snede, cadeaubon en kinderfeestje, bezoek. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--eu:#24433B;--ms:#DCE3D5;--bk:#E7B9A6;--ho:#E3A847;--po:#F7F6F1;--ink:#1B2421;--acc:#24433B}
+html{overflow-x:hidden;scroll-behavior:smooth}
+*{box-sizing:border-box;margin:0;padding:0}
+body{overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit}img{max-width:100%}
+:focus-visible{outline:3px solid var(--acc,#06f);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.pg{position:fixed;top:0;left:0;height:3px;width:0;background:var(--acc,#06f);z-index:90}
+.demo-bar{font-size:.82rem;text-align:center;padding:8px 16px}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i,0)*70ms)}
+.reveal.is-visible{opacity:1;transform:none}
+.tbc{display:inline-block;background:rgba(128,128,128,.16);border-radius:6px;padding:1px 8px;font-size:.82em}
+footer.ft{padding:30px 0;font-size:.85rem;opacity:.75}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+
+body{font-family:Figtree,system-ui,sans-serif;background:var(--po);color:var(--ink);line-height:1.6;font-size:17px}
+h1,h2,h3{font-family:Gloock,Georgia,serif;font-weight:400;line-height:1.04;letter-spacing:-.01em}
+h2{font-size:clamp(2.1rem,5vw,3.6rem);color:var(--eu)}
+.demo-bar{background:var(--eu);color:var(--po)}
+.btn{display:inline-block;background:var(--eu);color:var(--po);text-decoration:none;padding:13px 24px;border-radius:999px;font:inherit;font-weight:700;border:2px solid var(--eu);cursor:pointer;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(36,67,59,.28)}
+.btn.o{background:transparent;color:var(--eu)}
+.btn.w{background:#1F7A4D;border-color:#1F7A4D}
+.top{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:18px 24px;max-width:1160px;margin:0 auto}
+.wm{font-family:Gloock,serif;font-size:1.7rem;color:var(--eu);text-decoration:none;line-height:1}
+.wm small{display:block;font-family:Figtree;font-size:.8rem;color:var(--ink);opacity:.7;margin-top:5px}
+.st{display:flex;align-items:center;gap:8px;font-size:.9rem;font-weight:700;background:#fff;border-radius:999px;padding:7px 15px;box-shadow:0 4px 14px rgba(36,67,59,.1)}
+.dot{width:10px;height:10px;border-radius:50%;background:#aaa;flex:none}.dot.on{background:#2F9E61;box-shadow:0 0 0 4px rgba(47,158,97,.2)}
+/* hero */
+.hero{position:relative;overflow:hidden;padding:50px 0 150px;background:radial-gradient(120% 90% at 85% 30%,var(--ms) 0%,var(--po) 62%)}
+.hg{display:grid;grid-template-columns:1.05fr .95fr;gap:30px;align-items:center}
+.hero h1{font-size:clamp(2.7rem,6.6vw,5.6rem);color:var(--eu);max-width:12ch}
+.hero .lead{font-size:1.16rem;max-width:42ch;margin:22px 0 28px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.ringbox{position:relative;margin-right:-120px}
+.ringbox svg{width:100%;max-width:560px;display:block}
+.tr{fill:none;stroke:rgba(36,67,59,.14);stroke-width:14}
+.rg{fill:none;stroke:var(--eu);stroke-width:14;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;transform:rotate(-90deg);transform-origin:250px 250px}
+.rh{fill:none;stroke:var(--ho);stroke-width:26;stroke-linecap:round;opacity:0;transition:opacity .8s 2.2s}
+.drawn .rh{opacity:1}
+.tick{fill:var(--eu);font:700 15px Figtree}
+.rc{font-family:Gloock,serif;fill:var(--eu)}
+.lbl{font:500 15px Figtree;fill:var(--ink)}
+/* week */
+.week{position:relative;z-index:2;margin-top:-90px}
+.wk{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;background:#fff;border-radius:24px;padding:16px;box-shadow:0 24px 50px rgba(36,67,59,.13)}
+.wd{border-radius:16px;padding:12px 6px;text-align:center;font-size:.86rem;background:var(--po)}
+.wd b{display:block;font-family:Gloock,serif;font-size:1.2rem;color:var(--eu);font-weight:400}
+.wd em{display:block;font-style:normal;color:#8a5a12;font-weight:700}
+.wd.cl{background:#EEF0EC;color:#67706b}
+.wd.td{outline:3px solid var(--ho)}
+/* kiezer */
+.sec{padding:100px 0}
+.kick{font-weight:700;color:#8a5a12;margin-bottom:10px}
+.kz{display:grid;grid-template-columns:1.25fr .75fr;gap:34px;align-items:start;margin-top:34px}
+.grp{background:#fff;border-radius:26px;padding:24px 26px;margin-bottom:18px}
+.grp:nth-child(2){margin-left:40px;background:var(--ms)}
+.grp:nth-child(3){background:#F6E4DB}
+.grp h3{font-size:1.5rem;color:var(--eu);margin-bottom:6px}
+.grp p.s{font-size:.9rem;opacity:.75;margin-bottom:8px}
+.it{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:10px 4px;border-bottom:1px solid rgba(36,67,59,.12);cursor:pointer}
+.it:last-child{border-bottom:0}
+.it input{width:20px;height:20px;accent-color:var(--eu)}
+.it small{display:block;opacity:.65;font-size:.84rem}
+.it b{white-space:nowrap;color:var(--eu)}
+.it:has(input:checked){background:rgba(227,168,71,.18);border-radius:12px}
+.sum{position:sticky;top:20px;background:var(--eu);color:var(--po);border-radius:28px;padding:28px}
+.sum h3{font-size:1.7rem;color:var(--po)}
+.tot{font-family:Gloock,serif;font-size:3rem;line-height:1;margin:14px 0 4px}
+.sum .meta{font-size:.92rem;opacity:.85}
+.disc{background:var(--ho);color:var(--ink);border-radius:12px;padding:8px 12px;font-size:.88rem;font-weight:700;margin-top:12px;display:none}
+.disc.on{display:block}
+.sum label{display:block;font-size:.85rem;margin:12px 0 4px;opacity:.9}
+.sum input,.sum select{font:inherit;width:100%;padding:10px 12px;border-radius:12px;border:1.5px solid rgba(247,246,241,.3);background:#2F5248;color:var(--po)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sum .acts{display:flex;flex-direction:column;gap:10px;margin-top:18px}
+.sum .btn{background:var(--po);color:var(--eu);border-color:var(--po);text-align:center}
+.sum .btn.w{background:#1F7A4D;color:#fff;border-color:#1F7A4D}
+.note{font-size:.8rem;opacity:.75;margin-top:12px}
+/* planner */
+.pln{background:var(--ms);border-radius:36px;padding:56px;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.pln input{font:inherit;padding:11px 14px;border-radius:12px;border:1.5px solid var(--eu);background:#fff;margin-top:8px}
+.win{font-family:Gloock,serif;font-size:clamp(1.6rem,3.4vw,2.4rem);color:var(--eu);line-height:1.15}
+.bar{position:relative;height:18px;border-radius:9px;background:#fff;margin:22px 0 8px}
+.bar i{position:absolute;top:0;bottom:0;left:75%;right:0;border-radius:9px;background:var(--ho)}
+.bar b{position:absolute;top:-6px;width:4px;height:30px;border-radius:2px;background:var(--eu);left:0;transition:left 1s}
+.bl{display:flex;justify-content:space-between;font-size:.82rem;opacity:.75}
+/* wendy */
+.wdy{background:var(--eu);color:var(--po);clip-path:polygon(0 6%,100% 0,100% 94%,0 100%);padding:150px 0}
+.wdy h2{color:var(--po)}.wdy .kick{color:var(--ho)}
+.wg{display:grid;grid-template-columns:.9fr 1.1fr;gap:50px;align-items:center}
+.big{font-family:Gloock,serif;font-size:clamp(6rem,16vw,12rem);line-height:.85;color:var(--bk)}
+.facts{list-style:none;margin-top:20px}
+.facts li{padding:10px 0;border-bottom:1px solid rgba(247,246,241,.18)}
+/* extra */
+.bento{display:grid;grid-template-columns:1.2fr 1fr;gap:18px}
+.bx{border-radius:28px;padding:32px}
+.b1{background:var(--bk)}.b2{background:#fff;border:2px solid var(--eu)}
+.bx h3{font-size:1.9rem;color:var(--eu);margin-bottom:8px}
+.vis{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.vis a.ph{font-family:Gloock,serif;font-size:clamp(1.9rem,4vw,2.8rem);color:var(--eu);text-decoration:none;display:block}
+footer.ft{border-top:1px solid rgba(36,67,59,.15)}
+@media (max-width:900px){
+ .hg,.kz,.pln,.wg,.bento,.vis{grid-template-columns:1fr}
+ .ringbox{margin:0 auto;max-width:420px}
+ .grp:nth-child(2){margin-left:0}
+ .wk{grid-template-columns:repeat(4,1fr)}
+ .pln{padding:34px 24px}
+ .sum{position:static}
+}
+@media (max-width:480px){.wk{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}.top .st{font-size:.75rem;padding:6px 10px;max-width:48vw;line-height:1.25}.wm{font-size:1.35rem}.grp{padding:20px 16px}.it{gap:9px}}
+</style></head><body>
+<div class="pg" id="pg"></div>
+<div class="demo-bar">Voorbeeldontwerp voor Beauty By Wendy. Prijzen, tijden en gegevens komen van beautybywendy.nl.</div>
+<header class="top">
+ <a class="wm" href="#">Beauty By Wendy<small>schoonheidssalon · Prinsenbeek</small></a>
+ <div class="st"><i class="dot" id="dot"></i><span id="stt">…</span></div>
+</header>
+<section class="hero">
+ <div class="wrap hg">
+  <div>
+   <h1>Uw huid, op het goede ritme.</h1>
+   <p class="lead">Gezichtsbehandelingen met Kalahari, ontharing en wimpers en wenkbrauwen, aan de Begijnenakker in Prinsenbeek. Wendy Sleven is al 25 jaar gediplomeerd schoonheidsspecialiste.</p>
+   <div class="cta"><a class="btn" href="#kiezen">Stel uw behandeling samen</a><a class="btn o" href="#ritme">Wanneer is mijn volgende?</a></div>
+  </div>
+  <div class="ringbox" aria-hidden="true">
+   <svg viewBox="0 0 500 500" id="ring">
+    <circle class="tr" cx="250" cy="250" r="190"/>
+    <circle class="rg" id="rg" cx="250" cy="250" r="190" pathLength="1"/>
+    <path class="rh" d="M 250 60 A 190 190 0 0 1 250 60" id="rh"/>
+    <g id="ticks"></g>
+    <text class="rc" x="250" y="245" text-anchor="middle" font-size="64">6 à 8</text>
+    <text class="lbl" x="250" y="282" text-anchor="middle">weken tussen behandelingen</text>
+   </svg>
+  </div>
+ </div>
+</section>
+<div class="wrap week reveal"><div class="wk" id="wk"></div></div>
+
+<section class="sec" id="kiezen">
+ <div class="wrap">
+  <p class="kick">Behandelingen en prijzen</p>
+  <h2>Kies wat u wilt, en zie meteen de prijs en de tijd.</h2>
+  <div class="kz">
+   <div id="groups"></div>
+   <aside class="sum" aria-live="polite">
+    <h3>Uw afspraak</h3>
+    <div class="tot" id="tot">€ 0,00</div>
+    <div class="meta" id="meta">Nog niets gekozen</div>
+    <div class="disc" id="disc"></div>
+    <label for="dag">Voorkeursdag</label>
+    <select id="dag"><option>Maandag</option><option>Dinsdag</option><option>Woensdag</option><option>Donderdag</option><option>Vrijdag</option></select>
+    <label for="dd">Dagdeel</label>
+    <select id="dd"></select>
+    <div class="two"><div><label for="nm">Naam</label><input id="nm" autocomplete="name"></div><div><label for="tf">Telefoon</label><input id="tf" type="tel" autocomplete="tel"></div></div>
+    <div class="acts"><a class="btn w" id="wa" href="#" target="_blank" rel="noopener">Aanvragen via WhatsApp</a><a class="btn" id="ml" href="#">Aanvragen per mail</a></div>
+    <p class="note">Een aanvraag, geen vaste afspraak: Wendy laat weten welke tijd past. Het totaal is een indicatie.</p>
+   </aside>
+  </div>
+ </div>
+</section>
+
+<section class="sec" id="ritme" style="padding-top:20px">
+ <div class="wrap">
+  <div class="pln reveal">
+   <div>
+    <p class="kick">Uw huidritme</p>
+    <h2>Wanneer is uw volgende behandeling?</h2>
+    <p style="margin-top:14px">Wendy adviseert om de 6 à 8 weken een behandeling. Vul in wanneer u voor het laatst geweest bent.</p>
+    <label for="ld" style="display:block;margin-top:18px;font-weight:700">Laatste behandeling</label>
+    <input type="date" id="ld">
+   </div>
+   <div>
+    <div class="win" id="win">…</div>
+    <div class="bar"><i></i><b id="now"></b></div>
+    <div class="bl"><span>laatste keer</span><span>6 weken</span><span>8 weken</span></div>
+    <p id="adv" style="margin-top:16px"></p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="wdy">
+ <div class="wrap wg">
+  <div class="big reveal">25</div>
+  <div class="reveal">
+   <p class="kick">Over Wendy</p>
+   <h2>Jaren ervaring, rustig en vakkundig.</h2>
+   <ul class="facts">
+    <li>Al 25 jaar gediplomeerd schoonheidsspecialiste</li>
+    <li>10 jaar bij Parfumerie Douglas, 3 jaar bij DA</li>
+    <li>Diploma's in parfumerie, visagie en verkoop in de drogisterij</li>
+    <li>Gezichtsbehandelingen met een vapozone en een ergonomische behandelstoel</li>
+    <li>Werkt met Kalahari, en Institut Esthederm staat bij de merken</li>
+   </ul>
+  </div>
+ </div>
+</section>
+
+<section class="sec">
+ <div class="wrap bento">
+  <div class="bx b1 reveal">
+   <h3>Cadeaubon</h3>
+   <p>Een luxe verpakte cadeaubon voor een schoonheidsbehandeling. Vul een bedrag in en stuur het verzoek meteen door.</p>
+   <div class="cta" style="margin-top:16px;align-items:center"><label for="cbv" style="font-weight:700">Bedrag in €</label><input id="cbv" type="number" min="10" step="5" inputmode="numeric" style="font:inherit;width:110px;padding:10px 12px;border-radius:12px;border:1.5px solid var(--eu)"><a class="btn" id="cbw" href="#" target="_blank" rel="noopener">Bestel via WhatsApp</a></div>
+  </div>
+  <div class="bx b2 reveal">
+   <h3>Kinderfeestje</h3>
+   <p>Beauty By Wendy verzorgt ook kinderfeestjes. Leeftijd, aantal kinderen en prijs: <span class="tbc">nog in te vullen</span></p>
+   <a class="btn o" style="margin-top:16px" href="https://wa.me/31627127000?text=Hallo%20Wendy%2C%20ik%20wil%20graag%20meer%20weten%20over%20een%20kinderfeestje." target="_blank" rel="noopener">Vraag het via WhatsApp</a>
+  </div>
+ </div>
+</section>
+
+<section class="sec" style="padding-top:0">
+ <div class="wrap vis reveal">
+  <div>
+   <p class="kick">Bezoek</p>
+   <h2>Begijnenakker 63, Prinsenbeek</h2>
+   <p style="margin-top:12px">4841 CK Prinsenbeek · <a href="mailto:info@beauty-by-wendy.nl">info@beauty-by-wendy.nl</a> · <a href="https://www.instagram.com/beauty_by_wendy_prinsenbeek/" target="_blank" rel="noopener">Instagram</a></p>
+   <p style="margin-top:8px">Ma, wo, vr 09:00 tot 17:30 · di en do ook 's avonds van 19:00 tot 22:00 · za en zo gesloten</p>
+  </div>
+  <div><a class="ph" href="tel:+31627127000">06 27 12 70 00</a><a class="btn o" style="margin-top:14px" href="https://www.google.com/maps/search/?api=1&query=Begijnenakker+63+Prinsenbeek" target="_blank" rel="noopener">Route in Google Maps</a></div>
+ </div>
+</section>
+<footer class="ft"><div class="wrap">© 2026 Beauty By Wendy · Begijnenakker 63, Prinsenbeek · Voorbeeldontwerp</div></footer>
+<script>
+var $=function(i){return document.getElementById(i)};
+var pg=$('pg');addEventListener('scroll',function(){var h=document.documentElement;pg.style.width=(h.scrollTop/Math.max(1,h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('is-visible');io.unobserve(e.target)}})},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(function(el,k){el.style.setProperty('--i',k%4);io.observe(el)});
+function copyTxt(btn,txt,label){var d=function(){btn.textContent='Gekopieerd';setTimeout(function(){btn.textContent=label||'Kopieer'},1800)};if(navigator.clipboard){navigator.clipboard.writeText(txt).then(d,d)}else{var t=document.createElement('textarea');t.value=txt;document.body.appendChild(t);t.select();try{document.execCommand('copy')}catch(e){}document.body.removeChild(t);d()}}
+function nlNow(){var p=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Amsterdam',weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date()),o={};p.forEach(function(x){o[x.type]=x.value});var dm={Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6};return{d:dm[o.weekday],m:(+o.hour%24)*60+(+o.minute)}}
+function hm(s){var a=s.split(':');return(+a[0])*60+(+a[1])}
+/* H: {dag(0-6): ['09:00','18:00']} */
+function openState(H){var n=nlNow(),h=H[n.d];if(h&&n.m>=hm(h[0])&&n.m<hm(h[1]))return{open:true,txt:'Nu open tot '+h[1]};for(var k=0;k<8;k++){var dd=(n.d+k)%7,x=H[dd];if(x&&(k>0||n.m<hm(x[0]))){var nm=['zondag','maandag','dinsdag','woensdag','donderdag','vrijdag','zaterdag'][dd];return{open:false,txt:'Gesloten, open '+(k===0?'vandaag':k===1?'morgen':nm)+' om '+x[0]}}}return{open:false,txt:'Gesloten'}}
+
+/* openingstijden (beautybywendy.nl): di en do met avonddeel */
+var H={1:[['09:00','17:30']],2:[['09:00','17:30'],['19:00','22:00']],3:[['09:00','17:30']],4:[['09:00','17:30'],['19:00','22:00']],5:[['09:00','17:30']]};
+var N=nlNow(),DL=['zondag','maandag','dinsdag','woensdag','donderdag','vrijdag','zaterdag'];
+(function(){var t='Gesloten',on=false,today=H[N.d]||[];
+ for(var i=0;i<today.length;i++){if(N.m>=hm(today[i][0])&&N.m<hm(today[i][1])){on=true;t='Nu open tot '+today[i][1];break}}
+ if(!on){outer:for(var k=0;k<8;k++){var dd=(N.d+k)%7,x=H[dd]||[];for(var j=0;j<x.length;j++){if(k>0||N.m<hm(x[j][0])){t='Gesloten, open '+(k===0?'vandaag':k===1?'morgen':DL[dd])+' om '+x[j][0];break outer}}}}
+ $('dot').className='dot'+(on?' on':'');$('stt').textContent=t})();
+var DN=['zo','ma','di','wo','do','vr','za'];
+$('wk').innerHTML=[1,2,3,4,5,6,0].map(function(d){var h=H[d];return '<div class="wd'+(h?'':' cl')+(d===N.d?' td':'')+'"><b>'+DN[d]+'</b>'+(h?h[0][0]+' – '+h[0][1]+(h[1]?'<em>+ '+h[1][0]+' – '+h[1][1]+'</em>':''):'gesloten')+'</div>'}).join('');
+/* ring */
+(function(){var g=$('ticks'),s='';for(var w=0;w<8;w++){var a=(w/8)*2*Math.PI-Math.PI/2,x=250+222*Math.cos(a),y=250+222*Math.sin(a)+5;s+='<text class="tick" x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" text-anchor="middle">'+(w===0?'start':w)+'</text>'}g.innerHTML=s;
+ function pt(f){var a=f*2*Math.PI-Math.PI/2;return (250+190*Math.cos(a)).toFixed(1)+' '+(250+190*Math.sin(a)).toFixed(1)}
+ $('rh').setAttribute('d','M '+pt(.75)+' A 190 190 0 0 1 '+pt(.999));
+ var rg=$('rg'),svg=$('ring');
+ if(matchMedia('(prefers-reduced-motion:reduce)').matches){rg.style.strokeDashoffset=0;svg.classList.add('drawn');return}
+ var t0=null;function st(ts){if(!t0)t0=ts;var k=Math.min(1,(ts-t0)/2200);k=1-Math.pow(1-k,3);rg.style.strokeDashoffset=1-k;if(k<1)requestAnimationFrame(st)}
+ setTimeout(function(){requestAnimationFrame(st);svg.classList.add('drawn')},300)})();
+/* behandelingen (beautybywendy.nl/prijslijst) */
+var G=[{k:'g',t:'Gezichtsbehandelingen',s:'Kalahari, natuurlijke plantextracten en botanische oliën',r:[
+ ['Honeybush Facial Treatment','Diep voedend met plantextracten en botanische oliën',55,60],
+ ['Lipid Rich Skin Treatment','Masker van botanische oliën, voor de droge huid',60,60],
+ ['Revitalising Vita-Gel Skin Treatment','Laat de huid herleven',65,60],
+ ['Phytic Clay Skin Treatment','Met amandel, glycol en fytinezuur',65,60],
+ ['Vitamin C Skin Treatment','Verstevigend, met biologische vitamine C',75,60],
+ ['Clean Skin Quick Treatment','Reinigend, voor alle huidtypes',50,45]]},
+ {k:'o',t:'Ontharing',s:'15% korting in combinatie met een gezichtsbehandeling',r:[
+ ['Wenkbrauwen epileren of harsen','',17,15],['Bovenlip harsen','',17,15],['Bovenlip en kin harsen','',19.5,25],['Bikinilijn of oksels harsen','',19.5,25],['Hele benen harsen','',44.5,45],['Onderbenen harsen','',29.5,30],['Rug harsen','',29.5,30],['Armen harsen','',22.5,35]]},
+ {k:'v',t:'Wimpers en wenkbrauwen',s:'15% korting in combinatie met een gezichtsbehandeling',r:[
+ ['Wimpers of wenkbrauwen verven','',17,25],['Wimpers en wenkbrauwen verven','',22.5,30]]}];
+function eur(n){return '€ '+n.toFixed(2).replace('.',',')}
+$('groups').innerHTML=G.map(function(g,gi){return '<div class="grp reveal"><h3>'+g.t+'</h3><p class="s">'+g.s+'</p>'+g.r.map(function(r,ri){return '<label class="it"><input type="checkbox" data-g="'+gi+'" data-r="'+ri+'"><span>'+r[0]+(r[1]?'<small>'+r[1]+'</small>':'')+'<small>'+r[3]+' minuten</small></span><b>'+eur(r[2])+'</b></label>'}).join('')+'</div>'}).join('');
+document.querySelectorAll('#groups .reveal').forEach(function(el){io.observe(el)});
+function sel(){return [].slice.call(document.querySelectorAll('#groups input:checked')).map(function(i){var g=G[+i.dataset.g];return {k:g.k,r:g.r[+i.dataset.r]}})}
+function fillDd(){var d=$('dag').value,o=['Ochtend','Middag'];if(d==='Dinsdag'||d==='Donderdag')o.push('Avond (19:00 tot 22:00)');$('dd').innerHTML=o.map(function(x){return '<option>'+x+'</option>'}).join('')}
+function upd(){var s=sel(),face=s.some(function(x){return x.k==='g'}),tot=0,min=0,kort=0;
+ s.forEach(function(x){tot+=x.r[2];min+=x.r[3];if(face&&x.k!=='g')kort+=x.r[2]*.15});
+ $('tot').textContent=eur(tot-kort);
+ $('meta').textContent=s.length?(s.length+' behandeling'+(s.length>1?'en':'')+' · ongeveer '+min+' minuten'):'Nog niets gekozen';
+ var d=$('disc');if(kort>0){d.className='disc on';d.textContent='Combinatiekorting 15%: − '+eur(kort)}else if(s.length&&!face&&s.length){d.className='disc on';d.textContent='Tip: met een gezichtsbehandeling erbij krijgt u 15% korting op ontharing en verven.'}else{d.className='disc'}
+ var t='Hallo Wendy,\n\nIk wil graag een afspraak aanvragen.\n'+(s.length?'Behandeling(en):\n'+s.map(function(x){return '- '+x.r[0]+' ('+eur(x.r[2])+')'}).join('\n')+'\nIndicatie totaal: '+eur(tot-kort)+(kort>0?' (met 15% combinatiekorting)':'')+', ongeveer '+min+' minuten\n':'Behandeling: nog te bespreken\n')+'Voorkeur: '+$('dag').value+', '+$('dd').value+'\nNaam: '+($('nm').value||'...')+'\nTelefoon: '+($('tf').value||'...')+'\n\nGraag hoor ik welke tijd past.';
+ $('wa').href='https://wa.me/31627127000?text='+encodeURIComponent(t);
+ $('ml').href='mailto:info@beauty-by-wendy.nl?subject='+encodeURIComponent('Afspraak aanvragen')+'&body='+encodeURIComponent(t)}
+$('groups').addEventListener('change',upd);$('dag').onchange=function(){fillDd();upd()};['dd','nm','tf'].forEach(function(i){$(i).addEventListener('input',upd)});
+fillDd();upd();
+/* planner */
+(function(){var inp=$('ld'),now=new Date();now.setHours(12,0,0,0);
+ function iso(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+ var def=new Date(now);def.setDate(def.getDate()-35);inp.value=iso(def);inp.max=iso(now);
+ var fmt=new Intl.DateTimeFormat('nl-NL',{day:'numeric',month:'long'});
+ function go(){if(!inp.value)return;var l=new Date(inp.value+'T12:00:00'),a=new Date(l),b=new Date(l);a.setDate(a.getDate()+42);b.setDate(b.getDate()+56);
+  var days=Math.round((now-l)/864e5),f=Math.max(0,Math.min(1,days/56));$('now').style.left='calc('+(f*100).toFixed(1)+'% - 2px)';
+  $('win').textContent='Tussen '+fmt.format(a)+' en '+fmt.format(b);
+  $('adv').textContent=days<42?'Nog '+(42-days)+' dagen tot het advies. Plan alvast, dan heeft u uw favoriete moment.':days<=56?'U zit nu in het advies-venster: een goed moment om een afspraak aan te vragen.':'Het is langer dan 8 weken geleden. Tijd voor een nieuwe behandeling.'}
+ inp.addEventListener('change',go);go()})();
+/* cadeaubon */
+(function(){function up(){var v=$('cbv').value,t='Hallo Wendy, ik wil graag een cadeaubon bestellen'+(v?' van € '+v:'')+'.';$('cbw').href='https://wa.me/31627127000?text='+encodeURIComponent(t)}$('cbv').addEventListener('input',up);up()})();
+</script>
+</body></html>
