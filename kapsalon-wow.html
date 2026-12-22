@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Kapsalon &amp; Visagie WOW · Prinsenbeek</title>
+<meta name="description" content="Voorbeeldsite: Kapsalon &amp; Visagie WOW van Renate en Isabel aan de Beeksestraat 44A in Prinsenbeek. Knippen, kleuren, hairweaves, bruidskapsels en spraytan met de echte prijzen en een afspraakaanvraag.">
+<!-- PLAN 22 dec 2026. Thema: lengte. Hairweaves geven tot 60 cm extra; de site meet in centimeters.
+Kleuren: nachtpruim #2E1A2B, champagne #F4EBDD, roségoud #D19A7E, kersrood #B8324A, ivoor #FFFBF5, inkt #1D1419.
+Type: Libre Caslon Display (titels) + Albert Sans (tekst). Moment: in de hero vallen haarlokken naar beneden langs een liniaal tot 60 cm.
+Structuur: kop met telefoon (06: WhatsApp) en gratis parkeren, hero met lokken (bleed rechts), prijskiezer in een kaart die over de hero valt (echte prijzen, dik-haartoeslag, annuleringsregel) -> aanvraag via WhatsApp of mail, hairweaves: drie stappen + drie pakketten + weave-intake die de aanvraag al invult, bruid: trouwdatum -> aanvraag met pakket, spraytan-planner die de voorbereiding op de klok zet, Renate en Isabel (diagonale snede), bezoek. Openingstijden staan niet op hun site: nog in te vullen. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Albert+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--np:#2E1A2B;--ch:#F4EBDD;--rg:#D19A7E;--kr:#B8324A;--iv:#FFFBF5;--ink:#1D1419;--acc:#B8324A}
+html{overflow-x:hidden;scroll-behavior:smooth}
+*{box-sizing:border-box;margin:0;padding:0}
+body{overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit}img{max-width:100%}
+:focus-visible{outline:3px solid var(--acc,#06f);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.pg{position:fixed;top:0;left:0;height:3px;width:0;background:var(--acc,#06f);z-index:90}
+.demo-bar{font-size:.82rem;text-align:center;padding:8px 16px}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i,0)*70ms)}
+.reveal.is-visible{opacity:1;transform:none}
+.tbc{display:inline-block;background:rgba(128,128,128,.16);border-radius:6px;padding:1px 8px;font-size:.82em}
+footer.ft{padding:30px 0;font-size:.85rem;opacity:.75}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+
+body{font-family:'Albert Sans',system-ui,sans-serif;background:var(--iv);color:var(--ink);line-height:1.6;font-size:17px}
+h1,h2,h3{font-family:'Libre Caslon Display',Georgia,serif;font-weight:400;line-height:1.02;letter-spacing:-.005em}
+h2{font-size:clamp(2.2rem,5.2vw,3.9rem);color:var(--np)}
+.demo-bar{background:var(--np);color:var(--ch)}
+.btn{display:inline-block;background:var(--kr);color:#fff;text-decoration:none;padding:13px 24px;border-radius:4px;font:inherit;font-weight:700;border:2px solid var(--kr);cursor:pointer;transition:transform .2s,box-shadow .2s;text-align:center}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(184,50,74,.28)}
+.btn.o{background:transparent;color:var(--np);border-color:var(--np)}
+.btn.w{background:#1F7A4D;border-color:#1F7A4D}
+.top{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:18px 24px;max-width:1160px;margin:0 auto}
+.wm{font-family:'Libre Caslon Display',serif;font-size:2rem;color:var(--np);text-decoration:none;line-height:1}
+.wm small{display:block;font-family:'Albert Sans';font-size:.8rem;color:var(--ink);opacity:.7;margin-top:4px}
+.tp{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:flex-end;font-size:.9rem}
+.tp a{font-weight:700;color:var(--np);text-decoration:none;background:#fff;border-radius:999px;padding:7px 15px;box-shadow:0 4px 14px rgba(46,26,43,.1)}
+.tp span{opacity:.75}
+/* hero */
+.hero{position:relative;overflow:hidden;background:var(--np);color:var(--ch);padding:70px 0 170px}
+.hg{display:grid;grid-template-columns:1.1fr .9fr;gap:20px;align-items:center}
+.hero h1{font-size:clamp(3rem,7.4vw,6.4rem);color:var(--iv);max-width:11ch}
+.hero .lead{font-size:1.15rem;max-width:44ch;margin:24px 0 30px;opacity:.9}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.hero .btn.o{color:var(--ch);border-color:var(--ch)}
+.lok{position:relative;margin-right:-140px;height:470px}
+.lok svg{height:100%;display:block}
+.st{fill:none;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1}
+.rl line{stroke:rgba(244,235,221,.35)}
+.rl text{fill:var(--ch);font:500 13px 'Albert Sans';opacity:.75}
+/* prijzen */
+.pk{position:relative;z-index:2;margin-top:-110px}
+.card{background:#fff;border-radius:6px;box-shadow:0 30px 60px rgba(46,26,43,.16);padding:34px;display:grid;grid-template-columns:1.3fr .7fr;gap:34px}
+.kick{font-weight:700;color:var(--kr);margin-bottom:10px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 14px}
+.tabs button{font:inherit;font-weight:700;font-size:.92rem;border:1.5px solid var(--np);background:transparent;color:var(--np);border-radius:999px;padding:7px 14px;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--np);color:var(--iv)}
+.it{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:10px 6px;border-bottom:1px solid rgba(46,26,43,.1);cursor:pointer}
+.it input{width:20px;height:20px;accent-color:var(--kr)}
+.it small{display:block;opacity:.65;font-size:.84rem}
+.it b{white-space:nowrap;color:var(--np)}
+.it:has(input:checked){background:rgba(209,154,126,.2);border-radius:6px}
+.extra{margin-top:12px;font-size:.92rem;display:flex;gap:10px;align-items:center}
+.extra[hidden]{display:none}
+.extra input{width:18px;height:18px;accent-color:var(--kr)}
+.sum{background:var(--ch);border-radius:6px;padding:26px;align-self:start;position:sticky;top:20px}
+.sum h3{font-size:1.7rem;color:var(--np)}
+.tot{font-family:'Libre Caslon Display',serif;font-size:3.1rem;line-height:1;margin:12px 0 4px;color:var(--kr)}
+.sum ul{list-style:none;font-size:.9rem;margin:10px 0}
+.sum li{display:flex;justify-content:space-between;gap:8px;padding:3px 0}
+.sum label,.fm label{display:block;font-size:.85rem;font-weight:700;margin:12px 0 4px}
+.sum input,.sum select,.fm input,.fm select{font:inherit;width:100%;padding:10px 12px;border-radius:4px;border:1.5px solid rgba(46,26,43,.3);background:#fff;color:var(--ink)}
+.acts{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+.note{font-size:.82rem;opacity:.78;margin-top:12px}
+/* weaves */
+.sec{padding:110px 0}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:40px;border-top:2px solid var(--np)}
+.sp{padding:22px 22px 0 0;position:relative}
+.sp:before{content:"";position:absolute;top:-9px;left:0;width:16px;height:16px;border-radius:50%;background:var(--kr)}
+.sp h3{font-size:1.6rem;color:var(--np);margin-bottom:6px}
+.sp .tm{font-weight:700;color:var(--kr)}
+.pak{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-top:54px}
+.pc{border-radius:6px;padding:28px;background:#fff;border:1.5px solid rgba(46,26,43,.15)}
+.pc:nth-child(2){background:var(--ch);transform:translateY(-22px)}
+.pc:nth-child(3){background:var(--np);color:var(--ch)}
+.pc:nth-child(3) h3{color:var(--iv)}
+.pc h3{font-size:1.8rem;color:var(--np)}
+.pc .pr{font-family:'Libre Caslon Display',serif;font-size:2.1rem;margin:10px 0 2px}
+.pc p{font-size:.92rem}
+.wz{margin-top:30px;display:grid;grid-template-columns:1fr 1fr;gap:40px;background:var(--ch);border-radius:6px;padding:40px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.chips label{cursor:pointer}
+.chips input{position:absolute;opacity:0;width:1px;height:1px}
+.chips span{display:inline-block;border:1.5px solid var(--np);border-radius:999px;padding:7px 14px;font-weight:500;font-size:.92rem}
+.chips input:checked+span{background:var(--np);color:var(--iv)}
+.chips input:focus-visible+span{outline:3px solid var(--kr);outline-offset:2px}
+.adv{font-family:'Libre Caslon Display',serif;font-size:clamp(1.5rem,3vw,2.1rem);color:var(--np);line-height:1.2}
+/* bruid */
+.br{background:var(--np);color:var(--ch);clip-path:polygon(0 0,100% 7%,100% 100%,0 93%);padding:160px 0}
+.br h2{color:var(--iv)}.br .kick{color:var(--rg)}
+.bg{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:start}
+.bp{list-style:none;margin-top:20px}
+.bp li{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid rgba(244,235,221,.2)}
+.bp b{font-family:'Libre Caslon Display',serif;font-size:1.4rem;font-weight:400;color:var(--rg);white-space:nowrap}
+.br .fm{background:rgba(244,235,221,.08);border-radius:6px;padding:30px}
+.br .fm input,.br .fm select{background:var(--iv)}
+.cd{font-family:'Libre Caslon Display',serif;font-size:clamp(2.6rem,6vw,4.4rem);line-height:1;color:var(--iv);margin:16px 0 4px}
+/* spraytan */
+.tan{display:grid;grid-template-columns:.85fr 1.15fr;gap:40px;align-items:start}
+.tl{list-style:none;border-left:2px solid var(--rg);margin-top:8px}
+.tl li{padding:0 0 18px 22px;position:relative}
+.tl li:before{content:"";position:absolute;left:-8px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--iv);border:3px solid var(--rg)}
+.tl b{display:block;color:var(--kr)}
+.tpr{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.tpr span{background:var(--ch);border-radius:4px;padding:6px 12px;font-size:.92rem}
+/* over */
+.ov{display:grid;grid-template-columns:.8fr 1.2fr;gap:50px;align-items:center}
+.yr{font-family:'Libre Caslon Display',serif;font-size:clamp(5rem,15vw,11rem);line-height:.85;color:var(--rg)}
+.yr small{display:block;font-size:.2em;color:var(--np);margin-top:10px;font-family:'Albert Sans';font-weight:700}
+.vis{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;border-top:2px solid var(--np);padding-top:40px}
+.vis a.ph{font-family:'Libre Caslon Display',serif;font-size:clamp(2rem,4.4vw,3rem);color:var(--np);text-decoration:none;display:block}
+footer.ft{border-top:1px solid rgba(46,26,43,.15)}
+@media (max-width:900px){
+ .hg,.card,.wz,.bg,.tan,.ov,.vis{grid-template-columns:1fr}
+ .lok{margin:0 auto;height:340px}
+ .steps,.pak{grid-template-columns:1fr}
+ .sp{padding:22px 0 18px}
+ .pc:nth-child(2){transform:none}
+ .sum{position:static}
+ .card{padding:24px 18px}
+ .wz{padding:28px 20px}
+ .br{padding:120px 0}
+}
+@media (max-width:480px){.wm{font-size:1.5rem}.tp span{display:none}.tp a{font-size:.8rem;padding:6px 10px}.hero{padding-top:40px}}
+</style></head><body>
+<div class="pg" id="pg"></div>
+<div class="demo-bar">Voorbeeldontwerp voor Kapsalon &amp; Visagie WOW. Prijzen en gegevens komen van kapsalonwow.nl.</div>
+<header class="top">
+ <a class="wm" href="#">WOW<small>kapsalon &amp; visagie · Prinsenbeek</small></a>
+ <div class="tp"><span>Gratis parkeren voor de deur</span><a href="tel:+31628191403">06 28 19 14 03</a></div>
+</header>
+<section class="hero">
+ <div class="wrap hg">
+  <div>
+   <h1>Met een WOW-gevoel naar buiten.</h1>
+   <p class="lead">Knippen, kleuren, bruidskapsels, visagie, spraytan en hairweaves van 100% echt haar. Renate en Isabel, aan de Beeksestraat in Prinsenbeek.</p>
+   <div class="cta"><a class="btn" href="#prijzen">Kies uw behandeling</a><a class="btn o" href="#weaves">Over hairweaves</a></div>
+  </div>
+  <div class="lok" aria-hidden="true"><svg viewBox="0 0 360 520" id="lk"><g class="rl" id="rl"></g><g id="strs"></g></svg></div>
+ </div>
+</section>
+
+<section class="wrap pk" id="prijzen">
+ <div class="card reveal">
+  <div>
+   <p class="kick">Behandelingen en prijzen</p>
+   <h2>Zie meteen wat het kost.</h2>
+   <div class="tabs" role="tablist" id="tabs"></div>
+   <div id="list"></div>
+   <label class="extra" id="dikw" hidden><input type="checkbox" id="dik"> Ik heb dik haar (toeslag € 10 bij kleuren)</label>
+  </div>
+  <aside class="sum" aria-live="polite">
+   <h3>Uw afspraak</h3>
+   <div class="tot" id="tot">€ 0,00</div>
+   <ul id="sel"><li>Nog niets gekozen</li></ul>
+   <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><div><label for="nm">Naam</label><input id="nm" autocomplete="name"></div><div><label for="vk">Voorkeur</label><input id="vk" placeholder="bijv. di middag"></div></div>
+   <div class="acts"><a class="btn w" id="wa" href="#" target="_blank" rel="noopener">Aanvragen via WhatsApp</a><a class="btn o" id="ml" href="#">Aanvragen per mail</a></div>
+   <p class="note">Een aanvraag, geen vaste afspraak. Kosteloos annuleren of verzetten kan tot 24 uur van tevoren, telefonisch. Daarna of bij niet verschijnen rekent WOW de volledige behandeling. Prijzen geldig vanaf 1 december 2025.</p>
+  </aside>
+ </div>
+</section>
+
+<section class="sec" id="weaves">
+ <div class="wrap">
+  <p class="kick">Hairweaves</p>
+  <h2>Tot 60 cm extra, van echt haar.</h2>
+  <p style="max-width:58ch;margin-top:14px">Handgeknoopt 100% echt haar op een weft, vastgezet met een fijne vlecht of microrings. Licht en onzichtbaar, in meer dan 25 kleuren, ook balayage.</p>
+  <div class="steps">
+   <div class="sp reveal"><h3>Intake</h3><p class="tm">ongeveer 30 minuten</p><p>Uw wensen, de juiste kleur, en met clips ziet u alvast hoe het staat.</p></div>
+   <div class="sp reveal"><h3>Plaatsen</h3><p class="tm">ongeveer 1,5 uur</p><p>Meestal binnen een week na de intake. Daarna knippen en stylen tot alles één geheel is.</p></div>
+   <div class="sp reveal"><h3>Herplaatsen</h3><p class="tm">elke 6 à 8 weken, 45 min tot 1 uur</p><p>De weaves gaan eruit en weer dichter tegen de hoofdhuid. Na ongeveer een jaar zijn ze aan vervanging toe.</p></div>
+  </div>
+  <div class="pak">
+   <div class="pc reveal"><h3>Bronze Weave</h3><div class="pr">€ 410 – 635</div><p>Herplaatsen € 48,50, inclusief knippen en stylen.</p></div>
+   <div class="pc reveal"><h3>Silver Weave</h3><div class="pr">vanaf € 745</div><p>Herplaatsen € 75,50, inclusief knippen en stylen.</p></div>
+   <div class="pc reveal"><h3>Golden Weave</h3><div class="pr">vanaf € 890</div><p>Herplaatsen € 75,50, inclusief knippen en stylen.</p></div>
+  </div>
+  <div class="wz reveal">
+   <div class="fm">
+    <h3 style="font-size:1.9rem;color:var(--np)">Intake aanvragen</h3>
+    <label>Wat wilt u?</label>
+    <div class="chips" id="doel">
+     <label><input type="radio" name="doel" value="Meer volume" checked><span>Meer volume</span></label>
+     <label><input type="radio" name="doel" value="Een beetje langer"><span>Een beetje langer</span></label>
+     <label><input type="radio" name="doel" value="Meer dan 8 cm langer"><span>Meer dan 8 cm langer</span></label>
+    </div>
+    <label>Mijn eigen haar is nu</label>
+    <div class="chips" id="eig">
+     <label><input type="radio" name="eig" value="korter dan de schouders"><span>korter dan de schouders</span></label>
+     <label><input type="radio" name="eig" value="tot de schouders" checked><span>tot de schouders</span></label>
+     <label><input type="radio" name="eig" value="langer dan de schouders"><span>langer</span></label>
+    </div>
+    <label for="wn">Naam</label><input id="wn" autocomplete="name">
+   </div>
+   <div>
+    <div class="adv" id="wadv">…</div>
+    <p id="wsub" style="margin-top:12px"></p>
+    <div class="acts" style="max-width:340px"><a class="btn w" id="wwa" href="#" target="_blank" rel="noopener">Intake aanvragen via WhatsApp</a></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="br" id="bruid">
+ <div class="wrap bg">
+  <div class="reveal">
+   <p class="kick">Bruid</p>
+   <h2>Uw trouwdag, haar en make-up.</h2>
+   <ul class="bp">
+    <li>Bruidskapsel, inclusief proefsessie<b>€ 250</b></li>
+    <li>Bruidsmake-up, inclusief proefsessie<b>€ 230</b></li>
+    <li>Kapsel en make-up, inclusief proefsessie<b>€ 450</b></li>
+    <li>Opsteken en feestmake-up, voor gasten<b>€ 99</b></li>
+   </ul>
+  </div>
+  <div class="fm reveal">
+   <label for="td">Trouwdatum</label><input type="date" id="td">
+   <div class="cd" id="cd">…</div>
+   <p id="cdt" style="opacity:.85"></p>
+   <label for="bpk">Pakket</label>
+   <select id="bpk"><option>Kapsel en make-up (€ 450)</option><option>Bruidskapsel (€ 250)</option><option>Bruidsmake-up (€ 230)</option></select>
+   <label for="bn">Naam</label><input id="bn" autocomplete="name">
+   <div class="acts"><a class="btn" id="bwa" href="#" target="_blank" rel="noopener">Datum voorleggen via WhatsApp</a></div>
+  </div>
+ </div>
+</section>
+
+<section class="sec" id="tan">
+ <div class="wrap tan">
+  <div class="reveal">
+   <p class="kick">Spraytan</p>
+   <h2>Gebruind, binnen een kwartier.</h2>
+   <p style="margin-top:14px">Een natuurlijke tint voor een festival, feest, bruiloft of vakantie. Na 3 uur is alles ingetrokken en de kleur blijft tot 7 dagen.</p>
+   <div class="tpr"><span>Hele lichaam € 27,50</span><span>Bovenlichaam € 20</span><span>Benen € 20</span></div>
+   <label for="tt" style="display:block;font-weight:700;margin-top:22px">Wanneer is uw spraytan?</label>
+   <input type="datetime-local" id="tt" style="font:inherit;padding:10px 12px;border-radius:4px;border:1.5px solid var(--np);margin-top:6px;max-width:100%">
+  </div>
+  <ol class="tl reveal" id="tl"></ol>
+ </div>
+</section>
+
+<section class="sec" style="padding-top:0">
+ <div class="wrap ov">
+  <div class="yr reveal">2017<small>opening van WOW @Renate</small></div>
+  <div class="reveal">
+   <p class="kick">Over WOW</p>
+   <h2>Twee zussen, één salon.</h2>
+   <p style="margin-top:14px">Renate volgde van 2015 tot 2017 de opleiding allround kapper en werd daarnaast visagiste. In 2017 opende ze Kapsalon &amp; Visagie WOW @Renate. Toen klanten begin 2020 meer wilden dan clip-in extensions, begon ze met haar zus Isabel WOW Hairweaves.</p>
+  </div>
+ </div>
+</section>
+
+<section class="sec" style="padding-top:0">
+ <div class="wrap vis reveal">
+  <div>
+   <p class="kick">Bezoek</p>
+   <h2>Beeksestraat 44A, Prinsenbeek</h2>
+   <p style="margin-top:12px">4841 GC Prinsenbeek · eigen parkeerplaats voor de deur, altijd gratis · <a href="mailto:info@kapsalonwow.nl">info@kapsalonwow.nl</a></p>
+   <p style="margin-top:8px">Openingstijden: <span class="tbc">nog in te vullen</span></p>
+   <p style="margin-top:8px"><a href="https://www.instagram.com/wowhairweaves/" target="_blank" rel="noopener">Instagram @wowhairweaves</a> · <a href="https://www.facebook.com/kapsalonwowprinsenbeek/" target="_blank" rel="noopener">Facebook</a></p>
+  </div>
+  <div><a class="ph" href="tel:+31628191403">06 28 19 14 03</a><a class="btn o" style="margin-top:14px" href="https://www.google.com/maps/search/?api=1&query=Beeksestraat+44A+Prinsenbeek" target="_blank" rel="noopener">Route in Google Maps</a></div>
+ </div>
+</section>
+<footer class="ft"><div class="wrap">© 2026 Kapsalon &amp; Visagie WOW · Beeksestraat 44A, Prinsenbeek · Voorbeeldontwerp</div></footer>
+<script>
+var $=function(i){return document.getElementById(i)};
+var pg=$('pg');addEventListener('scroll',function(){var h=document.documentElement;pg.style.width=(h.scrollTop/Math.max(1,h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('is-visible');io.unobserve(e.target)}})},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(function(el,k){el.style.setProperty('--i',k%4);io.observe(el)});
+function copyTxt(btn,txt,label){var d=function(){btn.textContent='Gekopieerd';setTimeout(function(){btn.textContent=label||'Kopieer'},1800)};if(navigator.clipboard){navigator.clipboard.writeText(txt).then(d,d)}else{var t=document.createElement('textarea');t.value=txt;document.body.appendChild(t);t.select();try{document.execCommand('copy')}catch(e){}document.body.removeChild(t);d()}}
+function nlNow(){var p=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Amsterdam',weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date()),o={};p.forEach(function(x){o[x.type]=x.value});var dm={Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6};return{d:dm[o.weekday],m:(+o.hour%24)*60+(+o.minute)}}
+function hm(s){var a=s.split(':');return(+a[0])*60+(+a[1])}
+/* H: {dag(0-6): ['09:00','18:00']} */
+function openState(H){var n=nlNow(),h=H[n.d];if(h&&n.m>=hm(h[0])&&n.m<hm(h[1]))return{open:true,txt:'Nu open tot '+h[1]};for(var k=0;k<8;k++){var dd=(n.d+k)%7,x=H[dd];if(x&&(k>0||n.m<hm(x[0]))){var nm=['zondag','maandag','dinsdag','woensdag','donderdag','vrijdag','zaterdag'][dd];return{open:false,txt:'Gesloten, open '+(k===0?'vandaag':k===1?'morgen':nm)+' om '+x[0]}}}return{open:false,txt:'Gesloten'}}
+
+var WA='31628191403',ML='info@kapsalonwow.nl';
+function eur(n){return '€ '+n.toFixed(2).replace('.',',')}
+function wa(t){return 'https://wa.me/'+WA+'?text='+encodeURIComponent(t)}
+/* lokken + liniaal */
+(function(){var rl='',s='',y0=40,sc=7;for(var c=0;c<=60;c+=10){var y=y0+c*sc;rl+='<line x1="10" x2="'+(c%20?22:30)+'" y1="'+y+'" y2="'+y+'"/><text x="36" y="'+(y+4)+'">'+(c?c+' cm':'0')+'</text>'}
+ $('rl').innerHTML=rl;
+ var cols=['#D19A7E','#E8C3A6','#B97A5E','#F4EBDD','#C98B6B','#A8673F'],n=16;
+ for(var i=0;i<n;i++){var x=110+i*14,L=y0+(26+((i*37)%34))*sc,sw=1+(i%3),d='M'+x+' '+y0;var cx=x+((i%2)?22:-18);d+=' C '+cx+' '+(y0+120)+' '+(x+((i%3)-1)*26)+' '+(L-160)+' '+(x+((i%4)-1.5)*10)+' '+L;
+  s+='<path class="st" pathLength="1" d="'+d+'" stroke="'+cols[i%cols.length]+'" stroke-width="'+(5+sw*2)+'" style="transition:stroke-dashoffset '+(1.8+(i%5)*.25)+'s cubic-bezier(.3,.6,.2,1) '+(i*0.07)+'s"/>'}
+ s+='<rect x="96" y="'+(y0-10)+'" width="'+(n*14+12)+'" height="14" rx="7" fill="#B8324A"/>';
+ $('strs').innerHTML=s;
+ var go=function(){document.querySelectorAll('#strs .st').forEach(function(p){p.style.strokeDashoffset=0})};
+ if(matchMedia('(prefers-reduced-motion:reduce)').matches){document.querySelectorAll('#strs .st').forEach(function(p){p.style.transition='none'});go()}else setTimeout(go,250)})();
+/* prijzen (kapsalonwow.nl/behandelingen-prijzen, geldig vanaf 1 dec 2025) */
+var P=[{t:'Knippen',r:[['Heren knippen en stylen','',27.5],['Heren wassen, knippen en stylen','',29.5],['Dames knippen','',27.5],['Dames wassen en knippen, kort haar','',31.5],['Dames wassen en knippen, lang haar','',37],['Kinderen knippen','alleen voor vaste klanten',27.5]]},
+ {t:'Kleuren',k:1,r:[['Uitgroei','',47],['Grote uitgroei','',52],['Kleuren, kort haar','',56],['Kleuren, schouderlang haar','',63.5],['Kleuren, lang haar','tot over de schouders',73.5],['Kleuren, extra lang haar','',83.5],['Toner bij een kleurbehandeling','',20]]},
+ {t:'Highlights',r:[['Highlights, 10 plukjes','',44],['Highlights, scalp','',66],['Highlights, driekwart','',78],['Highlights, hele hoofd','',93],['Lowlights, 10 plukjes','',48],['Lowlights, scalp','',70],['Lowlights, hele hoofd','',95],['Balayage inclusief toner','',120],['Alleen toner','',42]]},
+ {t:'Föhnen en feest',r:[['Föhnen, kort haar','',35],['Föhnen, schouderlang haar','',45],['Föhnen, lang haar','',55],['Opsteken, inclusief styling en krullen','vanaf-prijs',52.5],['Feestmake-up','',48.5],['Opsteken en feestmake-up','',99]]}];
+var cur=0,chosen={};
+function drawTabs(){$('tabs').innerHTML=P.map(function(g,i){return '<button role="tab" aria-selected="'+(i===cur)+'" data-i="'+i+'">'+g.t+'</button>'}).join('')}
+function drawList(){var g=P[cur];$('list').innerHTML=g.r.map(function(r,ri){var id=cur+'_'+ri;return '<label class="it"><input type="checkbox" data-id="'+id+'"'+(chosen[id]?' checked':'')+'><span>'+r[0]+(r[1]?'<small>'+r[1]+'</small>':'')+'</span><b>'+(r[1]==='vanaf-prijs'?'vanaf ':'')+eur(r[2])+'</b></label>'}).join('');$('dikw').hidden=!P.some(function(g,gi){return g.k&&Object.keys(chosen).some(function(k){return +k.split('_')[0]===gi})})&&!g.k}
+$('tabs').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;cur=+b.dataset.i;drawTabs();drawList()});
+$('list').addEventListener('change',function(e){var id=e.target.dataset.id;if(e.target.checked){var a=id.split('_');chosen[id]=P[+a[0]].r[+a[1]]}else delete chosen[id];drawList();upd()});
+function upd(){var ks=Object.keys(chosen),tot=0,kl=ks.some(function(k){return P[+k.split('_')[0]].k}),dik=$('dik').checked&&kl,lines=[];
+ ks.forEach(function(k){var r=chosen[k];tot+=r[2];lines.push([r[0],(r[1]==='vanaf-prijs'?'vanaf ':'')+eur(r[2])])});
+ if(dik){tot+=10;lines.push(['Toeslag dik haar',eur(10)])}
+ $('tot').textContent=eur(tot);
+ $('sel').innerHTML=lines.length?lines.map(function(l){return '<li><span>'+l[0]+'</span><span>'+l[1]+'</span></li>'}).join(''):'<li>Nog niets gekozen</li>';
+ var t='Hallo WOW,\n\nIk wil graag een afspraak aanvragen.\n'+(lines.length?lines.map(function(l){return '- '+l[0]+' ('+l[1]+')'}).join('\n')+'\nIndicatie totaal: '+eur(tot)+'\n':'Behandeling: nog te bespreken\n')+'Voorkeur: '+($('vk').value||'...')+'\nNaam: '+($('nm').value||'...')+'\n\nGraag hoor ik welke tijd past.';
+ $('wa').href=wa(t);$('ml').href='mailto:'+ML+'?subject='+encodeURIComponent('Afspraak aanvragen')+'&body='+encodeURIComponent(t)}
+$('dik').addEventListener('change',upd);['nm','vk'].forEach(function(i){$(i).addEventListener('input',upd)});
+drawTabs();drawList();upd();
+/* weave-intake (regels van kapsalonwow.nl/hairweaves) */
+function wz(){var d=document.querySelector('input[name=doel]:checked').value,e=document.querySelector('input[name=eig]:checked').value,a,s;
+ if(d==='Meer dan 8 cm langer'){a='Minimaal 6 wefts, verdeeld over 2 banen.';s='Voor meer dan 8 cm extra lengte zijn minstens zes wefts nodig. Eén baan houdt maximaal vijf wefts.'}
+ else{a='Meestal 3 tot 5 wefts in één baan.';s='Drie tot vijf wefts geven meestal volume of een kleine verlenging.'}
+ if(e==='korter dan de schouders')s+=' Uw eigen haar moet wel wat lengte hebben: WOW raadt minimaal schouderlengte aan. Bespreek het bij de intake.';
+ $('wadv').textContent=a;$('wsub').textContent=s+' Het definitieve advies en de prijs krijgt u bij de intake.';
+ $('wwa').href=wa('Hallo WOW,\n\nIk wil graag een intake voor hairweaves.\nWens: '+d+'\nMijn eigen haar is nu '+e+'.\nNaam: '+($('wn').value||'...')+'\n\nWanneer kan ik langskomen?')}
+document.querySelectorAll('input[name=doel],input[name=eig]').forEach(function(i){i.addEventListener('change',wz)});$('wn').addEventListener('input',wz);wz();
+/* bruid */
+(function(){var inp=$('td'),now=new Date();now.setHours(12,0,0,0);function iso(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+ var def=new Date(now);def.setMonth(def.getMonth()+6);inp.value=iso(def);inp.min=iso(now);
+ var fmt=new Intl.DateTimeFormat('nl-NL',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+ function go(){if(!inp.value)return;var d=new Date(inp.value+'T12:00:00'),n=Math.round((d-now)/864e5);
+  $('cd').textContent=n>=0?(n===1?'nog 1 dag':'nog '+n+' dagen'):'datum is voorbij';$('cdt').textContent=fmt.format(d)+'. De proefsessie zit bij elk bruidspakket inbegrepen.';
+  $('bwa').href=wa('Hallo WOW,\n\nWij trouwen op '+fmt.format(d)+'.\nIk heb interesse in: '+$('bpk').value+'.\nNaam: '+($('bn').value||'...')+'\n\nIs die datum nog vrij, en wanneer kan de proefsessie?')}
+ inp.addEventListener('change',go);$('bpk').addEventListener('change',go);$('bn').addEventListener('input',go);go()})();
+/* spraytan-planner (tips van kapsalonwow.nl/spraytan) */
+(function(){var inp=$('tt'),d0=new Date();d0.setDate(d0.getDate()+7);d0.setHours(16,0,0,0);
+ function loc(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)+'T'+('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2)}
+ inp.value=loc(d0);
+ var f=new Intl.DateTimeFormat('nl-NL',{weekday:'long',day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'}),fd=new Intl.DateTimeFormat('nl-NL',{weekday:'long',day:'numeric',month:'long'});
+ function add(d,h){return new Date(d.getTime()+h*36e5)}
+ function go(){if(!inp.value)return;var t=new Date(inp.value),y=add(t,-24);
+  var L=[['Harsen: uiterlijk '+f.format(add(t,-24)),'Ontharen met hars kan tot 24 uur van tevoren.'],['Scrubben: '+fd.format(y),'Een scrub de dag ervoor geeft een egale kleur.'],['Scheren: uiterlijk '+f.format(add(t,-12)),'Minstens 12 uur voor de behandeling.'],['Spraytan: '+f.format(t),'Zonder bodylotion, make-up of deodorant. Draag donkere, losse kleding.'],['Douchen: niet voor '+f.format(add(t,3)),'Tot dan niet sporten of zweten en de huid droog houden. Daarna deppen, niet wrijven.'],['Tot '+fd.format(add(t,24*7)),'De kleur blijft tot 7 dagen. Let op: de tan heeft geen UV-filter.']];
+  $('tl').innerHTML=L.map(function(l){return '<li><b>'+l[0]+'</b>'+l[1]+'</li>'}).join('')}
+ inp.addEventListener('change',go);go()})();
+</script>
+</body></html>
