@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Slijterij en Wijnhuis de Vijver · Koninginnestraat 114, Breda</title>
+<meta name="description" content="Voorbeeldsite: Slijterij en Wijnhuis de Vijver in Breda. Openingstijden die kloppen, wijnadvies op maat, wijnavonden en levering aan horeca.">
+<!-- PLAN 27 dec 2026. Thema: de wijnkelder van 13 graden en het glas dat zich vult.
+Kleuren: bordeaux #5A1A2B, flessengroen #1F3A2E, kurk #C9A27A, kelderkalk #F3EEE4, etiketgoud #B8933F, grafiet #2A2624.
+Type: Gilda Display (titels, als een wijnetiket) + Commissioner (tekst). Moment: in de hero tekent zich een wijnglas en loopt het vol.
+Structuur: kop met live open/dicht; donkere hero met diagonale snede; openingstijden-kaart die over de hero valt (vaste tijden + feestdagen + winterstop, alles van hun site);
+bento (wijnkelder 13 graden sinds 2013 groot, Italiaanse voorliefde, gedistilleerd, Traiteur DAMM op zaterdag); adviesaanvraag die een mail opbouwt (gelegenheid, kleur, flessen, budget, afhalen of bezorgen);
+wijnavonden met aanmelding voor de volgende datum; horeca (huisleverancier-lijst van hun site, Erik bezorgt zelf); contact. Geen prijzen of wijnen verzonnen: assortiment staat niet op hun site. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gilda+Display&family=Commissioner:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+html{overflow-x:hidden;scroll-behavior:smooth}
+*{box-sizing:border-box;margin:0;padding:0}
+body{overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit}img{max-width:100%}
+:focus-visible{outline:3px solid var(--acc,#06f);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.pg{position:fixed;top:0;left:0;height:3px;width:0;background:var(--acc,#06f);z-index:90}
+.demo-bar{font-size:.82rem;text-align:center;padding:8px 16px}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i,0)*70ms)}
+.reveal.is-visible{opacity:1;transform:none}
+.tbc{display:inline-block;background:rgba(128,128,128,.16);border-radius:6px;padding:1px 8px;font-size:.82em}
+footer.ft{padding:30px 0;font-size:.85rem;opacity:.75}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+
+:root{--bx:#5A1A2B;--fg:#1F3A2E;--ku:#C9A27A;--kk:#F3EEE4;--go:#B8933F;--gr:#2A2624;--acc:#B8933F}
+body{font-family:'Commissioner',system-ui,sans-serif;background:var(--kk);color:var(--gr);line-height:1.6}
+h1,h2,h3,.gd{font-family:'Gilda Display',Georgia,serif;font-weight:400;line-height:1.08}
+h2{font-size:clamp(2rem,4.6vw,3.3rem);color:var(--bx)}
+.demo-bar{background:var(--gr);color:var(--kk)}
+.btn{display:inline-block;background:var(--go);color:var(--gr);text-decoration:none;padding:12px 22px;border-radius:999px;font:inherit;font-weight:700;border:2px solid var(--go);cursor:pointer;transition:transform .2s,box-shadow .2s;text-align:center}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.22)}
+.btn.o{background:transparent;color:inherit;border-color:currentColor}
+.btn.b{background:var(--bx);border-color:var(--bx);color:#fff}
+/* kop */
+.top{background:var(--bx);color:var(--kk)}
+.ti{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:16px 24px;max-width:1160px;margin:0 auto;flex-wrap:wrap}
+.wm{text-decoration:none;font-family:'Gilda Display',serif;font-size:1.8rem;line-height:1}
+.wm small{display:block;font-family:'Commissioner';font-size:.76rem;opacity:.75;margin-top:6px;letter-spacing:.02em}
+.tp{display:flex;gap:14px;align-items:center;flex-wrap:wrap;font-size:.92rem}
+.tp a{text-decoration:none;font-weight:700}
+.pill{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.1);padding:6px 12px;border-radius:999px;font-size:.85rem}
+.dot{width:9px;height:9px;border-radius:50%;background:#c05a5a}.dot.on{background:#7cc58f;box-shadow:0 0 0 0 rgba(124,197,143,.6);animation:pu 2s infinite}
+@keyframes pu{70%{box-shadow:0 0 0 9px rgba(124,197,143,0)}}
+/* hero */
+.hero{background:var(--bx);color:var(--kk);padding:30px 0 190px;clip-path:polygon(0 0,100% 0,100% 82%,0 100%);position:relative;overflow:hidden}
+.hg{display:grid;grid-template-columns:1.25fr .75fr;gap:30px;align-items:center;max-width:1160px;margin:0 auto;padding:0 24px}
+.hero h1{font-size:clamp(2.6rem,6.4vw,5.2rem)}
+.hero p.l{font-size:1.1rem;max-width:540px;margin:22px 0 28px;opacity:.9}
+.hb{display:flex;gap:12px;flex-wrap:wrap}
+.glass{width:100%;max-width:300px;margin:0 auto;display:block}
+.glass .out{fill:none;stroke:var(--kk);stroke-width:3;stroke-linecap:round;stroke-dasharray:900;stroke-dashoffset:900;animation:draw 1.6s .3s ease forwards}
+.glass .wine{transform:translateY(120px);animation:fill 1.8s 1.7s cubic-bezier(.3,.6,.3,1) forwards}
+.glass .t{font-family:'Gilda Display';fill:var(--go);font-size:22px;opacity:0;animation:fade .8s 3.3s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}@keyframes fill{to{transform:translateY(0)}}@keyframes fade{to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.glass .out{stroke-dashoffset:0}.glass .wine{transform:none}.glass .t{opacity:1}}
+/* tijden */
+.tij{position:relative;z-index:2;margin-top:-150px}
+.tb{display:grid;grid-template-columns:1fr 1fr;background:#fff;border-radius:18px;box-shadow:0 30px 60px rgba(42,38,36,.18);overflow:hidden}
+.tb>div{padding:30px 32px}
+.tb .now{background:var(--fg);color:var(--kk)}
+.now .big{font-family:'Gilda Display';font-size:clamp(1.7rem,3.4vw,2.4rem);line-height:1.15;margin:8px 0 14px}
+.now .sub{opacity:.8;font-size:.95rem}
+table.u{width:100%;border-collapse:collapse;font-size:.95rem}
+table.u td{padding:7px 0;border-bottom:1px solid #ece4d6}table.u td:last-child{text-align:right;font-weight:500}
+table.u tr.td td{color:var(--bx);font-weight:700}
+.fd{margin-top:16px;font-size:.88rem;background:var(--kk);border-radius:10px;padding:12px 14px}
+.fd b{color:var(--bx)}
+/* bento */
+section{padding:90px 0}
+.lead{max-width:640px;margin-top:12px}
+.bento{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:minmax(150px,auto);gap:16px;margin-top:36px}
+.bx{border-radius:18px;padding:26px;position:relative;overflow:hidden}
+.bx h3{font-size:1.6rem;margin-bottom:8px}
+.k1{grid-column:span 4;grid-row:span 2;background:var(--gr);color:var(--kk);display:flex;flex-direction:column;justify-content:flex-end;min-height:330px}
+.k1 .deg{position:absolute;top:10px;right:24px;font-family:'Gilda Display';font-size:clamp(6rem,14vw,10rem);color:var(--go);line-height:1}
+.k2{grid-column:span 2;background:var(--bx);color:var(--kk)}
+.k3{grid-column:span 2;background:var(--ku)}
+.k4{grid-column:span 3;background:#fff;border:1px solid #e6dccb}
+.k5{grid-column:span 3;background:var(--fg);color:var(--kk)}
+.k5 a{color:var(--ku)}
+/* advies */
+.adv{background:var(--fg);color:var(--kk)}
+.adv h2{color:var(--kk)}
+.ag{display:grid;grid-template-columns:.9fr 1.1fr;gap:40px;align-items:start}
+.frm{background:var(--kk);color:var(--gr);border-radius:18px;padding:28px;display:grid;gap:14px}
+.frm label{font-size:.85rem;font-weight:700;display:block;margin-bottom:5px}
+.frm input,.frm select,.frm textarea{width:100%;font:inherit;padding:11px 13px;border:1px solid #d9cdb8;border-radius:10px;background:#fff;color:var(--gr)}
+.r2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{font:inherit;font-size:.9rem;padding:8px 14px;border-radius:999px;border:1px solid #cdbfa6;background:#fff;cursor:pointer;color:var(--gr)}
+.chips button[aria-pressed=true]{background:var(--bx);border-color:var(--bx);color:#fff}
+.prev{font-size:.82rem;background:#fff;border:1px dashed #cdbfa6;border-radius:10px;padding:12px;white-space:pre-wrap;max-height:170px;overflow:auto}
+.steps{list-style:none;margin-top:26px;display:grid;gap:16px}
+.steps li{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:start}
+.steps span{font-family:'Gilda Display';font-size:1.8rem;color:var(--ku)}
+/* wijnavonden */
+.wa{display:grid;grid-template-columns:1fr 1fr;gap:0;border-radius:18px;overflow:hidden;margin-top:30px}
+.wa>div{padding:34px}
+.wa .l{background:var(--ku)}
+.wa .r{background:#fff}
+/* horeca */
+.ho{background:var(--gr);color:var(--kk);clip-path:polygon(0 6%,100% 0,100% 100%,0 100%);padding-top:130px}
+.ho h2{color:var(--kk)}
+.mq{overflow:hidden;margin:34px 0;border-top:1px solid rgba(243,238,228,.2);border-bottom:1px solid rgba(243,238,228,.2)}
+.mq div{display:flex;gap:46px;width:max-content;padding:18px 0;animation:mq 30s linear infinite;font-family:'Gilda Display';font-size:clamp(1.4rem,3vw,2rem);color:var(--ku)}
+@keyframes mq{to{transform:translateX(-50%)}}
+.hg2{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+.ct{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:30px}
+.ct>div{background:#fff;border-radius:16px;padding:24px}
+.ct b{display:block;font-family:'Gilda Display';font-size:1.3rem;color:var(--bx);font-weight:400;margin-bottom:6px}
+footer.ft{background:var(--gr);color:var(--kk)}
+@media (max-width:860px){.hg,.tb,.ag,.wa,.hg2,.ct{grid-template-columns:1fr}.glass{max-width:180px}.hero{padding-bottom:170px}
+.bento{grid-template-columns:1fr}.k1,.k2,.k3,.k4,.k5{grid-column:auto;grid-row:auto}.k1{min-height:280px}.r2{grid-template-columns:1fr}section{padding:70px 0}}
+</style></head><body>
+<div class="pg" id="pg"></div>
+<div class="demo-bar">Voorbeeldontwerp voor Slijterij en Wijnhuis de Vijver. Adres, tijden en gegevens komen van wijnhuisdevijver.nl.</div>
+<header class="top"><div class="ti">
+<a class="wm" href="#">de Vijver<small>Slijterij en wijnhuis · Koninginnestraat 114, Breda</small></a>
+<div class="tp"><span class="pill"><span class="dot" id="dot"></span><span id="st">…</span></span><a href="tel:+31765143828">076-514 3828</a></div>
+</div></header>
+
+<section class="hero" style="padding-top:40px"><div class="hg">
+<div class="reveal"><h1>Wijn, gedistilleerd en eerlijk advies, al bijna 50 jaar.</h1>
+<p class="l">Aan de Koninginnestraat in Breda: een breed assortiment met een voorliefde voor Italië, een eigen wijnkelder op 13 graden en wijnavonden in ons proeflokaal.</p>
+<div class="hb"><a class="btn" href="#advies">Vraag wijnadvies</a><a class="btn o" href="#tijden">Openingstijden</a></div></div>
+<svg class="glass" viewBox="0 0 200 300" role="img" aria-label="Wijnglas dat volloopt">
+<defs><clipPath id="bowl"><path d="M52 30 Q48 120 100 150 Q152 120 148 30 Z"/></clipPath></defs>
+<g clip-path="url(#bowl)"><rect class="wine" x="40" y="88" width="120" height="80" fill="#8C2A3F"/></g>
+<path class="out" d="M52 30 Q48 120 100 150 Q152 120 148 30 M100 150 L100 250 M62 262 Q100 248 138 262"/>
+<text class="t" x="100" y="292" text-anchor="middle">13°</text>
+</svg>
+</div></section>
+
+<div class="wrap tij" id="tijden"><div class="tb reveal">
+<div class="now"><div style="font-size:.85rem;opacity:.75">Nu bij de Vijver</div><div class="big" id="big">…</div>
+<p class="sub">Maandag tot en met woensdag zijn we dicht. Rond de feestdagen gelden andere tijden: die staan erbij, zodat u niet voor een dichte deur staat.</p>
+<p style="margin-top:18px"><a class="btn" href="tel:+31765143828">Bel 076-514 3828</a></p></div>
+<div><table class="u" id="tab">
+<tr data-d="1"><td>Maandag</td><td>Gesloten</td></tr><tr data-d="2"><td>Dinsdag</td><td>Gesloten</td></tr><tr data-d="3"><td>Woensdag</td><td>Gesloten</td></tr>
+<tr data-d="4"><td>Donderdag</td><td>10.00 – 18.00</td></tr><tr data-d="5"><td>Vrijdag</td><td>10.00 – 18.00</td></tr><tr data-d="6"><td>Zaterdag</td><td>10.00 – 16.00</td></tr><tr data-d="0"><td>Zondag</td><td>Gesloten</td></tr></table>
+<div class="fd"><b>Feestdagen</b><br>29 en 30 december 10.00 – 18.00 · 31 december 10.00 – 15.00<br><b>Winterstop</b> 1 t/m 20 januari. Vanaf donderdag 21 januari weer open.</div></div>
+</div></div>
+
+<section><div class="wrap">
+<h2 class="reveal">Wat u bij ons vindt</h2>
+<p class="lead reveal">Ons assortiment wordt bijgewerkt. Tot die tijd helpen we u het liefst persoonlijk, in de winkel of via het adviesformulier hieronder.</p>
+<div class="bento">
+<div class="bx k1 reveal"><div class="deg">13°</div><h3>De wijnkelder</h3><p>Sinds 2013 een ruimte die constant op 13 graden blijft. Daar liggen onze topwijnen, rustig en op temperatuur.</p></div>
+<div class="bx k2 reveal"><h3>Italiaanse voorliefde</h3><p>Een breed assortiment wijnen, met een zwak voor Italië.</p></div>
+<div class="bx k3 reveal"><h3>Gedistilleerd</h3><p>Whisky, cognac en meer, plus bier en frisdranken.</p></div>
+<div class="bx k4 reveal"><h3>Zaterdag met Traiteur DAMM</h3><p>Op zaterdag vers brood en huisgemaakte hapjes van Traiteur DAMM, de cateraar van chef Sven, die opgroeide tussen onze wijnen. Voor een feest zoeken we samen de wijn bij het eten.</p></div>
+<div class="bx k5 reveal"><h3>Bezorgen</h3><p>Erik bezorgt graag zelf, ook buiten Breda. Bestel via het formulier of bel <a href="tel:+31765143828">076-514 3828</a>.</p></div>
+</div></div></section>
+
+<section class="adv" id="advies"><div class="wrap ag">
+<div class="reveal"><h2>Wijnadvies zonder dat u eerst hoeft te bellen</h2>
+<p class="lead">Vertel waarvoor de wijn is en wat u wilt uitgeven. Wij krijgen alles in één bericht en zetten een voorstel klaar om af te halen, of Erik brengt het.</p>
+<ul class="steps"><li><span>1</span><div>Kies gelegenheid, kleur en aantal flessen.</div></li><li><span>2</span><div>Geef een budget per fles en afhalen of bezorgen op.</div></li><li><span>3</span><div>Wij mailen of bellen met een voorstel.</div></li></ul></div>
+<form class="frm reveal" id="af">
+<div><label>Gelegenheid</label><div class="chips" data-g="gel"><button type="button" aria-pressed="true">Diner thuis</button><button type="button" aria-pressed="false">Cadeau</button><button type="button" aria-pressed="false">Feest</button><button type="button" aria-pressed="false">Relatiegeschenk</button></div></div>
+<div><label>Kleur</label><div class="chips" data-g="kl"><button type="button" aria-pressed="true">Rood</button><button type="button" aria-pressed="false">Wit</button><button type="button" aria-pressed="false">Rosé</button><button type="button" aria-pressed="false">Mousserend</button><button type="button" aria-pressed="false">Gedistilleerd</button></div></div>
+<div class="r2"><div><label for="fl">Aantal flessen</label><input id="fl" type="number" min="1" value="6"></div>
+<div><label for="bu">Budget per fles</label><select id="bu"><option>tot € 10</option><option selected>€ 10 – 20</option><option>€ 20 – 40</option><option>boven € 40</option><option>weet ik nog niet</option></select></div></div>
+<div><label for="ge">Bij welk eten of voor wie?</label><input id="ge" placeholder="Bijv. lamsschouder, of een collega die van Barolo houdt"></div>
+<div class="r2"><div><label for="la">Afhalen of bezorgen</label><select id="la"><option>Afhalen donderdag</option><option>Afhalen vrijdag</option><option>Afhalen zaterdag</option><option>Bezorgen</option></select></div>
+<div><label for="nm">Naam en telefoon</label><input id="nm" placeholder="Naam, 06-…"></div></div>
+<div id="adw" hidden><label for="ad">Bezorgadres</label><input id="ad" placeholder="Straat, huisnummer, plaats"></div>
+<div class="prev" id="pv" aria-live="polite"></div>
+<div class="hb"><a class="btn b" id="ml" href="#">Verstuur per mail</a><a class="btn o" href="tel:+31765143828">Liever bellen</a></div>
+</form></div></section>
+
+<section><div class="wrap">
+<h2 class="reveal">Wijnavonden in ons proeflokaal</h2>
+<div class="wa reveal"><div class="l"><p style="font-size:1.08rem">Regelmatig organiseren we wijnavonden in een ontspannen sfeer. U proeft zelf, met beeldmateriaal erbij, en leert ook minder bekende wijnen kennen.</p>
+<p style="margin-top:14px">Volgende datum: <span class="tbc">nog in te vullen</span> · Prijs: <span class="tbc">nog in te vullen</span></p></div>
+<div class="r"><h3 style="font-size:1.5rem;margin-bottom:10px">Zet me op de lijst</h3><p>Dan hoort u als eerste wanneer de volgende avond is.</p>
+<form id="wf" style="display:grid;gap:10px;margin-top:14px" class="frm" ><input name="n" required placeholder="Naam" aria-label="Naam"><input name="p" type="number" min="1" value="2" aria-label="Aantal personen"><button class="btn b" type="submit">Aanmelden per mail</button></form></div></div>
+</div></section>
+
+<section class="ho"><div class="wrap">
+<h2 class="reveal">Huisleverancier van de Bredase horeca</h2>
+<p class="lead reveal">Onze wijnen schenkt u onder meer bij:</p></div>
+<div class="mq" aria-hidden="true"><div><span>Cafe het Ginneken</span><span>Brasserie Bardot</span><span>Cafe de Pub</span><span>Charelli</span><span>Restaurant Barlucca</span><span>Gasterij DonQui-John</span><span>Cafe Noir</span>
+<span>Cafe het Ginneken</span><span>Brasserie Bardot</span><span>Cafe de Pub</span><span>Charelli</span><span>Restaurant Barlucca</span><span>Gasterij DonQui-John</span><span>Cafe Noir</span></div></div>
+<div class="wrap hg2"><p class="reveal">Wij bezorgen bij uw bedrijf, ook buiten Breda. Vertel welk soort zaak u heeft en hoe vaak u bestelt; dan komen we langs met een proefselectie.</p>
+<p class="reveal"><a class="btn" href="mailto:info@wijnhuisdevijver.nl?subject=Horeca%20levering&body=Naam%20zaak%3A%0AAdres%3A%0AType%20zaak%3A%0AHoe%20vaak%20bestellen%3A%0AWijnkaart%20nu%3A%0ATelefoon%3A">Horeca-aanvraag</a></p></div>
+</section>
+
+<section id="contact"><div class="wrap">
+<h2 class="reveal">Langskomen</h2>
+<div class="ct"><div class="reveal"><b>Adres</b>Koninginnestraat 114<br>4818 HE Breda<br><a href="https://www.google.com/maps/search/?api=1&query=Koninginnestraat+114+Breda">Route</a></div>
+<div class="reveal"><b>Contact</b><a href="tel:+31765143828">076-514 3828</a><br><a href="mailto:info@wijnhuisdevijver.nl">info@wijnhuisdevijver.nl</a></div>
+<div class="reveal"><b>Open</b>Do en vr 10.00 – 18.00<br>Za 10.00 – 16.00<br>Ma t/m wo gesloten</div></div>
+</div></section>
+<footer class="ft"><div class="wrap">Slijterij en Wijnhuis de Vijver · Koninginnestraat 114, 4818 HE Breda · Geniet, drink met mate. Verkoop van alcohol alleen aan 18+.</div></footer>
+<script>
+var $=function(i){return document.getElementById(i)};
+var pg=$('pg');addEventListener('scroll',function(){var h=document.documentElement;pg.style.width=(h.scrollTop/Math.max(1,h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('is-visible');io.unobserve(e.target)}})},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(function(el,k){el.style.setProperty('--i',k%4);io.observe(el)});
+function copyTxt(btn,txt,label){var d=function(){btn.textContent='Gekopieerd';setTimeout(function(){btn.textContent=label||'Kopieer'},1800)};if(navigator.clipboard){navigator.clipboard.writeText(txt).then(d,d)}else{var t=document.createElement('textarea');t.value=txt;document.body.appendChild(t);t.select();try{document.execCommand('copy')}catch(e){}document.body.removeChild(t);d()}}
+function nlNow(){var p=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Amsterdam',weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date()),o={};p.forEach(function(x){o[x.type]=x.value});var dm={Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6};return{d:dm[o.weekday],m:(+o.hour%24)*60+(+o.minute)}}
+function hm(s){var a=s.split(':');return(+a[0])*60+(+a[1])}
+/* H: {dag(0-6): ['09:00','18:00']} */
+function openState(H){var n=nlNow(),h=H[n.d];if(h&&n.m>=hm(h[0])&&n.m<hm(h[1]))return{open:true,txt:'Nu open tot '+h[1]};for(var k=0;k<8;k++){var dd=(n.d+k)%7,x=H[dd];if(x&&(k>0||n.m<hm(x[0]))){var nm=['zondag','maandag','dinsdag','woensdag','donderdag','vrijdag','zaterdag'][dd];return{open:false,txt:'Gesloten, open '+(k===0?'vandaag':k===1?'morgen':nm)+' om '+x[0]}}}return{open:false,txt:'Gesloten'}}
+
+var H={4:['10:00','18:00'],5:['10:00','18:00'],6:['10:00','16:00']};
+var X={'2026-12-24':['10:00','16:00'],'2026-12-25':0,'2026-12-26':0,'2026-12-27':0,'2026-12-29':['10:00','18:00'],'2026-12-30':['10:00','18:00'],'2026-12-31':['10:00','15:00']};
+for(var d=1;d<=20;d++)X['2027-01-'+(d<10?'0':'')+d]=0;
+function ymd(t){return new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Amsterdam',year:'numeric',month:'2-digit',day:'2-digit'}).format(t)}
+function dayH(t){var k=ymd(t);if(k in X)return X[k];var w=new Date(k+'T12:00:00').getDay();return H[w]||0}
+var DN=['zondag','maandag','dinsdag','woensdag','donderdag','vrijdag','zaterdag'];
+function state(){var n=nlNow(),now=new Date(),h=dayH(now);
+ if(h&&n.m>=hm(h[0])&&n.m<hm(h[1]))return{o:1,t:'Nu open tot '+h[1].replace(':','.')};
+ for(var k=0;k<40;k++){var t=new Date(now.getTime()+k*864e5),x=dayH(t);if(x&&(k>0||n.m<hm(x[0]))){var dd=new Date(ymd(t)+'T12:00:00');var when=k===0?'vandaag':k===1?'morgen':DN[dd.getDay()]+(k>6?' '+dd.getDate()+' '+['jan','feb','mrt','apr','mei','jun','jul','aug','sep','okt','nov','dec'][dd.getMonth()]:'');return{o:0,t:'Gesloten. Open '+when+' om '+x[0].replace(':','.')}}}
+ return{o:0,t:'Gesloten'}}
+var s=state();$('st').textContent=s.o?'Nu open':'Gesloten';$('dot').className='dot'+(s.o?' on':'');$('big').textContent=s.t;
+var td=nlNow().d;document.querySelectorAll('#tab tr').forEach(function(r){if(+r.dataset.d===td)r.className='td'});
+document.querySelectorAll('.chips').forEach(function(g){g.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;g.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});upd()})});
+function pick(g){var b=document.querySelector('[data-g='+g+'] [aria-pressed=true]');return b?b.textContent:''}
+function msg(){var bez=$('la').value==='Bezorgen';return 'Wijnadvies-aanvraag\n\nGelegenheid: '+pick('gel')+'\nKleur: '+pick('kl')+'\nAantal flessen: '+$('fl').value+'\nBudget per fles: '+$('bu').value+'\nBij eten of voor: '+($('ge').value||'-')+'\n'+$('la').value+(bez?'\nAdres: '+($('ad').value||'-'):'')+'\n\nNaam en telefoon: '+($('nm').value||'-')}
+function upd(){$('adw').hidden=$('la').value!=='Bezorgen';var m=msg();$('pv').textContent=m;$('ml').href='mailto:info@wijnhuisdevijver.nl?subject='+encodeURIComponent('Wijnadvies: '+pick('gel')+', '+$('fl').value+' flessen')+'&body='+encodeURIComponent(m)}
+['fl','bu','ge','la','nm','ad'].forEach(function(i){$(i).addEventListener('input',upd);$(i).addEventListener('change',upd)});upd();
+$('wf').addEventListener('submit',function(e){e.preventDefault();location.href='mailto:info@wijnhuisdevijver.nl?subject='+encodeURIComponent('Aanmelding wijnavond')+'&body='+encodeURIComponent('Graag op de lijst voor de volgende wijnavond.\n\nNaam: '+this.n.value+'\nAantal personen: '+this.p.value)});
+</script>
+</body></html>
