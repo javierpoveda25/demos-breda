@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Gezellig in huis · landelijke woonaccessoires &amp; gifts · Haagsemarkt 10, Princenhage</title>
+<meta name="description" content="Voorbeeldsite: Gezellig in huis, winkel in landelijke woonaccessoires en cadeau-artikelen aan de Haagsemarkt in Princenhage, Breda.">
+<!-- PLAN 1 jan 2027. Thema: de winkelpui aan de Haagsemarkt en verweerd drijfhout.
+Kleuren: drijfhout #8A7E72, linnen #EEE8DE, zwart eiken #2A2521, salie #7F8F78, koffie #5B3F2C, kalk #F8F5EF.
+Type: Young Serif (titels) + Karla (tekst). Moment: de winkelpui tekent zich lijn voor lijn (SVG), daarna gaat het licht in de etalage aan als de winkel nu open is.
+Structuur: split-hero met pui rechts die buiten het kader valt; asymmetrische bento met hun echte categorieen (link naar de bestaande webshop);
+'Niet gevonden? Wij zoeken het voor u' (zij schrijven dat ze op verzoek zoeken) -> WhatsApp 06 of mail; verzendwijzer met de bedragen van hun eigen verzendpagina;
+schuine band 'Kom langs' (koffie/thee, DHL-servicepunt, parkeren); eerlijk blok over hout; contact. Geen producten of prijzen verzonnen. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Karla:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+html{overflow-x:hidden;scroll-behavior:smooth}
+*{box-sizing:border-box;margin:0;padding:0}
+body{overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:root{--dh:#8A7E72;--ln:#EEE8DE;--ze:#2A2521;--sa:#7F8F78;--ko:#5B3F2C;--ka:#F8F5EF;--acc:#5B3F2C}
+:focus-visible{outline:3px solid var(--ko);outline-offset:3px;border-radius:4px}
+body{font-family:'Karla',system-ui,sans-serif;background:var(--ka);color:var(--ze);line-height:1.62;font-size:1.03rem}
+h1,h2,h3{font-family:'Young Serif',Georgia,serif;font-weight:400;line-height:1.08}
+h2{font-size:clamp(2rem,4.6vw,3.3rem)}
+.wrap{max-width:1140px;margin:0 auto;padding:0 24px}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i,0)*80ms)}
+.reveal.is-visible{opacity:1;transform:none}
+.tbc{display:inline-block;background:rgba(138,126,114,.22);border-radius:6px;padding:1px 8px;font-size:.85em}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}.pui path,.pui rect,.pui line{stroke-dashoffset:0!important}}
+.demo-bar{background:var(--ze);color:var(--ln);font-size:.82rem;text-align:center;padding:8px 16px}
+.btn{display:inline-block;background:var(--ko);color:var(--ka);text-decoration:none;padding:12px 22px;border-radius:999px;font:inherit;font-weight:700;border:2px solid var(--ko);cursor:pointer;transition:transform .2s,box-shadow .2s;text-align:center}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(42,37,33,.22)}
+.btn.o{background:transparent;color:var(--ko)}
+header.top{position:sticky;top:0;z-index:40;background:rgba(248,245,239,.93);backdrop-filter:blur(8px);border-bottom:1px solid rgba(138,126,114,.3)}
+.ti{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:14px 24px;max-width:1180px;margin:0 auto;flex-wrap:wrap}
+.wm{text-decoration:none;font-family:'Young Serif';font-size:1.6rem;line-height:1}
+.wm small{display:block;font-family:'Karla';font-size:.78rem;color:var(--dh);margin-top:5px}
+nav{display:flex;gap:18px;align-items:center;flex-wrap:wrap;font-size:.95rem}
+nav a{text-decoration:none}nav a:hover{text-decoration:underline}
+.pill{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(138,126,114,.5);padding:5px 12px;border-radius:999px;font-size:.86rem;background:var(--ka)}
+.dot{width:9px;height:9px;border-radius:50%;background:#b0655a}.dot.on{background:#6f9a63;animation:pu 2s infinite}
+@keyframes pu{0%{box-shadow:0 0 0 0 rgba(111,154,99,.6)}70%{box-shadow:0 0 0 9px rgba(111,154,99,0)}}
+/* hero */
+.hero{position:relative;padding:64px 0 40px;overflow:hidden}
+.hg{display:grid;grid-template-columns:1.05fr .95fr;gap:30px;align-items:center}
+.hero .k{color:var(--sa);font-weight:700}
+.hero h1{font-size:clamp(2.7rem,6.6vw,5.4rem);margin:10px 0 20px}
+.hero p.l{font-size:1.14rem;max-width:520px;margin-bottom:28px;color:#4a423b}
+.hb{display:flex;gap:12px;flex-wrap:wrap}
+.puiw{position:relative;margin-right:-90px;background:var(--ln);border-radius:28px 0 0 28px;padding:28px 0 0 28px}
+.pui{width:100%;display:block}
+.pui path,.pui rect,.pui line{fill:none;stroke:var(--ze);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1400;stroke-dashoffset:1400}
+.pui.draw path,.pui.draw rect,.pui.draw line{animation:dr 2.6s cubic-bezier(.5,.1,.3,1) forwards;animation-delay:calc(var(--d,0)*.18s)}
+@keyframes dr{to{stroke-dashoffset:0}}
+.pui .glow{fill:#f3d9a0;opacity:0;transition:opacity 1.2s 2.4s;stroke:none}
+.pui.open .glow{opacity:.85}
+.pui text{font-family:'Young Serif';fill:var(--ze);font-size:22px}
+.puinote{font-size:.86rem;color:var(--dh);padding:10px 0 14px}
+/* bento */
+section{padding:92px 0}
+.lead{max-width:640px;margin-top:12px;color:#4a423b}
+.bento{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:150px;gap:14px;margin-top:36px}
+.tile{position:relative;border-radius:20px;padding:22px;text-decoration:none;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;transition:transform .3s}
+.tile:hover{transform:translateY(-4px)}
+.tile h3{font-size:1.45rem}
+.tile span{font-size:.9rem;opacity:.85}
+.t1{grid-column:span 3;grid-row:span 2;background:var(--sa);color:var(--ka)}
+.t2{grid-column:span 3;background:var(--ln)}
+.t3{grid-column:span 2;background:var(--dh);color:var(--ka)}
+.t4{grid-column:span 1;background:var(--ze);color:var(--ln)}
+.t5{grid-column:span 2;background:var(--ln)}
+.t6{grid-column:span 2;background:var(--ko);color:var(--ka)}
+.t7{grid-column:span 2;background:#e3ddd1}
+.t1:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(100deg,transparent 0 22px,rgba(255,255,255,.07) 22px 24px)}
+.t1 h3{font-size:2.2rem}
+/* zoekopdracht */
+.zk{background:var(--ln)}
+.zg{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px;align-items:start}
+form{background:var(--ka);border-radius:22px;padding:28px;box-shadow:0 20px 50px rgba(42,37,33,.08)}
+label{display:block;font-weight:700;font-size:.92rem;margin:14px 0 6px}
+input,select,textarea{width:100%;font:inherit;padding:11px 13px;border:1.5px solid #cfc6b8;border-radius:12px;background:#fff;color:var(--ze)}
+textarea{min-height:90px;resize:vertical}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{font:inherit;font-size:.9rem;border:1.5px solid #cfc6b8;background:#fff;border-radius:999px;padding:7px 14px;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--sa);border-color:var(--sa);color:#fff}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fb{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.prev{margin-top:16px;font-size:.88rem;background:var(--ln);border-radius:12px;padding:12px 14px;white-space:pre-wrap;color:#4a423b}
+.steps{list-style:none;margin-top:26px;display:grid;gap:16px}
+.steps li{display:flex;gap:14px;align-items:flex-start}
+.steps b{flex:0 0 38px;height:38px;border-radius:50%;background:var(--ko);color:var(--ka);display:grid;place-items:center;font-family:'Young Serif'}
+/* verzending */
+.vz{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:34px;align-items:center}
+.opts{display:grid;gap:10px}
+.opt{display:flex;justify-content:space-between;align-items:center;gap:12px;border:1.5px solid #d8d0c3;border-radius:16px;padding:16px 18px;background:#fff;cursor:pointer;font:inherit;text-align:left;transition:border-color .2s,background .2s}
+.opt[aria-pressed=true]{border-color:var(--ko);background:var(--ln)}
+.opt strong{font-family:'Young Serif';font-size:1.25rem;font-weight:400;white-space:nowrap}
+.box{background:var(--ze);color:var(--ln);border-radius:24px;padding:32px;position:relative;overflow:hidden}
+.box .big{font-family:'Young Serif';font-size:clamp(3rem,8vw,4.6rem);line-height:1;margin:8px 0 12px;color:#f3d9a0}
+.box small{opacity:.8}
+/* kom langs */
+.kl{background:var(--sa);color:var(--ka);clip-path:polygon(0 6%,100% 0,100% 94%,0 100%);padding:130px 0}
+.kg{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:30px}
+.kc{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);border-radius:20px;padding:24px}
+.kc h3{font-size:1.35rem;margin-bottom:6px}
+.uren{margin-top:34px;display:grid;grid-template-columns:repeat(7,1fr);gap:8px;max-width:760px}
+.dag{border-radius:12px;padding:10px 6px;text-align:center;background:rgba(0,0,0,.12);font-size:.86rem}
+.dag.vandaag{background:var(--ka);color:var(--ze);font-weight:700}
+.dag b{display:block;font-size:1rem}
+/* hout */
+.hout{display:grid;grid-template-columns:1fr 1.2fr;gap:44px;align-items:center}
+.ring{width:100%;max-width:340px;display:block;margin:0 auto}
+.ring circle{fill:none;stroke:var(--dh);stroke-width:1.4;opacity:.7}
+footer{background:var(--ze);color:var(--ln);padding:60px 0 40px}
+.fg{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:30px}
+footer h3{font-size:1.3rem;margin-bottom:10px}
+footer p,footer a{font-size:.95rem;opacity:.9}
+.fine{margin-top:36px;font-size:.8rem;opacity:.6}
+@media (max-width:900px){.hg,.zg,.vz,.hout{grid-template-columns:1fr}.puiw{margin-right:-24px}.bento{grid-template-columns:repeat(2,1fr);grid-auto-rows:130px}.t1{grid-column:span 2;grid-row:span 2}.t2,.t3,.t5,.t6,.t7{grid-column:span 1}.t4{grid-column:span 2}.kg{grid-template-columns:1fr}.fg{grid-template-columns:1fr}}
+@media (max-width:520px){.uren{grid-template-columns:repeat(4,1fr)}.row2{grid-template-columns:1fr}nav .hide{display:none}.kl{clip-path:polygon(0 3%,100% 0,100% 97%,0 100%);padding:100px 0}}
+</style></head>
+<body>
+<div class="demo-bar">Voorbeeld van een nieuwe website voor Gezellig in huis, gemaakt ter kennismaking. Geen officiële site.</div>
+<header class="top"><div class="ti">
+<a class="wm" href="#">Gezellig in huis<small>Woonaccessoires &amp; cadeau artikelen · Princenhage</small></a>
+<nav><a class="hide" href="#collectie">Collectie</a><a class="hide" href="#zoeken">Wij zoeken het</a><a class="hide" href="#verzenden">Verzenden</a><a href="#langs">Kom langs</a>
+<span class="pill"><span class="dot" id="dot"></span><span id="status">…</span></span></nav>
+</div></header>
+
+<main>
+<section class="hero"><div class="wrap hg">
+<div>
+<p class="k reveal">Haagsemarkt 10 · Princenhage</p>
+<h1 class="reveal" style="--i:1">Stoer, sober en landelijk wonen.</h1>
+<p class="l reveal" style="--i:2">Landelijke woonaccessoires en gifts, met elke week nieuwe artikelen. Bestel online of kom kijken in de winkel: de koffie en thee staan altijd klaar.</p>
+<div class="hb reveal" style="--i:3"><a class="btn" href="https://www.gezelliginhuisshop.nl/">Naar de webshop</a><a class="btn o" href="#zoeken">Iets speciaals zoeken</a></div>
+</div>
+<div class="puiw reveal" style="--i:2">
+<svg class="pui" id="pui" viewBox="0 0 520 400" role="img" aria-label="Lijntekening van de winkelpui van Gezellig in huis aan de Haagsemarkt">
+<rect class="glow" x="58" y="190" width="170" height="150" rx="4"/>
+<rect class="glow" x="330" y="190" width="150" height="150" rx="4"/>
+<path style="--d:0" d="M20 380 H520"/>
+<path style="--d:1" d="M40 380 V120 L260 30 L520 120"/>
+<path style="--d:2" d="M40 160 H520"/>
+<rect style="--d:3" x="58" y="190" width="170" height="150" rx="4"/>
+<line style="--d:4" x1="143" y1="190" x2="143" y2="340"/>
+<rect style="--d:4" x="250" y="190" width="60" height="190" rx="3"/>
+<rect style="--d:5" x="330" y="190" width="150" height="150" rx="4"/>
+<path style="--d:6" d="M80 340 v-40 h30 v40 M92 300 v-26 M86 274 h12"/>
+<path style="--d:6" d="M170 340 c0-30 40-30 40 0 M190 310 v-24 c-10 0-14-10-6-18 c8 8 4 18 6 18"/>
+<path style="--d:7" d="M350 340 V250 M350 250 h28 M350 280 h28 M350 310 h28 M378 340 V250"/>
+<path style="--d:7" d="M420 300 a22 22 0 1 0 44 0 a22 22 0 1 0 -44 0 M442 278 v-20"/>
+<circle cx="300" cy="290" r="3" style="fill:var(--ze)"/>
+<text x="162" y="142">Gezellig in huis</text>
+</svg>
+<p class="puinote" id="puinote">De winkel aan de Haagsemarkt.</p>
+</div>
+</div></section>
+
+<section id="collectie"><div class="wrap">
+<h2 class="reveal">Elke week iets nieuws</h2>
+<p class="lead reveal" style="--i:1">Een greep uit de collectie in de webshop. Ziet u iets moois, dan kunt u het ook in de winkel bekijken.</p>
+<div class="bento">
+<a class="tile t1 reveal" href="https://www.gezelliginhuisshop.nl/"><h3>Nieuw binnen</h3><span>Wekelijks nieuwe artikelen</span></a>
+<a class="tile t2 reveal" style="--i:1" href="https://www.gezelliginhuisshop.nl/"><h3>Voorjaar 2027</h3><span>De nieuwe seizoenscollectie</span></a>
+<a class="tile t3 reveal" style="--i:2" href="https://www.gezelliginhuisshop.nl/"><h3>Lampen &amp; kappen</h3></a>
+<a class="tile t4 reveal" style="--i:3" href="https://www.gezelliginhuisshop.nl/"><h3>Spiegels</h3></a>
+<a class="tile t5 reveal" style="--i:2" href="https://www.gezelliginhuisshop.nl/"><h3>Kussens</h3></a>
+<a class="tile t6 reveal" style="--i:3" href="https://www.gezelliginhuisshop.nl/"><h3>Vachten / huiden</h3></a>
+<a class="tile t7 reveal" style="--i:4" href="https://www.gezelliginhuisshop.nl/"><h3>Sale / Opruiming</h3></a>
+</div>
+</div></section>
+
+<section class="zk" id="zoeken"><div class="wrap zg">
+<div>
+<h2 class="reveal">Niet gevonden? Wij zoeken het voor u.</h2>
+<p class="lead reveal" style="--i:1">Staat het niet in de webshop, dan kunnen wij het vaak toch voor u vinden. Vertel wat u zoekt; het bericht komt meteen compleet binnen.</p>
+<ol class="steps">
+<li class="reveal" style="--i:2"><b>1</b><div><strong>Vertel wat u zoekt</strong><br>Soort artikel, kamer, maat en budget.</div></li>
+<li class="reveal" style="--i:3"><b>2</b><div><strong>Wij gaan op zoek</strong><br>En laten het u weten via WhatsApp of mail.</div></li>
+<li class="reveal" style="--i:4"><b>3</b><div><strong>Ophalen of laten bezorgen</strong><br>In de winkel aan de Haagsemarkt of thuis.</div></li>
+</ol>
+</div>
+<form id="zf" class="reveal" style="--i:2" onsubmit="return false">
+<label>Wat zoekt u?</label>
+<div class="chips" id="soort" role="group" aria-label="Soort artikel">
+<button type="button" aria-pressed="true">Meubel</button><button type="button" aria-pressed="false">Lamp of kap</button><button type="button" aria-pressed="false">Spiegel</button><button type="button" aria-pressed="false">Textiel</button><button type="button" aria-pressed="false">Cadeau</button><button type="button" aria-pressed="false">Iets anders</button>
+</div>
+<label for="om">Omschrijving</label>
+<textarea id="om" placeholder="Bijvoorbeeld: een driftwood wandkastje voor in de gang"></textarea>
+<div class="row2">
+<div><label for="ma">Maten (ongeveer)</label><input id="ma" placeholder="b x h x d in cm"></div>
+<div><label for="bu">Budget</label><select id="bu"><option>Nog geen idee</option><option>tot € 50</option><option>€ 50 – 150</option><option>€ 150 – 500</option><option>meer dan € 500</option></select></div>
+</div>
+<div class="row2">
+<div><label for="na">Uw naam</label><input id="na" autocomplete="name"></div>
+<div><label for="le">Ophalen of bezorgen</label><select id="le"><option>Ophalen in de winkel</option><option>Laten bezorgen</option></select></div>
+</div>
+<div class="fb"><button class="btn" type="button" id="wa">Stuur via WhatsApp</button><button class="btn o" type="button" id="ml">Stuur per mail</button></div>
+<div class="prev" id="pv" aria-live="polite"></div>
+</form>
+</div></section>
+
+<section id="verzenden"><div class="wrap">
+<h2 class="reveal">Wat kost verzenden?</h2>
+<p class="lead reveal" style="--i:1">Kies wat voor bestelling u doet. Bestellingen gaan van woensdag tot en met zaterdag de deur uit; vóór 15.00 uur besteld op een werkdag is meestal dezelfde dag verzonden.</p>
+<div class="vz">
+<div class="opts" id="opts">
+<button class="opt" type="button" aria-pressed="true" data-p="€ 5,50" data-t="Past door de brievenbus"><span>Past door de brievenbus</span><strong>€ 5,50</strong></button>
+<button class="opt" type="button" aria-pressed="false" data-p="€ 8,95" data-t="Pakket, bestelling onder € 150"><span>Pakket, bestelling onder € 150</span><strong>€ 8,95</strong></button>
+<button class="opt" type="button" aria-pressed="false" data-p="?" data-t="Bestelling vanaf € 150"><span>Bestelling vanaf € 150</span><strong><span class="tbc">nog in te vullen</span></strong></button>
+<button class="opt" type="button" aria-pressed="false" data-p="vanaf € 12,50" data-t="Naar België"><span>Naar België</span><strong>vanaf € 12,50</strong></button>
+<button class="opt" type="button" aria-pressed="false" data-p="€ 0" data-t="Zelf ophalen aan de Haagsemarkt"><span>Zelf ophalen in de winkel</span><strong>€ 0</strong></button>
+</div>
+<div class="box reveal" style="--i:2" aria-live="polite">
+<small id="bt">Past door de brievenbus</small>
+<div class="big" id="bp">€ 5,50</div>
+<p>Betalen kan ook achteraf met Klarna. Grote of breekbare stukken? Dan raden wij verzekerd verzenden aan, of haal ze op in de winkel.</p>
+<p style="margin-top:12px"><small>Vervoerder: <span class="tbc">nog in te vullen: DHL of PostNL</span></small></p>
+</div>
+</div>
+</div></section>
+
+<section class="kl" id="langs"><div class="wrap">
+<h2 class="reveal">Kom langs in Princenhage</h2>
+<p class="lead reveal" style="--i:1;color:var(--ka)">Haagsemarkt 10, 4813 BA Breda. Rustig rondkijken, voelen en ruiken hoe het echt is.</p>
+<div class="kg">
+<div class="kc reveal" style="--i:1"><h3>Koffie en thee</h3><p>Staan altijd klaar. Neem gerust de tijd.</p></div>
+<div class="kc reveal" style="--i:2"><h3>DHL-servicepunt</h3><p>Pakketje afgeven of ophalen kan ook bij ons in de winkel.</p></div>
+<div class="kc reveal" style="--i:3"><h3>Gratis parkeren</h3><p>Makkelijk even binnenlopen, ook voor een groter stuk.</p></div>
+</div>
+<div class="uren reveal" id="uren" aria-label="Openingstijden"></div>
+<p style="margin-top:14px;font-size:.88rem;opacity:.9">Dinsdag: <span class="tbc" style="background:rgba(255,255,255,.2)">nog in te vullen: op de site staan zowel di–za als wo–za</span></p>
+</div></section>
+
+<section><div class="wrap hout">
+<svg class="ring reveal" viewBox="0 0 200 200" aria-hidden="true">
+<circle cx="100" cy="104" r="12"/><circle cx="98" cy="102" r="24"/><circle cx="101" cy="100" r="37"/><circle cx="99" cy="103" r="51"/><circle cx="102" cy="100" r="65"/><circle cx="100" cy="101" r="80"/><circle cx="100" cy="100" r="94"/>
+</svg>
+<div>
+<h2 class="reveal">Hout leeft.</h2>
+<p class="lead reveal" style="--i:1">De meeste artikelen zijn van hout. Omdat hout een natuurproduct is, kan het gaan werken of scheuren. Dat hoort erbij en maakt elk stuk anders. Twijfelt u? Kom het in de winkel bekijken of stuur ons een bericht.</p>
+<div class="hb reveal" style="--i:2;margin-top:22px"><a class="btn" href="https://wa.me/31643538730">WhatsApp 06-43538730</a></div>
+</div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+<div class="fg">
+<div><h3>Gezellig in huis</h3><p>Landelijke woonaccessoires &amp; gifts.<br>Haagsemarkt 10, 4813 BA Breda</p></div>
+<div><h3>Contact</h3><p><a href="tel:+31643538730">06-43538730</a><br><a href="mailto:gezelliginhuis@gmail.com">gezelliginhuis@gmail.com</a><br><a href="https://www.gezelliginhuisshop.nl/">Webshop</a></p></div>
+<div><h3>Openingstijden</h3><p>Woensdag – zaterdag 10.00 – 17.00<br>Zondag gesloten</p></div>
+</div>
+<p class="fine">KvK 87900424 · Voorbeeldontwerp, januari 2027. Teksten en gegevens komen van gezelliginhuisshop.nl; gemarkeerde punten zijn nog te bevestigen.</p>
+</div></footer>
+
+<script>
+(function(){
+var H={0:null,1:null,2:null,3:[10,17],4:[10,17],5:[10,17],6:[10,17]};
+var N=['zo','ma','di','wo','do','vr','za'];
+var now=new Date(),d=now.getDay(),h=now.getHours()+now.getMinutes()/60,t=H[d],open=!!(t&&h>=t[0]&&h<t[1]);
+var st=document.getElementById('status'),dot=document.getElementById('dot');
+if(open){st.textContent='Nu open tot 17.00';dot.classList.add('on')}else{var n=d,i=0;do{n=(n+1)%7;i++}while(!H[n]&&i<8);st.textContent=(t&&h<t[0])?'Vandaag open om 10.00':'Gesloten · '+N[n]+' vanaf 10.00'}
+var u=document.getElementById('uren'),o=[1,2,3,4,5,6,0];
+o.forEach(function(k){var e=document.createElement('div');e.className='dag'+(k===d?' vandaag':'');e.innerHTML='<b>'+N[k]+'</b>'+(k===2?'?':(H[k]?'10–17':'dicht'));u.appendChild(e)});
+var pui=document.getElementById('pui');
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('is-visible');io.unobserve(e.target)}})},{threshold:.15});
+document.querySelectorAll('.reveal').forEach(function(e){io.observe(e)});
+setTimeout(function(){pui.classList.add('draw');if(open){pui.classList.add('open');document.getElementById('puinote').textContent='Het licht is aan: we zijn nu open.'}},300);
+function tog(g,cb){g.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;g.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});cb&&cb(b)})}
+var soort=document.getElementById('soort');tog(soort,upd);
+tog(document.getElementById('opts'),function(b){document.getElementById('bt').textContent=b.dataset.t;document.getElementById('bp').textContent=b.dataset.p==='?'?'Nog in te vullen':b.dataset.p});
+function v(id){return document.getElementById(id).value.trim()}
+function msg(){var s=soort.querySelector('[aria-pressed=true]').textContent;return 'Hallo Gezellig in huis,\n\nIk zoek: '+s+(v('om')?'\n'+v('om'):'')+(v('ma')?'\nMaten: '+v('ma'):'')+'\nBudget: '+v('bu')+'\n'+v('le')+'\n\nGroet, '+(v('na')||'…')}
+function upd(){document.getElementById('pv').textContent=msg()}
+['om','ma','bu','na','le'].forEach(function(id){document.getElementById(id).addEventListener('input',upd)});upd();
+document.getElementById('wa').onclick=function(){window.open('https://wa.me/31643538730?text='+encodeURIComponent(msg()),'_blank')};
+document.getElementById('ml').onclick=function(){location.href='mailto:gezelliginhuis@gmail.com?subject='+encodeURIComponent('Zoekopdracht via de website')+'&body='+encodeURIComponent(msg())};
+})();
+</script>
+</body></html>
