@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>KLEIJNE · koffie, ontbijt &amp; lunch aan de Ginnekenmarkt · Breda</title>
+<meta name="description" content="Voorbeeldsite: KLEIJNE, koffie, broodjes en lunch aan de Ginnekenmarkt in Breda. Vooruit bestellen en ophalen, lunch op kantoor, menu en openingstijden.">
+<!-- PLAN 2 jan 2027. Thema: het terras op de Ginnekenmarkt onder de lindes, 's ochtends vroeg.
+Kleuren (voorstel, hun huidige kleuren niet gelezen): espresso #241A15, lindegroen #3F5E45, marktgeel #E6B84A, havermelk #F1EADF, krijt #FBF8F2, kinderkopje #5C6B73.
+Type: Chivo (titels, zwaar) + Rethink Sans (tekst). Moment: de koffiekop en het terras tekenen zich lijn voor lijn (SVG); de stoom komt alleen als KLEIJNE nu open is.
+Structuur: split-hero met tekening die buiten het kader loopt; schuine band; 'Bestel vooruit, haal op' met hun eigen afhaalmenu en prijzen -> mail of bellen (vast nummer, geen WhatsApp);
+asymmetrische bento van het menu; 'Lunch op kantoor' (hun bezorgdienst voor bedrijven) met aanvraag die compleet binnenkomt; verhaal Michiel; contact met live open/dicht.
+Alleen gegevens van kleijnebreda.nl. Onbekend (bezorggebied, minimum, prijs geitenkaas to go) staat als 'nog in te vullen'. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chivo:wght@700;900&family=Rethink+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+html{overflow-x:hidden;scroll-behavior:smooth}
+*{box-sizing:border-box;margin:0;padding:0}
+body{overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:root{--es:#241A15;--li:#3F5E45;--ge:#E6B84A;--hm:#F1EADF;--kr:#FBF8F2;--kk:#5C6B73}
+:focus-visible{outline:3px solid var(--li);outline-offset:3px;border-radius:4px}
+body{font-family:'Rethink Sans',system-ui,sans-serif;background:var(--kr);color:var(--es);line-height:1.6;font-size:1.02rem}
+h1,h2,h3{font-family:'Chivo',system-ui,sans-serif;font-weight:900;line-height:1.02;letter-spacing:-.02em}
+h2{font-size:clamp(2rem,4.8vw,3.4rem)}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i,0)*80ms)}
+.reveal.is-visible{opacity:1;transform:none}
+.tbc{display:inline-block;background:rgba(230,184,74,.3);border-radius:6px;padding:1px 8px;font-size:.85em}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}.kop *{stroke-dashoffset:0!important}}
+.demo-bar{background:var(--es);color:var(--hm);font-size:.82rem;text-align:center;padding:8px 16px}
+.btn{display:inline-block;background:var(--li);color:var(--kr);text-decoration:none;padding:12px 22px;border-radius:12px;font:inherit;font-weight:700;border:2px solid var(--li);cursor:pointer;transition:transform .2s,box-shadow .2s;text-align:center}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(36,26,21,.2)}
+.btn.o{background:transparent;color:var(--li)}
+.btn.g{background:var(--ge);border-color:var(--ge);color:var(--es)}
+header.top{position:sticky;top:0;z-index:40;background:rgba(251,248,242,.94);backdrop-filter:blur(8px);border-bottom:1px solid rgba(92,107,115,.25)}
+.ti{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:12px 24px;max-width:1200px;margin:0 auto;flex-wrap:wrap}
+.wm{text-decoration:none;font-family:'Chivo';font-weight:900;font-size:1.5rem;letter-spacing:.06em}
+.wm small{display:block;font-family:'Rethink Sans';font-weight:500;font-size:.72rem;letter-spacing:0;color:var(--kk)}
+nav.mn{display:flex;gap:20px;font-weight:500;font-size:.95rem}
+nav.mn a{text-decoration:none}
+nav.mn a:hover{text-decoration:underline;text-underline-offset:4px}
+.stat{display:flex;align-items:center;gap:8px;font-size:.9rem;font-weight:500}
+.dot{width:10px;height:10px;border-radius:50%;background:#b0a59a}
+.dot.on{background:#3f9d55;box-shadow:0 0 0 4px rgba(63,157,85,.2)}
+@media(max-width:820px){nav.mn{display:none}}
+/* hero */
+.hero{position:relative;padding:56px 0 90px;background:var(--hm);overflow:hidden}
+.hg{display:grid;grid-template-columns:1.05fr .95fr;gap:30px;align-items:center}
+.hero h1{font-size:clamp(2.5rem,6.4vw,5rem)}
+.hero h1 span{display:block;color:var(--li)}
+.hero p.l{font-size:1.15rem;max-width:520px;margin:20px 0 28px;color:#3c302a}
+.hero .bts{display:flex;gap:12px;flex-wrap:wrap}
+.hero .mini{margin-top:26px;font-size:.9rem;color:var(--kk)}
+.kopw{position:relative;margin-right:-140px}
+.kop{width:100%;height:auto;display:block}
+.kop .ln{fill:none;stroke:var(--es);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:var(--l);stroke-dashoffset:var(--l);transition:stroke-dashoffset 2.2s cubic-bezier(.6,.1,.2,1)}
+.kop.draw .ln{stroke-dashoffset:0}
+.kop .fill{opacity:0;transition:opacity 1s 1.8s}
+.kop.draw .fill{opacity:1}
+.kop .st{fill:none;stroke:var(--kk);stroke-width:3;stroke-linecap:round;opacity:0}
+.kop.open .st{animation:steam 3.2s ease-in-out infinite}
+.kop.open .st.b{animation-delay:1s}.kop.open .st.c{animation-delay:2s}
+@keyframes steam{0%{opacity:0;transform:translateY(12px)}35%{opacity:.8}100%{opacity:0;transform:translateY(-26px)}}
+.kopnote{position:absolute;left:8%;bottom:2%;background:var(--kr);border-radius:12px;padding:10px 14px;font-size:.88rem;box-shadow:0 8px 20px rgba(36,26,21,.12);max-width:260px}
+@media(max-width:880px){.hg{grid-template-columns:1fr}.kopw{margin:0 -24px 0 10%}.kopnote{position:static;margin:12px 24px 0 0}}
+/* band */
+.band{background:var(--li);color:var(--kr);clip-path:polygon(0 18%,100% 0,100% 82%,0 100%);margin-top:-46px;position:relative;z-index:2;padding:52px 0}
+.band .wrap{display:flex;gap:28px;flex-wrap:wrap;justify-content:space-between;font-weight:700;font-size:1.05rem}
+.band b{color:var(--ge)}
+/* bestel */
+section{padding:84px 0}
+.kick{font-weight:700;color:var(--li);margin-bottom:10px}
+.intro{max-width:640px;margin:14px 0 34px;color:#3c302a}
+.bestel{display:grid;grid-template-columns:1.35fr .9fr;gap:26px;align-items:start}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.tabs button{font:inherit;font-weight:500;padding:8px 14px;border-radius:999px;border:1.5px solid var(--es);background:transparent;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--es);color:var(--kr)}
+.items{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.it{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--hm);border-radius:12px;padding:12px 14px}
+.it b{font-weight:700;display:block}
+.it small{color:var(--kk)}
+.it .q{display:flex;align-items:center;gap:6px}
+.it button{width:34px;height:34px;border-radius:10px;border:0;background:var(--li);color:var(--kr);font-size:1.2rem;font-weight:700;cursor:pointer}
+.it button.m{background:transparent;color:var(--es);border:1.5px solid rgba(36,26,21,.3)}
+.it .n{min-width:18px;text-align:center;font-weight:700}
+.brood{margin-top:16px;font-size:.92rem}
+.brood label{margin-right:12px;white-space:nowrap}
+.bon{position:sticky;top:90px;background:var(--es);color:var(--hm);border-radius:18px;padding:24px;box-shadow:0 18px 40px rgba(36,26,21,.25)}
+.bon h3{font-size:1.5rem;margin-bottom:12px;color:var(--kr)}
+.bon ul{list-style:none;font-size:.95rem;min-height:60px;border-bottom:1px dashed rgba(241,234,223,.35);padding-bottom:12px;margin-bottom:12px}
+.bon li{display:flex;justify-content:space-between;gap:8px;padding:3px 0}
+.tot{display:flex;justify-content:space-between;font-weight:700;font-size:1.15rem;margin-bottom:14px}
+.bon label{display:block;font-size:.85rem;margin:10px 0 4px;color:#d9cfc2}
+.bon input,.bon select,.bon textarea,.kf input,.kf select,.kf textarea{width:100%;font:inherit;padding:10px 12px;border-radius:10px;border:1.5px solid rgba(92,107,115,.5);background:var(--kr);color:var(--es)}
+.bon .bts{display:grid;gap:8px;margin-top:16px}
+.bon .fine{font-size:.78rem;color:#c8bdb0;margin-top:10px}
+.empty{color:#b9ad9f;font-style:italic}
+@media(max-width:900px){.bestel{grid-template-columns:1fr}.bon{position:static}}
+@media(max-width:520px){.items{grid-template-columns:1fr}}
+/* bento */
+.menu{background:var(--hm)}
+.bento{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:minmax(150px,auto);gap:14px}
+.bx{border-radius:18px;padding:24px;background:var(--kr);position:relative;overflow:hidden}
+.bx h3{font-size:1.45rem;margin-bottom:8px}
+.bx p{font-size:.95rem}
+.bx .pr{font-weight:700;color:var(--li)}
+.b1{grid-column:span 3;grid-row:span 2;background:var(--ge)}
+.b1 h3{font-size:2.2rem}
+.b2{grid-column:span 3;background:var(--li);color:var(--kr)}
+.b2 .pr{color:var(--ge)}
+.b3{grid-column:span 2}
+.b4{grid-column:span 1;background:var(--es);color:var(--hm);display:flex;flex-direction:column;justify-content:flex-end}
+.b4 .pr{color:var(--ge)}
+.b5{grid-column:span 4;background:var(--kk);color:var(--kr)}
+.b5 .pr{color:var(--ge)}
+.b6{grid-column:span 2}
+.b1 .big{font-family:'Chivo';font-weight:900;font-size:clamp(3rem,7vw,5.2rem);line-height:.9;position:absolute;right:18px;bottom:10px;opacity:.18}
+@media(max-width:860px){.bento{grid-template-columns:repeat(2,1fr)}.b1,.b2,.b5{grid-column:span 2}.b3,.b6{grid-column:span 1}.b4{grid-column:span 2}.b1{grid-row:span 1}}
+@media(max-width:480px){.b3,.b6{grid-column:span 2}}
+/* kantoor */
+.kantoor .kg{display:grid;grid-template-columns:.9fr 1.1fr;gap:40px;align-items:start}
+.kf{background:var(--hm);border-radius:20px;padding:26px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.kf label{font-size:.85rem;font-weight:500;display:block;margin-bottom:4px}
+.kf .full{grid-column:1/-1}
+.pv{grid-column:1/-1;background:var(--kr);border-radius:12px;padding:14px;font-size:.85rem;white-space:pre-wrap;border:1px dashed rgba(92,107,115,.5);max-height:220px;overflow:auto}
+.chk{list-style:none;margin-top:18px}
+.chk li{padding:8px 0 8px 30px;position:relative;border-bottom:1px solid rgba(92,107,115,.2)}
+.chk li:before{content:'';position:absolute;left:0;top:14px;width:16px;height:10px;border-left:3px solid var(--li);border-bottom:3px solid var(--li);transform:rotate(-45deg)}
+@media(max-width:860px){.kantoor .kg{grid-template-columns:1fr}.kf{grid-template-columns:1fr}}
+/* verhaal */
+.verhaal{background:var(--es);color:var(--hm);overflow:hidden}
+.vg{display:grid;grid-template-columns:1fr 1.2fr;gap:40px;align-items:center}
+.jaar{font-family:'Chivo';font-weight:900;font-size:clamp(5rem,16vw,12rem);line-height:.85;color:var(--ge);margin-left:-8px}
+.verhaal p{margin-bottom:14px;max-width:560px}
+@media(max-width:780px){.vg{grid-template-columns:1fr}}
+/* contact */
+.cg{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.cc{background:var(--hm);border-radius:18px;padding:24px}
+.cc h3{font-size:1.3rem;margin-bottom:10px}
+.uren{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:10px;font-size:.78rem;text-align:center}
+.uren div{background:var(--kr);border-radius:8px;padding:6px 2px}
+.uren div.vandaag{background:var(--li);color:var(--kr)}
+@media(max-width:860px){.cg{grid-template-columns:1fr}}
+footer{background:var(--es);color:#cfc4b7;font-size:.85rem;padding:28px 0}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+</style></head>
+<body>
+<div class="demo-bar">Voorbeeld van een nieuwe website voor KLEIJNE · gemaakt met de gegevens van kleijnebreda.nl · nog niet live</div>
+<header class="top"><div class="ti">
+<a class="wm" href="#top">KLEIJNE<small>Ginnekenmarkt 6 · Breda</small></a>
+<nav class="mn" aria-label="Hoofdmenu"><a href="#bestel">Bestel vooruit</a><a href="#menu">Menu</a><a href="#kantoor">Lunch op kantoor</a><a href="#contact">Contact</a></nav>
+<div class="stat"><span class="dot" id="dot"></span><span id="status">…</span></div>
+</div></header>
+
+<main id="top">
+<section class="hero"><div class="wrap hg">
+<div>
+<h1 class="reveal">De beste koffie<span>en de lekkerste broodjes van het Ginneken</span></h1>
+<p class="l reveal" style="--i:1">Ontbijt, koffie en lunch aan de Ginnekenmarkt. Eet op ons ruime terras of bestel vooruit en haal je lunch op zonder te wachten.</p>
+<div class="bts reveal" style="--i:2"><a class="btn" href="#bestel">Bestel vooruit</a><a class="btn o" href="#kantoor">Lunch voor kantoor</a></div>
+<p class="mini reveal" style="--i:3">Elke dag open van 08.00 tot 15.30 · <a href="tel:+31765602035">076 560 2035</a></p>
+</div>
+<div class="kopw reveal" style="--i:1">
+<svg class="kop" id="kop" viewBox="0 0 640 480" role="img" aria-label="Tekening van een koffiekop op het terras aan de Ginnekenmarkt">
+<rect class="fill" x="0" y="330" width="640" height="150" fill="#E3D9CA"/>
+<path class="ln" style="--l:900" d="M0 330 H640"/>
+<path class="ln" style="--l:1400" d="M40 330 V150 Q40 90 100 80 Q160 70 180 120 Q200 60 260 70 Q330 80 320 150 V330"/>
+<path class="ln" style="--l:300" d="M180 330 V190"/>
+<path class="ln" style="--l:700" d="M360 160 H600 L620 210 H340 Z"/>
+<path class="fill" d="M360 160 H600 L620 210 H340 Z" fill="#E6B84A" opacity=".9"/>
+<path class="ln" style="--l:300" d="M390 160 L380 210 M430 160 L425 210 M470 160 L470 210 M510 160 L515 210 M550 160 L560 210"/>
+<path class="ln" style="--l:500" d="M360 210 V330 M600 210 V330"/>
+<path class="ln" style="--l:600" d="M395 260 H565 V330 M395 260 V330"/>
+<rect class="fill" x="396" y="261" width="168" height="68" fill="#F1EADF"/>
+<path class="ln" style="--l:700" d="M210 300 Q210 380 290 380 Q370 380 370 300 Z"/>
+<path class="fill" d="M214 302 H366 Q364 376 290 376 Q216 376 214 302 Z" fill="#3F5E45"/>
+<path class="ln" style="--l:300" d="M370 318 Q410 318 404 344 Q398 362 362 356"/>
+<path class="ln" style="--l:500" d="M180 392 H400"/>
+<path class="st a" d="M262 280 Q250 262 262 246 Q274 230 262 212"/>
+<path class="st b" d="M292 280 Q280 262 292 246 Q304 230 292 212"/>
+<path class="st c" d="M322 280 Q310 262 322 246 Q334 230 322 212"/>
+<text x="480" y="300" text-anchor="middle" font-family="Chivo" font-weight="900" font-size="26" fill="#241A15" class="fill">KLEIJNE</text>
+</svg>
+<div class="kopnote" id="kopnote">Elke dag vanaf 08.00 uur staat de koffie klaar.</div>
+</div>
+</div></section>
+
+<div class="band"><div class="wrap"><span>Sinds <b>2014</b> aan de Ginnekenmarkt</span><span><b>7 dagen</b> per week open</span><span>Afhalen, terras of <b>bezorgd op kantoor</b></span></div></div>
+
+<section id="bestel"><div class="wrap">
+<p class="kick reveal">Bestel vooruit, haal op</p>
+<h2 class="reveal">Je lunch staat klaar als je binnenloopt</h2>
+<p class="intro reveal">Kies uit het afhaalmenu, geef je ophaaltijd door en stuur de bestelling in één keer. KLEIJNE krijgt alles netjes op een rij: wat, welk brood, hoe laat en je telefoonnummer.</p>
+<div class="bestel">
+<div class="reveal">
+<div class="tabs" role="tablist" id="tabs"></div>
+<div class="items" id="items"></div>
+<div class="brood" id="brood"><b>Brood voor de broodjes:</b><br>
+<label><input type="radio" name="br" value="volkoren" checked> volkoren</label><label><input type="radio" name="br" value="spelt"> spelt</label><label><input type="radio" name="br" value="multigrain"> multigrain</label><label><input type="radio" name="br" value="wit"> wit</label></div>
+</div>
+<aside class="bon reveal" style="--i:1" aria-live="polite">
+<h3>Jouw bestelling</h3>
+<ul id="lijst"><li class="empty">Nog niets gekozen</li></ul>
+<div class="tot"><span>Totaal</span><span id="tot">€ 0,00</span></div>
+<label for="tijd">Ophalen om</label><select id="tijd"></select>
+<label for="bn">Naam</label><input id="bn" autocomplete="name">
+<label for="bt">Telefoon</label><input id="bt" type="tel" autocomplete="tel">
+<div class="bts"><button class="btn g" id="bmail" type="button">Stuur bestelling per mail</button><a class="btn o" style="color:var(--hm);border-color:var(--hm)" href="tel:+31765602035">Of bel 076 560 2035</a></div>
+<p class="fine">Prijzen van het huidige afhaalmenu. De bestelling is pas zeker als KLEIJNE hem bevestigt. Geitenkaas to go: prijs <span class="tbc">nog in te vullen</span>.</p>
+</aside>
+</div>
+</div></section>
+
+<section class="menu" id="menu"><div class="wrap">
+<p class="kick reveal">Het menu van Kleijne</p>
+<h2 class="reveal" style="margin-bottom:30px">Van eerste croissant tot late lunch</h2>
+<div class="bento">
+<div class="bx b1 reveal"><h3>Het Kleijne Ontbijtje</h3><p>Elke ochtend van 08.00 tot 12.00 uur. Of kies yoghurt met (glutenvrije) granola, scrambled eggs op een broodje naar keuze of American pancakes.</p><p class="pr" style="margin-top:10px">€ 12,75</p><span class="big" aria-hidden="true">08.00</span></div>
+<div class="bx b2 reveal" style="--i:1"><h3>Lunch</h3><p>Luxe belegde broodjes, panini's, soepen, maaltijdsalades en specials als de club sandwich en de tuna melt flatbread.</p><p class="pr" style="margin-top:8px">Broodjes vanaf € 8,75</p></div>
+<div class="bx b3 reveal" style="--i:2"><h3>Koffie &amp; zoet</h3><p>Verse warme appeltaart van Het Klooster in Breda, huisgemaakte boterkoek, vegan bananenbrood.</p><p class="pr">Appeltaart € 4,00</p></div>
+<div class="bx b4 reveal" style="--i:3"><h3>Kids</h3><p>Kindermenuutje</p><p class="pr">€ 6,75</p></div>
+<div class="bx b5 reveal" style="--i:2"><h3>Borrel op het terras</h3><p>Van april tot oktober: bitterballen, bittergarnituur, brood met smeersels of baked nachos. Met een 0.0 biertje of een verse smoothie.</p><p class="pr" style="margin-top:8px">Bitterballen (8 st.) € 7,50</p></div>
+<div class="bx b6 reveal" style="--i:3"><h3>Vers &amp; gezond</h3><p>Verse jus, fruit- en green smoothies en een ginger shot.</p><p class="pr">Vanaf € 2,50</p></div>
+</div>
+<p style="margin-top:22px"><a class="btn o" href="https://kleijnebreda.nl/menu/">Bekijk het hele menu</a></p>
+</div></section>
+
+<section class="kantoor" id="kantoor"><div class="wrap kg">
+<div>
+<p class="kick reveal">Lunch op kantoor</p>
+<h2 class="reveal">Vergadering om twaalf uur? Wij bezorgen</h2>
+<p class="intro reveal">KLEIJNE heeft een bezorgdienst voor bedrijven. Met dit formulier komt je aanvraag in één keer compleet binnen, zodat er niet heen en weer gebeld hoeft te worden.</p>
+<ul class="chk reveal">
+<li>Aantal personen en hoeveel vegetarisch</li>
+<li>Allergieën en wensen vooraf bekend</li>
+<li>Datum, tijd en afleveradres in één bericht</li>
+<li>Bezorggebied en minimum: <span class="tbc">nog in te vullen</span></li>
+</ul>
+</div>
+<form class="kf reveal" style="--i:1" onsubmit="return false">
+<div><label for="kb">Bedrijf</label><input id="kb" autocomplete="organization"></div>
+<div><label for="kc">Contactpersoon</label><input id="kc" autocomplete="name"></div>
+<div><label for="kp">Aantal personen</label><input id="kp" type="number" min="1" value="8"></div>
+<div><label for="kv">Waarvan vegetarisch</label><input id="kv" type="number" min="0" value="2"></div>
+<div><label for="kd">Datum</label><input id="kd" type="date"></div>
+<div><label for="kt">Bezorgen om</label><select id="kt"><option>11.30</option><option selected>12.00</option><option>12.30</option><option>13.00</option></select></div>
+<div class="full"><label for="ka">Afleveradres</label><input id="ka" autocomplete="street-address"></div>
+<div class="full"><label for="kw">Allergieën of wensen</label><textarea id="kw" rows="2"></textarea></div>
+<div class="full"><label for="ktel">Telefoon</label><input id="ktel" type="tel" autocomplete="tel"></div>
+<div class="pv" id="kpv" aria-live="polite"></div>
+<div class="full"><button class="btn" type="button" id="kmail">Stuur aanvraag naar KLEIJNE</button></div>
+</form>
+</div></section>
+
+<section class="verhaal"><div class="wrap vg">
+<div class="jaar reveal" aria-hidden="true">2014</div>
+<div>
+<p class="kick reveal" style="color:var(--ge)">Over Kleijne</p>
+<h2 class="reveal" style="margin-bottom:18px">Van een Gasthaus in Oostenrijk naar het Ginneken</h2>
+<p class="reveal">Michiel Kleijne werkte tijdens en na zijn studie in verschillende restaurants en runde zeven jaar een Gasthaus in Oostenrijk. In Breda werkte hij in een restaurant vlak bij de plek waar nu KLEIJNE zit.</p>
+<p class="reveal">Toen het pand vrijkwam, opende hij er in 2014 zijn eigen lunchzaak: koffie, ontbijt, lunch en 's middags een borrelhap op het terras. Ook voor de kleintjes.</p>
+</div>
+</div></section>
+
+<section id="contact"><div class="wrap">
+<h2 class="reveal" style="margin-bottom:28px">Kom langs op de markt</h2>
+<div class="cg">
+<div class="cc reveal"><h3>Adres</h3><p>Ginnekenmarkt 6<br>4835 JC Breda</p><p style="margin-top:12px"><a href="https://www.google.com/maps/search/?api=1&amp;query=Ginnekenmarkt+6+Breda">Route in Google Maps</a></p></div>
+<div class="cc reveal" style="--i:1"><h3>Contact</h3><p><a href="tel:+31765602035">076 560 2035</a><br><a href="mailto:info@kleijnebreda.nl">info@kleijnebreda.nl</a></p><p style="margin-top:12px"><a href="https://www.instagram.com/kleijnebreda/">Instagram</a> · <a href="https://www.facebook.com/kleijnebreda">Facebook</a></p></div>
+<div class="cc reveal" style="--i:2"><h3>Open</h3><p id="status2">Elke dag 08.00–15.30</p><div class="uren" id="uren"></div></div>
+</div>
+</div></section>
+</main>
+<footer><div class="wrap"><span>KLEIJNE · Ginnekenmarkt 6, Breda · KvK 597221260000</span><span>Voorbeeldontwerp, niet de officiële website</span></div></footer>
+
+<script>
+(function(){
+var M={
+'Broodjes':[['Gezond',6.75],['Warme beenham',6.75],['Tonijnsalade',6.75],['Crispy chicken',6.75],['Hete kip',6.75],['Pulled pork',6.75],['Filet martino',6.75],['Gegrilde groenten (v)',6.75],['Carpaccio',8.25],['Gerookte zalm',8.25],['Geitenkaas (v)',null]],
+'Club sandwich':[['Klassiek',9.00],['Spicy',9.00]],
+'Soepen':[['Tomatensoep',6.50],['Soep van het seizoen',7.50]],
+'Salades':[['Hete kip',9.50],['Gegrilde groenten',9.50],['Geitenkaas',9.50],['Crispy chicken',9.50]],
+'Van de grill':[['Tosti ham/kaas',5.00],['Tosti spicy',6.00],['Panini klassiek',6.50],['Panini Italiaans',6.75],['Panini vegetarisch',6.75],['Panini Wagtmans',6.75]]
+};
+var Q={},cur='Broodjes';
+function eur(n){return '€ '+n.toFixed(2).replace('.',',')}
+var tabs=document.getElementById('tabs'),items=document.getElementById('items');
+Object.keys(M).forEach(function(k){var b=document.createElement('button');b.type='button';b.role='tab';b.textContent=k;b.setAttribute('aria-selected',k===cur);b.onclick=function(){cur=k;tabs.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-selected',x===b)});draw()};tabs.appendChild(b)});
+function draw(){items.innerHTML='';M[cur].forEach(function(it){var key=cur+' · '+it[0];var d=document.createElement('div');d.className='it';d.innerHTML='<div><b>'+it[0]+'</b><small>'+(it[1]==null?'prijs nog in te vullen':eur(it[1]))+'</small></div><div class="q"><button class="m" type="button" aria-label="Minder '+it[0]+'">−</button><span class="n">'+(Q[key]?Q[key].n:0)+'</span><button type="button" aria-label="Meer '+it[0]+'">+</button></div>';var bs=d.querySelectorAll('button');bs[0].onclick=function(){if(Q[key]){Q[key].n--;if(Q[key].n<=0)delete Q[key]}draw();bon()};bs[1].onclick=function(){Q[key]=Q[key]||{n:0,p:it[1],cat:cur};Q[key].n++;draw();bon()};items.appendChild(d)});document.getElementById('brood').style.display=cur==='Broodjes'?'block':'none'}
+function bon(){var ul=document.getElementById('lijst'),t=0,ks=Object.keys(Q);ul.innerHTML='';if(!ks.length)ul.innerHTML='<li class="empty">Nog niets gekozen</li>';ks.forEach(function(k){var o=Q[k];if(o.p)t+=o.p*o.n;var li=document.createElement('li');li.innerHTML='<span>'+o.n+'× '+(o.cat==='Broodjes'?'broodje ':o.cat==='Club sandwich'?'club ':o.cat==='Salades'?'salade ':'')+k.split(' · ')[1]+'</span><span>'+(o.p?eur(o.p*o.n):'?')+'</span>';ul.appendChild(li)});document.getElementById('tot').textContent=eur(t)}
+draw();bon();
+// openingstijden: elke dag 8-15.5
+var now=new Date(),h=now.getHours()+now.getMinutes()/60,open=h>=8&&h<15.5;
+var st=document.getElementById('status'),dot=document.getElementById('dot');
+if(open){st.textContent='Nu open tot 15.30';dot.classList.add('on')}else{st.textContent=h<8?'Vandaag open om 08.00':'Gesloten · morgen vanaf 08.00'}
+document.getElementById('status2').textContent=(open?'Nu open tot 15.30. ':'')+'Elke dag 08.00–15.30';
+var N=['ma','di','wo','do','vr','za','zo'],td=(now.getDay()+6)%7,u=document.getElementById('uren');
+N.forEach(function(n,i){var e=document.createElement('div');if(i===td)e.className='vandaag';e.innerHTML='<b>'+n+'</b><br>8–15.30';u.appendChild(e)});
+// ophaaltijden
+var sel=document.getElementById('tijd'),start=open?Math.ceil((h+1/3)*4)/4:8.25;if(!open&&h>=15.5)start=8.25;
+var dag=(!open&&h>=15.5)?'morgen ':'';
+for(var x=start;x<=15.25;x+=.25){var hh=Math.floor(x),mm=Math.round((x-hh)*60);var o=document.createElement('option');o.textContent=dag+(hh<10?'0':'')+hh+'.'+(mm<10?'0':'')+mm;sel.appendChild(o)}
+if(!sel.options.length){var o2=document.createElement('option');o2.textContent='morgen 08.15';sel.appendChild(o2)}
+function v(id){return document.getElementById(id).value.trim()}
+document.getElementById('bmail').onclick=function(){var ks=Object.keys(Q);if(!ks.length){document.getElementById('lijst').innerHTML='<li class="empty">Kies eerst iets uit het menu</li>';return}
+var br=document.querySelector('[name=br]:checked').value;var lines=ks.map(function(k){return '- '+Q[k].n+'x '+k+(Q[k].cat==='Broodjes'?' ('+br+')':'')});
+var body='Hallo KLEIJNE,\n\nIk wil graag afhalen:\n'+lines.join('\n')+'\n\nOphalen om: '+sel.value+'\nTotaal volgens het afhaalmenu: '+document.getElementById('tot').textContent+'\n\nNaam: '+(v('bn')||'…')+'\nTelefoon: '+(v('bt')||'…')+'\n\nAlvast bedankt!';
+location.href='mailto:info@kleijnebreda.nl?subject='+encodeURIComponent('Afhaalbestelling '+sel.value)+'&body='+encodeURIComponent(body)};
+// kantoor
+var kd=document.getElementById('kd');var tm=new Date(now.getTime()+864e5);kd.value=tm.getFullYear()+'-'+String(tm.getMonth()+1).padStart(2,'0')+'-'+String(tm.getDate()).padStart(2,'0');
+function kmsg(){return 'Hallo KLEIJNE,\n\nGraag een lunch op kantoor:\nBedrijf: '+(v('kb')||'…')+'\nAantal personen: '+v('kp')+' (waarvan '+v('kv')+' vegetarisch)\nDatum: '+v('kd')+', bezorgen om '+v('kt')+'\nAdres: '+(v('ka')||'…')+'\nAllergieën/wensen: '+(v('kw')||'geen')+'\n\nContact: '+(v('kc')||'…')+', '+(v('ktel')||'…')}
+function kupd(){document.getElementById('kpv').textContent=kmsg()}
+['kb','kc','kp','kv','kd','kt','ka','kw','ktel'].forEach(function(id){document.getElementById(id).addEventListener('input',kupd)});kupd();
+document.getElementById('kmail').onclick=function(){location.href='mailto:info@kleijnebreda.nl?subject='+encodeURIComponent('Lunch op kantoor '+v('kd'))+'&body='+encodeURIComponent(kmsg())};
+// reveal + tekening
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('is-visible');io.unobserve(e.target)}})},{threshold:.15});
+document.querySelectorAll('.reveal').forEach(function(e){io.observe(e)});
+var kop=document.getElementById('kop');
+setTimeout(function(){kop.classList.add('draw');if(open){kop.classList.add('open');document.getElementById('kopnote').textContent='De koffie dampt: KLEIJNE is nu open.'}},300);
+})();
+</script>
+</body></html>
